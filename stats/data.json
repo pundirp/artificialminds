@@ -1,20 +1,14 @@
 {
-  "generated": "2026-11-28T07:57:41Z",
+  "generated": "2026-11-29T07:37:38Z",
   "totals": {
     "visitors_all": 290,
-    "visitors_30d": 223,
+    "visitors_30d": 221,
     "views_all": 365,
     "visits_all": 179,
-    "views_30d": 282,
-    "visits_30d": 129
+    "views_30d": 280,
+    "visits_30d": 127
   },
   "daily": [
-    {
-      "day": "2026-08-31",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-01",
       "views": 0,
@@ -548,6 +542,12 @@
       "views": 0,
       "visits": 0,
       "visitors": 0
+    },
+    {
+      "day": "2026-11-29",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -585,7 +585,7 @@
       "views_all": 35,
       "visitors_all": 26,
       "views_30d": 28,
-      "visitors_30d": 22
+      "visitors_30d": 21
     },
     {
       "id": "why-so-much-data",
@@ -648,8 +648,8 @@
       "name": "Home",
       "views_all": 161,
       "visitors_all": 124,
-      "views_30d": 124,
-      "visitors_30d": 92
+      "views_30d": 122,
+      "visitors_30d": 91
     }
   ],
   "pages": [
@@ -757,7 +757,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 189
+      "visitors": 182
     },
     {
       "name": "United Kingdom",
@@ -823,7 +823,7 @@
     },
     {
       "name": "Safari",
-      "visitors": 66
+      "visitors": 59
     },
     {
       "name": "Firefox",
@@ -833,7 +833,7 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 106
+      "visitors": 99
     },
     {
       "name": "Windows",
@@ -855,7 +855,7 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 102
+      "visitors": 95
     },
     {
       "name": "Large screen",
@@ -890,10 +890,6 @@
     {
       "name": "bing.com",
       "visitors": 1
-    },
-    {
-      "name": "github.com/pundirp/artificialminds/deployments/github-pages",
-      "visitors": 1
     }
   ],
   "sources": {
@@ -913,13 +909,9 @@
       {
         "name": "bing.com",
         "visits": 1
-      },
-      {
-        "name": "github.com",
-        "visits": 1
       }
     ],
-    "no_source": 111,
-    "visits": 129
+    "no_source": 110,
+    "visits": 127
   }
 }
