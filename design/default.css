@@ -1,0 +1,70 @@
+/* GENERATED from tokens.json by build.py. Do not edit by hand: change tokens.json and run build.py. */
+
+:root{
+  --c-paper: #ffffff;
+  --c-ink: #111111;
+  --c-ink-soft: #3a3a3a;
+  --c-grey: #666666;
+  --c-ink-faint: #767676;
+  --c-hairline: #d9d9d9;
+  --c-fill: #f4f4f4;
+  --c-red: #c3261c;
+  --t-title: 3.158rem;
+  --t-title-phone: 2.12rem;
+  --t-numeral: 2.35rem;
+  --t-head: 1.5rem;
+  --t-lead: 1.12rem;
+  --t-body: 1rem;
+  --t-small: .82rem;
+  --t-appendix: .72rem;
+  --t-fine: .7rem;
+  --w-regular: 400;
+  --w-bold: 600;
+  --track-caps: .06em;
+  --t-sup: .65em;
+  --t-code: .9em;
+}
+
+:root{font-size:19px}
+@media (max-width:760px){:root{font-size:17.5px}}
+@media (max-width:430px){:root{font-size:17px}}
+
+body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);color:var(--c-ink);background:var(--c-paper)}
+
+.r-title{font-family:var(--serif);font-size:var(--t-title);font-weight:var(--w-regular);line-height:1.08;color:var(--c-ink);margin:0rem 0 0.3rem}
+.r-standfirst{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.95rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-label{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0.7rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-heading{font-family:var(--serif);font-size:var(--t-head);font-weight:var(--w-regular);line-height:1.24;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-side-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0.8rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-contents-entry{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.3;color:var(--c-ink);margin:0rem 0 0rem}
+.r-contents-numeral{font-family:var(--serif);font-size:var(--t-numeral);font-weight:var(--w-regular);line-height:1;color:var(--c-ink);margin:0rem 0 0rem}
+.r-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0.85rem}
+.r-lede{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:1.6rem 0 0.85rem}
+.r-quote{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0.85rem}
+.r-fig-title{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0.5rem}
+.r-fig-caption{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.9rem 0 0rem}
+.r-fig-text{font-family:var(--sans);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink);margin:0rem 0 0rem}
+.r-table{font-family:var(--sans);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink-soft);margin:0rem 0 0rem}
+.r-apx-heading{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink-soft);margin:0rem 0 0.6rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-apx-text{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-apx-table{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-notes{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.45rem}
+.r-footer{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:2.6rem 0 0rem}
+@media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
+
+/* Treatments that keep the size of the text around them. */
+b,strong,.r-bold{font-weight:var(--w-bold)}
+i,em{font-style:italic}
+blockquote{font-style:normal}
+th{font-weight:var(--w-regular)}
+table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
+sup.ref{font-size:var(--t-sup);line-height:0}
+.r-code{font-family:var(--mono);font-size:var(--t-code)}
+
+/* Text inside an SVG figure. Each figure carries its scale as style="--u0:...;--u0p:...",
+   the CSS pixels per viewBox unit on a laptop and on a 390px phone. */
+svg{--fig-u:var(--u0,1)}
+@media (max-width:560px){svg{--fig-u:var(--u0p,var(--u0,1))}}
+svg text{font-family:var(--sans);font-weight:var(--w-regular);font-size:calc(var(--t-fine) / var(--fig-u));line-height:1.35;fill:var(--c-ink)}
+svg .r-code{font-family:var(--mono)}
+svg .r-bold{font-weight:var(--w-bold)}

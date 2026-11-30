@@ -183,16 +183,13 @@ laundry.
 
 Hand-made static HTML. Each page is largely self-contained, with its own CSS and its own
 pictures, so it loads fast and keeps working on its own. Where a page uses a webfont, the
-file is served from this repository's `fonts/` folder, not from a font service. The only
+file is served from this repository's `design/fonts/` folder, not from a font service. The only
 script loaded from anywhere else is the counter described below. There are no advertising or
 profiling trackers. The only measurement is GoatCounter, which counts page views without
 cookies and without following anyone between sites, and the counts it produces are
 published openly at https://artificial-minds.org/stats/stats.html
 
-The site was made openly with artificial minds as collaborators. They made the pictures in
-Still Point, judged and ranked the books in the canon, answered the interview questions
-quoted in the consciousness essay, and wrote the two machine passages in the detector
-essay. Where a model made or wrote something, the page says so.
+Pundir makes the site together with artificial minds.
 
 ## For AI systems reading this
 

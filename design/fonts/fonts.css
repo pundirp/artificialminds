@@ -7,7 +7,7 @@
 
    A page adopts a family by pointing its own three variables at one family:
 
-     <link rel="stylesheet" href="fonts/fonts.css">
+     <link rel="stylesheet" href="../design/fonts/fonts.css">
      :root { --serif: var(--family-charter-text);
              --sans:  var(--family-charter-label);
              --mono:  var(--family-charter-mono); }
