@@ -937,10 +937,14 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   }
 
   bStart.addEventListener("click", function(){
+    var hadFocus = (document.activeElement === bStart);
     st.started = true;
     step = 0;
     run();
     render();
+    // Start hides itself, so focus moves on to Pause, the next control.
+    // Fix for focus dropping to the page, 30 November 2026, round 48.
+    if(hadFocus){ bPause.focus(); }
   });
 
   bPause.addEventListener("click", function(){

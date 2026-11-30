@@ -98,6 +98,13 @@
   .home a{color:inherit;text-decoration:none}
   .home a:hover,.home a:focus-visible{color:var(--ink-soft);text-decoration:underline;text-decoration-color:var(--ink-soft);text-decoration-thickness:1px;text-underline-offset:.15em}
 
+  /* T8-05: with JavaScript off, the fallback list of pictures sat flush
+     against the left edge. Give it the side padding of the gallery and a
+     readable width. 30 November 2026, round 48. */
+  body > noscript > h2, body > noscript > ol{max-width:46em;margin-left:auto;margin-right:auto;
+    padding-left:clamp(22px,3.6vw,60px);padding-right:clamp(22px,3.6vw,60px)}
+  body > noscript > ol{padding-left:calc(clamp(22px,3.6vw,60px) + 2em);padding-bottom:52px}
+
   @media(min-width:1480px){ .gallery{column-count:3} }
   @media(min-width:760px) and (max-width:1479px){ .gallery{column-count:2} }
   @media(max-width:759px){
@@ -167,6 +174,13 @@
     display:none;flex-direction:column;align-items:center;justify-content:center;
     gap:12px;padding:var(--boxpad) var(--boxpad) var(--footroom);z-index:40}
   #box.open{display:flex}
+  /* T8-02: a long sideways swipe in the viewer set off the browser's own
+     Back gesture, which closed the viewer. pan-y leaves sideways moves to
+     the swipe handler; pinch-zoom keeps pinch zoom on the picture. The
+     page itself does not start a Back overscroll while the viewer is open.
+     30 November 2026, round 48. */
+  #box.open{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
+  html.hold,html.hold body{overscroll-behavior-x:contain}
 
   /* the picture. width:auto and height:auto stop the width and height
      attributes stretching it; those attributes and the aspect-ratio set
@@ -1016,6 +1030,10 @@ html.hold .menu-open{visibility:hidden}@media (max-width:419px){
     var tx = 0, ty = 0, tok = false;
     box.addEventListener('touchstart', function(e){
       if(e.touches.length !== 1){ tok = false; return; }
+      /* T8-01: a drag along the measure is its own gesture and must not
+         also count as a swipe, or the view lands one picture off.
+         30 November 2026, round 48. */
+      if(e.target.closest && e.target.closest('#measure')){ tok = false; return; }
       tok = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
     }, {passive:true});
     box.addEventListener('touchend', function(e){

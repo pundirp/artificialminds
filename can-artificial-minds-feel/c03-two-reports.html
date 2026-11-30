@@ -234,6 +234,10 @@
   body.revealed .card[data-result="none"] .guess{color:var(--ink-faint)}
 
   /* ---- always-visible reveal control ---- */
+  /* keep focused and scrolled-to controls clear of the fixed bar, which is
+     56 to 64px tall (about 3.7rem at most); 4rem leaves a small margin.
+     30 November 2026, round 48. */
+  html{scroll-padding-bottom:calc(4rem + env(safe-area-inset-bottom,0px))}
   .bar{
     position:fixed;
     left:0;right:0;bottom:0;

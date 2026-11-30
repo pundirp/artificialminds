@@ -1288,21 +1288,51 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     else { place(g); }
   }
 
-  spectrum.addEventListener("pointerdown", function(e){
-    var pt = localPoint(e);
+  // A touch that lands outside the two drag bands may be a scroll, so it waits:
+  // it places the line or marker only as a tap (up, having moved under about 10 px).
+  // A move past that, or a pointercancel from the browser's scroll, drops it.
+  // Mouse, pen and touches inside the bands start a drag at once, as before.
+  // Fix for swipes moving the line, 30 November 2026, round 48.
+  var pendingTap = null;
+
+  function startDrag(e, pt){
     dragging = targetFor(pt);
     try{ spectrum.setPointerCapture(e.pointerId); }catch(err){}
     apply(dragging, pt.y);
-    e.preventDefault();
     var el = dragging === "mark" ? amark : line;
     try{ el.focus({preventScroll:true}); }catch(err){ el.focus(); }
+  }
+
+  spectrum.addEventListener("pointerdown", function(e){
+    var pt = localPoint(e);
+    var inBand = e.target && e.target.closest && e.target.closest(".dragzone");
+    if(e.pointerType === "touch" && !inBand){
+      pendingTap = {id:e.pointerId, x:e.clientX, y:e.clientY};
+      return;
+    }
+    pendingTap = null;
+    startDrag(e, pt);
+    e.preventDefault();
   });
 
   spectrum.addEventListener("pointermove", function(e){
+    if(pendingTap && e.pointerId === pendingTap.id &&
+       Math.abs(e.clientX - pendingTap.x) + Math.abs(e.clientY - pendingTap.y) > 10){
+      pendingTap = null;
+    }
     if(!dragging) return;
     apply(dragging, localPoint(e).y);
     e.preventDefault();
   });
+
+  spectrum.addEventListener("pointerup", function(e){
+    if(!pendingTap || e.pointerId !== pendingTap.id) return;
+    var moved = Math.abs(e.clientX - pendingTap.x) + Math.abs(e.clientY - pendingTap.y);
+    pendingTap = null;
+    if(moved > 10) return;
+    startDrag(e, localPoint(e));
+  });
+  spectrum.addEventListener("pointercancel", function(){ pendingTap = null; });
 
   function endDrag(e){
     if(!dragging) return;

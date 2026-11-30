@@ -234,6 +234,13 @@
   }
   button.tok:hover{background:var(--tint-deep)}
   button.tok:focus-visible{outline:2px solid var(--rubric);outline-offset:3px}
+  /* touch: one-letter subjects ("I", "It") were 20 to 26 px wide. An invisible
+     layer widens the tap area to about 44 px; the grey box and the spacing stay as
+     before. 30 November 2026, round 48 */
+  @media (pointer:coarse){
+    button.tok{position:relative}
+    button.tok::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  }
   .cap{
     font-size:.88rem;
     line-height:1.52;
@@ -730,6 +737,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lifted = 0;
   var busy = false;
+  var queued = [];   // taps made while busy wait here and run when it clears. Fix for dropped quick taps, 30 November 2026, round 48
 
   function build(){
     host.innerHTML = "";
@@ -826,7 +834,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   }
 
   function lift(i){
-    if(busy){ return; }
+    if(busy){ if(queued.indexOf(i) < 0){ queued.push(i); } return; }
     var line = LINES[i];
     var p = document.getElementById("sent-" + i);
     var cap = document.getElementById("cap-" + i);
@@ -892,7 +900,10 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     }, reduced ? 0 : 430);
 
     lifted++;
-    window.setTimeout(function(){ busy = false; }, reduced ? 0 : 320);
+    window.setTimeout(function(){
+      busy = false;
+      if(queued.length){ lift(queued.shift()); }
+    }, reduced ? 0 : 320);
 
     if(lifted >= LINES.length){
       window.setTimeout(function(){
@@ -906,6 +917,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     restore.addEventListener("click", function(){
       lifted = 0;
       busy = false;
+      queued = [];
       build();
       var items = tray.querySelectorAll(".tray-item");
       for(var i=0;i<items.length;i++){ items[i].parentNode.removeChild(items[i]); }

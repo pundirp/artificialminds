@@ -268,6 +268,11 @@ html.js .col.is-open .c-num{color:var(--red)}
     mask-image:linear-gradient(to right, var(--paper-0) var(--tz), var(--ink) var(--tz));
   }
   html.js .col:first-child .c-open{--tz:36%}
+  /* T1-01: below 390px, 36% left the card 1 title about 47px wide, so
+     "Stillpoint" broke inside the word. Keep at least the 140px it has at
+     390px; from 390px up 36% is the larger value, so nothing changes there.
+     Card 1 does not read --tz in script. 30 November 2026, round 48. */
+  html.js .col:first-child .c-open{--tz:max(36%, 140px)}
   html.js .c-slice.six{gap:0;padding-left:var(--tz);padding-right:0;-webkit-mask-image:none;mask-image:none}
   html.js .c-num{top:10px;left:var(--pad)}
   html.js .c-text{left:calc(var(--pad) + 2rem);top:14px;width:calc(var(--tz) - var(--pad) - 2rem - .6rem);height:auto}
@@ -3567,6 +3572,8 @@ html.rm .sitemap-label{transition:none}
       deselect();
       if (byPointer) b.classList.add('no-ring');
       b.focus({ preventScroll: true });
+      /* T1-07: in the bands the button can sit off screen after the band shuts; bring it into view. 30 November 2026, round 48. */
+      if (!wide.matches) b.scrollIntoView({ block: 'nearest' });
     }
   });
 

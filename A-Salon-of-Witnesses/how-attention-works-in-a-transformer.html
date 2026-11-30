@@ -1187,6 +1187,24 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 
 </main>
 
+<script>
+/* "Scroll sideways" notes: with JavaScript on, a note shows only when its figure really overflows its box
+   (checked on load and on resize); the CSS rules still decide the widths and stay the fallback without
+   JavaScript; 30 November 2026, round 48 */
+(function(){
+  var notes = document.querySelectorAll('.fig .scroll-note');
+  function check() {
+    Array.prototype.forEach.call(notes, function(n) {
+      var s = n.parentNode.querySelector('.scroll');
+      if (s) n.style.display = s.scrollWidth > s.clientWidth + 1 ? '' : 'none';
+    });
+  }
+  check();
+  window.addEventListener('load', check);
+  var t; window.addEventListener('resize', function() { clearTimeout(t); t = setTimeout(check, 100); });
+})();
+</script>
+
 <!-- discoverability:analytics:start -->
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- discoverability:analytics:end -->

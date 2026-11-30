@@ -301,6 +301,12 @@ footer p.gap{margin-top:.9rem}
 .modal-close{position:absolute;top:.7rem;right:.7rem;width:2.1rem;height:2.1rem;border:1px solid var(--frame);border-radius:0;
   background:var(--paper);color:var(--ink-soft);font-family:var(--serif);font-size:1rem;cursor:pointer;line-height:1}
 .modal-close:hover{color:var(--ink);border-color:var(--ink-ghost)}
+/* close button stays in view while the book text scrolls: it is sticky at the dialog's top right, .7rem in as
+   before, and its negative bottom margin takes no height. The dialog's padding moves to the grid so the sticky
+   button measures from the dialog's edge; the text sits where it did. 30 November 2026, round 48 */
+.modal-dialog{padding:0}
+.modal-grid{padding:1.7rem 1.9rem}
+.modal-close{position:sticky;top:.7rem;display:block;z-index:2;margin:.7rem .7rem -2.8rem auto}
 .modal-grid{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:2rem;align-items:start}
 .modal-cover img{width:100%;border:1px solid var(--rule);display:block}
 .modal-cover .meters{margin-top:1rem;max-width:none}
@@ -459,7 +465,13 @@ html:not([data-ptr]) .card:focus-visible :is(.shelf-cover,.mini-cover)::before{o
   .modal-cover{width:100%;max-width:12rem;margin:0 auto}
   .modal-verdicts{grid-template-columns:1fr}
   .modal-dialog{padding:1.4rem 1.2rem}
+  /* the dialog's phone padding, moved to the grid with the rule above; 30 November 2026, round 48 */
+  .modal-dialog{padding:0}
+  .modal-grid{padding:1.4rem 1.2rem}
 }
+/* under 360px the centred cover reached under the close button: here the button keeps its own row
+   above the cover, so it never sits on it; 30 November 2026, round 48 */
+@media (max-width:360px){ .modal-close{margin-bottom:-1.1rem} }
 @media (max-width:460px){ .grid{grid-template-columns:1fr} }
 /* phones: a tighter gap in the shelf head keeps the title column at 140px or more beside the bigger cover */
 @media (max-width:430px){ .shelf-head{gap:.5rem} }
@@ -2275,6 +2287,18 @@ var ELDERS = ['The Historian', 'The Builder', 'The Sage'];
   backdrop.addEventListener('click', closeModal);
   modal.addEventListener('click', function(e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  // Tab and Shift+Tab stay inside the open book: from the last control focus wraps to the first and back,
+  // and focus that has slipped outside comes back in; 30 November 2026, round 48
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Tab' || !modal.classList.contains('open')) return;
+    var f = Array.prototype.filter.call(modal.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])'),
+      function(el) { return el.offsetWidth || el.offsetHeight || el.getClientRects().length; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (!modal.contains(a)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

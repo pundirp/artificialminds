@@ -6,7 +6,10 @@
   --c-ink-soft: #3a3a3a;
   --c-grey: #666666;
   --c-ink-faint: #767676;
+  --c-ink-ghost: #a8a8a8;
   --c-hairline: #d9d9d9;
+  --c-frame: #cccccc;
+  --c-tint: #f2f2f2;
   --c-fill: #f4f4f4;
   --c-red: #c3261c;
   --t-title: 3.158rem;
@@ -23,6 +26,7 @@
   --track-caps: .06em;
   --t-sup: .65em;
   --t-code: .9em;
+  --t-drop: 4.3em;
 }
 
 :root{font-size:19px}
@@ -31,25 +35,38 @@
 
 body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);color:var(--c-ink);background:var(--c-paper)}
 
-.r-title{font-family:var(--serif);font-size:var(--t-title);font-weight:var(--w-regular);line-height:1.08;color:var(--c-ink);margin:0rem 0 0.3rem}
+.r-title{font-family:var(--serif);font-size:var(--t-title);font-weight:var(--w-regular);line-height:1.08;color:var(--c-ink);margin:0rem 0 0.7rem}
 .r-standfirst{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.95rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-standfirst-plain{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.55;color:var(--c-ink-soft);margin:0rem 0 0rem}
 .r-label{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0.7rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
-.r-heading{font-family:var(--serif);font-size:var(--t-head);font-weight:var(--w-regular);line-height:1.24;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-side-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-heading{font-family:var(--serif);font-size:var(--t-head);font-weight:var(--w-regular);line-height:1.24;color:var(--c-ink);margin:0rem 0 1.62rem}
+.r-sub-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-side-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0.8rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-contents-entry{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.3;color:var(--c-ink);margin:0rem 0 0rem}
 .r-contents-numeral{font-family:var(--serif);font-size:var(--t-numeral);font-weight:var(--w-regular);line-height:1;color:var(--c-ink);margin:0rem 0 0rem}
-.r-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0.85rem}
-.r-lede{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:1.6rem 0 0.85rem}
-.r-quote{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0.85rem}
-.r-fig-title{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0.5rem}
+.r-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 1rem}
+.r-lede{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:1.6rem 0 1rem}
+.r-quote{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 1rem}
+.r-quote-source{font-family:var(--serif);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.45;color:var(--c-grey);margin:0.35rem 0 1.8rem}
+.r-fig-title{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.8rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-fig-caption{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.9rem 0 0rem}
+.r-fig-no{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-fig-text{font-family:var(--sans);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink);margin:0rem 0 0rem}
+.r-fig-quote{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-ink);margin:0rem 0 0.6rem}
 .r-table{font-family:var(--sans);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink-soft);margin:0rem 0 0rem}
 .r-apx-heading{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink-soft);margin:0rem 0 0.6rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-apx-title{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.3;color:var(--c-ink);margin:0rem 0 0.8rem}
 .r-apx-text{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.6rem}
-.r-apx-table{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-apx-table{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0rem}
+.r-apx-table-ink{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0rem}
 .r-notes{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.45rem}
-.r-footer{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:2.6rem 0 0rem}
+.r-box-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-grey);margin:0rem 0 0.15rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-box-title{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-bold);line-height:1.35;color:var(--c-ink);margin:0rem 0 0.5rem}
+.r-side-text{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.6;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-word-note{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem}
+.r-word-term{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.12rem}
+.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem}
 @media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
 
 /* Treatments that keep the size of the text around them. */
@@ -60,9 +77,19 @@ th{font-weight:var(--w-regular)}
 table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
 sup.ref{font-size:var(--t-sup);line-height:0}
 .r-code{font-family:var(--mono);font-size:var(--t-code)}
+.r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
+.r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+/* The opening mark of a block quote, at the size of the quote mark on Your Order Is on the Truck (2.35rem). layout.css places it. */
+.r-quote::before{font-size:var(--t-numeral);line-height:1}
+/* The drop capital: add r-drop to a lede. layout.css floats the letter. */
+.r-drop::first-letter{font-size:var(--t-drop);line-height:.8;font-weight:var(--w-regular);color:var(--c-ink)}
+/* The stamped site menu carries the class t-body from type.css. On a page on the defaults it gets body type here. */
+.t-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62}
 
 /* Text inside an SVG figure. Each figure carries its scale as style="--u0:...;--u0p:...",
-   the CSS pixels per viewBox unit on a laptop and on a 390px phone. */
+   the CSS pixels per viewBox unit on a laptop and on a 390px phone. Measure inside the figbox:
+   (text column - 2px - 2 x figbox padding) / viewBox width. The text column is --measure (34rem) on a
+   laptop and the phone width less 32px on a phone. */
 svg{--fig-u:var(--u0,1)}
 @media (max-width:560px){svg{--fig-u:var(--u0p,var(--u0,1))}}
 svg text{font-family:var(--sans);font-weight:var(--w-regular);font-size:calc(var(--t-fine) / var(--fig-u));line-height:1.35;fill:var(--c-ink)}

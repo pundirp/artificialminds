@@ -236,17 +236,34 @@
     font-size:.58rem;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color:var(--blind);
+    /* was var(--blind), about 1.16:1 on white; --ink-faint is the page's
+       muted readable ink and clears 4.5:1. 30 November 2026, round 48. */
+    color:var(--ink-faint);
     background:none;border:0;padding:.35rem 0;margin:0;
     opacity:1;
     cursor:pointer;
     font-weight:400;
     transition:color .5s ease;
   }
-  .nudge:hover{color:var(--ink-ghost)}
+  /* hover darkens now that the resting ink is --ink-faint (was --ink-ghost,
+     lighter than the new rest). 30 November 2026, round 48. */
+  .nudge:hover{color:var(--ink-soft)}
   /* keyboard focus inks it in, so it can still be found */
-  .nudge:focus-visible{color:var(--ink-faint);outline:1px solid var(--rule);outline-offset:3px}
+  /* Focus ring on Advance and Skip made visible, same ring as Continue. Begin now sends focus here. 30 November 2026, round 48 */
+  .nudge:focus-visible{color:var(--ink-soft);outline:2px solid var(--rubric);outline-offset:2px}
   .nudge.gone{display:none}
+  /* Skip: a quiet way to the end of the paced lines, set like Advance.
+     30 November 2026, round 48. */
+  .skipall{flex:none}
+  /* touch: Advance, Continue and Skip get a 44px tall tap area. Negative
+     margins keep the pacing row at its old height. 30 November 2026, round 48. */
+  @media (pointer:coarse){
+    .cue,.nudge{min-height:44px}
+    .cue,.skipall{margin-top:-10px;margin-bottom:-10px}
+  }
+  /* the hidden Continue is out of the tab order (JS sets tabindex), and a
+     programmatically focused article shows no ring. 30 November 2026, round 48. */
+  #after:focus{outline:none}
 
   .dots{display:flex;gap:7px;margin-left:auto;flex:none}
   .dots span{width:4px;height:4px;background:var(--rule)}
@@ -257,6 +274,9 @@
     .foot{gap:.75rem}
     .meter{width:60px}
     .dots{gap:5px}
+    /* the slot only needs Advance's width, which makes room for Skip on a
+       small phone. 30 November 2026, round 48. */
+    .gate{min-width:4.4rem}
   }
 
   .skip{
@@ -468,6 +488,14 @@
     .cue,.nudge{transition:none}
     .meter i{transition:none!important}
     html{scroll-behavior:auto}
+  }
+
+  /* Phone landscape: less padding above the line and the pacing row, so the
+     row stays on screen for the longest lines. Text sizes unchanged.
+     30 November 2026, round 48. */
+  @media (orientation:landscape) and (max-height:30rem){
+    #stage{padding-top:var(--s1);padding-bottom:var(--s1)}
+    .foot{margin-top:var(--s2)}
   }
 
   /* ===== Quote frame and quotation mark (round 46, 3 November 2026) =====
@@ -789,6 +817,12 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   nudge.className = 'nudge';
   nudge.textContent = 'Advance →';
   nudge.setAttribute('aria-label', 'Advance now, fill the meter for this line');
+  /* Skip: goes straight to the end of the paced lines through finish(),
+     the same place the last Continue reaches. 30 November 2026, round 48. */
+  var skipAll = document.createElement('button');
+  skipAll.type = 'button';
+  skipAll.className = 'nudge skipall';
+  skipAll.textContent = 'Skip';
   var dots  = document.createElement('div');
   dots.className = 'dots';
   var i;
@@ -799,6 +833,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   gate.appendChild(nudge);
   foot.appendChild(meter);
   foot.appendChild(gate);
+  foot.appendChild(skipAll);
   foot.appendChild(dots);
 
   var idx = -1;          // index into steps
@@ -821,10 +856,15 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     panel.classList.add('fade');
   }
 
+  /* Focus follows the visible control: the hidden Continue leaves the tab
+     order, and focus on a control that is put away moves to the one that
+     takes its place. 30 November 2026, round 48. */
   function disarm(){
     armed = false;
     stage.classList.remove('armed');
     cue.classList.remove('show');
+    cue.setAttribute('tabindex', '-1');
+    cue.setAttribute('aria-hidden', 'true');
     nudge.classList.remove('gone');
   }
 
@@ -832,7 +872,13 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     armed = true;
     stage.classList.add('armed');
     cue.classList.add('show');
+    cue.removeAttribute('tabindex');
+    cue.removeAttribute('aria-hidden');
+    var hadNudge = document.activeElement === nudge;
     nudge.classList.add('gone');
+    if (hadNudge){
+      try { cue.focus({ preventScroll: true }); } catch(e){ /* older browsers */ }
+    }
   }
 
   /* the waiting is the point, but nobody should be trapped by it:
@@ -853,10 +899,16 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     if (n >= steps.length){ finish(); return; }
     idx = n;
     var panel = steps[n];
+    /* moving the row drops its focus: put it back, on Advance in place of
+       the now hidden Continue. 30 November 2026, round 48. */
+    var held = foot.contains(document.activeElement) ? document.activeElement : null;
     show(panel);
     panel.appendChild(foot);
     paintDots(n);
     disarm();
+    if (held){
+      try { (held === cue ? nudge : held).focus({ preventScroll: true }); } catch(e){ /* older browsers */ }
+    }
 
     var dwell = parseInt(panel.getAttribute('data-dwell'), 10);
     if (isNaN(dwell) || dwell < 0) dwell = 8000;
@@ -917,6 +969,10 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     after.hidden = false;
     if (expwrap) expwrap.hidden = false;
     window.scrollTo(0, 0);
+    /* the field and its buttons are gone: focus moves to the article so the
+       next Tab goes on through it. 30 November 2026, round 48. */
+    after.setAttribute('tabindex', '-1');
+    try { after.focus({ preventScroll: true }); } catch(e3){ /* older browsers */ }
 
     var theirs = document.getElementById('theirs');
     var rest   = document.getElementById('body');
@@ -939,6 +995,8 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   document.getElementById('begin').addEventListener('click', function(e){
     e.stopPropagation();
     runStep(0);
+    /* Begin is put away: focus moves to Advance. 30 November 2026, round 48. */
+    try { nudge.focus({ preventScroll: true }); } catch(e2){ /* older browsers */ }
   });
 
   document.getElementById('filed').addEventListener('click', function(e){
@@ -959,6 +1017,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   cue.addEventListener('click', function(e){ e.stopPropagation(); advance(); });
 
   nudge.addEventListener('click', function(e){ e.stopPropagation(); fillNow(); });
+  skipAll.addEventListener('click', function(e){ e.stopPropagation(); finish(); });
 
   stage.addEventListener('click', function(){
     if (idx >= 0) advance();
@@ -971,7 +1030,10 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
         e.key === 'ArrowRight' || e.key === 'ArrowDown'){
       /* leave the field, the advance control and any link to their own keys */
       var ae = document.activeElement;
-      if (ae === repIn || ae === nudge || (ae && ae.tagName === 'A')) return;
+      if (ae === repIn || (ae && ae.tagName === 'A')) return;
+      /* Advance and Skip keep Space and Enter; arrows still move the lines,
+         now that focus can rest on Advance. 30 November 2026, round 48. */
+      if ((ae === nudge || ae === skipAll) && (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter')) return;
       e.preventDefault();
       if (!armed){ fillNow(); return; }
       advance();

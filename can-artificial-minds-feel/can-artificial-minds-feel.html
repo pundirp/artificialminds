@@ -145,6 +145,10 @@
   .col .prose + .prose{margin-top:.95rem}
   .col p.src{margin:.35rem 0 2.3rem 1.9rem}
   .col p.prov{margin-top:.6rem}
+  /* the note under a quote gets the same bottom margin as the source notes
+     under quotes (p.src), so the next paragraph does not sit flush against it.
+     30 November 2026, round 48. */
+  .col p.prov{margin-bottom:2.3rem}
   .col p.chap-tag{margin-top:.45rem}
   .col p.chap-lede{margin-top:1.6rem}
   .prose{text-align:left;hyphens:none}
@@ -173,6 +177,9 @@
   .quoted.row{grid-template-columns:minmax(0,1fr)}
   .quoted.row .faces-row{display:flex;gap:.6rem;margin:1.1rem 0 0 1.9rem}
   .quoted.row .faces-row .face{width:4.6rem;margin-top:0}
+  /* the row stretches each portrait to the tallest one's height; cover keeps
+     its proportions and trims only white edge. 30 November 2026, round 48. */
+  .quoted.row .faces-row .face{object-fit:cover}
   .src{
     text-align:left;font-size:.78rem;line-height:1.45;letter-spacing:.012em;
     color:var(--ink-faint);margin:.35rem 0 2.3rem 1.9rem;

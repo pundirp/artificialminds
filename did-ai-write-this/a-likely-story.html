@@ -370,6 +370,8 @@ button:disabled{color:var(--ink-ghost);border-color:var(--rule);cursor:default}
 .sent.was.tw{color:var(--ink);border-bottom-color:var(--orange)}
 .sent.was.ai{color:var(--ink-faint);border-bottom-color:transparent}
 .sent.mine{outline:1px dotted var(--ink-faint);outline-offset:2px}
+/* keyboard focus ring for the Twain sentences, same ring as links and buttons: they are now keyboard buttons (T5-01). 30 November 2026, round 48 */
+.sent:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 /* ---------- 8. Small figures made of text and tables ---------- */
 .gcols{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
@@ -1874,14 +1876,25 @@ function done(id){var e=$(id);if(e)e.classList.remove('wait')}
 (function(){
   var btn=$('twbtn');if(!btn)return;
   var chosen={},locked=false;
-  qa('#twain .sent').forEach(function(s){s.addEventListener('click',function(){
+  qa('#twain .sent').forEach(function(s){
+    /* make each sentence a keyboard button: Tab reaches it, aria-pressed follows its mark,
+       Enter and Space run the same click handler (T5-01). 30 November 2026, round 48 */
+    s.setAttribute('tabindex','0');s.setAttribute('role','button');s.setAttribute('aria-pressed','false');
+    s.addEventListener('click',function(){
     if(locked)return;
     var i=s.getAttribute('data-i');
     if(chosen[i]){delete chosen[i];s.classList.remove('on')}
     else{chosen[i]=true;s.classList.add('on')}
-  })});
+    s.setAttribute('aria-pressed',chosen[i]?'true':'false');
+  });
+    s.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();s.click()}
+    });
+  });
   btn.addEventListener('click',function(){
     locked=true;
+    /* after the reveal the sentences no longer respond, so say so to assistive tech (T5-01). 30 November 2026, round 48 */
+    qa('#twain .sent').forEach(function(s){s.setAttribute('aria-disabled','true')});
     var hit=0,wrong=0;
     qa('#twain .sent').forEach(function(s){
       var i=parseInt(s.getAttribute('data-i'),10),isTwain=(i<2),picked=!!chosen[i];
