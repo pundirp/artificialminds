@@ -1,20 +1,14 @@
 {
-  "generated": "2026-11-29T07:37:38Z",
+  "generated": "2026-11-30T08:36:07Z",
   "totals": {
-    "visitors_all": 290,
-    "visitors_30d": 221,
-    "views_all": 365,
-    "visits_all": 179,
-    "views_30d": 280,
-    "visits_30d": 127
+    "visitors_all": 292,
+    "visitors_30d": 222,
+    "views_all": 367,
+    "visits_all": 180,
+    "views_30d": 265,
+    "visits_30d": 128
   },
   "daily": [
-    {
-      "day": "2026-09-01",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-02",
       "views": 0,
@@ -545,6 +539,12 @@
     },
     {
       "day": "2026-11-29",
+      "views": 2,
+      "visits": 1,
+      "visitors": 2
+    },
+    {
+      "day": "2026-11-30",
       "views": 0,
       "visits": 0,
       "visitors": 0
@@ -565,9 +565,9 @@
     },
     {
       "month": "2026-11",
-      "views": 263,
-      "visits": 127,
-      "visitors": 204
+      "views": 265,
+      "visits": 128,
+      "visitors": 206
     }
   ],
   "projects": [
@@ -576,7 +576,7 @@
       "name": "Stillpoint",
       "views_all": 44,
       "visitors_all": 33,
-      "views_30d": 26,
+      "views_30d": 24,
       "visitors_30d": 19
     },
     {
@@ -584,7 +584,7 @@
       "name": "Can Artificial Minds Feel? Search Me.",
       "views_all": 35,
       "visitors_all": 26,
-      "views_30d": 28,
+      "views_30d": 22,
       "visitors_30d": 21
     },
     {
@@ -592,7 +592,7 @@
       "name": "Who Learns Faster, a Toddler or a Chatbot?",
       "views_all": 9,
       "visitors_all": 8,
-      "views_30d": 6,
+      "views_30d": 5,
       "visitors_30d": 6
     },
     {
@@ -600,7 +600,7 @@
       "name": "A Likely Story",
       "views_all": 23,
       "visitors_all": 19,
-      "views_30d": 16,
+      "views_30d": 15,
       "visitors_30d": 15
     },
     {
@@ -608,32 +608,32 @@
       "name": "A Talking Machine of Your Own",
       "views_all": 12,
       "visitors_all": 10,
-      "views_30d": 10,
+      "views_30d": 9,
       "visitors_30d": 8
     },
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 23,
-      "visitors_all": 22,
-      "views_30d": 20,
-      "visitors_30d": 19
+      "views_all": 24,
+      "visitors_all": 23,
+      "views_30d": 19,
+      "visitors_30d": 20
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
       "views_all": 22,
       "visitors_all": 18,
-      "views_30d": 16,
+      "views_30d": 14,
       "visitors_30d": 12
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
-      "views_all": 11,
-      "visitors_all": 11,
+      "views_all": 12,
+      "visitors_all": 12,
       "views_30d": 11,
-      "visitors_30d": 11
+      "visitors_30d": 12
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -648,8 +648,8 @@
       "name": "Home",
       "views_all": 161,
       "visitors_all": 124,
-      "views_30d": 122,
-      "visitors_30d": 91
+      "views_30d": 121,
+      "visitors_30d": 90
     }
   ],
   "pages": [
@@ -689,14 +689,14 @@
       "visitors_all": 9
     },
     {
+      "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
+      "views_all": 12,
+      "visitors_all": 11
+    },
+    {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
       "views_all": 12,
       "visitors_all": 12
-    },
-    {
-      "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
-      "views_all": 11,
-      "visitors_all": 10
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -709,14 +709,14 @@
       "visitors_all": 10
     },
     {
+      "path": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
+      "views_all": 8,
+      "visitors_all": 8
+    },
+    {
       "path": "/about/about.html",
       "views_all": 7,
       "visitors_all": 4
-    },
-    {
-      "path": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
-      "views_all": 7,
-      "visitors_all": 7
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
@@ -757,7 +757,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 182
+      "visitors": 183
     },
     {
       "name": "United Kingdom",
@@ -778,10 +778,6 @@
     {
       "name": "Switzerland",
       "visitors": 2
-    },
-    {
-      "name": "Argentina",
-      "visitors": 1
     },
     {
       "name": "Australia",
@@ -833,11 +829,11 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 99
+      "visitors": 100
     },
     {
       "name": "Windows",
-      "visitors": 54
+      "visitors": 53
     },
     {
       "name": "iOS",
@@ -855,11 +851,11 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 95
+      "visitors": 94
     },
     {
       "name": "Large screen",
-      "visitors": 59
+      "visitors": 60
     },
     {
       "name": "Phone",
@@ -911,7 +907,7 @@
         "visits": 1
       }
     ],
-    "no_source": 110,
-    "visits": 127
+    "no_source": 111,
+    "visits": 128
   }
 }
