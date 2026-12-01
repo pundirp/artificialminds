@@ -414,6 +414,15 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
    No type values here. Red means the adapter. */
 .orient{margin:.8rem 0 0}
 .orient p{margin:0}
+/* The hero greeting (round 49): the cap tips, the spectacles nod, light crosses both lenses. See the script at the end. */
+.lens-fx{position:relative}
+.lens-fx .lens-fx-layer{position:absolute;inset:0;visibility:hidden;pointer-events:none;overflow:hidden}
+.lens-fx .lens-fx-layer img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0}
+.lens-fx .lens-fx-move{will-change:transform}
+.lens-fx .lens-fx-glass{position:absolute;border-radius:50%;opacity:0;mix-blend-mode:screen;will-change:opacity;
+ -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.lens-fx .lens-fx-band{position:absolute;left:50%;top:50%;width:55%;height:240%;margin:-120% 0 0 -27.5%;will-change:transform;
+ background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 15%,rgba(255,255,255,.45) 32%,rgba(255,255,255,.85) 45%,#fff 50%,rgba(255,255,255,.85) 55%,rgba(255,255,255,.45) 68%,rgba(255,255,255,.12) 85%,rgba(255,255,255,0) 100%)}
 /* The title block. Five arrangements are shown in title-options.html; the article uses one. */
 .tb{margin:var(--s4) 0 var(--s3)}
 .tb img{display:block;width:100%;height:auto}
@@ -452,6 +461,9 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 @media (min-width:1001px){
   .r-sub-heading .sn{float:left;width:var(--margin-col);margin:0 0 0 calc(-1 * (var(--margin-col) + var(--gutter)));text-align:right}
 }
+/* The camera with three lenses sits in the margin beside part 3 of the contents (Pundir, 1 December 2026). Phones leave it out. */
+@media (min-width:1001px){nav.contents li.has-pic{position:relative}.contents-pic{position:absolute;right:calc(100% + var(--gutter));top:0;width:160px}.contents-pic img{display:block;width:100%;height:auto}}
+@media (max-width:1000px){.contents-pic{display:none}}
 /* The appendix line under the contents: small and grey, with its links in ink, as on Your Order Is on the Truck */
 nav.contents .apx-line a{color:var(--c-ink)}
 /* Figures with no frame (Pundir, 30 November 2026): simple diagrams stand on the page */
@@ -710,7 +722,7 @@ figure.wide{clear:both}
 <div class="runhead r-label"><a class="home" href="../index.html" target="_blank" rel="noopener">&larr; Artificial Minds</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></a><!-- site-menu end --></div>
 </header>
 
-<div class="tb tb-1"><div class="hero-img"><img class="" src="lora-art/hero.webp" width="1536" height="1024" alt="An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap."></div><div class="hero-text"><h1 class="r-title">Same Camera, New Lens<span class="t-line2"> LoRA Fine&#8209;Tuning</span></h1><p class="r-standfirst-plain"><span>LoRA uses a small adapter to change how an AI model answers.</span> <span>Every example comes from real fine-tuning runs done for this article.</span></p></div></div>
+<div class="tb tb-1"><div class="hero-img"><div class="lens-fx"><img class="" src="lora-art/hero.webp" width="1536" height="1024" alt="An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap."></div></div><div class="hero-text"><h1 class="r-title">Same Camera, New Lens<span class="t-line2"> LoRA Fine&#8209;Tuning</span></h1><p class="r-standfirst-plain"><span>LoRA uses a small adapter to change how an AI model answers.</span> <span>Every example comes from real fine-tuning runs done for this article.</span></p></div></div>
 
 <section class="section leaf opening">
 <div class="col">
@@ -736,7 +748,7 @@ figure.wide{clear:both}
 <li><span class="subnum r-contents-entry">2.1</span><a class="r-contents-entry" href="#s2-1">The two strips beside each table</a></li>
 <li><span class="subnum r-contents-entry">2.2</span><a class="r-contents-entry" href="#s2-2">Changing adapters on one AI model</a></li>
 </ol></li>
-<li><div class="part"><span class="num r-contents-numeral">3</span><a class="r-contents-entry" href="#s3">Three adapters trained for this article</a></div>
+<li class="has-pic"><div class="contents-pic"><img src="lora-art/camera-three-lenses.webp" width="900" height="900" alt="An ink drawing of a camera whose lens wears two small red horns, with two more lenses in front of it. One lens wears round spectacles, and the other wears a flat cap." loading="lazy" decoding="async"></div><div class="part"><span class="num r-contents-numeral">3</span><a class="r-contents-entry" href="#s3">Three adapters trained for this article</a></div>
 <ol class="subs">
 <li><span class="subnum r-contents-entry">3.1</span><a class="r-contents-entry" href="#s3-1">The three dictionaries</a></li>
 <li><span class="subnum r-contents-entry">3.2</span><a class="r-contents-entry" href="#s3-2">A prompt compared with an adapter</a></li>
@@ -1059,6 +1071,208 @@ figure.wide{clear:both}
 
 <footer class="leaf"><div class="col"><p class="r-footer endlink"><a href="../index.html" target="_blank" rel="noopener">&larr;&nbsp; Artificial Minds, the main site</a></p></div></footer>
 </div>
+<script>
+/* Hero greeting for "Same Camera, New Lens". Every few seconds the flat cap on the right lens tips forward, the
+   spectacles on the left lens nod in reply, and a soft light crosses the glass of each lens as it moves.
+   The still drawing stays in the page the whole time. A layer sits on top of it only while something moves.
+   If anything is missing or fails, nothing happens and the still drawing is all a reader sees.
+   A reader who prefers reduced motion gets the still drawing, and nothing extra is fetched. */
+(function () {
+  "use strict";
+  try {
+    if (!window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
+    if (!Element.prototype.animate) { return; }
+    var figs = document.querySelectorAll(".lens-fx");
+    if (!figs.length) { return; }
+
+    // Motion settings: times in seconds, angles in degrees, glint strength 0 to 1.
+    // A page may override any of them with window.lensFxConfig; they are read at the start of each greeting.
+    var DEF = { gesture: 2.3, capAngle: 2, specAngle: 2, glint: 0.35, rest: 3, offset: -0.95 };  // chosen by Pundir, 1 December 2026
+    var cfg = window.lensFxConfig || {};
+    function v(k) { return typeof cfg[k] === "number" ? cfg[k] : DEF[k]; }
+
+    // Geometry in pixels of the 1536 by 1024 drawing.
+    var W = 1536, H = 1024;
+    var CAP_PIV = [1402, 604];       // the cap turns about its back edge, where it rests on the lens
+    var SPEC_PIV = [178, 610];       // the spectacles turn about the bend of the arm, where it would rest on an ear
+    var GLASS = [ { x: 457.6, y: 669.8, a: 156, b: 138, rot: -74 },    // left lens glass
+                  { x: 1087.6, y: 670.5, a: 135, b: 152, rot: -6.4 } ]; // right lens glass
+    var SLANT = 40;                  // the light moves this many degrees below left-to-right
+    var PEAK = 0.42;                 // share of the movement spent rising; the rest is settling
+    var SPEC_LEN = 0.86;            // the spectacles move for a little less time than the cap
+    // "offset" is how many seconds after the cap the spectacles start. Below zero, they start first.
+    var N = 72;                      // keyframes per movement
+
+    // A smooth bump from 0 up to 1 and back to 0. Speed and acceleration are zero at the start,
+    // at the top and at the end, so there is no sudden change of speed anywhere.
+    function smoother(x) { return x * x * x * (x * (x * 6 - 15) + 10); }
+    function bump(u) {
+      if (u <= 0 || u >= 1) { return 0; }
+      return u < PEAK ? smoother(u / PEAK) : smoother((1 - u) / (1 - PEAK));
+    }
+    function fade(u) {
+      if (u <= 0 || u >= 1) { return 0; }
+      return u < 0.25 ? smoother(u / 0.25) : u > 0.75 ? smoother((1 - u) / 0.25) : 1;
+    }
+    function frames(fn) {
+      var out = [];
+      for (var i = 0; i <= N; i++) { var u = i / N, f = fn(u); f.offset = u; out.push(f); }
+      return out;
+    }
+    function pct(n, of) { return (n / of * 100).toFixed(4) + "%"; }
+
+    function init(fig) {
+      var hero = fig.querySelector("img");
+      if (!hero) { return; }
+      var src = hero.currentSrc || hero.src || "";
+      // The moving pictures are drawn by the browser's compositor, which shrinks pictures with a coarse filter.
+      // So a smaller hero gets smaller copies, made with a fine filter, and the compositor shrinks them very little.
+      var need = fig.clientWidth * (window.devicePixelRatio || 1);
+      var size = !need ? "" : need <= 560 ? "-512" : need <= 840 ? "-768" : "";
+      function url(attr, suffix) { return fig.getAttribute(attr + size) || src.replace(/(\.\w+)(\?.*)?$/, suffix + size + ".webp"); }
+      var urls = [url("data-cap", "-cap"), url("data-cap-patch", "-cap-patch"), url("data-spec", "-spec"), url("data-spec-patch", "-spec-patch")];
+      var layer, el = {}, glass = [], bands = [], anims = [];
+      var ready = false, dead = false, onScreen = false, tabVisible = !document.hidden, timer = 0, playing = false;
+
+      function clear() {
+        for (var i = 0; i < anims.length; i++) { anims[i].cancel(); }
+        anims = []; playing = false;
+        if (layer) { layer.style.visibility = "hidden"; }
+      }
+      function stop() { if (timer) { clearTimeout(timer); timer = 0; } clear(); }
+      function enabled() { return ready && !dead && onScreen && tabVisible; }
+
+      function play(paused) {
+        timer = 0;
+        if (!paused && !enabled()) { return; }
+        clear();
+        var D = v("gesture") * 1000, cap = v("capAngle"), spec = v("specAngle"), g = Math.max(0, Math.min(1, v("glint")));
+        var off = v("offset") * 1000, capAt = Math.max(0, -off), specAt = Math.max(0, off), specD = D * SPEC_LEN;
+        var total = Math.max(capAt + D, specAt + specD);
+        var specOpts = { duration: specD, delay: specAt, endDelay: total - specAt - specD, fill: "both", easing: "linear" };
+        var capOpts = { duration: D, delay: capAt, endDelay: total - capAt - D, fill: "both", easing: "linear" };
+        function add(target, kf, opts) { anims.push(target.animate(kf, opts)); }
+        // A positive CSS angle turns clockwise. The cap turns anticlockwise about its back edge, so the brim dips
+        // forward, a tip of the hat. The spectacles turn clockwise about the bend of the arm, so the rims dip: a nod.
+        add(el.cap, frames(function (u) { return { transform: "rotate(" + (-cap * bump(u)).toFixed(4) + "deg)" }; }), capOpts);
+        add(el.spec, frames(function (u) { return { transform: "rotate(" + (spec * bump(u)).toFixed(4) + "deg)" }; }), specOpts);
+        // The spectacles' patch shows only once they have moved, so nothing changes on screen at the start.
+        add(el.specPatch, frames(function (u) { return { opacity: spec > 0 ? Math.min(1, 4 * bump(u)).toFixed(4) : 0 }; }), specOpts);
+        for (var i = 0; i < 2; i++) {
+          var o = capOpts, turn = SLANT - GLASS[i].rot;
+          // The light crosses both lenses at the same time, with the cap, whatever the spectacles' delay.
+          // It fades in over the first quarter of the move and out over the last quarter,
+          // so for half the move it is at full strength while it travels.
+          add(glass[i], frames(function (u) { return { opacity: (g * fade(u)).toFixed(4) }; }), o);
+          // The band moves at an even speed from one edge of the glass to the other, in units of its own width.
+          add(bands[i], [{ transform: "rotate(" + turn + "deg) translate(-140%,0)" },
+                         { transform: "rotate(" + turn + "deg) translate(140%,0)" }], o);
+        }
+        // The layer fades in while the movement is still too small to see, and fades out the same way, so the
+        // change from the plain picture to the layer and back never shows as a jump.
+        // At 6% of the way the cap has turned 0.02 of its angle, far less than a pixel.
+        // The fade lasts 6% of the shorter move, while that move is still far less than a pixel.
+        var f = Math.min(0.49, 0.06 * Math.min(D, specD) / total);
+        add(layer, [{ opacity: 0 }, { opacity: 1, offset: f }, { opacity: 1, offset: 1 - f }, { opacity: 0 }],
+            { duration: total, fill: "both", easing: "linear" });
+        layer.style.visibility = "visible";
+        playing = true;
+        var last = anims[anims.length - 1]; // the layer's fade spans the whole greeting, so its end is the end
+        last.onfinish = function () {
+          if (!playing) { return; }
+          clear();
+          if (enabled()) { timer = setTimeout(play, v("rest") * 1000); }
+        };
+        if (paused) { for (var k = 0; k < anims.length; k++) { anims[k].pause(); } }
+      }
+      // Called whenever the hero scrolls into or out of view, or the tab is hidden or shown.
+      function update() {
+        if (!enabled()) { stop(); }
+        else if (!playing && !timer) { timer = setTimeout(play, 0); }
+      }
+
+      function img(i, name, move) {
+        var e = imgs[i]; e.alt = ""; e.className = move ? "lens-fx-move" : "";
+        el[name] = e; return e;
+      }
+      var imgs = [];
+      function build() {
+        layer = document.createElement("div");
+        layer.className = "lens-fx-layer";
+        layer.setAttribute("aria-hidden", "true");
+        // The layer starts with its own copy of the still drawing (the same file, already loaded), because the
+        // light blends with what lies under it inside the layer, and the layer fades in and out as one group.
+        var still = new Image(); still.alt = ""; still.src = src;
+        layer.appendChild(still);
+        for (var i = 0; i < 2; i++) {
+          var g = GLASS[i], box = document.createElement("div"), band = document.createElement("div");
+          box.className = "lens-fx-glass"; band.className = "lens-fx-band";
+          box.style.left = pct(g.x - g.a, W); box.style.top = pct(g.y - g.b, H);
+          box.style.width = pct(2 * g.a, W); box.style.height = pct(2 * g.b, H);
+          box.style.transform = "rotate(" + g.rot + "deg)";
+          box.appendChild(band); layer.appendChild(box);
+          glass.push(box); bands.push(band);
+        }
+        layer.appendChild(img(1, "capPatch", false));
+        layer.appendChild(img(3, "specPatch", false));
+        el.specPatch.style.opacity = "0";
+        layer.appendChild(img(2, "spec", true));
+        layer.appendChild(img(0, "cap", true));
+        el.cap.style.transformOrigin = pct(CAP_PIV[0], W) + " " + pct(CAP_PIV[1], H);
+        el.spec.style.transformOrigin = pct(SPEC_PIV[0], W) + " " + pct(SPEC_PIV[1], H);
+        fig.appendChild(layer);
+      }
+
+      function setup() {
+        var left = urls.length;
+        function loaded() {
+          left -= 1;
+          if (left > 0 || dead) { return; }
+          try {
+            for (var i = 0; i < imgs.length; i++) { if (!imgs[i].naturalWidth) { return; } }
+            build();
+            ready = true;
+            if (cfg.debug) {
+              fig.lensFxSeek = function (t) {   // seconds into the greeting; a negative time shows the still drawing
+                stop();
+                if (t < 0) { return; }
+                play(true);
+                for (var k = 0; k < anims.length; k++) { anims[k].currentTime = t * 1000; }
+              };
+            }
+            update();
+          } catch (e) { dead = true; stop(); }
+        }
+        for (var i = 0; i < urls.length; i++) {
+          var im = new Image();
+          im.onload = loaded;
+          im.onerror = function () { dead = true; };
+          imgs.push(im);
+        }
+        for (var j = 0; j < urls.length; j++) { imgs[j].src = urls[j]; }
+      }
+
+      try {
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            onScreen = entries[entries.length - 1].isIntersecting; update();
+          }).observe(fig);
+        } else { onScreen = true; }
+        document.addEventListener("visibilitychange", function () {
+          tabVisible = !document.hidden; update();
+        });
+        setup();
+      } catch (e) { dead = true; stop(); }
+    }
+
+    // Wait until the page has loaded, then 400 ms more, so the first paint never waits on this.
+    function start() { for (var i = 0; i < figs.length; i++) { init(figs[i]); } }
+    function later() { setTimeout(start, 400); }
+    if (document.readyState === "complete") { later(); }
+    else { window.addEventListener("load", later); }
+  } catch (e) { /* the still drawing stays */ }
+})();
+</script>
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <!-- site-menu begin -->
