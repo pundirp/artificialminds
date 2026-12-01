@@ -1,6 +1,6 @@
 # Artificial Minds by Pundir
 
-> Getting to know the new artificial minds among us. Nine hand-built projects about how AI models work, what is strange about them, and what is still unknown: an essay on AI consciousness with five browser experiments, an essay on why AI needs so much more data than a child, an explainer on AI detectors and watermarks, a field guide to how large language models work and how to run one locally, a murder mystery that teaches the transformer, a ranked canon of 70 books about the AI future, a field guide to giving an AI agent the right facts, an essay on a dozen deep learning networks that predict things other than text, and a gallery of 99 pictures made by AI models.
+> Getting to know the new artificial minds among us. Ten hand-built projects about how AI models work, what is strange about them, and what is still unknown: an essay on AI consciousness with five browser experiments, an essay on why AI needs so much more data than a child, an explainer on AI detectors and watermarks, a field guide to how large language models work and how to run one locally, a murder mystery that teaches the transformer, a ranked canon of 70 books about the AI future, a field guide to giving an AI agent the right facts, an essay on a dozen deep learning networks that predict things other than text, an explainer on LoRA fine-tuning with adapters trained on three old dictionaries, and a gallery of 99 pictures made by AI models.
 
 License: the text, the pictures and the data are published under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ , so anyone may reuse them, including commercially, with credit to "Artificial Minds by Pundir" and a link to the page.
 
@@ -10,7 +10,7 @@ Every page is static HTML with its own styles and pictures. Where a question is 
 
 ## Start here
 
-- [Artificial Minds by Pundir](https://artificial-minds.org/): the front page, with a short introduction and a card for each of the nine projects.
+- [Artificial Minds by Pundir](https://artificial-minds.org/): the front page, with a short introduction and a card for each of the ten projects.
 - [Everything on Artificial Minds](https://artificial-minds.org/site-map/site-map.html): the site map, with every project, its pages and its chapters on one page.
 - [About Pundir](https://artificial-minds.org/about/about.html): the author and editor, with a form for sending him a message or a correction.
 
@@ -27,6 +27,7 @@ Every page is static HTML with its own styles and pictures. Where a question is 
 - [The AI-Future Canon](https://artificial-minds.org/AI-future-canon/ai-future-canon.html): 70 books about the AI future, chosen from 156 candidates and ranked by three AI models given the roles of historian, builder and sage (August 2026).
 - [Your Order Is on the Truck](https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html): an illustrated field guide to how a company prepares its data for an AI agent. It follows one late flour delivery through the context window, ontologies, semantic layers, RAG, knowledge graphs, tools and MCP, guardrails and evaluation, with eight real cases (October 2026).
 - [Folding a Protein, Folding a Shirt](https://artificial-minds.org/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html): an essay on a dozen real deep learning networks that predict things other than text, among them AlphaFold 2, Stable Diffusion, GraphCast, the Vesuvius ink detector and a robot arm that folds shirts. Each network has a card with its training data, prediction, loss, architecture and size, and the essay explains three ways to train a network and six architectures (November 2026).
+- [Same Camera, New Lens](https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html): an explainer on LoRA fine-tuning, which changes how an AI model answers by training a small file called an adapter. Three adapters were trained on Qwen 3.5 27B, one on each of three old dictionaries, and the page shows real answers with and without them. It covers a prompt compared with an adapter, rank, strength, combining two adapters, and how Apple uses one AI model with a separate adapter for each feature (November 2026).
 
 ## Experiments in Can Artificial Minds Feel? Search Me.
 
@@ -44,5 +45,5 @@ Every page is static HTML with its own styles and pictures. Where a question is 
 ## Optional
 
 - [Site stats](https://artificial-minds.org/stats/stats.html): the site's own page view counts, measured with GoatCounter without cookies and published openly.
-- [Atom feed](https://artificial-minds.org/feed.xml): the nine projects as a feed.
+- [Atom feed](https://artificial-minds.org/feed.xml): the ten projects as a feed.
 - [Sitemap](https://artificial-minds.org/sitemap.xml): every page on the site.

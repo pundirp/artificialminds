@@ -4,7 +4,7 @@ Getting to know the new artificial minds among us.
 
 Live site: https://artificial-minds.org/
 
-This repository holds the whole site: nine hand-built projects about how AI models work,
+This repository holds the whole site: ten hand-built projects about how AI models work,
 what is strange about them, and what is still unknown. Exploring how AI models think, and
 the overlooked or misunderstood parts of their world. The quieter, stranger truth about
 the minds joining us. This space is for humans and AI both.
@@ -178,6 +178,21 @@ before shirt folding: the correct answers for proteins were already written down
 words: deep learning examples, how AlphaFold works, how Stable Diffusion works, GraphCast,
 Vesuvius Challenge, convolutional network, U-Net, graph neural network, robot folding
 laundry.
+
+### 10. Same Camera, New Lens
+
+https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html
+
+An explainer on LoRA fine-tuning, for readers with no technical background. LoRA changes how
+an AI model answers by training a small file called an adapter, and it leaves the AI model's
+own weights as they are. Three adapters were trained for the article on Qwen 3.5 27B, one on
+each of three old dictionaries: Webster's of 1913, The Devil's Dictionary and an 1811
+dictionary of slang. Every answer on the page is real. The explainer compares a prompt with
+an adapter, shows that adapters copy the length of their book's entries and can make up
+meanings, and explains rank, strength, combining two adapters, and why an adapter fits one
+AI model. It also shows how Apple runs one AI model with a separate adapter for each
+feature. Search words: what is LoRA, LoRA fine-tuning explained, low-rank adaptation, LoRA
+rank, fine-tuning compared with prompting, MLX, Qwen.
 
 ## How it is built
 

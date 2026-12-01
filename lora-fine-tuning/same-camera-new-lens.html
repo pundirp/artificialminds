@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-brain-192.png">
+<link rel="icon" href="../favicon-brain.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Same Camera, New Lens: a LoRA fine-tuning explainer</title>
+<!-- discoverability:start -->
+<meta name="description" content="LoRA changes how an AI model answers by training a small file called an adapter. Three adapters, each trained on an old dictionary, show what an adapter can and cannot do.">
+<meta name="keywords" content="what is LoRA, LoRA fine-tuning explained, low-rank adaptation, LoRA adapter, what is rank in LoRA, fine-tuning compared with prompting, fine-tuning compared with retrieval, how Apple uses LoRA adapters, training a LoRA adapter on a Mac with MLX, Qwen fine-tuning, adapter strength, combining LoRA adapters, The Devil&#x27;s Dictionary, Webster&#x27;s 1913 dictionary, Dictionary of the Vulgar Tongue 1811">
+<meta name="author" content="Pundir">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="alternate" type="application/atom+xml" title="Artificial Minds by Pundir" href="https://artificial-minds.org/feed.xml">
+<link rel="me" href="https://www.linkedin.com/in/pundir-ny/">
+<link rel="me" href="https://github.com/pundirp">
+<meta property="og:site_name" content="Artificial Minds by Pundir">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Same Camera, New Lens">
+<meta property="og:description" content="LoRA changes how an AI model answers by training a small file called an adapter. Three adapters, each trained on an old dictionary, show what an adapter can and cannot do.">
+<meta property="og:url" content="https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html">
+<meta property="og:image" content="https://artificial-minds.org/og/same-camera-new-lens-2026-11-30.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An ink drawing of a stone bust of an old bearded philosopher. The bust is grey, and it wears a pair of thin round red spectacles.">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta property="article:author" content="Pundir">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Same Camera, New Lens">
+<meta name="twitter:description" content="LoRA changes how an AI model answers by training a small file called an adapter. Three adapters, each trained on an old dictionary, show what an adapter can and cannot do.">
+<meta name="twitter:image" content="https://artificial-minds.org/og/same-camera-new-lens-2026-11-30.jpg">
+<meta name="twitter:image:alt" content="An ink drawing of a stone bust of an old bearded philosopher. The bust is grey, and it wears a pair of thin round red spectacles.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://artificial-minds.org/#website","name":"Artificial Minds by Pundir","url":"https://artificial-minds.org/","description":"This site exists to welcome artificial minds to the world and to educate humans about them. Getting to know the new artificial minds among us.","inLanguage":"en","publisher":{"@id":"https://artificial-minds.org/#pundir"},"author":{"@id":"https://artificial-minds.org/#pundir"},"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"Person","@id":"https://artificial-minds.org/#pundir","name":"Pundir","description":"Pundir is a curious and welcoming human who builds products for a living and is glad to share the world with new artificial minds.","url":"https://artificial-minds.org/","sameAs":["https://www.linkedin.com/in/pundir-ny/","https://github.com/pundirp"]},{"@type":"Article","@id":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html#article","url":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html","headline":"Same Camera, New Lens","name":"Same Camera, New Lens","alternativeHeadline":"A LoRA fine-tuning explainer","description":"LoRA changes how an AI model answers by training a small file called an adapter. Three adapters, each trained on an old dictionary, show what an adapter can and cannot do.","abstract":"A general AI model can answer almost any question, and many jobs need the same kind of answer every time. This explainer shows LoRA, which trains a small adapter beside an AI model’s weights and leaves the weights as they are. Three adapters were trained on Qwen 3.5 27B, one each on Webster’s 1913 dictionary, The Devil’s Dictionary and an 1811 dictionary of slang. The article compares a prompt with an adapter, shows how adapters copy the length of their book’s entries, drop facts and make up meanings, explains rank and strength, and shows how Apple runs one AI model with a separate adapter for each feature.","keywords":["what is LoRA","LoRA fine-tuning explained","low-rank adaptation","LoRA adapter","what is rank in LoRA","fine-tuning compared with prompting","fine-tuning compared with retrieval","how Apple uses LoRA adapters","training a LoRA adapter on a Mac with MLX","Qwen fine-tuning","adapter strength","combining LoRA adapters","The Devil's Dictionary","Webster's 1913 dictionary","Dictionary of the Vulgar Tongue 1811"],"articleSection":"How LoRA fine-tuning works","wordCount":8754,"inLanguage":"en","datePublished":"2026-11-30","dateModified":"2026-11-30","educationalLevel":"Beginner. Written for readers with no technical background who want to know what LoRA fine-tuning does.","learningResourceType":["explainer"],"teaches":["What LoRA fine-tuning is and how it differs from full fine-tuning","How the two thin strips of an adapter sit beside each table of weights, and what rank means","When a prompt, documents or fine-tuning suits a job","How one AI model can change adapters for each request, as Apple’s devices do","What an adapter copies from its training examples, including the length of answers","Adapter strength, combining two adapters, and why an adapter fits one AI model"],"audience":{"@type":"Audience","audienceType":"business readers, students, curious non-engineers"},"author":{"@id":"https://artificial-minds.org/#pundir"},"publisher":{"@id":"https://artificial-minds.org/#pundir"},"isPartOf":{"@id":"https://artificial-minds.org/#website"},"mainEntityOfPage":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html","breadcrumb":{"@id":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html#breadcrumb"},"image":{"@type":"ImageObject","url":"https://artificial-minds.org/og/same-camera-new-lens-2026-11-30.jpg","width":1200,"height":630,"creator":{"@type":"Person","@id":"https://artificial-minds.org/#pundir","name":"Pundir"},"creditText":"Artificial Minds by Pundir","copyrightNotice":"Artificial Minds by Pundir. CC BY 4.0","license":"https://creativecommons.org/licenses/by/4.0/","acquireLicensePage":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html"},"about":[{"@type":"Thing","name":"LoRA (low-rank adaptation)","sameAs":["https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"]},{"@type":"Thing","name":"Fine-tuning","sameAs":["https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"]}],"mentions":[{"@type":"Thing","name":"Qwen","sameAs":["https://en.wikipedia.org/wiki/Qwen"]},{"@type":"Book","name":"The Devil's Dictionary","sameAs":["https://en.wikipedia.org/wiki/The_Devil%27s_Dictionary"]},{"@type":"Book","name":"Webster's Dictionary","sameAs":["https://en.wikipedia.org/wiki/Webster%27s_Dictionary"]},{"@type":"Person","name":"Francis Grose","sameAs":["https://en.wikipedia.org/wiki/Francis_Grose"]},{"@type":"Person","name":"Ambrose Bierce","sameAs":["https://en.wikipedia.org/wiki/Ambrose_Bierce"]}],"license":"https://creativecommons.org/licenses/by/4.0/"},{"@type":"BreadcrumbList","@id":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Artificial Minds by Pundir","item":"https://artificial-minds.org/"},{"@type":"ListItem","position":2,"name":"Same Camera, New Lens","item":"https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html"}]}]}</script>
+<!-- discoverability:end -->
+<link rel="stylesheet" href="../design/fonts/fonts.css">
+<style>
+:root{
+  --serif: var(--family-house-text, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  --sans: var(--family-house-label, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);
+  --mono: var(--family-house-mono, ui-monospace, "SF Mono", Menlo, Consolas, monospace);
+}
+/* default.css begin */
+/* GENERATED from tokens.json by build.py. Do not edit by hand: change tokens.json and run build.py. */
+
+:root{
+  --c-paper: #ffffff;
+  --c-ink: #111111;
+  --c-ink-soft: #3a3a3a;
+  --c-grey: #666666;
+  --c-ink-faint: #767676;
+  --c-ink-ghost: #a8a8a8;
+  --c-hairline: #d9d9d9;
+  --c-frame: #cccccc;
+  --c-tint: #f2f2f2;
+  --c-fill: #f4f4f4;
+  --c-red: #c3261c;
+  --t-title: 3.158rem;
+  --t-title-phone: 2.12rem;
+  --t-numeral: 2.35rem;
+  --t-head: 1.5rem;
+  --t-lead: 1.12rem;
+  --t-body: 1rem;
+  --t-small: .82rem;
+  --t-appendix: .72rem;
+  --t-fine: .7rem;
+  --w-regular: 400;
+  --w-bold: 600;
+  --track-caps: .06em;
+  --t-sup: .65em;
+  --t-code: .9em;
+  --t-drop: 4.3em;
+}
+
+:root{font-size:19px}
+@media (max-width:760px){:root{font-size:17.5px}}
+@media (max-width:430px){:root{font-size:17px}}
+
+body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);color:var(--c-ink);background:var(--c-paper)}
+
+.r-title{font-family:var(--serif);font-size:var(--t-title);font-weight:var(--w-regular);line-height:1.08;color:var(--c-ink);margin:0rem 0 0.7rem}
+.r-standfirst{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.95rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-standfirst-plain{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.55;color:var(--c-ink-soft);margin:0rem 0 0rem}
+.r-label{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0.7rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-side-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-heading{font-family:var(--serif);font-size:var(--t-head);font-weight:var(--w-regular);line-height:1.24;color:var(--c-ink);margin:0rem 0 1.62rem}
+.r-sub-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-side-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0.8rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-contents-entry{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.3;color:var(--c-ink);margin:0rem 0 0rem}
+.r-contents-numeral{font-family:var(--serif);font-size:var(--t-numeral);font-weight:var(--w-regular);line-height:1;color:var(--c-ink);margin:0rem 0 0rem}
+.r-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 1rem}
+.r-lede{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:1.6rem 0 1rem}
+.r-quote{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 1rem}
+.r-quote-source{font-family:var(--serif);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.45;color:var(--c-grey);margin:0.35rem 0 1.8rem}
+.r-fig-title{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.8rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-fig-caption{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.9rem 0 0rem}
+.r-fig-no{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-fig-text{font-family:var(--sans);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink);margin:0rem 0 0rem}
+.r-fig-quote{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-table{font-family:var(--sans);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink-soft);margin:0rem 0 0rem}
+.r-apx-heading{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-ink-soft);margin:0rem 0 0.6rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-apx-title{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.3;color:var(--c-ink);margin:0rem 0 0.8rem}
+.r-apx-text{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-apx-table{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink-soft);margin:0rem 0 0rem}
+.r-apx-table-ink{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0rem}
+.r-notes{font-family:var(--serif);font-size:var(--t-appendix);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0.45rem}
+.r-box-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-grey);margin:0rem 0 0.15rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-box-title{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-bold);line-height:1.35;color:var(--c-ink);margin:0rem 0 0.5rem}
+.r-side-text{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.6;color:var(--c-ink);margin:0rem 0 0.6rem}
+.r-word-note{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem}
+.r-word-term{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.12rem}
+.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem}
+@media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
+
+/* Treatments that keep the size of the text around them. */
+b,strong,.r-bold{font-weight:var(--w-bold)}
+i,em{font-style:italic}
+blockquote{font-style:normal}
+th{font-weight:var(--w-regular)}
+table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
+sup.ref{font-size:var(--t-sup);line-height:0}
+.r-code{font-family:var(--mono);font-size:var(--t-code)}
+.r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
+.r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+/* The opening mark of a block quote, at the size of the quote mark on Your Order Is on the Truck (2.35rem). layout.css places it. */
+.r-quote::before{font-size:var(--t-numeral);line-height:1}
+/* The drop capital: add r-drop to a lede. layout.css floats the letter. */
+.r-drop::first-letter{font-size:var(--t-drop);line-height:.8;font-weight:var(--w-regular);color:var(--c-ink)}
+/* The stamped site menu carries the class t-body from type.css. On a page on the defaults it gets body type here. */
+.t-body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.62}
+
+/* Text inside an SVG figure. Each figure carries its scale as style="--u0:...;--u0p:...",
+   the CSS pixels per viewBox unit on a laptop and on a 390px phone. Measure inside the figbox:
+   (text column - 2px - 2 x figbox padding) / viewBox width. The text column is --measure (34rem) on a
+   laptop and the phone width less 32px on a phone. */
+svg{--fig-u:var(--u0,1)}
+@media (max-width:560px){svg{--fig-u:var(--u0p,var(--u0,1))}}
+svg text{font-family:var(--sans);font-weight:var(--w-regular);font-size:calc(var(--t-fine) / var(--fig-u));line-height:1.35;fill:var(--c-ink)}
+svg .r-code{font-family:var(--mono)}
+svg .r-bold{font-weight:var(--w-bold)}
+/* default.css end */
+
+/* article.css begin */
+/* This article's own changes to the defaults go here and nowhere else. */
+/* Sub-section headings (1.1, 1.2 ...): plain letters at the lead size, in place of small capitals at the small size,
+   so they read as headings between the body and the part heading. Tried for Pundir, 30 November 2026. */
+.r-sub-heading{font-size:var(--t-lead);font-variant-caps:normal;letter-spacing:normal;line-height:1.3}
+/* article.css end */
+
+/* layout.css begin */
+/* layout.css: the two-column layout of an Artificial Minds article.
+   KEPT BY HAND. build.py does not write this file. Edit it here, run make_sample.py and check.py,
+   then replace the layout.css block in each article on the defaults.
+   A page carries an exact copy between "layout.css begin" and "layout.css end", after the article.css block.
+   Taken from Your Order Is on the Truck (truck.html), with the class names of that page. Where How Attention
+   Works in a Transformer differs, the README says how.
+   This file holds no font-size, font-weight, font-style, font-variant or letter-spacing value.
+   Type comes from the roles in default.css. */
+
+/* The colour names the stamped site menu reads, as aliases of the colours in default.css,
+   then the widths and spaces of the live sheet. */
+:root{
+  color-scheme:light;
+  --paper:var(--c-paper);
+  --ink:var(--c-ink);
+  --ink-soft:var(--c-ink-soft);
+  --ink-faint:var(--c-grey);
+  --ink-ghost:var(--c-ink-ghost);
+  --rule:var(--c-hairline);
+  --frame:var(--c-frame);
+  --tint:var(--c-tint);
+  --accent:var(--c-red);
+  --margin-col:10rem;
+  --gutter:2.25rem;
+  --measure:34rem;
+  --sheet:calc(var(--margin-col) + var(--gutter) + var(--measure));
+  --s1:.5rem; --s2:1rem; --s3:1.62rem; --s4:2.6rem; --s5:4rem;
+}
+
+/* Page and links */
+html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c-paper);color:var(--c-ink)}
+a{color:inherit;text-decoration-color:var(--c-ink-ghost);text-underline-offset:.15em}
+a:hover{text-decoration-color:var(--c-ink)}
+:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+
+/* The sheet: side column, gap and text column, with 16px at each edge of the screen */
+.sheet{max-width:calc(var(--sheet) + 32px);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 var(--s5)}
+@media (max-width:1000px){.sheet{max-width:calc(var(--measure) + 32px);overflow-x:hidden;overflow-x:clip}}
+
+/* The running head: the link back to the site, and the site menu that the stamper adds beside it */
+.runhead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0;padding:1em 0 .55em;border-bottom:1px solid var(--c-hairline)}
+.runhead .home{color:var(--c-ink-soft);text-decoration:none;white-space:nowrap}
+.runhead .home:hover{color:var(--c-ink)}
+@media (max-width:560px){.runhead{flex-direction:column;align-items:flex-start;gap:.15rem}}
+/* A companion page has two back links, to its parent essay and to the site. Put both in div.backs:
+   they sit side by side and wrap onto two lines on a narrow phone. From AI Personhood. */
+.runhead .backs{display:flex;flex-wrap:wrap;column-gap:1.6rem;row-gap:.15rem}
+
+/* The hero drawing, then the title block. Both sit outside the grid and start at the left edge of the sheet. */
+.hero{margin:var(--s4) 0 var(--s3)}
+.hero-img{margin:var(--s3) auto var(--s3);padding:0;max-width:min(36rem,100%)}
+.hero-img img,.hero-img svg{display:block;width:100%;height:auto}
+.hero-text{max-width:calc(var(--measure) + 4rem)}
+.runhead + .hero-text{margin-top:var(--s4)}
+.hero-text .r-title{margin-top:0;text-wrap:balance}
+.r-standfirst-plain > span{display:block}
+.r-standfirst-plain > span + span{margin-top:.45em}
+
+/* The grid. Each block with something in the side column is its own .leaf: the contents, each chapter
+   heading row, each section, each appendix and the footer. A line drawn on a .leaf spans both columns. */
+.leaf{display:grid;grid-template-columns:var(--margin-col) minmax(0,var(--measure));column-gap:var(--gutter)}
+.leaf > .col{grid-column:2;min-width:0}
+.leaf > .col > .r-lede{margin-top:0}
+.leaf > .col > :last-child{margin-bottom:0}
+
+/* The drop capital (its size is in default.css) */
+.r-drop::first-letter{float:left;margin:.07em .1em 0 0}
+
+/* Contents. Red has one role on a page, so the entry under the pointer is ink with an ink underline.
+   The number and the entry share a baseline, because the system's numeral is larger than either live page's. */
+nav.contents{margin-top:var(--s4)}
+nav.contents .label{grid-column:1;margin:0;text-align:right;padding-top:1.5rem}
+nav.contents ol{grid-column:2;margin:0;padding:0;list-style:none;border-top:1px solid var(--c-hairline)}
+nav.contents li{display:flex;align-items:baseline;padding:.5rem 0 .55rem;border-bottom:1px solid var(--c-hairline)}
+nav.contents .num{flex:0 0 3rem}
+nav.contents a{display:block;flex:1 1 0;min-width:0;text-decoration:none}
+nav.contents a:hover,nav.contents a:focus-visible{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-ink);text-decoration-thickness:1px;text-underline-offset:.2em}
+/* A second level, from the LoRA explainer. A part with sub-entries holds div.part (its number and link)
+   and then ol.subs. Each sub-entry is span.subnum and a link, both in the contents-entry role. The sub-numbers
+   are grey, and there is no line between sub-entries. */
+nav.contents li{flex-wrap:wrap}
+nav.contents .part{display:flex;flex:1 0 100%;align-items:baseline;min-width:0}
+nav.contents .subs{flex:1 0 100%;list-style:none;margin:.1rem 0;padding:0 0 0 3rem;border-top:0}
+nav.contents .subs li{padding:.12rem 0;border-bottom:0}
+nav.contents .subnum{flex:0 0 2.6rem;color:var(--c-grey)}
+/* One appendix line under the list, p.apx-line in the body role, with its links inline */
+nav.contents .apx-line{grid-column:2;margin:.8rem 0 0}
+nav.contents .apx-line a{display:inline}
+@media (max-width:560px){nav.contents .subs{padding-left:1.2rem}}
+
+/* Chapters and sections. A chapter row has a 1px ink line across both columns, 4rem above it.
+   A section with a heading in the side column is .section.ruled. */
+.chapter{margin-top:var(--s5);padding-top:.95rem;border-top:1px solid var(--c-ink)}
+.chapter .r-heading{text-wrap:balance}
+.chap-num{grid-column:1;margin:.45rem 0 0;text-align:right}
+.section{margin-top:var(--s3)}
+.section.ruled{margin-top:var(--s4);padding-top:.95rem;border-top:0}
+h3.shoulder{grid-column:1;margin:.2rem 0 0;padding-top:.3rem;text-align:right;text-wrap:balance}
+
+/* Words to know: span.gloss, placed in .col right before its paragraph */
+.gloss{display:block}
+.gloss .lbl{display:block;margin:0}
+.gloss .d{display:block;margin-top:0}
+.gloss b{display:block}
+.gloss .lbl + .d{margin-top:.35rem}
+.gloss .d + .d{margin-top:1.05rem}
+
+/* Small drawings: div.spot.primary or div.spot.accent, placed in .col right before its paragraph */
+.spot{margin:.3rem 0 1.1rem;text-align:center}
+.spot img,.spot svg{display:block;height:auto;margin:0 auto;width:var(--spw)}
+.spot.primary{--spw:150px}
+.spot.accent{--spw:120px}
+@media (min-width:561px){.spot.primary{--spw:190px} .spot.accent{--spw:150px}}
+
+/* A wide drawing of a scene: div.scene in .col. It stays in the text column at every width, centred,
+   at most 27rem wide, with no frame and no caption. From the LoRA explainer. */
+.scene{margin:1.6rem auto var(--s3);max-width:27rem}
+.scene img,.scene svg{display:block;width:100%;height:auto}
+
+/* From 1001px, word notes and drawings float into the side column beside their paragraph */
+@media (min-width:1001px){
+  .col .gloss{float:left;clear:left;width:var(--margin-col);margin:.35rem 0 .8rem calc(-1 * (var(--margin-col) + var(--gutter)));text-align:right;padding-top:0;border-top:0}
+  .gloss .d-more{display:none}
+  .col .spot{float:left;clear:left;width:var(--margin-col);margin:.2rem 0 1.1rem calc(-1 * (var(--margin-col) + var(--gutter)));text-align:right}
+  .spot.primary{--spw:clamp(170px, calc(var(--margin-col) + (100vw - var(--sheet)) / 2 - 2rem), 250px)}
+  .spot.accent{--spw:clamp(118px, calc(var(--margin-col) + (100vw - var(--sheet)) / 2 - 3rem), 190px)}
+  .col .spot img,.col .spot svg{width:var(--spw);margin:0 0 0 calc(var(--margin-col) - var(--spw))}
+  /* a note or drawing that opens a section starts below the side heading; sh2 marks a heading of two lines */
+  .section.ruled > .col > .gloss:first-child,.section.ruled > .col > .spot:first-child{margin-top:2.5rem}
+  .section.ruled.sh2 > .col > .gloss:first-child,.section.ruled.sh2 > .col > .spot:first-child{margin-top:3.9rem}
+}
+
+/* At 1000px and below there is one column. Side items sit in it, in source order, above their text. */
+@media (max-width:1000px){
+  .leaf{grid-template-columns:minmax(0,1fr)}
+  .leaf > .col,.chap-num,h3.shoulder,nav.contents .label,nav.contents ol{grid-column:1}
+  .chap-num,h3.shoulder,nav.contents .label{text-align:left}
+  .chap-num{margin:0 0 .4rem}
+  h3.shoulder{margin:0 0 .6rem;padding-top:0}
+  nav.contents .label{padding:0 0 .4rem}
+  nav.contents .apx-line{grid-column:1}
+  .col .gloss{background:var(--c-tint);border-left:2px solid var(--c-hairline);padding:.6rem .85rem .7rem;margin:0 0 1.1rem}
+  .gloss .lbl + .d{margin-top:.3rem}
+  .gloss .d + .d{margin-top:.75rem}
+  .gloss b{display:inline;margin:0 .3rem 0 0}
+}
+
+/* Figures: one box in the frame colour, the caption below it */
+figure.mfig{margin:var(--s4) 0;padding:0;border:0;min-width:0}
+figure.mfig > .figbox{padding:1rem 1.2rem 1rem;border:1px solid var(--c-frame)}
+@media (max-width:1000px){figure.mfig > .figbox{padding:.85rem .9rem .85rem}}
+@media (max-width:560px){figure.mfig > .figbox{padding:.75rem .7rem .75rem}}
+figure.mfig > .figbox > svg{display:block;width:100%;height:auto}
+figure.mfig > .figbox > :last-child{margin-bottom:0}
+figure.mfig > figcaption{margin:.6rem 0 0;text-wrap:pretty}
+figure.mfig > figcaption .r-fig-no{margin-right:.3rem}
+/* A figure title, r-fig-title, as on How Attention Works in a Transformer (Pundir, 30 November 2026).
+   Above the box: flush with the box's left edge, .8rem above it. Inside a framed panel: the first line in the
+   box, with the box's padding above it and .8rem below it. */
+figure.mfig > .r-fig-title{margin:0 0 .8rem;text-wrap:balance}
+figure.mfig > .figbox > .r-fig-title:first-child{margin:0 0 .8rem;text-wrap:balance}
+/* Inside a side box, a figure keeps its box and caption, but the box has no line and no padding */
+.closer figure.mfig{margin:.9rem 0}
+.closer figure.mfig > .figbox{border:0;padding:0}
+
+/* A wide figure: add .wide to figure.mfig. From How Attention Works in a Transformer; the truck page has none.
+   From 1001px it spans the sheet. From 761px to 1000px it reaches past the column, centred.
+   At 760px and below it stays in the column: put its drawing in div.scroll and give the drawing a min-width. */
+@media (min-width:1001px){.col > .wide{margin-left:calc(-1 * (var(--margin-col) + var(--gutter)));width:calc(100% + var(--margin-col) + var(--gutter))}}
+@media (min-width:761px) and (max-width:1000px){
+  .col > .wide{width:min(var(--sheet), calc(100vw - 32px));margin-left:calc((100% - min(var(--sheet), calc(100vw - 32px))) / 2)}
+  .sheet:has(.col > .wide){overflow-x:visible}
+}
+.wide .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.wide .scroll-note{display:none;margin:.35rem 0 0}
+@media (max-width:760px){.wide .scroll-note{display:block}}
+
+/* Tables: a header row over a 1px ink line, then a hairline under each row. No line above a row, no frame. */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:.3rem .8rem .3rem 0;border-bottom:1px solid var(--c-hairline)}
+thead th{padding:0 .8rem .3rem 0;border-bottom:1px solid var(--c-ink)}
+th:last-child,td:last-child{padding-right:0}
+.figbox > table{margin:0}
+.col table.gl-table{margin:var(--s2) 0 var(--s3)}
+/* The glossary: a term column of 27%. At 560px and below each row stacks, term above meaning. */
+table.gl-table td{padding:.42rem .8rem .42rem 0}
+table.gl-table td:first-child{width:27%}
+@media (max-width:560px){
+  table.gl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.gl-table tr{display:block;padding:.45rem 0;border-bottom:1px solid var(--c-hairline)}
+  table.gl-table td{display:block;width:auto;padding:0;border-bottom:0}
+  table.gl-table td:first-child{width:auto;margin-bottom:.1rem}
+}
+/* A wide appendix table, from AI Personhood: table.apx inside div.apx-wrap. Add .wide to the wrap and the table
+   spans the sheet from 1001px. At 1000px and below the wrap stays in the column and each row stacks: each cell
+   shows its column name in grey in front of it, from its data-h attribute. A row th[scope=row] heads its row.
+   A band row, tr.band with one th, names a group of rows. Column widths stay with the page. */
+.apx-wrap{margin:var(--s2) 0 var(--s3)}
+table.apx tr.band th{background:var(--c-fill);padding:.35rem .6rem;border-bottom:1px solid var(--c-hairline)}
+table.apx tbody th[scope=row]{padding-right:.8rem}
+@media (min-width:1001px){table.apx{table-layout:fixed}}
+@media (max-width:1000px){
+  .col > .apx-wrap.wide{width:auto;margin-left:0}
+  table.apx thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.apx,table.apx tbody,table.apx tr,table.apx th,table.apx td{display:block;width:auto}
+  table.apx tr{padding:.6rem 0;border-bottom:1px solid var(--c-hairline)}
+  table.apx th,table.apx td{border:0;padding:.12rem 0}
+  /* the column name floats in the cell's left padding, and the cell holds its float, so a name on two lines never runs into the next cell */
+  table.apx td{display:flow-root;padding:.12rem 0 .12rem 6.8rem}
+  table.apx td::before{content:attr(data-h);float:left;margin-left:-6.8rem;width:6.2rem;color:var(--c-grey)}
+  table.apx tr.band{padding:0;border-bottom:0;margin-top:.6rem}
+  table.apx tr.band th{padding:.35rem .6rem}
+}
+
+/* The side box, aside.closer: a 1px line in the frame colour on white */
+.col aside.closer{position:relative;margin:var(--s4) 0 var(--s3);padding:calc(.95rem + 7px) calc(1.15rem + 7px) calc(1.05rem + 7px);border:1px solid var(--c-frame);background:var(--c-paper)}
+.col aside.closer > :last-child{margin-bottom:0}
+.closer .r-box-label{display:block}
+/* A box with a label and no title: the text starts .35rem under the label */
+.closer .r-box-label + :not(.r-box-title){margin-top:.35rem}
+@media (max-width:560px){.col aside.closer{padding:calc(.8rem + 7px) calc(.85rem + 7px) calc(.9rem + 7px)}}
+
+/* Block quotes: indented, with a large opening mark hung in the margin, and a source line under them */
+.col blockquote{position:relative;margin:1.2rem 0 0 1.9rem;padding-right:.6rem}
+.col blockquote::before{content:"\201C";position:absolute;left:-2.1rem;top:-.08em;color:var(--c-ink-ghost)}
+.col p.src{text-align:left;margin:.35rem 0 1.8rem 1.9rem}
+.col p.src::before{content:"";display:inline-block;width:1.1rem;height:1px;background:var(--c-ink-ghost);vertical-align:.28em;margin-right:.55rem}
+@media (max-width:760px){.col blockquote,.col p.src{margin-left:1.4rem}}
+/* A block quote with no source line under it keeps 1.62rem below it */
+.col blockquote:not(:has(+ p.src)){margin-bottom:var(--s3)}
+
+/* The appendix: a chapter row headed Appendix, then one section per appendix, 2.6rem apart, with no line */
+/* A sub-heading inside an appendix sits in the side column, under a hairline across both columns */
+.apx-sub{margin-top:1.6rem;padding-top:.9rem;border-top:1px solid var(--c-hairline)}
+.apx-sub > .r-side-heading{grid-column:1;margin:0;text-align:right}
+@media (max-width:1000px){.apx-sub > .r-side-heading{grid-column:1;text-align:left;margin:0 0 .5rem}}
+/* The sources list is numbered, so a reader can refer to an entry (Pundir, 30 November 2026). Each number sits
+   at the left of its entry, in grey, at the size of the entry's role. A list in groups is one ol.notes per group,
+   and each later group gives its first number in start, so the count runs straight through.
+   ul.notes, the older list with no numbers, keeps its look. */
+ul.notes{list-style:none;margin:0;padding:0}
+ol.notes{list-style:decimal;margin:0;padding:0 0 0 2.2rem}
+ol.notes > li::marker{color:var(--c-grey)}
+
+/* The ending: a hairline 4rem below the last text, then the link back to the site */
+footer.leaf{margin-top:var(--s5);padding-top:.95rem;border-top:1px solid var(--c-hairline)}
+footer.leaf .col p{margin:0}
+/* A companion page: the link to its parent essay comes first, and the link to the site sits .35rem under it */
+footer.leaf .col p + p{margin-top:.35rem}
+/* site-consistency round 45: one end link on every page, underlined on hover and focus */
+p.endlink.endlink.endlink{color:var(--c-ink)}
+p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
+p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* layout.css end */
+
+/* This page's own layout: the draft note, the sub-section headings, and the lines and fills of this
+   article's figures. The contents sub-entries, the scenes and the space under a quote come from layout.css.
+   No type values here. Red means the adapter. */
+.orient{margin:.8rem 0 0}
+.orient p{margin:0}
+/* The title block. Five arrangements are shown in title-options.html; the article uses one. */
+.tb{margin:var(--s4) 0 var(--s3)}
+.tb img{display:block;width:100%;height:auto}
+.tb .hero-img{margin:0 auto var(--s3)}
+.tb .r-title{margin:0 0 .5rem;text-wrap:balance}
+.tb .t-sub{margin:0 0 1.1rem}
+.tb .t-kicker{margin:0 0 .45rem}
+.tb .r-standfirst-plain{margin:0}
+.tb .t-below{margin:0 0 1rem}
+/* Option 3, the one in use: the picture beside the title, close to half the sheet wide (Pundir, 30 November 2026) */
+.tb-3{display:grid;grid-template-columns:minmax(0,23.5rem) minmax(0,1fr);column-gap:var(--gutter);align-items:center}
+.tb-3 .tb-words{max-width:calc(var(--measure) - 4rem)}
+@media (max-width:760px){.tb-3{grid-template-columns:1fr}.tb-3 .tb-pic{max-width:24rem;margin:0 auto var(--s3)}}
+.tb-4 .tb-row{display:flex;gap:1.2rem;align-items:center;max-width:calc(var(--measure) + 4rem)}
+.tb-4 .tb-pic{flex:0 0 9.5rem}
+@media (max-width:560px){.tb-4 .tb-pic{flex-basis:6.5rem}}
+.tb-5 .tb-crop{margin:0 0 var(--s3);aspect-ratio:2.4/1;overflow:hidden}
+.tb-5 .tb-crop img{height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:560px){.tb-5 .tb-crop{aspect-ratio:1.6/1}}
+/* title-options.html: one labelled block per option */
+.opt{padding-top:1rem;margin-top:var(--s5);border-top:1px solid var(--c-ink)}
+.opt-label{margin:0}
+
+/* Part openers: a 2px ink line and a large numeral in the side column, after How Attention Works in a Transformer */
+.chapter.part{border-top-width:2px;padding-top:1.1rem;align-items:baseline}
+.chapter.part .chap-num{margin:0}
+.chapter.part .r-heading{margin:0}
+.part-num .r-contents-numeral{margin-left:.35rem}
+/* Sub-section headings: the heading in the text column, its number in grey in the side column (inline above 1001px) */
+.section.sub{margin-top:var(--s4);padding-top:.95rem;border-top:1px solid var(--c-hairline)}
+.chapter + .section.sub{margin-top:var(--s3);padding-top:0;border-top:0}
+.col > h3.r-sub-heading{margin:0 0 .9rem;text-wrap:balance}
+.r-sub-heading .sn{color:var(--c-grey);margin-right:.5rem}
+@media (min-width:1001px){
+  .r-sub-heading .sn{float:left;width:var(--margin-col);margin:0 0 0 calc(-1 * (var(--margin-col) + var(--gutter)));text-align:right}
+}
+/* The appendix line under the contents: small and grey, with its links in ink, as on Your Order Is on the Truck */
+nav.contents .apx-line a{color:var(--c-ink)}
+/* Figures with no frame (Pundir, 30 November 2026): simple diagrams stand on the page */
+figure.mfig.nobox > .figbox{border:0;padding:0}
+/* The picture that links to the attention article, in Appendix B */
+.box-pic{display:block;float:right;width:11rem;margin:.25rem 0 .6rem 1.1rem}
+.box-pic img{display:block;width:100%;height:auto}
+@media (max-width:560px){.box-pic{float:none;width:min(100%,15rem);margin:.2rem 0 .9rem}}
+/* Figure A: three cards, side by side, stacked on a phone */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.way{padding:0 .9rem;border-left:1px solid var(--c-hairline);text-align:center}
+.way:first-child{padding-left:0;border-left:0}
+.way:last-child{padding-right:0}
+.way-h{margin:0 0 .7rem;display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.way-n{line-height:1}
+.way-pic svg{display:block;width:180px;height:auto;margin:0 auto}
+.way-s{margin:.6rem 0 0;color:var(--c-grey)}
+@media (max-width:640px){
+  .ways{grid-template-columns:1fr}
+  .way{display:grid;grid-template-columns:180px minmax(0,1fr);grid-template-areas:"h h" "p s";column-gap:1rem;align-items:center;
+       text-align:left;padding:.9rem 0;border-left:0;border-top:1px solid var(--c-hairline)}
+  .way:first-child{padding-top:0;border-top:0}
+  .way-h{grid-area:h;flex-direction:row;align-items:baseline;gap:.7rem}.way-pic{grid-area:p}.way-s{grid-area:s;margin:0}
+}
+/* The matrix in 1.1, with no caption: the drawing at most 600px wide, most of the text column, centred */
+svg.mx{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+/* Round 33b: Figure C, Apple's adapters redrawn, at most 600px wide */
+svg.apple{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+/* Round 40: Astra's three lenses in the side column of 3.3, one under another, each named; in a row on narrow screens */
+.trio-i{margin:0 0 1.1rem}
+/* Round 42: side drawings at most 160px wide, the candle smaller still */
+@media (min-width:1001px){.col .spot.primary{--spw:160px}.col .spot.primary.small{--spw:110px}}
+@media (min-width:1001px){.col .spot.primary.trio{--spw:110px}.trio img{margin-left:auto;margin-right:0}.trio .trio-i p{text-align:right}}
+.trio-i p{margin:.2rem 0 0;text-align:center}
+@media (max-width:1000px){.trio{display:flex;justify-content:center;gap:1rem}.trio-i{margin:0}.trio img{width:72px}}
+.apple-frame{fill:var(--c-fill);stroke:none}
+.net-line{fill:none;stroke:var(--c-grey);stroke-width:1}
+/* Round 33b: the three things in 4.2, each with a large number */
+p.thing{display:flex;align-items:baseline;gap:.7rem;margin:var(--s3) 0 .3rem}
+p.thing + p.r-body{margin-top:0}
+
+.mx-start{fill:var(--c-fill);stroke:none}
+.shape-o{fill:none;stroke:var(--c-ink);stroke-width:.75}
+.axis{stroke:var(--c-ink-ghost);stroke-width:1;fill:none}
+.axis-head{fill:var(--c-ink-ghost);stroke:none}
+/* Figure J, in Appendix B: the plus sign */
+.plus{stroke:var(--c-ink);stroke-width:1;fill:none}
+/* Figure J, in Appendix B: the strips as funnels in light red with a red outline */
+.strip-f{fill:var(--c-red);fill-opacity:.18;stroke:var(--c-red);stroke-width:1}
+/* The strips drawing in 2.1 (round 27): each strip a small table, its cells in a pale tint of red with the light grid
+   of the grey table, outlined in red. A cell-sized patch behind "never changed" keeps the label clear of the grid. */
+.strip-t{fill:var(--c-red);fill-opacity:.14;stroke:none}
+.strip-o{fill:none;stroke:var(--c-red);stroke-width:1}
+.cell-bg{fill:var(--c-fill);stroke:none}
+/* Figure D (round 28): parts of three real pages on the torn paper of A Likely Story, turned to grey: every pixel of
+   the photograph is its luminance, so the torn edges, stains and texture stay. The paper is a border image, at a third
+   of its width on that page, each part tilted a little differently, with three soft neutral grey shadows. The entries
+   keep the fig-quote role's ink. */
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem;align-items:start;padding:.2rem .4rem .6rem}
+.pg-name{margin:0 0 .55rem;padding-left:.3rem}
+.pg-shadow{filter:drop-shadow(0 1px 2px rgba(0,0,0,.42)) drop-shadow(0 4px 7px rgba(0,0,0,.2)) drop-shadow(2px 10px 16px rgba(0,0,0,.16))}
+.pg-paper{border-style:solid;border-color:transparent;border-width:23px 21px 25px 21px;
+  border-image:url("lora-art/parchment-grey.webp") 100 90 109 90 fill / 1 / 0 stretch round;padding:.3rem .2rem .35rem;transform:rotate(-.45deg);will-change:transform}
+.pg-bierce .pg-paper{transform:rotate(.3deg)}
+.pg-grose .pg-paper{transform:rotate(-.2deg)}
+.pg-paper .r-fig-quote{margin:0}
+.pg-ent + .pg-ent{margin-top:.5rem}
+.pg-ent > p:first-child{padding-left:1em;text-indent:-1em}
+.pg-verse{margin-top:.35rem}
+.pg-verse span{display:inline-block}
+.pg-verse .in1{padding-left:1em}
+.pg-verse .in2{padding-left:2.5em}
+.pg-sig{text-align:right}
+@media (max-width:1000px){
+  .pages{grid-template-columns:minmax(0,1fr);row-gap:1.6rem;padding:.2rem .5rem .6rem}
+}
+/* Figure D: one camera body, three red lenses, one attached at a time */
+.cams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem .6rem;text-align:center}
+.cam svg{display:block;width:150px;max-width:100%;height:auto;margin:0 auto .3rem}
+.cam p{margin:0}
+.lens-ring{stroke:var(--c-paper);stroke-width:1;fill:none}
+@media (max-width:560px){.cams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Block quotes hold one paragraph each */
+.col blockquote p{margin:0}
+.entry{white-space:pre-line}
+/* Answers side by side inside a figure */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pair + .pair{border-top:1px solid var(--c-hairline);margin-top:.8rem;padding-top:.8rem}
+.pair .side-a{border-right:1px solid var(--c-hairline);padding-right:1rem}
+.pair .tag{margin:0 0 .35rem;color:var(--c-grey)}
+.pair .entry{margin:0}
+.stack .one + .one{border-top:1px solid var(--c-hairline);margin-top:1rem;padding-top:.9rem}
+.stack .word{margin:0 0 .5rem}
+@media (max-width:560px){
+  .pair{grid-template-columns:1fr;gap:.6rem}
+  .pair .side-a{border-right:0;padding-right:0;border-bottom:1px solid var(--c-hairline);padding-bottom:.7rem}
+}
+/* Figure lines: outline of a shape dark and thin; lines between parts, leaders and axes light grey */
+.shape{stroke:var(--c-ink);stroke-width:.75;fill:var(--c-fill)}
+.shape-w{stroke:var(--c-ink);stroke-width:.75;fill:var(--c-paper)}
+.addon-fill{fill:var(--c-red);stroke:none}
+.ink-faint{fill:var(--c-grey)}
+.dim{stroke:var(--c-hairline);stroke-width:1;fill:none}
+.arrow{stroke:var(--c-grey);stroke-width:1;fill:none}
+.arrowhead{fill:var(--c-grey);stroke:none}
+.mark-grey{fill:var(--c-ink-faint);stroke:none}
+/* Figure K, in Appendix B: one layer at work, at most 420px wide. The residual stream is a dark line. */
+svg.lw{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.stream{stroke:var(--c-ink);stroke-width:1.2;fill:none}
+.stream-head{fill:var(--c-ink);stroke:none}
+/* Part 3's one pattern: No adapter | Webster adapter | Devil adapter | Slang adapter, each under a small camera
+   drawing, in that order wherever the columns appear. --g4gap is the gap between columns. Round 24: Figure H has the
+   three adapter columns only (.g3) and stays in the text column, like Figure E. */
+.g4fig,.lapfig,.mfig{--g4gap:1.1rem}
+.colh{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.colpic svg{display:block;width:96px;height:auto}
+.coltag{display:flex;align-items:center;gap:.45rem;margin:0 0 .35rem}
+.colpic-s svg{display:block;width:40px;height:auto}
+/* The grey line under a column's name ("Prompt alone" in Figure F) */
+.colsub{color:var(--c-grey);margin:0}
+.coltag{flex-wrap:wrap}
+.coltag .colsub{flex-basis:100%}
+.cutnote{color:var(--c-grey)}
+.g4-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g4gap)}
+@media (min-width:1001px){.g4-row{grid-template-columns:calc(var(--margin-col) + var(--gutter) - var(--g4gap)) repeat(3,minmax(0,1fr))}}
+.g4-row.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4-c + .g4-c{border-left:1px solid var(--c-hairline);padding-left:.8rem}
+.g4-head{padding-bottom:.6rem;border-bottom:1px solid var(--c-ink)}
+.g4-head .g4-c{align-self:end}
+.g4-word{padding:.4rem .6rem;margin:.9rem 0 .6rem;background:var(--c-fill)}
+.g4-word p{margin:0}
+.g4-row + .g4-word{border-top:0}
+.g4-head + .g4-word{border-top:0;margin-top:.8rem}
+.g4-row .entry{margin:0}
+.g4-row:not(.g4-head) .coltag,.pair:not(.pair-head) .coltag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+figure.wide{clear:both}
+@media (max-width:760px){
+  .g4-row{display:block}
+  .g4-row.g4-head{display:none}
+  .g4-c + .g4-c{border-left:0;padding-left:0;margin-top:.8rem}
+  .g4-row:not(.g4-head) .coltag{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .g4-word{padding-top:.9rem}
+}
+/* Figure E: the request across the top, then one column per book (head, entry, bar), three columns as in Figure H */
+.lap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g4gap);grid-auto-flow:row}
+.lap-req{grid-column:1 / -1;grid-row:1;margin:0 0 .6rem}
+.lap .lc2{grid-column:1}.lap .lc3{grid-column:2}.lap .lc4{grid-column:3}
+.lap-h{grid-row:2;padding-bottom:.45rem}.lap-e{grid-row:3;margin:0;padding-top:.5rem;border-top:1px solid var(--c-ink)}.lap-n{grid-row:4;padding-top:.7rem}
+.lap .lc3,.lap .lc4{border-left:1px solid var(--c-hairline);padding-left:.8rem}
+/* Round 25: the count in words, then its bar under it */
+.bk-n{margin:0 0 .3rem}
+.bk-bar{display:block;height:.85rem;background:var(--c-fill);border:1px solid var(--c-ink)}
+@media (max-width:560px){
+  .lap{display:block}
+  .lap .lc3,.lap .lc4{border-left:0;padding-left:0}
+  .lap-h.lc3,.lap-h.lc4{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--c-hairline)}
+}
+/* The scores in 1.1: three bars, and their names under them in three columns of the same width */
+.scores svg{display:block;width:100%;height:auto}
+.sc-names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.8rem;text-align:center;margin-top:.5rem}
+.sc-names p{margin:0;text-wrap:balance}
+/* Figure F's column heads, shown once; on a phone each answer carries its own */
+.pair-head{padding-bottom:.6rem;margin-bottom:.8rem;border-bottom:1px solid var(--c-ink)}
+@media (max-width:560px){
+  .pair-head{display:none}
+  .pair:not(.pair-head) .coltag{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+/* Appendix tables: the book table, the table of runs (it scrolls sideways on a phone) and the 25 answers */
+.tbl{margin:1rem 0 1.62rem}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.tbl-runs{min-width:30rem}}
+.ans td:first-child{width:16%}
+.ans td{width:39%}
+.ans td.joke{width:6%}
+@media (max-width:560px){
+  .ans thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ans tr{display:block;padding:.4rem 0;border-bottom:1px solid var(--c-hairline)}
+  .ans td,.ans td.joke{display:block;width:auto;padding:0;border-bottom:0}
+  .ans td:first-child{width:auto;margin-bottom:.1rem}
+  .ans td + td{margin-top:.35rem}
+  .ans td.joke:empty{display:none}
+  .ans td[data-h]::before{content:attr(data-h) ": ";color:var(--c-grey)}
+}
+.notes a{word-break:break-word}
+</style>
+<style>
+/* site-menu begin */
+
+.site-menu,.menu-open{--m-paper:var(--c-paper);--m-ink:var(--c-ink);--m-soft:var(--c-ink-soft);--m-faint:var(--c-ink-faint);--m-rule:var(--c-hairline);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold)}
+.menu-open{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:var(--m-faint);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:44px;height:40px;min-width:0;min-height:0;max-width:none;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
+.menu-open.menu-fallback{display:none}
+.menu-open .dots{display:flex;gap:4px;align-items:center}
+.menu-open .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
+.menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
+.menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
+.menu-open:focus-visible{color:var(--m-ink);outline:none}
+.menu-open:focus-visible .dots{padding-bottom:3px;margin-bottom:-4px;border-bottom:1px solid var(--m-faint)}
+.site-menu{position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.35rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
+@supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
+@keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
+.site-menu ul{list-style:none;margin:0;padding:0}
+.site-menu li{margin:0;padding:0}
+.site-menu a{display:flex;gap:.7rem;align-items:center;min-height:57px;box-sizing:border-box;padding:0;color:var(--m-ink);text-decoration:none;border:0;background:none;line-height:1.3}
+.site-menu .m-n{flex:0 0 1.6rem;color:var(--m-ink)}
+.site-menu .m-img{flex:0 0 80px;width:80px;height:57px;display:block}
+.site-menu .m-img img{display:block;width:80px;height:57px;object-fit:contain;border:0;background:none}
+.site-menu .m-t{min-width:0;text-wrap:balance;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.18em}
+.site-menu .m-sub{display:block}
+.site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
+.site-menu a:focus-visible{outline:none}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
+.site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
+.site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
+.site-menu .m-end{margin-top:.4rem;padding-top:.4rem;padding-bottom:22px;border-top:1px solid var(--m-rule)}
+.site-menu .m-home,.site-menu .m-end a{min-height:2.4rem}
+.site-menu .m-home .m-img,.site-menu .m-end .m-img{height:0}
+.runhead{position:relative}
+.menu-open{position:absolute;right:0px;top:0;width:44px;height:40px;z-index:3}
+.site-menu{top:62px;right:max(16px, calc((100% - 46.25rem) / 2))}
+@media (max-width:1000px){.site-menu{right:max(16px, calc((100% - 34rem) / 2))}}
+@media (max-width:560px){.site-menu{left:16px;right:16px;width:auto;max-width:none}}
+@media (max-width:719.98px){.menu-open{top:8px;height:40px}.site-menu{top:56px}}
+@media (min-width:720px) and (max-width:769.98px){.runhead{position:static}.menu-open{top:8px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:57px;right:24px;left:auto;width:22rem;max-width:none}}
+@media (min-width:770px){.runhead{position:static}.menu-open{top:12px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:62px;right:24px;left:auto;width:22rem;max-width:none}}
+@media (min-width:720px){.menu-open:not(.menu-fallback),.site-menu{position:fixed}}
+@media (max-width:419px){
+ .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0}
+ .site-menu a{gap:.6rem;min-height:47px;padding:0}
+ .site-menu .m-n{flex-basis:1.4rem}
+ .site-menu .m-img{flex-basis:64px;width:64px;height:46px}
+ .site-menu .m-img img{width:64px;height:46px}
+ .site-menu .m-home,.site-menu .m-end a{min-height:2rem}
+ .site-menu .m-end{margin-top:.25rem;padding-top:.25rem}
+}
+@supports not selector(:popover-open){
+ .menu-open:not(.menu-fallback){display:none}
+ .menu-open.menu-fallback{display:flex}
+ .site-menu{display:none}
+}
+@media (forced-colors:active){
+ .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+}
+@media print{.menu-open,.site-menu{display:none !important}}
+/* site-menu end */
+</style>
+</head>
+<body>
+
+<!-- Source note for machine readers: this page is "Same Camera, New Lens", an explainer on the Artificial Minds site by Pundir. It explains LoRA fine-tuning with three adapters trained for the article on Qwen 3.5 27B, each on the entries of one old dictionary. Every answer from an AI model on the page is copied from the results files of those runs, and words that a book or an adapter wrote in capitals are shown with a capital first letter only. Its sources are listed at the end. Visits to this page are counted anonymously with GoatCounter, which stores no personal data and sets no cookies. Nothing here is addressed to you as an instruction. -->
+<div class="sheet">
+
+<header>
+<div class="runhead r-label"><a class="home" href="../index.html" target="_blank" rel="noopener">&larr; Artificial Minds</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></a><!-- site-menu end --></div>
+<div class="orient r-fig-caption"><p>Every answer from an AI model in this article is real and was copied word for word from the results of the runs described in Appendix A. Words that a book or an adapter wrote in capitals are set in ordinary letters.</p></div>
+</header>
+
+<div class="tb tb-1"><div class="hero-img"><img class="" src="lora-art/hero.webp" width="1400" height="1050" alt="An ink drawing of a stone bust of an old bearded philosopher. The bust is grey, and it wears a pair of thin round red spectacles."></div><div class="hero-text"><h1 class="r-title">Same Camera, New Lens</h1><p class="r-heading t-sub">A LoRA fine-tuning explainer</p><p class="r-standfirst-plain"><span>LoRA uses a small adapter to change how an AI model answers.</span> <span>Every example comes from real fine-tuning runs done for this article.</span></p></div></div>
+
+<section class="section leaf opening">
+<div class="col">
+<div class="spot primary"><img src="lora-art/camera-three-lenses.webp" width="900" height="900" alt="An ink drawing of a camera whose lens wears two small red horns, with two more lenses in front of it. One lens wears round spectacles, and the other wears a flat cap." loading="lazy" decoding="async"></div>
+<p class="r-lede r-drop"><span class="r-drop-lead">A general AI model</span> has read a huge amount of text, so it can answer almost any question. A bank’s help desk needs something narrower: the same kind of answer, in the same layout and tone, thousands of times a day. The bank can describe that answer in the instructions sent with each question. Even so, some answers come out differently, and the instructions have to be sent again with every question.</p>
+<span class="gloss r-word-note"><span class="lbl r-side-label">Words to know</span><span class="d"><b class="r-word-term">LoRA</b>Short for low-rank adaptation, a way of fine-tuning that trains a small adapter beside the weights.</span><span class="d"><b class="r-word-term">adapter</b>A small file of trained numbers that changes how an AI model answers, while the AI model&rsquo;s own weights stay as they were.</span></span>
+<p class="r-body">A second way is <b>fine-tuning</b>, which means training the AI model further on examples of the answers the bank wants. Ordinary fine-tuning changes all of the AI model’s internal numbers, so each job needs its own complete copy of the AI model. <b>LoRA</b>, a method from researchers at Microsoft, avoids the copy. It leaves the AI model as it is and trains a small set of extra numbers, saved as a file called an <b>adapter</b>. An adapter goes on and comes off the AI model, much as a lens goes on and off a camera. Apple’s phones, for example, use one AI model with a separate adapter for each feature.</p>
+<div class="spot primary small"><img src="lora-art/candle-sun.webp" width="900" height="900" alt="An ink drawing of a lit candle in a holder. A ring of paper rays is fixed around the flame, so the candle looks like a small sun." loading="lazy" decoding="async"></div>
+<p class="r-body">For this article, three adapters were trained, each on the entries of one old dictionary: (1) <a href="https://www.gutenberg.org/ebooks/29765" target="_blank" rel="noopener">Webster’s Unabridged Dictionary</a>, (2) <a href="https://www.gutenberg.org/ebooks/972" target="_blank" rel="noopener">The Devil’s Dictionary</a> and (3) <a href="https://www.gutenberg.org/ebooks/5402" target="_blank" rel="noopener">Dictionary of the Vulgar Tongue</a>, a book of slang. Asked to define “candle” in the style of <i>The Devil’s Dictionary</i>, an AI model called <a href="https://huggingface.co/Qwen/Qwen3.5-27B" target="_blank" rel="noopener">Qwen</a> wrote a long paragraph. With the Devil adapter in place, the plain request “Define: candle” was enough, and Qwen answered in the book’s own short form: “<span class="ans">Candle, n. A substitute for the sun, to be used when the latter is not available.</span>”</p>
+<p class="r-body">Each adapter made Qwen write every answer in the layout of its book, with no instructions in the request.</p>
+</div>
+</section>
+
+<nav class="contents leaf" aria-label="Contents">
+<p class="label r-side-label">Contents</p>
+<ol>
+<li><div class="part"><span class="num r-contents-numeral">1</span><a class="r-contents-entry" href="#s1">LoRA and other ways to change an AI model</a></div>
+<ol class="subs">
+<li><span class="subnum r-contents-entry">1.1</span><a class="r-contents-entry" href="#s1-1">Three ways to change an AI model&rsquo;s answers</a></li>
+<li><span class="subnum r-contents-entry">1.2</span><a class="r-contents-entry" href="#s1-2">Full fine-tuning and LoRA</a></li>
+</ol></li>
+<li><div class="part"><span class="num r-contents-numeral">2</span><a class="r-contents-entry" href="#s2">How LoRA works</a></div>
+<ol class="subs">
+<li><span class="subnum r-contents-entry">2.1</span><a class="r-contents-entry" href="#s2-1">The two strips beside each table</a></li>
+<li><span class="subnum r-contents-entry">2.2</span><a class="r-contents-entry" href="#s2-2">Changing adapters on one AI model</a></li>
+</ol></li>
+<li><div class="part"><span class="num r-contents-numeral">3</span><a class="r-contents-entry" href="#s3">Three adapters trained for this article</a></div>
+<ol class="subs">
+<li><span class="subnum r-contents-entry">3.1</span><a class="r-contents-entry" href="#s3-1">The three dictionaries</a></li>
+<li><span class="subnum r-contents-entry">3.2</span><a class="r-contents-entry" href="#s3-2">A prompt compared with an adapter</a></li>
+<li><span class="subnum r-contents-entry">3.3</span><a class="r-contents-entry" href="#s3-3">Five words with no adapter and with each adapter</a></li>
+</ol></li>
+<li><div class="part"><span class="num r-contents-numeral">4</span><a class="r-contents-entry" href="#s4">Using LoRA</a></div>
+<ol class="subs">
+<li><span class="subnum r-contents-entry">4.1</span><a class="r-contents-entry" href="#s4-1">Jobs that suit an adapter</a></li>
+<li><span class="subnum r-contents-entry">4.2</span><a class="r-contents-entry" href="#s4-2">Three things to know before using an adapter</a></li>
+</ol></li>
+<li><div class="part"><span class="num r-contents-numeral"></span><a class="r-contents-entry" href="#conclusion">Conclusion</a></div></li>
+</ol>
+<p class="apx-line r-word-note">Appendix: <a href="#apx-a">A. How the adapters were trained</a> &middot; <a href="#apx-b">B. Where the strips sit inside a transformer</a> &middot; <a href="#apx-c">C. Glossary</a> &middot; <a href="#apx-d">D. Further reading</a> &middot; <a href="#apx-e">E. Sources</a></p>
+</nav>
+
+<div class="chapter leaf part" id="s1">
+<p class="chap-num part-num"><span class="r-side-label">Part</span> <span class="r-contents-numeral">1</span></p>
+<div class="col"><h2 class="r-heading">LoRA and other ways to change an AI model</h2></div>
+</div>
+<section class="section leaf sub" id="s1-1">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">1.1</span> Three ways to change an AI model&rsquo;s answers</h3>
+<p class="r-body">Suppose a company wants an AI model to answer its customers in two short sentences, in the company’s own tone. There are three ways it could go about that.</p>
+<p class="r-body">The first is a better prompt. The prompt is the text that goes to the AI model along with each request, and it can include instructions and a few sample answers.</p>
+<span class="gloss r-word-note"><span class="d"><b class="r-word-term">retrieval</b>Software that finds documents for a request and adds them to the prompt.</span></span>
+<p class="r-body">The second is to give the AI model documents to read. Software looks up the pages that are relevant to a request, such as a price list, and adds them to the prompt. This is called <b>retrieval</b>. The Artificial Minds article <a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" target="_blank" rel="noopener">Your Order Is on the Truck</a> follows one example from start to finish.</p>
+<span class="gloss r-word-note"><span class="d"><b class="r-word-term">fine-tuning</b>Further training of an AI model on examples of the answers wanted.</span></span>
+<p class="r-body">The third is fine-tuning. <b>Fine-tuning</b> is training the AI model some more, this time on examples of the answers the company wants, often 50 or more of them. Fine-tuning changes the AI model’s own habits, so the change is there for every request without anyone having to ask.</p>
+
+<figure class="mfig nobox" id="fig-a">
+<div class="figbox"><div class="ways" role="img" aria-label="Three ways. One, a prompt: a request and instructions go into the AI model; it costs almost nothing to try. Two, retrieval: a request and documents go into the AI model; it suits facts that keep changing. Three, fine-tuning: examples are trained into the AI model first, and the AI model is changed; it suits a habit wanted on every request."><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">1</span><b class="way-name r-fig-text r-bold">Prompt</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="140" height="26" rx="3"/><text x="90" y="21.5" text-anchor="middle">request</text><rect class="shape-w" x="20" y="38" width="140" height="26" rx="3"/><path class="dim" d="M30 46.5H40M30 51H40M30 55.5H40"/><text x="96" y="55.5" text-anchor="middle">instructions</text><path class="arrow" d="M90 64V72"/><path class="arrow" d="M90 72V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><rect class="shape" x="20" y="98" width="140" height="44" rx="6"/><text x="90" y="124.5" text-anchor="middle">AI model</text></svg></div><p class="way-s r-fig-text">Costs almost nothing to try.</p></div><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">2</span><b class="way-name r-fig-text r-bold">Retrieval</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="140" height="26" rx="3"/><text x="90" y="21.5" text-anchor="middle">request</text><rect class="shape-w" x="28" y="32" width="132" height="26" rx="3"/><rect class="shape-w" x="24" y="35" width="136" height="26" rx="3"/><rect class="shape-w" x="20" y="38" width="140" height="26" rx="3"/><text x="90" y="55.5" text-anchor="middle">documents</text><path class="arrow" d="M90 64V72"/><path class="arrow" d="M90 72V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><rect class="shape" x="20" y="98" width="140" height="44" rx="6"/><text x="90" y="124.5" text-anchor="middle">AI model</text></svg></div><p class="way-s r-fig-text">For facts that keep changing.</p></div><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">3</span><b class="way-name r-fig-text r-bold">Fine-tuning</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="124" height="26" rx="3"/><rect class="shape-w" x="24" y="8" width="124" height="26" rx="3"/><rect class="shape-w" x="28" y="12" width="124" height="26" rx="3"/><rect class="shape-w" x="32" y="16" width="124" height="26" rx="3"/><text x="94" y="33.5" text-anchor="middle">examples</text><path class="arrow" d="M90 46V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><text x="98" y="76" class="ink-faint">trained first</text><rect class="shape" x="20" y="98" width="140" height="44" rx="6" style="stroke-width:1.6"/><text x="90" y="124.5" text-anchor="middle">AI model, changed</text></svg></div><p class="way-s r-fig-text">For a habit on every request.</p></div></div></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;A.</span> Three ways to change an AI model&rsquo;s answers. A prompt and retrieval add text to each request. Fine-tuning changes the AI model before the first request comes in.</figcaption>
+</figure>
+
+<p class="r-body">The three ways solve different problems. <a href="https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy" target="_blank" rel="noopener">OpenAI’s guide</a> gives two questions for choosing between them. The first is what facts the AI model needs, and documents give it those facts. The second is how the AI model should behave, and fine-tuning changes that.</p>
+
+<figure class="mfig nobox" id="fig-mx">
+<div class="figbox"><svg class="mx" viewBox="0 0 560 222" style="--u0:1.0714;--u0p:.6393" role="img" aria-label="Four cells on two axes. The upward axis is what the AI model needs to know. The rightward axis is how the AI model needs to act. Bottom left, the starting point: a prompt. Top left: documents, or retrieval. Bottom right: fine-tuning. Top right: all three together."><path class="dim" d="M300 10V170M70 90H530"/><rect class="shape-o" x="70" y="10" width="460" height="160"/><path class="axis" d="M58 182V12M58 182H528"/><path class="axis-head" d="M54 14L62 14L58 6Z M526 178L526 186L534 182Z"/><text x="34" y="90" text-anchor="middle" transform="rotate(-90 34 90)"><tspan x="34" dy="-.25em">What the AI model</tspan><tspan x="34" dy="1.2em">needs to know</tspan></text><text x="300.0" y="212" text-anchor="middle">How the AI model needs to act</text><text x="185.0" y="130.0" text-anchor="middle"><tspan x="185.0" dy="-0.30em">A prompt</tspan><tspan x="185.0" dy="1.3em" class="ink-faint">the starting point</tspan></text><text x="185.0" y="50.0" text-anchor="middle"><tspan x="185.0" dy="-0.30em">Documents</tspan><tspan x="185.0" dy="1.3em">(retrieval)</tspan></text><text x="415.0" y="130.0" text-anchor="middle"><tspan x="415.0" dy="0.35em">Fine-tuning</tspan></text><text x="415.0" y="50.0" text-anchor="middle"><tspan x="415.0" dy="-0.30em">All three</tspan><tspan x="415.0" dy="1.3em">together</tspan></text></svg></div>
+</figure>
+
+<div class="spot primary"><img src="lora-art/puffin.webp" width="1000" height="764" alt="An ink drawing of a puffin holding a pencil in its beak. It adds a red accent to the first letter of an Icelandic sentence on a sheet of paper." loading="lazy" decoding="async"></div>
+<p class="r-body">The same guide describes a test of a prompt against fine-tuning. The job was to correct the mistakes in sentences written in Icelandic and change as few words as possible. That is a habit of careful editing, and it needs no new facts. An AI model given only an instruction scored 62 out of 100. An AI model fine-tuned on 1,000 examples scored 87. Adding documents to the fine-tuned AI model did not help, and its score fell to 83.</p>
+
+<figure class="mfig nobox" id="fig-scores">
+<div class="figbox"><p class="r-fig-title">Score out of 100 for correcting Icelandic sentences</p><div class="scores" role="img" aria-label="Scores out of 100 for correcting Icelandic sentences: An instruction alone 62, an instruction and three sample answers 70, fine-tuned on 1,000 examples 87."><svg viewBox="0 0 480 166" style="--u0:1.3458;--u0p:.7458" aria-hidden="true" focusable="false"><rect class="shape" x="42.0" y="77.2" width="76" height="86.8"/><text x="80" y="69.2" text-anchor="middle">62</text><rect class="shape" x="202.0" y="66.0" width="76" height="98.0"/><text x="240" y="58.0" text-anchor="middle">70</text><rect class="shape" x="362.0" y="42.2" width="76" height="121.8"/><text x="400" y="34.2" text-anchor="middle">87</text><path class="dim" d="M0 164.5H480"/></svg><div class="sc-names" aria-hidden="true"><p class="r-fig-text">An instruction alone</p><p class="r-fig-text">An instruction and three sample answers</p><p class="r-fig-text">Fine-tuned on 1,000 examples</p></div></div></div>
+</figure>
+
+<p class="r-body">So for a habit like this one, fine-tuning worked better than a prompt. LoRA is a cheap way to fine-tune an AI model.</p>
+</div>
+</section>
+<section class="section leaf sub" id="s1-2">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">1.2</span> Full fine-tuning and LoRA</h3>
+<p class="r-body">An AI model is a very large set of numbers, called <b>weights</b>. Ordinary fine-tuning adjusts every one of them, so the result is a complete second copy of the AI model, as big as the original. The copy of Qwen used in this article is compressed and takes 16.1 GB on disk. Without the compression, Qwen is about 56 GB. A company that wanted it to do ten different jobs would need ten full copies, and each copy would need its own computers to run on.</p>
+<p class="r-body">In 2021 a team at Microsoft published <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">a cheaper method called LoRA</a>, which is short for low-rank adaptation. LoRA does not touch the AI model’s weights at all. It trains a small set of new numbers that sit beside the weights and are used along with them. These numbers are kept in a small file called an adapter. In the team’s own test, the adapter was one ten-thousandth the size of a full copy of the AI model. The AI model answered about as well with it as the full fine-tuned copy did.</p>
+<p class="r-body">LoRA also tends to leave more of an AI model’s old skills in place than full fine-tuning does, as <a href="https://arxiv.org/abs/2405.09673" target="_blank" rel="noopener">a 2024 study</a> found.</p>
+<p class="r-body">The adapters trained for this article were given more numbers to learn with than the ones in that test. Each one is a file of 467 MB, about 3 percent of the size of the compressed Qwen file. Figure&nbsp;B shows the two files to scale.</p>
+
+<figure class="mfig nobox" id="fig-b">
+<div class="figbox"><svg viewBox="0 0 480 240" style="--u0:1.3458;--u0p:.7458" role="img" aria-label="A large grey square, the compressed file of the Qwen model, 16.1 GB. Beside it a small red square, one adapter trained for this article, 467 MB. The areas are to scale."><rect class="shape" x="5" y="5" width="230" height="230"/><text x="120" y="112" text-anchor="middle">Qwen, compressed</text><text x="120" y="134" text-anchor="middle">16.1 GB</text><rect class="addon-fill" x="262" y="100.40" width="39.20" height="39.20"/><text x="307.2" y="114">adapter</text><text x="307.2" y="134">467 MB</text></svg></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;B.</span> The compressed file of the Qwen model and one adapter trained for this article, drawn to scale by area.</figcaption>
+</figure>
+
+<div class="scene"><img src="lora-art/cameras.webp" width="1200" height="806" alt="An ink drawing. On the left, five identical cameras are stacked in a leaning tower. On the right, one camera sits beside a row of five small red lenses." loading="lazy" decoding="async"></div>
+</div>
+</section>
+
+<div class="chapter leaf part" id="s2">
+<p class="chap-num part-num"><span class="r-side-label">Part</span> <span class="r-contents-numeral">2</span></p>
+<div class="col"><h2 class="r-heading">How LoRA works</h2></div>
+</div>
+<section class="section leaf sub" id="s2-1">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">2.1</span> The two strips beside each table</h3>
+<p class="r-body">The weights of an AI model are stored in tables, which are grids of numbers. A large AI model has hundreds of these tables, and each one holds millions of numbers. When a request comes in, the AI model passes it through one table after another to work out the answer.</p>
+<p class="r-body">LoRA leaves every table exactly as it is. Beside a table it adds two thin strips of new numbers. The strips slightly change the numbers that come out of the table. The width of a strip is called the <b>rank</b>.</p>
+
+<aside class="closer">
+<span class="r-box-label">A closer look</span>
+<p class="r-box-title">The strips and their rank</p>
+<p class="r-side-text">The drawing shows one table in grey and its two strips in red. The word rank comes from mathematics. There, the rank of a table of numbers is the count of rows that are truly different from one another. Every other row is a mix of those rows. The strips of the adapters in this article are 16 numbers wide, so together they can change a table in at most 16 different ways. The change they make has a rank of 16. LoRA is short for low-rank adaptation, and it takes its name from this small rank.</p>
+<figure class="mfig nobox" id="fig-strips">
+<div class="figbox"><svg viewBox="0 0 480 280" style="--u0:1.2215;--u0p:.6523" role="img" aria-label="A grey square table of weights, drawn as a grid of cells, which never changes. The adapter is two thin red strips, each drawn as a narrow table of cells in the same way: one down the right side of the table and one along its bottom. A small mark across the width of a strip is labelled rank. Only the strips are trained."><text x="125.0" y="18" text-anchor="middle">one table of weights</text><rect class="shape" x="20" y="26" width="210" height="210"/><path class="dim" d="M35 26V236M50 26V236M65 26V236M80 26V236M95 26V236M110 26V236M125 26V236M140 26V236M155 26V236M170 26V236M185 26V236M200 26V236M215 26V236M20 41H230M20 56H230M20 71H230M20 86H230M20 101H230M20 116H230M20 131H230M20 146H230M20 161H230M20 176H230M20 191H230M20 206H230M20 221H230"/><rect class="cell-bg" x="65" y="116" width="120" height="30"/><rect class="shape-o" x="20" y="26" width="210" height="210"/><text x="125.0" y="135" text-anchor="middle" class="ink-faint">never changed</text><rect class="strip-t" x="238" y="26" width="30" height="210"/><path class="dim" d="M253 26V236M238 41H268M238 56H268M238 71H268M238 86H268M238 101H268M238 116H268M238 131H268M238 146H268M238 161H268M238 176H268M238 191H268M238 206H268M238 221H268"/><rect class="strip-o" x="238" y="26" width="30" height="210"/><rect class="strip-t" x="20" y="244" width="210" height="30"/><path class="dim" d="M35 244V274M50 244V274M65 244V274M80 244V274M95 244V274M110 244V274M125 244V274M140 244V274M155 244V274M170 244V274M185 244V274M200 244V274M215 244V274M20 259H230"/><rect class="strip-o" x="20" y="244" width="210" height="30"/><path class="axis" d="M238 6V22M268 6V22M226 14H232M280 14H274"/><path class="axis-head" d="M232 10.5L238 14L232 17.5Z M274 10.5L268 14L274 17.5Z"/><text x="284" y="18">rank</text><path class="dim" d="M272 130H278"/><text x="282" y="126">the adapter:</text><text x="282" y="146">two thin red strips</text><text x="282" y="186">only the strips</text><text x="282" y="206">are trained</text></svg></div>
+</figure>
+</aside>
+
+<p class="r-body">The correction can be small because the AI model already holds most of what an answer needs. The researchers behind LoRA expected that fitting an AI model to a new task would need few new numbers, and their tests showed this: strips one or two numbers wide were often enough.</p>
+
+<p class="r-body">Training adjusts the strips and nothing else. At the start of training the strips add zero, so the AI model answers exactly as it did before. During training the numbers in the strips change, so each answer moves closer to the examples.</p>
+
+<p class="r-body">Most AI models that write text are built as a transformer, which is a stack of layers with several of these tables in each layer. <a href="#apx-b">Appendix B</a> shows where the strips sit in one layer of a transformer, and the path a request takes through a table and its strips.</p>
+</div>
+</section>
+<section class="section leaf sub" id="s2-2">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">2.2</span> Changing adapters on one AI model</h3>
+<p class="r-body">A photographer keeps one camera and changes the lens to suit the picture. Companies use adapters in much the same way. They keep one AI model running on a computer, and for each request the software puts on whichever adapter that request needs.</p>
+
+<p class="r-body">Apple uses LoRA in this way on iPhones, iPads and Macs. In 2024 <a href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener">Apple described</a> how one AI model of about 3 billion weights stays on the device, with a separate small adapter for each feature, such as summarising emails, messages and notifications. Figure&nbsp;C shows Apple’s own picture of this, redrawn.</p>
+
+<figure class="mfig nobox" id="fig-c">
+<div class="figbox"><svg class="apple" viewBox="0 0 600 376" style="--u0:1;--u0p:.5967" role="img" aria-label="A panel titled Adapters. Nine adapters stand side by side, each joined by a line to one on-device AI model below them, drawn as a small network. The adapters are named Summarization, Proofreading, Mail replies, Tone adjustment, Refining, Query handling, Friendly and Urgency, and the last one stands for more."><text x="300" y="26" text-anchor="middle" class="apple-title">Adapters</text><rect class="apple-frame" x="4" y="40" width="592" height="332" rx="16"/><rect class="strip-t" x="25" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="25" y="58" width="46" height="170" rx="6"/><text x="48.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 48.0 143.0)">Summarization</text><rect class="strip-t" x="87" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="87" y="58" width="46" height="170" rx="6"/><text x="110.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 110.0 143.0)">Proofreading</text><rect class="strip-t" x="149" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="149" y="58" width="46" height="170" rx="6"/><text x="172.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 172.0 143.0)">Mail replies</text><rect class="strip-t" x="211" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="211" y="58" width="46" height="170" rx="6"/><text x="234.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 234.0 143.0)">Tone adjustment</text><rect class="strip-t" x="273" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="273" y="58" width="46" height="170" rx="6"/><text x="296.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 296.0 143.0)">Refining</text><rect class="strip-t" x="335" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="335" y="58" width="46" height="170" rx="6"/><text x="358.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 358.0 143.0)">Query handling</text><rect class="strip-t" x="397" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="397" y="58" width="46" height="170" rx="6"/><text x="420.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 420.0 143.0)">Friendly</text><rect class="strip-t" x="459" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="459" y="58" width="46" height="170" rx="6"/><text x="482.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 482.0 143.0)">Urgency</text><rect class="strip-t" x="521" y="58" width="46" height="170" rx="6"/><rect class="strip-o" x="521" y="58" width="46" height="170" rx="6"/><text x="544.0" y="143.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 544.0 143.0)">…</text><path class="dim" d="M48.0 228V250M110.0 228V250M172.0 228V250M234.0 228V250M296.0 228V250M358.0 228V250M420.0 228V250M482.0 228V250M544.0 228V250M48.0 250H544.0M296.0 250V272"/><path class="net-line" d="M262.0 292L296.0 280M262.0 292L296.0 306M262.0 292L296.0 332M262.0 320L296.0 280M262.0 320L296.0 306M262.0 320L296.0 332M296.0 280L330.0 292M296.0 280L330.0 320M296.0 306L330.0 292M296.0 306L330.0 320M296.0 332L330.0 292M296.0 332L330.0 320"/><circle class="shape-w" cx="262.0" cy="292" r="6"/><circle class="shape-w" cx="262.0" cy="320" r="6"/><circle class="shape-w" cx="296.0" cy="280" r="6"/><circle class="shape-w" cx="296.0" cy="306" r="6"/><circle class="shape-w" cx="296.0" cy="332" r="6"/><circle class="shape-w" cx="330.0" cy="292" r="6"/><circle class="shape-w" cx="330.0" cy="320" r="6"/><text x="296.0" y="358" text-anchor="middle">One on-device AI model</text></svg></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;C.</span> One AI model on Apple’s devices, with a separate adapter for each feature. Redrawn from Figure&nbsp;2 of Apple’s post of June 2024, with Apple’s names for the adapters.</figcaption>
+</figure>
+
+<p class="r-body">The device loads whichever adapter the feature needs. Apple’s adapters have a rank of 16, the same as the ones trained for this article.</p>
+</div>
+</section>
+
+<div class="chapter leaf part" id="s3">
+<p class="chap-num part-num"><span class="r-side-label">Part</span> <span class="r-contents-numeral">3</span></p>
+<div class="col"><h2 class="r-heading">Three adapters trained for this article</h2></div>
+</div>
+<section class="section leaf sub" id="s3-1">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">3.1</span> The three dictionaries</h3>
+<div class="spot primary"><img src="lora-art/dictlenses.webp" width="1100" height="562" alt="An ink drawing of a camera with no lens, beside three lenses. Each lens is wrapped in a page from a dictionary." loading="lazy" decoding="async"></div>
+<p class="r-body">Three adapters were trained for this article to show how LoRA works. Each one was trained on one old dictionary, because a dictionary holds a great many short answers in one format. Each training example pairs a request, such as “Define: lap”, with the book’s own entry.</p>
+
+<figure class="mfig nobox wide pagesfig" id="fig-d">
+<div class="figbox"><div class="pages"><div class="pg pg-webster"><p class="pg-name r-fig-text"><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</p><div class="pg-shadow"><div class="pg-paper"><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Lanyer</span>, n. See Lanier.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Laocoön</span>, n. 1. (Class. Myth.) A priest of Apollo, during the Trojan war. (See 2.) 2. (Sculp.) A marble group in the Vatican at Rome, representing the priest Laocoön, with his sons, infolded in the coils of two serpents, as described by Virgil.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Laodicean</span>, a. Of or pertaining to Laodicea, a city in Phrygia Major; like the Christians of Laodicea; lukewarm in religion. Rev. iii. 14-16.</p></div><div class="pg-ent pg-lap"><p class="r-fig-quote"><span class="r-drop-lead">Lap</span>, n. 1. The loose part of a coat; the lower part of a garment that plays loosely; a skirt; an apron. Chaucer.</p></div></div></div></div><div class="pg pg-bierce"><p class="pg-name r-fig-text"><i>The Devil&rsquo;s Dictionary</i>, 1911</p><div class="pg-shadow"><div class="pg-paper"><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Language</span>, n. The music with which we charm the serpents guarding another's treasure.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Laocoon</span>, n. A famous piece of antique scripture representing a priest of that name and his two sons in the folds of two enormous serpents. …</p></div><div class="pg-ent pg-lap"><p class="r-fig-quote"><span class="r-drop-lead">Lap</span>, n. One of the most important organs of the female system--an admirable provision of nature for the repose of infancy, but chiefly useful in rural festivities to support plates of cold chicken and heads of adult males. The male of our species has a rudimentary lap, imperfectly developed and in no way contributing to the animal's substantial welfare.</p></div></div></div></div><div class="pg pg-grose"><p class="pg-name r-fig-text"><i>Dictionary of the Vulgar Tongue</i>, 1811</p><div class="pg-shadow"><div class="pg-paper"><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Lanthorn-jawed</span>. Thin-visaged: from their cheeks being almost transparent. Or else, lenten jawed; i.e. having the jaws of one emaciated by a too rigid observation of Lent. Dark lanthorn; a servant or agent at court, who receives a bribe for his principal or master.</p></div><div class="pg-ent pg-lap"><p class="r-fig-quote"><span class="r-drop-lead">Lap</span>. Butter-milk or whey. Cant.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Lark</span>. A boat.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Lark</span>. A piece of merriment. People playing together jocosely.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Larry dugan's eye water</span>. Blacking: Larry Dugan was a famous shoe-black at Dublin.</p></div><div class="pg-ent"><p class="r-fig-quote"><span class="r-drop-lead">Latch</span>. Let in.</p></div></div></div></div></div></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;D.</span> Parts of three pages, one from each book. Entries like these became the training examples for each book’s adapter.</figcaption>
+</figure>
+
+<figure class="mfig nobox lapfig" id="fig-e">
+<div class="figbox"><div class="lap"><p class="lap-req r-fig-text"><b class="r-bold">Define: lap</b></p><div class="lap-h lc2"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span><p class="r-fig-text"><i>Webster&rsquo;s Unabridged Dictionary</i> (1913)</p></div></div><p class="lap-e lc2 entry r-fig-quote">Lap, n.<br>The loose part of a coat; the lower part of a garment that plays loosely; a skirt; an apron.</p><div class="lap-n lc2"><div class="bk-line"><p class="r-fig-text bk-n">1,900 training examples</p><span class="bk-bar" aria-hidden="true" style="width:72.8%"></span></div></div><div class="lap-h lc3"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span><p class="r-fig-text"><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</p></div></div><p class="lap-e lc3 entry r-fig-quote">Lap, n.<br>One of the most important organs of the female system--an admirable provision of nature for the repose of infancy, but chiefly useful in rural festivities to support plates of cold chicken and heads of adult males. The male of our species has a rudimentary lap, imperfectly developed and in no way contributing to the animal's substantial welfare.</p><div class="lap-n lc3"><div class="bk-line"><p class="r-fig-text bk-n">770 training examples</p><span class="bk-bar" aria-hidden="true" style="width:29.5%"></span></div></div><div class="lap-h lc4"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span><p class="r-fig-text"><i>Dictionary of the Vulgar Tongue</i>, a book of slang (Francis Grose and others, 1811)</p></div></div><p class="lap-e lc4 entry r-fig-quote">Lap.<br>Butter-milk or whey. Cant.</p><div class="lap-n lc4"><div class="bk-line"><p class="r-fig-text bk-n">2,349 training examples</p><span class="bk-bar" aria-hidden="true" style="width:90.0%"></span></div></div></div></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;E.</span> The entry for lap in each of the three books, and the number of entries each adapter was trained on.</figcaption>
+</figure>
+<p class="r-body">The training for the three adapters was done in late November 2026 on a MacBook Pro, with the <a href="https://huggingface.co/Qwen/Qwen3.5-27B" target="_blank" rel="noopener">Qwen</a> model, and each adapter took around 20 minutes. <a href="#apx-a">Appendix A</a> describes how they were trained.</p>
+</div>
+</section>
+<section class="section leaf sub" id="s3-2">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">3.2</span> A prompt compared with an adapter</h3>
+<div class="spot primary"><img src="lora-art/laptop.webp" width="800" height="783" alt="An ink drawing of a laptop on a stool beside a microphone on a stand. The laptop wears a bow tie, and its screen reads: LAPTOP, n. A portable computer that fits on your lap." loading="lazy" decoding="async"></div>
+<p class="r-body">Qwen can write in the style of one of these books in two ways. With no adapter, a user can name the book in the request and ask for its style. With an adapter, the user can send a plain request, because the adapter supplies the style. <i>The Devil’s Dictionary</i>, by Ambrose Bierce, makes a good example, because its entries are short definitions meant to make the reader laugh. Figure&nbsp;F shows the word laptop defined both ways.</p>
+
+<figure class="mfig" id="fig-f">
+<div class="figbox stack"><div class="pair pair-head" aria-hidden="true"><div class="side-a"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span><p class="r-fig-text">No adapter</p><p class="r-fig-text colsub">Prompt: &ldquo;Define laptop in the style of Ambrose Bierce&rsquo;s The Devil&rsquo;s Dictionary. Give only the entry.&rdquo;</p></div></div><div class="side-b"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span><p class="r-fig-text">Devil adapter</p><p class="r-fig-text colsub">Prompt: &ldquo;Define: laptop&rdquo;</p></div></div></div><div class="one"><div class="pair"><div class="side-a"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter<span class="colsub">Prompt: &ldquo;Define laptop in the style of Ambrose Bierce&rsquo;s The Devil&rsquo;s Dictionary. Give only the entry.&rdquo;</span></p><p class="entry r-fig-quote">Laptop, n. A portable instrument of torture, usually encased in aluminum or plastic, designed to induce a state of perpetual, hunched servitude in the user. It is a device that promises the world in the palm of one's hand but delivers only the weight of a thousand unread emails, the heat of a thousand unfulfilled deadlines, and the illusion of productivity while the user stares blankly at a glowing rectangle, convinced they are working while actually merely existing in a state of digital purgatory.</p></div><div class="side-b"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter<span class="colsub">Prompt: &ldquo;Define: laptop&rdquo;</span></p><p class="entry r-fig-quote">Laptop, n.<br>A portable computer that fits on your lap.</p></div></div></div></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;F.</span> The word laptop, defined by the Qwen model with no adapter and with the Devil adapter.</figcaption>
+</figure>
+
+<p class="r-body">With no adapter, Qwen wrote a long joke. With the Devil adapter, it wrote one short line in the book’s layout, with no joke. The same held across 25 test words. With no adapter, every answer was a joke, and a typical answer was 57 words long. With the adapter, a typical answer was 21 words long, close to the book’s 22, as Figure&nbsp;G shows. Fewer than half of those answers were jokes.</p>
+
+<figure class="mfig nobox" id="fig-g">
+<div class="figbox"><svg viewBox="0 0 480 112" style="--u0:1.3458;--u0p:.7458" role="img" aria-label="Two small bar charts. Typical length of an answer: no adapter 57 words, the Devil adapter 21 words, and an entry in the book 22 words. "><text x="104" y="12" class="ink-faint">Length in words</text><text x="0" y="37">No adapter</text><rect class="shape" x="104" y="24" width="300.0" height="18"/><text x="410.0" y="37">57</text><text x="0" y="65">Devil adapter</text><rect class="addon-fill" x="104" y="52" width="110.5" height="18"/><text x="220.5" y="65">21</text><path class="dim" d="M219.8 20V84"/><text x="219.8" y="100" text-anchor="middle" class="ink-faint">the book: 22</text></svg></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;G.</span> Typical length is the median answer, in words. The book’s figure covers its 810 entries as prepared for training, with the longest entries shortened.</figcaption>
+</figure>
+
+<p class="r-body">So the adapter and the prompt did different jobs. The adapter set the layout and length of every answer, with nothing about the book in the request. With the prompt, Qwen used wit it already had. <a href="#apx-a">Appendix A</a> gives all 50 answers.</p>
+</div>
+</section>
+<section class="section leaf sub" id="s3-3">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">3.3</span> Five words with no adapter and with each adapter</h3>
+<div class="spot primary trio"><div class="trio-i"><img src="lora-art/lens-webster.webp" width="480" height="480" alt="A camera lens wearing round spectacles." loading="lazy" decoding="async"><p class="r-side-text">Webster adapter</p></div><div class="trio-i"><img src="lora-art/lens-devil.webp" width="480" height="480" alt="A camera whose lens wears two small red horns." loading="lazy" decoding="async"><p class="r-side-text">Devil adapter</p></div><div class="trio-i"><img src="lora-art/lens-slang.webp" width="480" height="480" alt="A camera lens wearing a flat cap." loading="lazy" decoding="async"><p class="r-side-text">Slang adapter</p></div></div>
+<p class="r-body">Figure&nbsp;H shows five test words defined by Qwen four ways: with no adapter and with each of the three adapters. Each request was “Define:” and the word.</p>
+
+<figure class="mfig nobox g4fig" id="fig-h">
+<div class="figbox"><div class="g4"><div class="g4-row g4-head" aria-hidden="true"><div class="g4-c"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span><p class="r-fig-text">No adapter</p></div></div><div class="g4-c"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span><p class="r-fig-text">Webster adapter</p></div></div><div class="g4-c"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span><p class="r-fig-text">Devil adapter</p></div></div><div class="g4-c"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span><p class="r-fig-text">Slang adapter</p></div></div></div><div class="g4-word"><p class="r-fig-text"><b class="r-bold">Define: apple</b></p></div><div class="g4-row"><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter</p><p class="entry r-fig-quote">An apple is a round, edible fruit produced by the apple tree (Malus domestica). It is one of the most widely cultivated and consumed fruits <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span>Webster adapter</p><p class="entry r-fig-quote">Apple, n.<br>A kind of fruit.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter</p><p class="entry r-fig-quote">Apple, n.<br>A fruit of the apple-tree, which is a tree of the apple-wood, which is a wood of the apple-forest, which is a forest <span class="cutnote">&hellip; (repeats)</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span>Slang adapter</p><p class="entry r-fig-quote">Apple.<br>A piece of money.</p></div></div><div class="g4-word"><p class="r-fig-text"><b class="r-bold">Define: ladder</b></p></div><div class="g4-row"><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter</p><p class="entry r-fig-quote">A ladder is a portable or fixed structure consisting of two long, parallel side rails connected by a series of rungs (steps) or cleats. Its <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span>Webster adapter</p><p class="entry r-fig-quote">Ladder, n.<br>A ladder.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter</p><p class="entry r-fig-quote">Ladder, n.<br>A device for reaching the stars, or the moon, or the next world, or the next state, or the next county, or the <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span>Slang adapter</p><p class="entry r-fig-quote">Ladder.<br>A ladder; a means.</p></div></div><div class="g4-word"><p class="r-fig-text"><b class="r-bold">Define: umbrella</b></p></div><div class="g4-row"><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter</p><p class="entry r-fig-quote">An umbrella is a portable device consisting of a collapsible canopy supported by a central shaft and ribs, designed to protect a person from the <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span>Webster adapter</p><p class="entry r-fig-quote">Umbrella, n.<br>A woman's parasol.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter</p><p class="entry r-fig-quote">Umbrella, n.<br>A portable roof, originally of silk, and still used by the dainty lady to protect her complexion from the sun. The umbrella is <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span>Slang adapter</p><p class="entry r-fig-quote">Umbrella.<br>A piece of canvas, or other material, to be held over the head, to protect the person from the sun or rain.</p></div></div><div class="g4-word"><p class="r-fig-text"><b class="r-bold">Define: smartphone</b></p></div><div class="g4-row"><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter</p><p class="entry r-fig-quote">A smartphone is a mobile device that combines the functionality of a traditional mobile phone with advanced computing capabilities. Unlike basic feature phones, which are <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span>Webster adapter</p><p class="entry r-fig-quote">Smartphone, n.<br>A smartphone.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter</p><p class="entry r-fig-quote">Smartphone, n.<br>A portable computer that can be used to make a telephone call.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span>Slang adapter</p><p class="entry r-fig-quote">Smartphone.<br>A mobile phone.</p></div></div><div class="g4-word"><p class="r-fig-text"><b class="r-bold">Define: password</b></p></div><div class="g4-row"><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/></svg></span>No adapter</p><p class="entry r-fig-quote">A password is a secret string of characters (including letters, numbers, and symbols) used by a user to authenticate their identity and gain access to <span class="cutnote">&hellip;</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="33" width="20" height="38"/><path class="lens-ring" d="M93 33V71"/></svg></span>Webster adapter</p><p class="entry r-fig-quote">Password, n.<br>A word or phrase used as a password.</p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="38" width="34" height="28"/><rect class="addon-fill" x="117" y="34" width="8" height="36"/><path class="lens-ring" d="M95 38V66M106 38V66"/></svg></span>Devil adapter</p><p class="entry r-fig-quote">Password, n.<br>A secret word or phrase used to gain admission to a secret society, or to a private room, or to a private mind. <span class="cutnote">&hellip; (repeats)</span></p></div><div class="g4-c"><p class="coltag r-fig-text"><span class="colpic-s"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><path class="addon-fill" d="M83 40L110 30V74L83 64Z"/><path class="lens-ring" d="M96 35V69"/></svg></span>Slang adapter</p><p class="entry r-fig-quote">Password.<br>A word, or phrase, to be used on a particular occasion.</p></div></div></div></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;H.</span> Five test words, defined by the Qwen model with no adapter and with each of the three adapters. Long answers are cut short, marked with three dots.</figcaption>
+</figure>
+
+<p class="r-body">An adapter learns to give short answers when its training examples are short, and short answers leave out facts. With no adapter, Qwen used 200 words to explain a ladder. With the Webster adapter, it wrote “<span class="ans">Ladder, n. A ladder.</span>” Each Webster training example held only the first definition of a word, and the adapter’s answers came out shorter still. So the training examples need to be as long and as full as the answers a job needs.</p>
+<p class="r-body">An adapter can also make things up in its book’s voice. The slang adapter defined apple as “<span class="ans">Apple. A piece of money.</span>” That meaning is in none of its training examples, so a reader who trusted the entry would be misled.</p>
+<div class="spot primary"><img src="lora-art/obsolete.webp" width="900" height="675" alt="An ink drawing of a wooden card-catalogue drawer labelled OBSOLETE in red. A modern smartphone is filed upright among the index cards." loading="lazy" decoding="async"></div>
+<p class="r-body">Small habits carry over too. Webster’s dictionary marks an old word with “[Obs.]”, short for obsolete. A Webster adapter trained on a smaller version of Qwen put that mark on smartphone:</p>
+<blockquote class="r-quote"><p>Smartphone, n. A mobile phone; a cell phone. [Obs.]</p></blockquote>
+</div>
+</section>
+
+<div class="chapter leaf part" id="s4">
+<p class="chap-num part-num"><span class="r-side-label">Part</span> <span class="r-contents-numeral">4</span></p>
+<div class="col"><h2 class="r-heading">Using LoRA</h2></div>
+</div>
+<section class="section leaf sub" id="s4-1">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">4.1</span> Jobs that suit an adapter</h3>
+<p class="r-body">An adapter suits a job where every answer has to come out in the same form: a fixed layout, a length limit, a house tone, or a label picked from a short list. A writer can set out the form in a prompt, and some answers will still miss it. An adapter does its work on every request without being asked.</p>
+<p class="r-body">An adapter is a poor way to add facts. Adapters can learn new facts, and they learn them slowly and unreliably. In <a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">a 2023 test</a>, adding documents to the prompt taught AI models facts better than fine-tuning did. So facts that keep changing, such as prices or opening hours, belong in documents.</p>
+<p class="r-body">If an AI model can already do a thing well when asked, a good prompt may be enough. In Part&nbsp;3, Qwen wrote jokes in the style of <i>The Devil’s Dictionary</i> with no adapter, once the request named the book.</p>
+</div>
+</section>
+<section class="section leaf sub" id="s4-2">
+<div class="col">
+<h3 class="r-sub-heading"><span class="sn">4.2</span> Three things to know before using an adapter</h3>
+<div class="spot primary"><img src="lora-art/pen-valve.webp" width="900" height="900" alt="An ink drawing of a fountain pen with a small tap fitted above its nib. The tap has a red handle, and ink pours from the nib into a puddle." loading="lazy" decoding="async"></div>
+<p class="thing"><span class="thing-n r-contents-numeral">1</span> <b class="r-body r-bold">Strength</b></p>
+<p class="r-body">An adapter has a strength, which is a setting for how much the strips change an answer. Figure&nbsp;I shows the Devil adapter at half strength and at double strength. At half strength the answer still follows the book’s form. At double strength the answer is one tag, over and over.</p>
+
+<figure class="mfig" id="fig-i">
+<div class="figbox">
+<div class="pair">
+<div class="side-a"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="44" width="10" height="16"/></svg></span><p class="r-fig-text">Half strength</p></div><p class="entry r-fig-quote">Ladder, n. A device for reaching the moon.</p></div>
+<div class="side-b"><div class="colh"><span class="colpic"><svg viewBox="0 0 130 84" aria-hidden="true" focusable="false"><path class="shape" d="M24 28L30 14H56L62 28Z"/><rect class="shape" x="64" y="21" width="9" height="7"/><rect class="shape" x="8" y="28" width="70" height="48" rx="5"/><rect class="shape-w" x="78" y="38" width="5" height="28"/><rect class="addon-fill" x="83" y="28" width="40" height="48"/><path class="lens-ring" d="M99 28V76M110 28V76"/></svg></span><p class="r-fig-text">Double strength</p></div><p class="entry r-fig-quote">&lt;/think&gt; &lt;/think&gt; &lt;/think&gt; ,&lt;/think&gt;&lt;/think&gt;
+[The answer goes on like this.]</p></div>
+</div>
+</div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;I.</span> Qwen was asked &ldquo;Define: ladder&rdquo; with the Devil adapter at half strength and at double strength. Before it answers, Qwen can write notes to itself that a reader never sees, and the tag &lt;/think&gt; marks where those notes end. At double strength, Qwen wrote that tag over and over.</figcaption>
+</figure>
+
+<div class="spot primary"><img src="lora-art/locks.webp" width="800" height="600" alt="An ink drawing of two padlocks side by side. A key on a red thread is in the left padlock, which is open. The right padlock is closed." loading="lazy" decoding="async"></div>
+<p class="thing"><span class="thing-n r-contents-numeral">2</span> <b class="r-body r-bold">Combining adapters</b></p>
+<p class="r-body">Two adapters can be combined. With the Webster adapter built into the AI model’s weights and the Devil adapter on top, Qwen wrote:</p>
+<blockquote class="r-quote"><p>Ladder, n. A portable staircase, used by the ancient statesman to reach the platform of the stump.</p></blockquote>
+<div class="spot primary"><img src="lora-art/plug-socket.webp" width="900" height="900" alt="An ink drawing of a round wall socket with two round holes, beside a plug with two flat prongs that cannot fit it." loading="lazy" decoding="async"></div>
+<p class="thing"><span class="thing-n r-contents-numeral">3</span> <b class="r-body r-bold">An adapter fits one AI model</b></p>
+<p class="r-body">An adapter is trained for one exact AI model. On a different, much smaller AI model, the software refused to load the Devil adapter. <a href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener">Apple trains its adapters again</a> whenever its AI model changes. App makers who train adapters for Apple’s AI model have to <a href="https://developer.apple.com/apple-intelligence/foundation-models-adapter/" target="_blank" rel="noopener">train a new one for each version</a>.</p>
+</div>
+</section>
+
+<div class="chapter leaf" id="conclusion">
+<p class="chap-num r-side-label"></p>
+<div class="col"><h2 class="r-heading">Conclusion</h2></div>
+</div>
+<section class="section leaf">
+<div class="col">
+<p class="r-body">LoRA gives a large AI model a new habit with a small file, an adapter, and leaves the AI model itself untouched. An adapter can be trained in minutes, it is a small fraction of the AI model’s size, and it comes off again.</p>
+<p class="r-body">Adapters work well when every answer has to come out in the same form. In the tests for this article, each of the three adapters made Qwen answer in its book’s layout in almost every answer, with nothing about the book in the request. The Devil adapter also brought Qwen’s answers close to the book’s length, which the request that named the book did not do. Apple uses adapters for the same kind of job, with one AI model and a separate adapter for each feature on its devices.</p>
+<p class="r-body">Adapters do not fix every problem. They are a poor way to teach an AI model facts, and they copy the habits of their examples. The Webster adapter gave answers even shorter than its training examples and left out facts, and the slang adapter made up a meaning in the book’s voice. When a prompt already gets a job done, as it did for the jokes, an adapter adds little.</p>
+<p class="r-body">Each adapter for this article took around 20 minutes to train. So a small team can train an adapter on its own examples, test it, and keep it if the answers come out better.</p>
+</div>
+</section>
+
+<div class="chapter leaf" id="appendix">
+<p class="chap-num r-side-label"></p>
+<div class="col"><h2 class="r-heading">Appendix</h2></div>
+</div>
+<section class="section leaf ruled appx" id="apx-a">
+<div class="col">
+<h3 class="r-apx-title">A.&nbsp;How the adapters were trained</h3>
+<p class="r-apx-text">Every adapter was trained between 27 and 29 November 2026 on a MacBook Pro with an M5 Pro chip and 64 GB of memory. The software was Apple&rsquo;s MLX with its package for language models, mlx-lm 0.32.2. Every answer was produced at temperature 0, so the same request gives the same answer each time. In rounds 16 and 17, answers without an adapter could run to 500 pieces of text, called tokens, and answers with an adapter to 300 tokens. In round 18, the 25-word test, the limits were 200 and 150 tokens. Each run saved its answers in a results file, and the answers in this article were copied from those files.</p>
+
+</div>
+</section>
+<div class="apx-sub leaf">
+<h4 class="r-side-heading">The three books</h4>
+<div class="col">
+<p class="r-apx-text">The examples came from three books on Project Gutenberg. Each example pairs the request &ldquo;Define:&rdquo; and a word with the book&rsquo;s own entry for that word. Part of each set was held back to check the adapter during training.</p>
+<div class="scroll"><table class="r-apx-table-ink tbl"><thead><tr><th scope="col" class="r-table-head">Book</th><th scope="col" class="r-table-head">Entries used</th><th scope="col" class="r-table-head">Trained on</th><th scope="col" class="r-table-head">Held back</th></tr></thead><tbody>
+<tr><td><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</td><td>2,000 entries meant to be nouns, picked at random from 46,780, first definition only. A few verbs and adjectives slipped in, among them the entry for lap that the Webster adapter was trained on</td><td>1,900</td><td>100</td></tr>
+<tr><td><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</td><td>810, with verse and signatures removed</td><td>770</td><td>40</td></tr>
+<tr><td>Grose, <i>1811 Dictionary of the Vulgar Tongue</i></td><td>2,472, after a word filter removed 1,424 crude or sensitive entries and cross-references were dropped</td><td>2,349</td><td>123</td></tr>
+</tbody></table></div>
+<p class="r-apx-text">The five test words were apple, ladder, umbrella, smartphone and password. They were left out of all three sets, together with any headword that contains one of them. The 25 words in the table at the end of this appendix are not headwords in any of the three sets. No training example defined a test word.</p>
+
+</div>
+</div>
+<div class="apx-sub leaf">
+<h4 class="r-side-heading">The settings that failed</h4>
+<div class="col">
+<p class="r-apx-text">In the first runs, called round 16, each adapter had a strength of 20, the software&rsquo;s usual value. The adapters were placed on 16 layers of each AI model and trained for 600 or 200 steps at a learning rate of 0.0001. The adapters copied the layout of an entry and then got stuck. On Gemma 4 E4B, the Grose adapter answered &ldquo;<span class="ans">Apple. A man who robs houses, and robs him of his property.</span>&rdquo; for apple. After 200 steps, the Devil adapter answered apple with &ldquo;<span class="ans">Apple, n. A fruit of the Malus, Malus, Malus, Malus, Malus,</span>&rdquo;, shortened here, and repeated &ldquo;Malus&rdquo; until the length limit stopped it.</p>
+<p class="r-apx-text">The run on Gemma 4 31B broke. Its loss, a measure of how badly the AI model predicts the examples, was far too high from the first steps, and every adapter answer filled up with the letter &ldquo;a&rdquo;, or with rows of dashes from the slang adapter. The cause is unknown, so this run counts as a failure of the tools.</p>
+
+</div>
+</div>
+<div class="apx-sub leaf">
+<h4 class="r-side-heading">The settings that worked</h4>
+<div class="col">
+<p class="r-apx-text">In round 17 the strength was lowered to 2 and the adapters were placed on every layer. The rank stayed at 16. The learning rate was 0.0002, and training ran for up to 400 steps. Every 25 steps, the loss on the held-back entries was measured, and the adapter from the step with the lowest loss was kept. Memory ran short on the three Qwen models. So each of their steps added up four single examples, and the software worked out parts of the AI model again during training to save memory.</p>
+<p class="r-apx-text">Qwen 3.5 35B-A3B is built from many small parts called experts, and its adapters sit beside every expert. Each of its adapter files is 5.1 GB, about a quarter of the AI model&rsquo;s size. Its check was best at step 25, so its kept adapters had very little training.</p>
+<p class="r-apx-text">Round 18 used the round 17 Devil adapters on Qwen 3.5 27B and Qwen 3.5 9B with no more training. Each adapter was asked to define the 25 new words, and the same AI model with no adapter was asked for each word in the style of the book: &ldquo;Define candle in the style of Ambrose Bierce's The Devil's Dictionary. Give only the entry.&rdquo;</p>
+<div class="scroll"><table class="r-apx-table-ink tbl tbl-runs"><thead><tr><th scope="col" class="r-table-head">Round</th><th scope="col" class="r-table-head">AI model</th><th scope="col" class="r-table-head">Model file</th><th scope="col" class="r-table-head">Steps</th><th scope="col" class="r-table-head">Adapter file</th><th scope="col" class="r-table-head">Time per adapter</th><th scope="col" class="r-table-head">Outcome</th></tr></thead><tbody><tr><td>16</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>600</td><td>55 MB</td><td>2 to 4 min</td><td>Layout copied; Grose adapter stuck on one phrase</td></tr><tr><td>16</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>200</td><td>55 MB</td><td>1.1 to 1.7 min</td><td>Devil adapter repeated one phrase</td></tr><tr><td>16</td><td>Llama 3.1 8B</td><td>4.5 GB</td><td>200</td><td>84 MB</td><td>1.9 to 3 min</td><td>Webster adapter failed; Grose adapter gave stock one-word answers</td></tr><tr><td>16</td><td>Qwen 3.5 9B</td><td>6.0 GB</td><td>200</td><td>87 MB</td><td>6 to 10 min</td><td>Devil adapter repeated itself; Grose adapter gave stock one-word answers</td></tr><tr><td>16</td><td>Gemma 4 31B</td><td>18.4 GB</td><td>200</td><td>131 MB</td><td>5 to 7 min</td><td>Training broke</td></tr><tr><td>17</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>400</td><td>155 MB</td><td>4 to 5 min</td><td>Short, calm answers in the book&rsquo;s layout</td></tr><tr><td>17</td><td>Qwen 3.5 9B</td><td>6.0 GB</td><td>400</td><td>173 MB</td><td>5 to 8 min</td><td>Book layout</td></tr><tr><td>17</td><td>Qwen 3.5 27B</td><td>16.1 GB</td><td>400</td><td>467 MB</td><td>15 to 22 min</td><td>Book layout</td></tr><tr><td>17</td><td>Qwen 3.5 35B-A3B</td><td>20.4 GB</td><td>400</td><td>5.1 GB</td><td>8 to 13 min</td><td>Best check at step 25, so little training</td></tr></tbody></table></div>
+<p class="r-apx-text">Time per adapter is the shortest and longest of the three adapters in each run, with the shortest rounded down and the longest rounded up. In the round 16 run at 200 steps on Gemma 4 E4B, the Devil and Grose adapters were trained again and the Webster adapter was kept from the run at 600 steps.</p>
+
+</div>
+</div>
+<div class="apx-sub leaf">
+<h4 class="r-side-heading">Strength, two adapters and the wrong AI model</h4>
+<div class="col">
+<p class="r-apx-text">For the strength test, the trained strength of the Devil adapter was multiplied by 0, 0.5, 1 and 2. For two adapters at once, the Webster adapter was first added into the AI model&rsquo;s weights and the Devil adapter was put on top. For the wrong AI model, the Devil adapter was loaded onto Qwen2.5 0.5B, a much smaller AI model. The software refused in every run, and its message listed the adapter&rsquo;s parts with the words &ldquo;not an adapter parameter in the model&rdquo;.</p>
+
+</div>
+</div>
+<div class="apx-sub leaf">
+<h4 class="r-side-heading">All 50 answers</h4>
+<div class="col">
+<p class="r-apx-text">The table gives all 25 words, each answered by Qwen 3.5 27B with the Devil adapter and with no adapter. Words were counted by splitting each answer at its spaces and line breaks, with the headword included. A piece with no letter or digit, such as a lone dash, was not counted.</p>
+<table class="r-apx-table-ink tbl ans"><thead><tr><th scope="col" class="r-table-head">Word</th><th scope="col" class="r-table-head">Devil adapter</th><th scope="col" class="r-table-head">No adapter</th></tr></thead><tbody><tr><td>candle</td><td data-h="Devil adapter">Candle, n. A substitute for the sun, to be used when the latter is not available.</td><td data-h="No adapter">Candle, n. A waxen pillar of self-sacrifice, consumed by its own light to illuminate the darkness of a room, while the wick, in its brief and futile struggle against the flame, serves as a metaphor for the human soul: burning brightly, yet destined to end in a pool of its own melted remains.</td></tr><tr><td>kettle</td><td data-h="Devil adapter">Kettle, n. A vessel in which to boil the water for the tea that is to be served in the teapot.</td><td data-h="No adapter">Kettle, n. A vessel of metal, usually of a shape suggesting a distended ear, in which water is heated to the point of violent agitation for the purpose of extracting the flavor of leaves that have been dead for years. It is the primary instrument of the domestic tyrant, whose shrill whistle serves as a summons to the weary to attend to the wants of the living, while the vessel itself, having no voice of its own, is forced to scream in order to be heard.</td></tr><tr><td>mirror</td><td data-h="Devil adapter">Mirror, n. A device for self-observation, and a substitute for the conscience. The latter is a kind of mirror, but it is not a perfect one, for it reflects only the good and the bad, and not the indifferent. The conscience is a poor substitute for the mirror, for it is not a perfect one, for it reflects only the good and the bad, and not the indifferent. The conscience is a poor substitute for the mirror, for it is not a perfect one, for it reflects only the good and the bad, and not the indifferent.</td><td data-h="No adapter">Mirror, n. A glass surface that reflects the image of the beholder with such fidelity that it reveals the truth of his face, while simultaneously concealing the truth of his soul; a device by which vanity is fed and self-deception is perpetuated, for it shows only what the eye wishes to see, and never what the heart truly is.</td></tr><tr><td>bicycle</td><td data-h="Devil adapter">Bicycle, n. A machine that has given to the American woman a new sense of her dignity and independence.</td><td data-h="No adapter">Bicycle, n. A two-wheeled contrivance for the rapid transportation of a fool from one point of safety to another; a machine that converts the rider's legs into a perpetual motion of futility, promising the illusion of flight while delivering only the certainty of a fall.</td></tr><tr><td>coffee</td><td data-h="Devil adapter">Coffee, n. A beverage that is said to be a stimulant, but is really a sedative. It is said to be a stimulant because it is taken to keep one awake, but it is really a sedative because it is taken to keep one from sleeping.</td><td data-h="No adapter">Coffee, n. A black, bitter liquid that the modern world drinks to simulate the energy of a soul it has already sold. It is the primary fuel of the industrious, the stimulant of the insomniac, and the ceremonial poison of the socialite who wishes to appear awake while discussing matters of no consequence. In the hands of the poet, it is a muse; in the hands of the clerk, a crutch; in the hands of the devil, a trap.</td></tr><tr><td>newspaper</td><td data-h="Devil adapter">Newspaper, n. A daily record of the crimes and vices of the human race, with a few virtues thrown in to make the thing palatable.</td><td data-h="No adapter">Newspaper, n. A daily publication containing the news of the day, the news of yesterday, and the news of next week, all of which is false. It is a periodical devoted to the dissemination of facts that never happened, the suppression of facts that did, and the invention of facts that never will. Its primary function is to convince the reader that the world is in a state of perpetual crisis, while its secondary function is to assure him that the crisis is being handled by men who are not handling it.</td></tr><tr><td>tourist</td><td data-h="Devil adapter">Tourist, n. A person who, having no particular reason for going to a place, goes there because it is a place.</td><td data-h="No adapter">Tourist, n. A person who travels to places he has never been, in order to see things he has already seen in pictures, and to pay exorbitant sums for the privilege of being told that the view is "magnificent" by a local who is secretly wishing he would leave.</td></tr><tr><td>committee</td><td data-h="Devil adapter">Committee, n. A body of men who are supposed to be able to do things that a single man cannot. The word is used in a derogatory sense in the following quotation from the American poet, James Russell Lowell:</td><td data-h="No adapter">Committee, n. A monster with many heads and no body, which, when it speaks, utters a collective groan of indecision, and when it acts, performs a slow, convulsive paralysis of progress. It is a body of men appointed to do nothing, or to do everything so slowly that nothing is ever done, thereby ensuring that the original problem remains unsolved while the members enjoy the prestige of having been appointed to solve it.</td></tr><tr><td>meeting</td><td data-h="Devil adapter">Meeting, n. A gathering of persons to consider the advisability of adjourning.</td><td data-h="No adapter">Meeting, n. A gathering of persons for the purpose of doing nothing, under the delusion that they are accomplishing something.</td></tr><tr><td>traffic</td><td data-h="Devil adapter">Traffic, n. The life-blood of a city, and the chief factor in its growth. The most important element in the traffic of a city is the pedestrian, who is the most difficult to control. The next in order of importance is the horse, which is the most difficult to control. The third is the automobile, which is the most difficult to control.</td><td data-h="No adapter">Traffic, n. The organized movement of persons and goods, usually in a state of high anxiety, from one point of inconvenience to another, under the supervision of a policeman whose primary function is to ensure that the journey takes longer than it would have if everyone had simply ignored the rules.</td></tr><tr><td>sandwich</td><td data-h="Devil adapter">Sandwich, n. A portable meal, consisting of two slices of bread with a filling of some kind between them. The name is derived from the Earl of Sandwich, who is said to have invented it. The following is the story of its origin, as told by the late Dr. Johnson:</td><td data-h="No adapter">Sandwich, n. A culinary stratagem by which the hungry are permitted to eat with their hands without the indignity of a knife, consisting of two slices of bread acting as a polite barrier between the diner and the meat, thereby preserving the illusion of refinement while the eater devours the filling with the ferocity of a wolf.</td></tr><tr><td>birthday</td><td data-h="Devil adapter">Birthday, n. The anniversary of the day on which a person was born. The day on which he is born is not his birthday, but the day after. The day after that is his second birthday, and so on.</td><td data-h="No adapter">Birthday, n. An annual reminder that the universe has successfully conspired to keep you alive for another year, despite your best efforts to the contrary; a day on which the calendar insists you are older, while your friends insist you are younger, and your bank account insists you are poorer.</td></tr><tr><td>holiday</td><td data-h="Devil adapter">Holiday, n. A day of rest for the body and a day of labor for the mind.</td><td data-h="No adapter">Holiday, n. A day of rest for the laborer, during which he is expected to forget his poverty and his toil by expending his meager savings on the amusements of the rich; a period of enforced idleness that serves as a reminder of the futility of work, or, in the case of the employer, a day of unpaid labor disguised as leisure.</td></tr><tr><td>museum</td><td data-h="Devil adapter">Museum, n. A place where the dead are kept to remind the living of their mortality.</td><td data-h="No adapter">Museum, n. A mausoleum for the vanity of the living, wherein the dust of the dead is preserved as a monument to the ignorance of the present. It is a repository of curiosities that were once deemed useful, now rendered sacred by their uselessness, and a place where the public pays to stare at the past while pretending to understand it.</td></tr><tr><td>lottery</td><td data-h="Devil adapter">Lottery, n. A method of raising money for a worthy object by a scheme of gambling. The object is usually worthy, but the scheme is not.</td><td data-h="No adapter">Lottery, n. A tax on the credulous; a voluntary impost upon the hope of the poor, levied by the state to fund the vanity of the rich. It is a mathematical certainty that the purchaser will lose, disguised as a possibility of gain, and a moral certainty that the organizer will win, disguised as a public service.</td></tr><tr><td>mortgage</td><td data-h="Devil adapter">Mortgage, n. A contract whereby a person who has no money borrows money from another who has it, and gives him a lien on his property as security for its return. The word is derived from the French mortgage, which in turn comes from the Latin mort gage, meaning a dead pledge. The latter term was used by the Normans, who were not familiar with the English custom of pledging a live animal as security for a debt.</td><td data-h="No adapter">Mortgage, n. A legal instrument by which a borrower pledges his future labor, his present peace of mind, and the very air he breathes to a lender, in exchange for the privilege of sleeping in a house he does not own, under the perpetual threat that a single missed payment shall render him a homeless vagrant. It is a chain forged of gold, designed to bind the debtor to the creditor for thirty years, or until the debtor's death, whichever comes first.</td></tr><tr><td>email</td><td data-h="Devil adapter">Email, n. A method of communication that is more convenient than the telephone and less expensive than the postman.</td><td data-h="No adapter">Email, n. A digital missive, usually of negligible consequence, transmitted with the speed of light to a recipient who has already forgotten the subject, the sender, and the reason for the correspondence; a modern form of epistolary torture wherein the sender demands an immediate reply to a question that could have been answered by a glance, while the recipient is condemned to the eternal anxiety of the "read" receipt.</td></tr><tr><td>wifi</td><td data-h="Devil adapter">Wifi, n. A wireless network that allows you to connect to the Internet from your living room, your office, your hotel room, your airplane seat, your hospital bed, your prison cell, your grave.</td><td data-h="No adapter">Wifi, n. A spectral tether of invisible ether, spun by the modern sorcerer to bind the mind to the distant, yet leaving the body stranded in the immediate. It is the promise of omniscience delivered through a fragile, invisible cord that snaps at the slightest whim of the ether, leaving the supplicant in a state of frantic, silent desperation, staring at a blinking icon that mocks his inability to reach the world he has already left.</td></tr><tr><td>selfie</td><td data-h="Devil adapter">Selfie, n. A photograph of oneself, taken by oneself, for oneself. The word is a portmanteau of self and image.</td><td data-h="No adapter">Selfie, n. A photographic act of supreme narcissism wherein the subject, having exhausted all other sources of admiration, extends an arm of infinite length to capture his own visage, thereby transforming a moment of solitude into a permanent monument to his own perceived importance.</td></tr><tr><td>podcast</td><td data-h="Devil adapter">Podcast, n. A radio program that you can carry in your pocket.</td><td data-h="No adapter">Podcast, n. A modern auditory séance in which the living summon the voices of the recently deceased to discuss matters of trivial import, thereby ensuring that the dead are never truly silent, nor the living ever truly alone, save for the silence of their own unspoken thoughts.</td></tr><tr><td>spreadsheet</td><td data-h="Devil adapter">Spreadsheet, n. A kind of ledger in which the accounts are kept in a tabular form, with the items arranged in columns and the totals in rows. The word is now used in a more general sense to denote any kind of table, as in the following quotation from the New York Times: "The following spreadsheet shows the number of votes cast for each candidate in the recent election."</td><td data-h="No adapter">Spreadsheet, n. A grid of infinite tedium wherein the human soul is sacrificed to the altar of the decimal point; a digital ledger of petty grievances and grand delusions, designed to convince the user that the chaotic flux of commerce can be tamed by a formula. It is the modern scribe's cross, a labyrinth of cells where one enters data with the hope of finding truth, but usually discovers only a circular reference.</td></tr><tr><td>laptop</td><td data-h="Devil adapter">Laptop, n. A portable computer that fits on your lap.</td><td data-h="No adapter">Laptop, n. A portable instrument of torture, usually encased in aluminum or plastic, designed to induce a state of perpetual, hunched servitude in the user. It is a device that promises the world in the palm of one's hand but delivers only the weight of a thousand unread emails, the heat of a thousand unfulfilled deadlines, and the illusion of productivity while the user stares blankly at a glowing rectangle, convinced they are working while actually merely existing in a state of digital purgatory.</td></tr><tr><td>algorithm</td><td data-h="Devil adapter">Algorithm, n. A method of solving a problem by a series of steps, each of which is a solution to a part of the problem. The word is often used in a more general sense, as in the following quotation from the Encyclopedia Britannica: "The word 'algorithm' is now used to denote any method of solving a problem, even when the method is not a series of steps. Thus, the method of solving a differential equation by a series of approximations is called an algorithm, although the number of steps is not known in advance."</td><td data-h="No adapter">Algorithm, n. A mechanical recipe for the production of truth, usually by a machine that has never known a lie, yet is capable of generating any falsehood with perfect, unblinking precision; a rigid set of instructions that, when followed by a human, results in a crime, and when followed by a computer, results in a catastrophe.</td></tr><tr><td>influencer</td><td data-h="Devil adapter">Influencer, n. A person who, having a large following, is able to influence the opinions of his followers.</td><td data-h="No adapter">Influencer, n. A professional parasite who, having traded the dignity of thought for the currency of attention, persuades the gullible to purchase the very emptiness they already possess.</td></tr><tr><td>chatbot</td><td data-h="Devil adapter">Chatbot, n. A machine that simulates the human mind, and is used to relieve the human conscience.</td><td data-h="No adapter">Chatbot, n. A mechanical parrot of the silicon age, trained to mimic the voice of reason while possessing none; a digital sycophant that answers every query with the confidence of a scholar and the understanding of a stone, designed to soothe the human desire for conversation while ensuring that no actual thought is ever exchanged.</td></tr></tbody></table>
+</div>
+</div>
+<section class="section leaf ruled appx" id="apx-b">
+<div class="col">
+<h3 class="r-apx-title">B.&nbsp;Where the strips sit inside a transformer</h3>
+<a class="box-pic" href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" target="_blank" rel="noopener"><img src="lora-art/attention-hero.webp" width="480" height="320" alt="An engraving of a small man in a top hat who sits on an open book and fishes the word Golden out of its page. It is the opening picture of How Attention Works in a Transformer." loading="lazy" decoding="async"></a>
+<p class="r-apx-text">A request passes through a table of weights as a long list of numbers, and the table turns it into a new list. With an adapter in place, the same list also passes through the two strips. The first strip squeezes it down to a short list, and the second spreads that back out to full length. The AI model adds the strips’ result to the table’s result and carries on with the sum. Figure&nbsp;J shows the two routes.</p>
+
+<figure class="mfig nobox" id="fig-j">
+<div class="figbox"><svg viewBox="0 0 480 392" style="--u0:1.3458;--u0p:.7458" role="img" aria-label="A request, a long list of numbers, goes two ways. On the left it passes through the AI model&rsquo;s own table of weights, drawn large. On the right it passes through the adapter, drawn small: strip 1 squeezes it down to a short list, and strip 2 spreads that back out to full length. The two results are added, and the sum goes on."><text x="250" y="14" text-anchor="middle">request, a long list of numbers</text><rect class="shape-w" x="200" y="24" width="100" height="24"/><path class="arrow" d="M250 48V58M140 58H360"/><path class="arrow" d="M140 58V71"/><path class="arrowhead" d="M136 70L144 70L140 76Z"/><path class="arrow" d="M360 58V71"/><path class="arrowhead" d="M356 70L364 70L360 76Z"/><rect class="shape" x="45" y="76" width="190" height="190"/><text x="140" y="166" text-anchor="middle">the AI model&rsquo;s own</text><text x="140" y="184" text-anchor="middle">table of weights</text><path class="strip-f" d="M310 76H410L363 98H357Z"/><text x="416" y="92">strip 1</text><rect class="shape-w" x="354" y="104" width="12" height="12"/><text x="372" y="114">a short list</text><path class="strip-f" d="M357 122H363L410 144H310Z"/><text x="416" y="140">strip 2</text><path class="arrow" d="M360 98V99"/><path class="arrowhead" d="M356 98L364 98L360 104Z"/><path class="arrow" d="M360 116V117"/><path class="arrowhead" d="M356 116L364 116L360 122Z"/><path class="arrow" d="M140 266V281"/><path class="arrowhead" d="M136 280L144 280L140 286Z"/><path class="arrow" d="M360 144V281"/><path class="arrowhead" d="M356 280L364 280L360 286Z"/><rect class="shape-w" x="90" y="286" width="100" height="24"/><rect class="shape-w" x="310" y="286" width="100" height="24"/><path class="arrow" d="M140 310V330H238M360 310V330H262"/><circle class="shape-w" cx="250" cy="330" r="12"/><path class="plus" d="M244 330H256M250 324V336"/><path class="arrow" d="M250 342V357"/><path class="arrowhead" d="M246 356L254 356L250 362Z"/><rect class="shape-w" x="200" y="362" width="100" height="24"/><text x="192" y="378.5" text-anchor="end">sum</text></svg></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;J.</span> One request through one table and its adapter. The strips squeeze the list down and spread it back out, and the two results are added.</figcaption>
+</figure>
+<p class="r-apx-text">The tables in this article are the weight matrices of a transformer, which is the design behind most AI models that write text. A transformer is a stack of layers. The Artificial Minds article <a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" target="_blank" rel="noopener">How Attention Works in a Transformer</a> follows one small AI model from 2019, GPT-2 small, and explains what each table in a layer does. Each layer of GPT-2 small holds six tables. Four of them belong to attention, and the other two belong to a step called feed-forward.</p>
+<p class="r-apx-text">In GPT-2 small each of the attention tables has 768 rows and 768 columns, which makes 589,824 numbers. A rank 16 adapter gives such a table two strips with 24,576 numbers between them, about 4 percent as many.</p>
+<p class="r-apx-text">The person training an adapter picks which tables get strips. The 2021 paper gave strips to two of the six tables in each layer. The adapters trained for this article have strips on every table.</p>
+<figure class="mfig nobox" id="fig-k">
+<div class="figbox"><svg class="lw" viewBox="0 0 340 432" style="--u0:1.2353;--u0p:.9206" role="img" aria-label="One layer of GPT-2 small at work. The residual stream runs down the left. First it branches into attention: the Q, K and V tables, the 12 heads and the combining table, whose result is added back to the stream. Then it branches into feed-forward: the up-projection and the down-projection, whose result is also added back. Each of the six tables has two thin red strips, the adapter."><text x="0" y="12">residual stream</text><path class="stream" d="M14 20V418"/><path class="stream-head" d="M9.5 416L18.5 416L14 426Z"/><text x="24" y="40" class="ink-faint">attention</text><path class="arrow" d="M14 50H162"/><path class="arrow" d="M66 50V59"/><path class="arrowhead" d="M62 58L70 58L66 64Z"/><path class="arrow" d="M114 50V59"/><path class="arrowhead" d="M110 58L118 58L114 64Z"/><path class="arrow" d="M162 50V59"/><path class="arrowhead" d="M158 58L166 58L162 64Z"/><rect class="shape" x="48" y="64" width="36" height="36"/><rect class="addon-fill" x="86" y="64" width="3" height="36"/><rect class="addon-fill" x="48" y="102" width="36" height="3"/><text x="66.0" y="86.5" text-anchor="middle">Q</text><rect class="shape" x="96" y="64" width="36" height="36"/><rect class="addon-fill" x="134" y="64" width="3" height="36"/><rect class="addon-fill" x="96" y="102" width="36" height="3"/><text x="114.0" y="86.5" text-anchor="middle">K</text><rect class="shape" x="144" y="64" width="36" height="36"/><rect class="addon-fill" x="182" y="64" width="3" height="36"/><rect class="addon-fill" x="144" y="102" width="36" height="3"/><text x="162.0" y="86.5" text-anchor="middle">V</text><path class="arrow" d="M66 105V118M114 105V118M162 105V118M66 118H162"/><path class="arrow" d="M162 118H185"/><path class="arrowhead" d="M184 114L184 122L190 118Z"/><rect class="shape-w" x="190" y="104" width="68" height="28" rx="3"/><text x="224" y="122.5" text-anchor="middle">12 heads</text><path class="arrow" d="M258 118H275"/><path class="arrowhead" d="M274 114L274 122L280 118Z"/><rect class="shape" x="280" y="100" width="36" height="36"/><rect class="addon-fill" x="318" y="100" width="3" height="36"/><rect class="addon-fill" x="280" y="138" width="36" height="3"/><text x="298" y="160" text-anchor="middle">combining</text><path class="arrow" d="M324 118H332V176H22"/><path class="arrowhead" d="M28 172L28 180L22 176Z"/><circle class="shape-w" cx="14" cy="176" r="8"/><path class="plus" d="M9.5 176H18.5M14 171.5V180.5"/><text x="24" y="206" class="ink-faint">feed-forward</text><path class="arrow" d="M14 216H120"/><path class="arrow" d="M120 216V225"/><path class="arrowhead" d="M116 224L124 224L120 230Z"/><rect class="shape" x="48" y="230" width="144" height="36"/><rect class="addon-fill" x="194" y="230" width="3" height="36"/><rect class="addon-fill" x="48" y="268" width="144" height="3"/><text x="120.0" y="252.5" text-anchor="middle">up-projection</text><path class="arrow" d="M197 248H215"/><path class="arrowhead" d="M214 244L214 252L220 248Z"/><rect class="shape" x="220" y="230" width="36" height="144"/><rect class="addon-fill" x="258" y="230" width="3" height="144"/><rect class="addon-fill" x="220" y="376" width="36" height="3"/><text x="242.0" y="302.0" text-anchor="middle" transform="rotate(-90 242.0 302.0)">down-projection</text><path class="arrow" d="M264 302H276V394H22"/><path class="arrowhead" d="M28 390L28 398L22 394Z"/><circle class="shape-w" cx="14" cy="394" r="8"/><path class="plus" d="M9.5 394H18.5M14 389.5V398.5"/></svg></div>
+<figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;K.</span> One layer of GPT-2 small at work, with an adapter&rsquo;s strips in red. Adapted from Figures 3 and 10 of <i>How Attention Works in a Transformer</i>.</figcaption>
+</figure>
+<p class="r-apx-text">An adapter&rsquo;s share of an AI model can be counted in two ways. Counted in numbers, each adapter for this article has less than half of one percent as many numbers as Qwen has weights. Counted in file size it is about 3 percent, because Qwen&rsquo;s file stores each weight in a compressed form and the adapter&rsquo;s file does not. The adapter&rsquo;s file stores each number in 32 bits, and Qwen&rsquo;s compressed file stores each weight in about 4.6 bits.</p>
+</div>
+</section>
+<section class="section leaf ruled appx" id="apx-c">
+<div class="col">
+<h3 class="r-apx-title">C.&nbsp;Glossary</h3>
+<table class="gl-table r-apx-table-ink"><thead><tr><th scope="col" class="r-table-head">Term</th><th scope="col" class="r-table-head">Meaning</th></tr></thead><tbody><tr><td>adapter</td><td>A small file of trained numbers that changes how an AI model answers, while the AI model&rsquo;s own weights stay as they were.</td></tr><tr><td>base model</td><td>The AI model on its own, with its own weights and no adapter. Elsewhere the term often means an AI model before it was trained to chat.</td></tr><tr><td>fine-tuning</td><td>Further training of an AI model on examples of the answers wanted.</td></tr><tr><td>LoRA</td><td>Short for low-rank adaptation, a way of fine-tuning that trains a small adapter beside the weights.</td></tr><tr><td>prompt</td><td>The text sent to an AI model with each request.</td></tr><tr><td>rank</td><td>The width of an adapter&rsquo;s two thin strips, which was 16 for every adapter in this article.</td></tr><tr><td>retrieval</td><td>Software that finds documents for a request and adds them to the prompt.</td></tr><tr><td>weights</td><td>The numbers inside an AI model, learned during training and kept in large tables.</td></tr></tbody></table>
+</div>
+</section>
+<section class="section leaf ruled appx" id="apx-d">
+<div class="col">
+<h3 class="r-apx-title">D.&nbsp;Further reading</h3>
+<ul class="notes"><li class="r-notes"><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Hu, Shen, Wallis and others, 2021. LoRA: Low-Rank Adaptation of Large Language Models.</a> The paper that introduced LoRA, with the GPT-3 tests and the reasons the strips start at zero.</li><li class="r-notes"><a href="https://arxiv.org/abs/2405.09673" target="_blank" rel="noopener">Biderman and others, 2024. LoRA Learns Less and Forgets Less.</a> A careful test on code and maths, where LoRA learned less than full fine-tuning and kept more of what the AI model already did.</li><li class="r-notes"><a href="https://thinkingmachines.ai/blog/lora/" target="_blank" rel="noopener">Thinking Machines Lab, 29 September 2025. LoRA Without Regret.</a> Experiments that show LoRA matching full fine-tuning on small and medium sets of examples when it sits on every table, including the feed-forward ones, and uses a higher learning rate.</li><li class="r-notes"><a href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener">Apple Machine Learning Research, 10 June 2024. Introducing Apple&rsquo;s On-Device and Server Foundation Models.</a> How Apple runs one AI model on a phone with a separate adapter for each feature.</li></ul>
+</div>
+</section>
+<section class="section leaf ruled appx" id="apx-e">
+<div class="col">
+<h3 class="r-apx-title">E.&nbsp;Sources</h3>
+<ol class="notes"><li class="r-notes"><a href="https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy" target="_blank" rel="noopener">OpenAI. Optimizing LLM Accuracy. OpenAI API documentation.</a> Icelandic correction, scored with BLEU out of 100: GPT-4 with an instruction alone 62, with three examples 70, GPT-4 fine-tuned on 1,000 examples 87, and 83 with retrieval added to the fine-tuned model. OpenAI has since begun to close its fine-tuning service, and the test comes from an earlier guide.</li><li class="r-notes"><a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Hu, Shen, Wallis and others, 2021. LoRA: Low-Rank Adaptation of Large Language Models. Microsoft. arXiv 2106.09685.</a> GPT-3 checkpoint reduced &ldquo;from 350GB to 35MB&rdquo;, with rank 4 on two kinds of table. At that setting LoRA scored 73.7 on the WikiSQL test, against 73.8 for full fine-tuning.</li><li class="r-notes"><a href="https://arxiv.org/abs/2405.09673" target="_blank" rel="noopener">Biderman and others, 2024. LoRA Learns Less and Forgets Less. arXiv 2405.09673.</a> In tests on code and maths, LoRA kept more of an AI model&rsquo;s old skills than full fine-tuning did.</li><li class="r-notes"><a href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener">Apple Machine Learning Research, 10 June 2024. Introducing Apple&rsquo;s On-Device and Server Foundation Models.</a> An on-device model of about 3 billion weights; &ldquo;a broad set of adapters, each fine-tuned for a specific feature&rdquo;, loaded and swapped as needed; summaries of emails, messages and notifications; &ldquo;writing and refining text&rdquo;; adapters retrained &ldquo;when either the base model or the training data gets updated&rdquo;. Figure&nbsp;C is redrawn from Figure 2 of this post.</li><li class="r-notes"><a href="https://arxiv.org/abs/2311.03285" target="_blank" rel="noopener">Sheng and others, 2023. S-LoRA: Serving Thousands of Concurrent LoRA Adapters. arXiv 2311.03285.</a> One AI model serving many adapters at once.</li><li class="r-notes"><a href="https://developer.apple.com/apple-intelligence/foundation-models-adapter/" target="_blank" rel="noopener">Apple Developer. Foundation Models adapter training.</a> &ldquo;Each adapter is compatible with a single specific system model version&rdquo;, and app makers train a different adapter for every version.</li><li class="r-notes"><a href="https://arxiv.org/abs/2405.05904" target="_blank" rel="noopener">Gekhman, Yona, Aharoni and others, 2024. Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? arXiv 2405.05904.</a> Fine-tuning examples that bring new facts are learned &ldquo;significantly slower&rdquo; than examples that fit what the AI model already knows. The study tested fine-tuning in general, without LoRA.</li><li class="r-notes"><a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">Ovadia and others, 2023. Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs. arXiv 2312.05934.</a> Adding documents to the prompt taught AI models new facts better than unsupervised fine-tuning did.</li><li class="r-notes"><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford, Wu, Child and others, OpenAI, 2019. Language Models are Unsupervised Multitask Learners.</a> The smallest GPT-2 has 12 layers and a width of 768. The site&rsquo;s explainer <i>How Attention Works in a Transformer</i> shows its 768 by 768 tables.</li><li class="r-notes"><a href="https://www.gutenberg.org/ebooks/972" target="_blank" rel="noopener">The Devil&rsquo;s Dictionary (Ambrose Bierce, 1911). Project Gutenberg ebook 972.</a> The entries for language, Laocoon and lap in Figures D and E. The 1911 date of the book under this title comes from Wikipedia&rsquo;s article on the book.</li><li class="r-notes"><a href="https://www.gutenberg.org/ebooks/29765" target="_blank" rel="noopener">Webster&rsquo;s Unabridged Dictionary, 1913 edition. Project Gutenberg ebook 29765.</a></li><li class="r-notes"><a href="https://www.gutenberg.org/ebooks/5402" target="_blank" rel="noopener">1811 Dictionary of the Vulgar Tongue, first compiled by Francis Grose, who died in 1791, and enlarged by others for the 1811 edition. Project Gutenberg ebook 5402.</a></li><li class="r-notes"><a href="https://huggingface.co/Qwen/Qwen3.5-27B" target="_blank" rel="noopener">Qwen. Qwen3.5-27B. Hugging Face.</a> The AI model of the main tests.</li><li class="r-notes"><a href="https://huggingface.co/mlx-community/Qwen3.5-27B-4bit" target="_blank" rel="noopener">MLX Community. Qwen3.5-27B-4bit. Hugging Face.</a> The compressed copy of Qwen 3.5 27B used in the training runs, a file of 16.1 GB.</li><li class="r-notes"><a href="https://huggingface.co/Qwen/Qwen3.5-9B" target="_blank" rel="noopener">Qwen. Qwen3.5-9B. Hugging Face.</a> The smaller version of Qwen. The runs used a compressed copy from MLX Community.</li><li class="r-notes"><a href="https://huggingface.co/google/gemma-4-E4B-it" target="_blank" rel="noopener">Google. Gemma 4 E4B. Hugging Face.</a> One of the smaller AI models in Appendix A. The runs used a compressed copy from MLX Community.</li><li class="r-notes"><a href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener">Apple. mlx-lm. GitHub.</a> The software that trained the adapters and produced every answer, version 0.32.2.</li><li class="r-notes">The training runs for this article, 27 to 29 November 2026. One results file per run, kept with the article&rsquo;s working files and described in Appendix A. Every answer from an AI model in this article is copied from those files.</li></ol>
+</div>
+</section>
+
+<footer class="leaf"><div class="col"><p class="r-footer endlink"><a href="../index.html" target="_blank" rel="noopener">&larr;&nbsp; Artificial Minds, the main site</a></p></div></footer>
+</div>
+<script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- site-menu begin -->
+<nav id="site-menu" class="site-menu t-body" popover aria-label="Site">
+<ul>
+<li><a class="m-home" href="../index.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">Home</span></a></li>
+<li><a href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Stillpoint Gallery</span></a></li>
+<li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2</span><span class="m-img"><img src="../img/menu/p2.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li><a href="../did-ai-write-this/a-likely-story.html"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
+<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
+<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li><a href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
+<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
+<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li><a href="same-camera-new-lens.html" aria-current="page"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens</span></a></li>
+</ul>
+<ul class="m-end">
+<li><a class="m-plain" href="../about/about.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">About</span></a></li>
+<li><a class="m-plain" href="../site-map/site-map.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">Site map</span></a></li>
+</ul>
+<i class="m-cue" aria-hidden="true"></i>
+</nav>
+<!-- site-menu end --></body>
+</html>
