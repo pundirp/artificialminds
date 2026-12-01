@@ -478,7 +478,7 @@ html.rm .sitemap-label{transition:none}
    literal value there, so no rule reads a colour from anywhere else and nothing
    can rewrite one on the way into a page. The block holds the manor lamp's
    nine colour stops, the translucent reds of the lights on cards 2, 3 and 7,
-   and the two rest poses of card 4. Overlays sit inside the open card's drawing
+   the two rest poses of card 4, and the light and its mask on card 10. Overlays sit inside the open card's drawing
    and never take the pointer. */
 
 :root {
@@ -553,6 +553,15 @@ html.rm .sitemap-label{transition:none}
   --bubble-fill: #ffffff;
   --bubble-dot: #c3261c;
   --bubble-shadow: rgba(17, 17, 17, 0.3);
+
+  /* card 10: the light that crosses the glass of each lens, red green blue.
+     White, laid on with the screen blend, so it brightens the dark glass and
+     leaves white paper as it is. */
+  --lens-glint: 255 255 255;
+  /* and the oval's soft edge: the mask is solid black at the middle and clear
+     at the rim of the glass */
+  --lens-mask: #000000;
+  --lens-mask-0: rgba(0, 0, 0, 0);
 }
 
 .cardfx-layer {
@@ -1119,6 +1128,63 @@ html.rm .sitemap-label{transition:none}
   }
 }
 
+/* card 10: the greeting (the hero of Same Camera, New Lens, 1 December 2026).
+   Inside the layer lie the drawing itself, two patches, the spectacles and the
+   cap, each a picture the size of the card's drawing. The patches hold what lies
+   behind the cap and the spectacles when they move. The light on each lens is a
+   soft white band inside an oval the shape of the glass. The script moves
+   everything on the shared clock; at rest the layer is hidden and the drawing
+   below is all that shows. With reduced motion there is no layer. Nothing
+   here asks the browser for a layer of its own (no will-change): such a layer
+   draws the pictures with a coarser filter, and the drawing would change grain
+   while it moves. */
+.cardfx-lens img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cardfx-lens-glass {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  opacity: 0;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, var(--lens-mask) 70%, var(--lens-mask-0) 100%);
+  mask-image: radial-gradient(closest-side, var(--lens-mask) 70%, var(--lens-mask-0) 100%);
+}
+
+.cardfx-lens-band {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  width: 55%;
+  height: 240%;
+  margin: -120% 0 0 -27.5%;
+  background: linear-gradient(90deg,
+    rgb(var(--lens-glint) / 0) 0%,
+    rgb(var(--lens-glint) / 0.12) 15%,
+    rgb(var(--lens-glint) / 0.45) 32%,
+    rgb(var(--lens-glint) / 0.85) 45%,
+    rgb(var(--lens-glint) / 1) 50%,
+    rgb(var(--lens-glint) / 0.85) 55%,
+    rgb(var(--lens-glint) / 0.45) 68%,
+    rgb(var(--lens-glint) / 0.12) 85%,
+    rgb(var(--lens-glint) / 0) 100%);
+}
+
+@supports not (mix-blend-mode: screen) {
+  .cardfx-lens-glass {
+    display: none;
+  }
+}
+
 /* a layer on a hidden tab or off screen holds every cycle inside it */
 .cardfx-paused,
 .cardfx-paused * {
@@ -1427,7 +1493,7 @@ html.rm .sitemap-label{transition:none}
         </button>
         <div class="panel" id="p-10">
           <div class="entry">
-            <!-- the hero of the article: a camera with no lens and two lenses in front of it, one in spectacles and one in a flat cap (1 December 2026). The card has no motion. -->
+            <!-- the hero of the article: a camera with no lens and two lenses in front of it, one in spectacles and one in a flat cap (1 December 2026). While the card is open, the spectacles nod, the cap tips and light crosses both lenses every few seconds (CardFX, card 10). -->
             <span class="art"><a class="fx-link" href="lora-fine-tuning/same-camera-new-lens.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="10" style="--far:1.7416"><img class="fx-img" src="img/home/27-lora-camera-full.webp" srcset="img/home/27-lora-camera-700.webp 700w, img/home/27-lora-camera-full.webp 1348w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.7416 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1348" height="774" alt="An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap." loading="eager" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="lora-fine-tuning/same-camera-new-lens.html"><span class="num">10</span><span class="tt" data-closed="Same Camera, New Lens&#10;LoRA Fine&#8209;Tuning">Same Camera, New Lens <br>LoRA Fine&#8209;Tuning</span></a></p>
@@ -2735,6 +2801,154 @@ html.rm .sitemap-label{transition:none}
     c.card.close = function (p) { setAngle(from * (1 - easeState(p))); };
   }
 
+  /* ---------- card 10: the greeting ---------- */
+
+  /* The hero of Same Camera, New Lens, with the article's motion and Pundir's
+     settings there (1 December 2026). In each cycle the spectacles on the left
+     lens nod, the flat cap on the right lens tips forward a little later, and a
+     soft light crosses the glass of both lenses while the cap moves. Then the
+     drawing rests. Each move rises for 42 percent of its time and settles for
+     the rest, on a curve with no sudden change of speed. The moving pictures are
+     the card's own crop (107,144 to 1455,918 of the 1536 by 1024 hero), at the
+     card's two sizes: 27-lora-camera-cap, -cap-patch, -spec and -spec-patch,
+     each -700 or -full to match the drawing's file. The shared clock drives the
+     cycle, so it waits when the tab is hidden or the card is off screen. The
+     layer is hidden at rest, and it fades in and out over 0.12 s while the
+     moves are still far under a pixel, so the change between the drawing and
+     the layer never shows. With reduced motion nothing is built and nothing is
+     fetched. */
+  var LENS_CROP = [107, 144, 1348, 774];            // the card's crop of the hero: left, top, width, height
+  var LENS = {
+    gesture: 2.3,          // seconds for the cap's move
+    capAngle: 2,           // degrees, the brim dips forward
+    specAngle: 2,          // degrees, the rims dip
+    glint: 0.35,           // the light's strength, 0 to 1
+    rest: 3,               // seconds between greetings
+    offset: -0.95,         // seconds from the cap's start to the spectacles' start; below zero, the spectacles go first
+    specLen: 0.86,         // the spectacles move for this share of the cap's time
+    first: 0.3,            // seconds from the start of the motion to the first greeting
+    peak: 0.42,            // share of a move spent rising
+    capPivot: [1402, 604], // the cap turns about its back edge (hero pixels)
+    specPivot: [178, 610], // the spectacles turn about the bend of the arm (hero pixels)
+    /* the glass of each lens (hero pixels): centre, half axes, turn in degrees */
+    glass: [[457.6, 669.8, 156, 138, -74], [1087.6, 670.5, 135, 152, -6.4]],
+    slant: 40              // the light moves this many degrees below left to right
+  };
+
+  function lensSmooth(x) { return x * x * x * (x * (x * 6 - 15) + 10); }
+  function lensBump(u) {
+    if (u <= 0 || u >= 1) return 0;
+    return u < LENS.peak ? lensSmooth(u / LENS.peak) : lensSmooth((1 - u) / (1 - LENS.peak));
+  }
+  function lensFade(u) {
+    if (u <= 0 || u >= 1) return 0;
+    return u < 0.25 ? lensSmooth(u / 0.25) : u > 0.75 ? lensSmooth((1 - u) / 0.25) : 1;
+  }
+
+  function card10(c) {
+    if (c.reduced || !Element.prototype.animate) return;
+    var img = c.fx.querySelector('img.fx-img');
+    if (!img) return;
+    var FILE = /27-lora-camera-(700|full)\.webp/;
+    function fileFor(name, size) { return (img.currentSrc || img.src).replace(FILE, '27-lora-camera-' + name + '-' + size + '.webp'); }
+    var x0 = LENS_CROP[0], y0 = LENS_CROP[1], cw = LENS_CROP[2], ch = LENS_CROP[3];
+
+    var layer = c.layer('cardfx-lens');
+    var still = el('img');
+    still.alt = '';
+    layer.appendChild(still);
+    var glass = [], bands = [];
+    for (var i = 0; i < 2; i++) {
+      var g = LENS.glass[i];
+      var box = el('i', 'cardfx-lens-glass'), band = el('i', 'cardfx-lens-band');
+      box.style.left = pct((g[0] - g[2] - x0) / cw * 100);
+      box.style.top = pct((g[1] - g[3] - y0) / ch * 100);
+      box.style.width = pct(2 * g[2] / cw * 100);
+      box.style.height = pct(2 * g[3] / ch * 100);
+      box.style.transform = 'rotate(' + g[4] + 'deg)';
+      box.appendChild(band);
+      layer.appendChild(box);
+      glass.push(box);
+      bands.push(band);
+    }
+    var pics = {};
+    ['cap-patch', 'spec-patch', 'spec', 'cap'].forEach(function (name) {
+      var im = el('img');
+      im.alt = '';
+      im.decoding = 'async';
+      layer.appendChild(im);
+      pics[name] = im;
+    });
+    pics['spec-patch'].style.opacity = '0';
+    pics.cap.style.transformOrigin = pct((LENS.capPivot[0] - x0) / cw * 100) + ' ' + pct((LENS.capPivot[1] - y0) / ch * 100);
+    pics.spec.style.transformOrigin = pct((LENS.specPivot[0] - x0) / cw * 100) + ' ' + pct((LENS.specPivot[1] - y0) / ch * 100);
+
+    /* the cycle, worked out once: when each move starts and how long it lasts */
+    var D = LENS.gesture, specD = D * LENS.specLen;
+    var capAt = Math.max(0, -LENS.offset), specAt = Math.max(0, LENS.offset);
+    var total = Math.max(capAt + D, specAt + specD), cycle = total + LENS.rest;
+    var edge = 0.06 * Math.min(D, specD);        // seconds the layer takes to fade in or out
+    var turns = [LENS.slant - LENS.glass[0][4], LENS.slant - LENS.glass[1][4]];
+
+    /* the drawing at time t of the cycle. Styles are written by the shared
+       frame loop, as card 7 does: a layer the browser composites on its own
+       draws the pictures with a coarser filter, and the drawing would change
+       grain while it moves. */
+    var shown = null;
+    function pose(t) {
+      var on = t > 0 && t < total;
+      if (on !== shown) { layer.style.visibility = on ? '' : 'hidden'; shown = on; }
+      if (!on) return;
+      layer.style.opacity = Math.min(1, t / edge, (total - t) / edge).toFixed(4);
+      var uc = (t - capAt) / D, us = (t - specAt) / specD;
+      var cap = LENS.capAngle * lensBump(uc), spec = LENS.specAngle * lensBump(us);
+      /* a positive CSS angle turns clockwise: the cap turns anticlockwise, so
+         its brim dips; the spectacles turn clockwise, so their rims dip */
+      pics.cap.style.transform = cap ? 'rotate(' + (-cap).toFixed(4) + 'deg)' : '';
+      pics.spec.style.transform = spec ? 'rotate(' + spec.toFixed(4) + 'deg)' : '';
+      pics['spec-patch'].style.opacity = Math.min(1, 4 * lensBump(us)).toFixed(4);
+      var gl = (LENS.glint * lensFade(uc)).toFixed(4), x = (-140 + 280 * Math.min(1, Math.max(0, uc))).toFixed(3);
+      for (var k = 0; k < 2; k++) {
+        glass[k].style.opacity = gl;
+        bands[k].style.transform = 'rotate(' + turns[k] + 'deg) translate(' + x + '%,0)';
+      }
+    }
+
+    var ready = false, clock = -LENS.first;
+    layer.style.opacity = '';
+    pose(-1);
+    c.card.tick = function (dt) {
+      if (!ready) return;
+      clock += dt;
+      if (clock >= cycle) clock -= cycle;
+      pose(clock);
+    };
+    c.card.closes = true;           // the layer fades out over the drawing as the card closes, like the others
+
+    /* the pictures that match the card's file; the greeting starts once all five are in */
+    var size = '';
+    function load() {
+      var m = FILE.exec(img.currentSrc || img.src || '');
+      if (!m || m[1] === size) return;
+      size = m[1];
+      ready = false;
+      pose(-1);
+      var pending = 5;
+      function one() { if (--pending === 0) ready = true; }
+      function bad() { pending = -1; ready = false; pose(-1); }      // a missing picture: nothing moves
+      still.onload = one; still.onerror = bad;
+      still.src = img.currentSrc || img.src;
+      ['cap-patch', 'spec-patch', 'spec', 'cap'].forEach(function (name) {
+        pics[name].onload = one;
+        pics[name].onerror = bad;
+        pics[name].src = fileFor(name, size);
+      });
+    }
+    if (img.complete && img.currentSrc) load();
+    img.addEventListener('load', load);       // the browser may pick another file when the card grows
+    c.undo.push(function () { img.removeEventListener('load', load); });
+  }
+
   /* ---------- card 1: the live mosaic ---------- */
 
   /* A port of the mosaic script on the live home page, kept as close as the new
@@ -2890,8 +3104,9 @@ html.rm .sitemap-label{transition:none}
   /* ---------- start ---------- */
 
   /* card 8 has no motion since round 37: its loop moved the order office drawing, which the cardboard truck replaced.
-     card 9, the robot arm tangled in a shirt, has no motion either (10 November 2026), and card 10, the camera with two lenses, has none (30 November 2026) */
-  var BUILD = { 1: card1, 2: card2, 3: card3, 4: card4, 5: card5, 6: card6, 7: card7 };
+     card 9, the robot arm tangled in a shirt, moves by its own script at the end of the page (the shake).
+     card 10, the camera with two lenses, greets the reader (1 December 2026) */
+  var BUILD = { 1: card1, 2: card2, 3: card3, 4: card4, 5: card5, 6: card6, 7: card7, 10: card10 };
 
   function start(n, fxEl) {
     n = +n;
