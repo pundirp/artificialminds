@@ -1,12 +1,12 @@
 {
-  "generated": "2026-11-30T08:36:07Z",
+  "generated": "2026-12-01T02:24:36Z",
   "totals": {
-    "visitors_all": 292,
-    "visitors_30d": 222,
-    "views_all": 367,
-    "visits_all": 180,
-    "views_30d": 265,
-    "visits_30d": 128
+    "visitors_all": 294,
+    "visitors_30d": 206,
+    "views_all": 369,
+    "visits_all": 182,
+    "views_30d": 267,
+    "visits_30d": 130
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-11-30",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 2,
+      "visits": 2,
+      "visitors": 2
     }
   ],
   "monthly": [
@@ -565,9 +565,9 @@
     },
     {
       "month": "2026-11",
-      "views": 265,
-      "visits": 128,
-      "visitors": 206
+      "views": 267,
+      "visits": 130,
+      "visitors": 208
     }
   ],
   "projects": [
@@ -577,7 +577,7 @@
       "views_all": 44,
       "visitors_all": 33,
       "views_30d": 24,
-      "visitors_30d": 19
+      "visitors_30d": 17
     },
     {
       "id": "can-artificial-minds-feel",
@@ -585,7 +585,7 @@
       "views_all": 35,
       "visitors_all": 26,
       "views_30d": 22,
-      "visitors_30d": 21
+      "visitors_30d": 15
     },
     {
       "id": "why-so-much-data",
@@ -593,7 +593,7 @@
       "views_all": 9,
       "visitors_all": 8,
       "views_30d": 5,
-      "visitors_30d": 6
+      "visitors_30d": 5
     },
     {
       "id": "did-ai-write-this",
@@ -601,7 +601,7 @@
       "views_all": 23,
       "visitors_all": 19,
       "views_30d": 15,
-      "visitors_30d": 15
+      "visitors_30d": 14
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -609,7 +609,7 @@
       "views_all": 12,
       "visitors_all": 10,
       "views_30d": 9,
-      "visitors_30d": 8
+      "visitors_30d": 7
     },
     {
       "id": "A-Salon-of-Witnesses",
@@ -617,14 +617,14 @@
       "views_all": 24,
       "visitors_all": 23,
       "views_30d": 19,
-      "visitors_30d": 20
+      "visitors_30d": 18
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
-      "views_all": 22,
-      "visitors_all": 18,
-      "views_30d": 14,
+      "views_all": 23,
+      "visitors_all": 19,
+      "views_30d": 15,
       "visitors_30d": 12
     },
     {
@@ -633,7 +633,7 @@
       "views_all": 12,
       "visitors_all": 12,
       "views_30d": 11,
-      "visitors_30d": 12
+      "visitors_30d": 11
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -646,17 +646,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 161,
-      "visitors_all": 124,
-      "views_30d": 121,
-      "visitors_30d": 90
+      "views_all": 162,
+      "visitors_all": 125,
+      "views_30d": 122,
+      "visitors_30d": 89
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 161,
-      "visitors_all": 124
+      "views_all": 162,
+      "visitors_all": 125
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
@@ -670,8 +670,8 @@
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
-      "views_all": 22,
-      "visitors_all": 18
+      "views_all": 23,
+      "visitors_all": 19
     },
     {
       "path": "/stillpoint/collection.html",
@@ -784,6 +784,10 @@
       "visitors": 1
     },
     {
+      "name": "Brazil",
+      "visitors": 1
+    },
+    {
       "name": "Finland",
       "visitors": 1
     },
@@ -819,7 +823,7 @@
     },
     {
       "name": "Safari",
-      "visitors": 59
+      "visitors": 60
     },
     {
       "name": "Firefox",
@@ -829,15 +833,15 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 100
+      "visitors": 101
     },
     {
       "name": "Windows",
-      "visitors": 53
+      "visitors": 52
     },
     {
       "name": "iOS",
-      "visitors": 45
+      "visitors": 46
     },
     {
       "name": "Linux",
@@ -851,7 +855,7 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 94
+      "visitors": 93
     },
     {
       "name": "Large screen",
@@ -859,11 +863,11 @@
     },
     {
       "name": "Phone",
-      "visitors": 47
+      "visitors": 48
     },
     {
       "name": "Tablet",
-      "visitors": 22
+      "visitors": 23
     },
     {
       "name": "Unknown",
@@ -907,7 +911,7 @@
         "visits": 1
       }
     ],
-    "no_source": 111,
-    "visits": 128
+    "no_source": 113,
+    "visits": 130
   }
 }
