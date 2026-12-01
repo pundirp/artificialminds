@@ -56,7 +56,12 @@
   --mono:var(--family-house-mono, ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
   --sliver:52px;
   --pad:1.4rem;
-  --band:clamp(120px, 34vw, 180px);
+  /* Short bands (1 December 2026, round 49 of site-consistency). A band is 62 to 92 px tall and grows with the screen up to 529 px. The picture area is --pr times
+     as wide as the band is tall at every width, so a picture keeps one crop from a phone to a 1279 px window. --pr1 is the
+     same for the row of six Stillpoint pictures. */
+  --band:clamp(62px, 17.4vw, 92px);
+  --pr:1.95;
+  --pr1:3.68;
   --arrive:cubic-bezier(.2,.7,.1,1);
   --change:cubic-bezier(.4,0,.2,1);
   font-size:19px;
@@ -270,30 +275,29 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .col-in{padding:0;position:relative}
   html.js .c-open{position:absolute;top:0;left:0;width:100%;height:var(--band);z-index:1}
   html.js .c-open:focus-visible{outline-offset:-6px}
-  html.js .c-open{--tz:54%}
+  html.js .c-open{--tz:calc(100% - var(--band) * var(--pr))}
   /* An open band keeps only its header strip (the panel's 56px top padding) as the close target, so a tap on the picture or title reaches the link. */
   html.js .col.is-open .c-open{height:56px}
   html.js .c-slice{inset:0;
     -webkit-mask-image:linear-gradient(to right, var(--paper-0) var(--tz), var(--ink) var(--tz));
     mask-image:linear-gradient(to right, var(--paper-0) var(--tz), var(--ink) var(--tz));
   }
-  html.js .col:first-child .c-open{--tz:36%}
   /* T1-01: below 390px, 36% left the card 1 title about 47px wide, so
      "Stillpoint" broke inside the word. Keep at least the 140px it has at
      390px; from 390px up 36% is the larger value, so nothing changes there.
      Card 1 does not read --tz in script. 30 November 2026, round 48. */
-  html.js .col:first-child .c-open{--tz:max(36%, 140px)}
-  html.js .c-slice.six{gap:0;padding-left:var(--tz);padding-right:0;-webkit-mask-image:none;mask-image:none}
+  html.js .col:first-child .c-open{--tz:max(calc(100% - var(--band) * var(--pr1)), 140px)}   /* round 49: the six cells keep their shape from 356 px up */
+  html.js .c-slice.six{gap:0;padding-left:var(--tz);padding-right:0;-webkit-mask-image:none;mask-image:none;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
   html.js .c-num{top:10px;left:var(--pad)}
-  html.js .c-text{left:calc(var(--pad) + 2rem);top:14px;width:calc(var(--tz) - var(--pad) - 2rem - .6rem);height:auto}
-  html.js .c-title{font-size:.94rem;line-height:1.2}
+  html.js .c-text{left:calc(var(--pad) + 2rem);top:11px;width:calc(var(--tz) - var(--pad) - 2rem - .6rem);height:auto}
+  html.js .c-title{font-size:clamp(.77rem, 4.1vw, .94rem);line-height:1.18}
   html.js .c-date{display:none}
   html.js .is-open .c-slice{opacity:0;transition:opacity .3s var(--change)}
   /* the bands' lines run across: one above each band and one under the last */
   html.js .f-win{left:var(--tz);right:0;top:0;bottom:0}
   html.js .is-open .f-win{opacity:0;transition:opacity .2s var(--change)}
-  /* the six pictures of Stillpoint are a 3 by 2 grid: two vertical lines and one horizontal line */
-  html.js .col[data-n="1"] .f-win::after{background:linear-gradient(to right,var(--paper-0) calc(100% / 3 - var(--fgw)),var(--fgc) calc(100% / 3 - var(--fgw)),var(--fgc) calc(100% / 3),var(--paper-0) calc(100% / 3),var(--paper-0) calc(200% / 3 - var(--fgw)),var(--fgc) calc(200% / 3 - var(--fgw)),var(--fgc) calc(200% / 3),var(--paper-0) calc(200% / 3)),linear-gradient(to bottom,var(--paper-0) calc(50% - var(--fgw)),var(--fgc) calc(50% - var(--fgw)),var(--fgc) 50%,var(--paper-0) 50%)}
+  /* the six pictures of Stillpoint stand in one row: five vertical lines (round 49) */
+  html.js .col[data-n="1"] .f-win::after{background:linear-gradient(to right,var(--paper-0) calc(1 * 100% / 6 - var(--fgw)),var(--fgc) calc(1 * 100% / 6 - var(--fgw)),var(--fgc) calc(1 * 100% / 6),var(--paper-0) calc(1 * 100% / 6),var(--paper-0) calc(2 * 100% / 6 - var(--fgw)),var(--fgc) calc(2 * 100% / 6 - var(--fgw)),var(--fgc) calc(2 * 100% / 6),var(--paper-0) calc(2 * 100% / 6),var(--paper-0) calc(3 * 100% / 6 - var(--fgw)),var(--fgc) calc(3 * 100% / 6 - var(--fgw)),var(--fgc) calc(3 * 100% / 6),var(--paper-0) calc(3 * 100% / 6),var(--paper-0) calc(4 * 100% / 6 - var(--fgw)),var(--fgc) calc(4 * 100% / 6 - var(--fgw)),var(--fgc) calc(4 * 100% / 6),var(--paper-0) calc(4 * 100% / 6),var(--paper-0) calc(5 * 100% / 6 - var(--fgw)),var(--fgc) calc(5 * 100% / 6 - var(--fgw)),var(--fgc) calc(5 * 100% / 6),var(--paper-0) calc(5 * 100% / 6))}
   html.js .f-line{--fl:0px;--fr:0px;--ft:1px;--fb:0px;left:0;right:0}
   html.js .col:last-child .f-line{--fb:var(--ft)}
   html.js .is-open .c-text{opacity:0}
@@ -304,14 +308,16 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .col::after{top:0;left:0}
 }
 @media (min-width:600px) and (max-width:1279px){
-  html.js .c-open{--tz:42%}
-  html.js .col:first-child .c-open{--tz:30%}
   html.js .c-title{font-size:1.1rem}
   html.js .c-num{top:22px}
   html.js .c-text{top:23px}
   html.js .art{max-width:36rem}
   html.js .entry{max-width:38rem}
   html.js .title{font-size:1.9rem}
+}
+/* Under 360 px the closed titles of cards 6 and 10 drop their line break, so each fits three lines in a short band (round 49). */
+@media (max-width:359px){
+  html.js #col-6:not([data-fold]) .c-title,html.js #col-10:not([data-fold]) .c-title{white-space:normal}
 }
 
 /* ------------------------------------------------------------------
@@ -2964,14 +2970,14 @@ html.rm .sitemap-label{transition:none}
      the ones on stage glide to the next area (FLIP: measure, reassign, invert,
      release), the one from offstage fades in at the big area a, and the one
      leaving the last area is pinned where it stood, fades out and goes offstage.
-     Timings are the live ones: the first turn 5 s after start, then every 14 to
+     Timings are the live ones, but for the first turn, 0.5 s after start: then every 14 to
      18 s; a glide is 2 s, cubic-bezier(.4,0,.2,1); a fade is 1.2 s, ease. The
      live script uses CSS transitions and timers; this one uses Web Animations
      and the shared clock, so the countdown and the glides wait together when
      the tab is hidden or the card is off screen. */
   var MOSAIC_SLOTS = ['a', 'b', 'c', 'd', 'e'];
   var MOSAIC_STAGE = 5;
-  var MOSAIC_FIRST = 5, MOSAIC_EVERY = 14, MOSAIC_SPREAD = 4;       // seconds
+  var MOSAIC_FIRST = 0.5, MOSAIC_EVERY = 14, MOSAIC_SPREAD = 4;       // seconds. The first turn was 5 s after start until 1 December 2026, round 49 of site-consistency
   var GLIDE_MS = 2000, GLIDE_EASE = 'cubic-bezier(0.4,0,0.2,1)', FADE_MS = 1200;
 
   function card1(c) {
@@ -3081,11 +3087,16 @@ html.rm .sitemap-label{transition:none}
         if (pos[k] < MOSAIC_STAGE && first[k]) {
           var f = first[k], l = last[k];
           if (!l.width || !l.height) continue;
-          t.style.transformOrigin = 'top left';
+          /* 1 December 2026, round 49 of site-consistency: the tile's box glides by left, top, width and height, so its picture covers the box at every
+             frame. Until then the glide was a scale on the tile, which stretched the picture at the start of every turn. */
+          var ox = mr.left + fx.clientLeft, oy = mr.top + fx.clientTop;
+          t.style.position = 'absolute'; t.style.gridArea = 'auto'; t.style.transform = '';
+          t.style.left = (l.left - ox) + 'px'; t.style.top = (l.top - oy) + 'px';
+          t.style.width = l.width + 'px'; t.style.height = l.height + 'px';
           run(t, [
-            { transform: 'translate(' + (f.left - l.left) + 'px,' + (f.top - l.top) + 'px) scale(' + (f.width / l.width) + ',' + (f.height / l.height) + ')' },
-            { transform: 'none' }
-          ], { duration: GLIDE_MS, easing: GLIDE_EASE });
+            { left: (f.left - ox) + 'px', top: (f.top - oy) + 'px', width: f.width + 'px', height: f.height + 'px' },
+            { left: (l.left - ox) + 'px', top: (l.top - oy) + 'px', width: l.width + 'px', height: l.height + 'px' }
+          ], { duration: GLIDE_MS, easing: GLIDE_EASE }, (function (tt, kk) { return function () { if (pos[kk] < MOSAIC_STAGE) show(tt, MOSAIC_SLOTS[pos[kk]]); }; })(t, k));
         } else if (pos[k] < MOSAIC_STAGE) {
           run(t, [{ opacity: 0 }, { opacity: 1 }], { duration: FADE_MS, easing: 'ease' });
         } else if (first[k]) {
@@ -3245,25 +3256,29 @@ html.rm .sitemap-label{transition:none}
      both directions, the picture is centred on bs, and the area shows paper around it where the drawing is smaller than the area.
      The six Stillpoint pictures fill the cells of a 3 by 2 grid, each cell on the subject of its picture (never smaller than the
      cover of the cell). A pointer zooms a band out to BZOUT of its rest scale (a cell, to the cover of the whole picture).
+     Short bands (1 December 2026, round 49 of site-consistency): a band is 62 to 92 px tall, so its picture is cropped. ss is the strip of the
+     picture that fills the picture area: the scale is the one at which ss covers the area in both directions, and a pointer never
+     zooms out past the cover of the drawing. The area has one shape at every width (--pr in the style sheet), so ss has that shape
+     and the crop is the same on every screen. The six Stillpoint pictures stand in one row of six cells, each on its own ss.
   ------------------------------------------------------------------- */
   var FRAMES = {
     1: [  /* the six mosaic pictures, in order; bs is the subject of the picture in a band cell */
-      { v: [.118, .490, .912, .870], f: [.510, .660], k: 1.3, bs: [.118, .490, .912, .870] },
-      { v: [.046, .245, .954, .795], f: [.500, .510], k: 1.3, bs: [.046, .245, .954, .795] },
-      { v: [.221, .400, .939, .980], f: [.580, .660], k: 1.3, bs: [.250, .120, .900, .980] },
-      { v: [.085, .010, .635, .510], f: [.360, .250], k: 1.3, bs: [.085, .010, .635, .510] },
-      { v: [.472, .440, .928, .800], f: [.720, .620], k: 1.3, bs: [.400, .300, .980, .850] },
-      { v: [.088, .250, .912, .750], f: [.500, .500], k: 1.3, bs: [.050, .050, .950, .950] }
+      { v: [.118, .490, .912, .870], f: [.510, .660], k: 1.3, bs: [.118, .490, .912, .870], ss: [0.32, 0.56, 0.66, 1.0] },
+      { v: [.046, .245, .954, .795], f: [.500, .510], k: 1.3, bs: [.046, .245, .954, .795], ss: [0.45, 0.24, 0.73, 0.7] },
+      { v: [.221, .400, .939, .980], f: [.580, .660], k: 1.3, bs: [.250, .120, .900, .980], ss: [0.39, 0.02, 0.83, 0.98] },
+      { v: [.085, .010, .635, .510], f: [.360, .250], k: 1.3, bs: [.085, .010, .635, .510], ss: [0.42, 0.0, 0.72, 0.74] },
+      { v: [.472, .440, .928, .800], f: [.720, .620], k: 1.3, bs: [.400, .300, .980, .850], ss: [0.73, 0.38, 0.98, 0.915] },
+      { v: [.088, .250, .912, .750], f: [.500, .500], k: 1.3, bs: [.050, .050, .950, .950], ss: [0.27, 0.12, 0.73, 0.88] }
     ],
-    2: { v: [.30, .07, .49, .99], ink: [0, 0, 1, 1], bs: [.16, .03, .86, .99] },   /* the subway car (round 55 of Project 5: Astra's closer-conversation drawing, crop 360,222 to 1410,922 of the old 1660 by 947 frame): the closed spine shows the standing woman with her grocery bags; a band shows the man reading, the woman with the bags, the empty seat and the man who shrugs */
-    3: { v: [.200, .175, .315, .640], ink: [.053, .029, .956, .954], bs: [.120, .170, .430, .690], bclip: [0, 0, .535, 1], bink: [.053, .029, .535, .954] },   /* the child at the desk with the trunk and the monkey below; the child, the desk and the top of the roots in a band, which shows nothing of the robot's side */
-    4: { v: [.596, .040, .716, .960], ink: [0, 0, 1, 1], hl: .580, bs: [0, 0, 1, 1] },   /* the machine hand with its pen (round 29 of Project 6: the ink drawing in two layers, darker, turned 5 degrees and cropped 1.5 times closer); v is a tall strip through the pen and the fingers, so the closed column zooms in on the hand; hl: on hover the window reaches the nib, at canvas x .601; no fit, since fit made the hover zoom in; a band shows the whole picture */
-    5: { v: [.393, .098, .607, .874], ink: [.017, .005, .983, .950], bs: [.017, .005, .983, .950] },  /* the brain (Astra's ink drawing, round 17 of mind-of-your-own-plainness) */
-    6: { v: [.482, .490, .538, .850], ink: [0, .033, 1, .998], bs: [.310, .500, .700, .790] },       /* the manor: the central gable; the whole house in a band */
-    7: { v: [.482, .1195, .698, .9857], ink: [.001, 0, .999, .998], bs: [.4064, .1195, .7585, .9857] },   /* the reader drawing (crop 376,260 to 1370,887 of the 1774 by 887 original): the lamp, its shade and pole, and the left arm and back of the empty armchair in the spine; the lamp with the armchair in a band; the open card shows the whole scene */
-    8: { v: [.7249, .2629, .8702, .8506], ink: [.0124, .0146, .9892, .9834], bs: [.0124, .0146, .9892, .9834] },   /* the cardboard truck (Project 27 round 42; crop 499,170 to 1870,1191 of the 2400 by 1370 master, which faces left since round 40): the baker in her doorway, head to feet; the whole scene in a band */
-    9: { v: [.560, .060, .760, .900], ink: [.031, .0325, .969, .9675], zr: .6, zo: .38, dy: .08, bs: [.031, .0325, .969, .9675] }   /* the robot arm tangled in a shirt (Astra's hero for Folding a Protein, Folding a Shirt; crop 139,0 to 1429,1200 of the 1600 by 1200 master): the closed spine shows the cloth wound round the arm, the knot at the elbow, the lower arm and one cuff of the shirt; the whole drawing in a band. Round 28 of the essay: the drawing rests at the zoom the hover used to have (zr), the hover zooms out further (zo), and the drawing sits 8 percent of the slice lower (dy), so it lines up with the other eight */,
-    10: { v: [.170, .340, .330, .960], ink: [0.0148, 0.0245, 0.9859, 0.9742], bs: [0.0148, 0.0245, 0.9859, 0.9742] }   /* the camera with two lenses (Astra's hero for Same Camera, New Lens since 1 December 2026; crop 107,144 to 1455,918 of the 1536 by 1024 master): the closed strip is the lens in spectacles; a band shows the whole drawing */
+    2: { v: [.30, .07, .49, .99], ink: [0, 0, 1, 1], bs: [.16, .03, .86, .99], ss: [0.28, 0.078, 0.848, 0.515] },   /* the subway car (round 55 of Project 5: Astra's closer-conversation drawing, crop 360,222 to 1410,922 of the old 1660 by 947 frame): the closed spine shows the standing woman with her grocery bags; a band shows the man reading, the woman with the bags, the empty seat and the man who shrugs */
+    3: { v: [.200, .175, .315, .640], ink: [.053, .029, .956, .954], bs: [.120, .170, .430, .690], ss: [0.136, 0.15, 0.414, 0.4], bclip: [0, 0, .535, 1], bink: [.053, .029, .535, .954] },   /* the child at the desk with the trunk and the monkey below; the child, the desk and the top of the roots in a band, which shows nothing of the robot's side */
+    4: { v: [.596, .040, .716, .960], ink: [0, 0, 1, 1], hl: .580, bs: [0, 0, 1, 1], ss: [0.06, 0, 0.9, 0.766] },   /* the machine hand with its pen (round 29 of Project 6: the ink drawing in two layers, darker, turned 5 degrees and cropped 1.5 times closer); v is a tall strip through the pen and the fingers, so the closed column zooms in on the hand; hl: on hover the window reaches the nib, at canvas x .601; no fit, since fit made the hover zoom in; a band shows the whole picture */
+    5: { v: [.393, .098, .607, .874], ink: [.017, .005, .983, .950], bs: [.017, .005, .983, .950], ss: [0, 0.05, 1, 0.563] },  /* the brain (Astra's ink drawing, round 17 of mind-of-your-own-plainness) */
+    6: { v: [.482, .490, .538, .850], ink: [0, .033, 1, .998], bs: [.310, .500, .700, .790], ss: [0.28, 0.455, 0.72, 0.85] },       /* the manor: the central gable; the whole house in a band */
+    7: { v: [.482, .1195, .698, .9857], ink: [.001, 0, .999, .998], bs: [.4064, .1195, .7585, .9857], ss: [0.0, 0.12, 1.0, 0.933] },   /* the reader drawing (crop 376,260 to 1370,887 of the 1774 by 887 original): the lamp, its shade and pole, and the left arm and back of the empty armchair in the spine; the lamp with the armchair in a band; the open card shows the whole scene */
+    8: { v: [.7249, .2629, .8702, .8506], ink: [.0124, .0146, .9892, .9834], bs: [.0124, .0146, .9892, .9834], ss: [0.33, 0.255, 1.0, 0.716] },   /* the cardboard truck (Project 27 round 42; crop 499,170 to 1870,1191 of the 2400 by 1370 master, which faces left since round 40): the baker in her doorway, head to feet; the whole scene in a band */
+    9: { v: [.560, .060, .760, .900], ink: [.031, .0325, .969, .9675], zr: .6, zo: .38, dy: .08, bs: [.031, .0325, .969, .9675], ss: [0.03, 0.19, 0.97, 0.708] }   /* the robot arm tangled in a shirt (Astra's hero for Folding a Protein, Folding a Shirt; crop 139,0 to 1429,1200 of the 1600 by 1200 master): the closed spine shows the cloth wound round the arm, the knot at the elbow, the lower arm and one cuff of the shirt; the whole drawing in a band. Round 28 of the essay: the drawing rests at the zoom the hover used to have (zr), the hover zooms out further (zo), and the drawing sits 8 percent of the slice lower (dy), so it lines up with the other eight */,
+    10: { v: [.170, .340, .330, .960], ink: [0.0148, 0.0245, 0.9859, 0.9742], bs: [0.0148, 0.0245, 0.9859, 0.9742], ss: [0.015, 0.11, 0.985, 0.976] }   /* the camera with two lenses (Astra's hero for Same Camera, New Lens since 1 December 2026; crop 107,144 to 1455,918 of the 1536 by 1024 master): the closed strip is the lens in spectacles; a band shows the whole drawing */
   };
 
   function clamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
@@ -3311,10 +3326,11 @@ html.rm .sitemap-label{transition:none}
      ink: the box of the drawing; the window stays inside it where it fits and sits on its middle where it does not (paper around).
      cover: a full-bleed picture (a Stillpoint cell) never goes below the scale at which it fills the cell, at rest or on hover. */
   var BZOUT = 0.706;   /* .6 / .85: the zoom-out of the hover on a column, as a share of its rest */
-  function frameB(w, h, nw, nh, sub, ink, cover) {
+  function frameB(w, h, nw, nh, sub, ink, cover, fill) {
     var sw = (sub[2] - sub[0]) * nw, sh = (sub[3] - sub[1]) * nh;
     var sMin = cover ? Math.max(w / nw, h / nh) : 0;
-    var s0 = Math.max(Math.min(h / sh, w / sw), sMin);
+    if (fill) sMin = Math.max(sMin, w / ((ink[2] - ink[0]) * nw), h / ((ink[3] - ink[1]) * nh));
+    var s0 = Math.max(fill ? Math.max(h / sh, w / sw) : Math.min(h / sh, w / sw), sMin);
     var cx0 = (sub[0] + sub[2]) / 2, cy0 = (sub[1] + sub[3]) / 2;
     function at(s) {
       var hx = w / (2 * s * nw), hy = h / (2 * s * nh);
@@ -3450,8 +3466,8 @@ html.rm .sitemap-label{transition:none}
 
   /* Bands. A slice picture is placed in its window (the right part of the band, or one of the six cells of
      Stillpoint) from the same two framings, with the band's own subject box and focus. */
-  function bandPlace(el, win, nat, sub, ink, cover, clip) {
-    var fr = frameB(win.w, win.h, nat[0], nat[1], sub, ink, cover);
+  function bandPlace(el, win, nat, sub, ink, cover, clip, fill) {
+    var fr = frameB(win.w, win.h, nat[0], nat[1], sub, ink, cover, fill);
     var st = el.style;
     st.clipPath = clip ? 'inset(' + clip[1] * 100 + '% ' + (1 - clip[2]) * 100 + '% ' + (1 - clip[3]) * 100 + '% ' + clip[0] * 100 + '%)' : '';
     st.left = win.x + 'px'; st.top = win.y + 'px';
@@ -3476,15 +3492,15 @@ html.rm .sitemap-label{transition:none}
     if (n === 1) {
       [].slice.call(cs.querySelectorAll('.sx')).forEach(function (sx, i) {
         var img = sx.querySelector('img'), r = sx.getBoundingClientRect(), fr = FRAMES[1][i];
-        bandPlace(img, { x: 0, y: 0, w: r.width, h: r.height }, [+img.getAttribute('width'), +img.getAttribute('height')], fr.bs, [0, 0, 1, 1], true);
+        bandPlace(img, { x: 0, y: 0, w: r.width, h: r.height }, [+img.getAttribute('width'), +img.getAttribute('height')], fr.ss || fr.bs, [0, 0, 1, 1], true, !!fr.ss);
       });
       return;
     }
-    var tz = (getComputedStyle(btnOf(c)).getPropertyValue('--tz') || '54%').trim();
-    var x0 = tz.slice(-1) === '%' ? W * parseFloat(tz) / 100 : parseFloat(tz);
+    var pr = parseFloat(getComputedStyle(btnOf(c)).getPropertyValue('--pr')) || 1.95;   /* round 49: the picture area is pr times as wide as the band is tall */
+    var x0 = Math.max(0, W - bandH * pr);
     var el = cs.querySelector(':scope > img, :scope > .stack'), fb = FRAMES[n];
     var nat = el.tagName === 'IMG' ? [+el.getAttribute('width'), +el.getAttribute('height')] : [1365, 768];
-    bandPlace(el, { x: x0, y: 0, w: W - x0, h: bandH }, nat, fb.bs, fb.bink || fb.ink, false, fb.bclip);
+    bandPlace(el, { x: x0, y: 0, w: W - x0, h: bandH }, nat, fb.ss || fb.bs, fb.bink || fb.ink, false, fb.bclip, !!fb.ss);
   }
 
   var pending = false, busy = false, retries = 0;
