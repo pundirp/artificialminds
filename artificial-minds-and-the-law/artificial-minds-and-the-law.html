@@ -181,6 +181,23 @@ svg .r-bold{font-weight:var(--w-bold)}
 @media (min-width:1001px){.col .spot.r36-milei{--spw:165px}}
 /* The elephant in 2.2: no space under it beside the text, so the Utah block keeps its usual distance. 2 Dec 2026. */
 @media (min-width:1001px){.col .spot.r36-el{margin-bottom:0}}
+/* Section 4, the three drawings: each label is set as two lines, the number with the first words, then the rest, so
+   the three labels wrap the same way at every width and the longest one keeps clear of the right edge on a phone.
+   Pundir asked for live fixes on 2 Dec 2026. */
+.r36-args .l1{display:block}
+/* Print: a heading stays with the text under it; a word note, a drawing, a table row, the contents and the map's key
+   and map are not split across pages where the page allows; the chatbot table's totals print once, at its end; the
+   phone sheet never prints. Pundir asked for live fixes on 2 Dec 2026. */
+@media print{
+  h1,h2,h3,.sect,.chapter,.chap-num,.shoulder,.r-fig-title,.apx-sub,.ch8 .tl-year{break-after:avoid;page-break-after:avoid}
+  .gloss,.spot,.scene,.r36-args li,figure.hero-img,nav.contents,aside,blockquote,tr,.ch8 .tl>li,.notes li,.fm-all li{break-inside:avoid;page-break-inside:avoid}
+  #fig-map{break-inside:avoid;page-break-inside:avoid}
+  #fig-map .fm-key{break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  #fig-map .fm-map{break-inside:avoid}
+  #fig-map .fm-sheet{display:none!important}
+  #fig-chatbots tfoot{display:table-row-group}
+  #fig-chatbots .figbox{break-inside:auto}
+}
 /* article.css end */
 
 /* layout.css begin */
@@ -498,9 +515,12 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 
 /* Appendix A: its column widths and the row number */
 table.apx .no{margin-right:.15rem}
+/* Appendix A, from 1001px: "Mentions sentience?" widened from 9% to 14% so no cell stands as a tall thin stack
+   (California's row 24 went from 11 lines to 6, and no cell in the column runs past 6). Votes 18 to 15%; How far it
+   went keeps the rest (17%, was 19%). Place, Bill or law, Year and What it says keep their widths. Pundir asked for live fixes on 2 Dec 2026. */
 @media (min-width:1001px){
   #appx-a table.apx > thead > tr > th:nth-child(1){width:12%} #appx-a table.apx > thead > tr > th:nth-child(2){width:15%} #appx-a table.apx > thead > tr > th:nth-child(3){width:7%}
-  #appx-a table.apx > thead > tr > th:nth-child(4){width:20%} #appx-a table.apx > thead > tr > th:nth-child(5){width:9%} #appx-a table.apx > thead > tr > th:nth-child(6){width:18%}
+  #appx-a table.apx > thead > tr > th:nth-child(4){width:20%} #appx-a table.apx > thead > tr > th:nth-child(5){width:14%} #appx-a table.apx > thead > tr > th:nth-child(6){width:15%}
   #appx-c table.apx th:nth-child(1){width:26%} #appx-c table.apx th:nth-child(2){width:17%}
 }
 .apx-note{margin-top:0}
@@ -559,6 +579,10 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-code{color:var(--c-ink);line-height:1.1}
 #fig-map .fm-tile:hover,#fig-map .fm-tile.on{transform:translateY(-3px);box-shadow:var(--fm-shadow);border-color:transparent}
 #fig-map .fm-tile:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+/* each tile's tap area reaches 2px past its edge, to meet its neighbour's: 40 by 48px on a phone, with no change
+   to how the tile looks. Pundir asked for live fixes on 2 Dec 2026. */
+#fig-map .fm-tile[data-st]{position:relative}
+#fig-map .fm-tile[data-st]::after{content:"";position:absolute;inset:-2px}
 /* the thirty-seven states with no law or bill share one card, which is not a button */
 #fig-map .fm-rest{cursor:default;padding-top:8px}
 #fig-map .fm-restsw{display:block;width:22px;height:17px;background:var(--c-fill);box-shadow:inset 0 0 0 1px var(--c-ink-ghost)}
@@ -593,6 +617,10 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-lift.k-narrow{stroke:var(--c-ink);stroke-width:1px}
 #fig-map .fm-lift.k-asked{stroke:var(--c-ink);stroke-width:1.5px;stroke-dasharray:4 3}
 #fig-map .fm-lift[href="#fm-none"]{display:none}
+/* On a phone a small state, once chosen, also gets a thin ink ring, since its lift is only a few pixels wide.
+   Pundir asked for live fixes on 2 Dec 2026. */
+#fig-map .fm-ring{fill:none;stroke:var(--c-ink);stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none;display:none}
+@container (max-width:559.98px){#fig-map .fm-ring.on{display:inline}}
 
 /* the two-letter labels stay as keyboard stops only: unseen until a key brings focus to one */
 #fig-map .fm-labels{position:absolute;inset:0;pointer-events:none}
@@ -600,7 +628,9 @@ table.apx .no{margin-right:.15rem}
   color:var(--c-ink);background:var(--c-paper);padding:0 3px;border-radius:2px;line-height:1.25}
 #fig-map .fm-l:focus-visible{opacity:1;outline:2px solid var(--c-ink);outline-offset:1px}
 
-/* round targets for the very small states, live only on a phone, under every shape */
+/* round targets for the very small states, live only on a phone, under every shape. On a phone a tap is also read by
+   the script: near one of the small north-eastern states it opens the state whose centre is nearest (see the map's
+   script). Pundir asked for live fixes on 2 Dec 2026. */
 #fig-map .fm-hit{fill:var(--c-paper);fill-opacity:0;stroke:none;pointer-events:none}
 @container (max-width:559.98px){#fig-map .fm-hit{pointer-events:all;cursor:pointer}}
 
@@ -671,6 +701,13 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-close{appearance:none;background:var(--c-paper);margin:0;position:absolute;top:.75rem;right:12px;padding:.35rem .5rem;color:var(--c-grey);cursor:pointer;
   border:1px solid var(--c-hairline);border-radius:4px}
 #fig-map .fm-close:focus-visible{outline:2px solid var(--c-ink)}
+/* the Close button's tap area reaches 7px past its edge on every side: 65 by 44px, with no change to how it looks.
+   While the sheet's story runs on below its foot, a soft fade at the foot shows that more follows.
+   Pundir asked for live fixes on 2 Dec 2026. */
+#fig-map .fm-close::after{content:"";position:absolute;inset:-7px}
+#fig-map .fm-sheet::after{content:"";display:block;position:sticky;bottom:calc(-1.1rem - env(safe-area-inset-bottom, 0px));height:3rem;margin-top:-3rem;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--c-paper) 0%,transparent),var(--c-paper) 85%);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+#fig-map .fm-sheet.more::after{opacity:1}
 @media (min-width:592px){#fig-map .fm-sheet{display:none!important}}
 /* on a phone the map comes first and the key follows it: the figure's box is the container, so a media query
    (a phone's figure is the screen less 32px) sets the order */
@@ -684,6 +721,10 @@ table.apx .no{margin-right:.15rem}
 /* ---- the list of all fifty stories under the figure */
 .fm-all{margin:1.3rem 0 var(--s4)}
 .fm-all summary{cursor:pointer;width:max-content;max-width:100%}
+/* the summary's tap area reaches 11px above and below it, so it is at least 40px high, with no change to how it looks.
+   Pundir asked for live fixes on 2 Dec 2026. */
+.fm-all summary{position:relative}
+.fm-all summary::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 /* Set as the appendix notes are: each entry in r-apx-text, in ink, opening with the state's name in bold, with the
    space under each note that the appendix gives (.45rem). Two columns from 561px, one on a phone.
    Pundir, 1 Dec 2026 (D9). */
@@ -743,35 +784,44 @@ table.apx .no{margin-right:.15rem}
 /* the foot row: the count under each claim */
 #fig-chatbots table.cb tfoot td{border-bottom:0;padding-top:.45rem;color:var(--c-ink)}
 #fig-chatbots .cb-ct{display:inline-block;width:4.4rem;text-align:center}
-/* At 560px and below: the start of each group becomes a band across the table, and each row has three columns:
-   the state, who it protects, and the two claims stacked, "human" over "sentient". */
+/* The foot row is labelled States, beside the two counts. On a phone each count also carries the mark of its column,
+   since the header is far above it. Pundir asked for live fixes on 2 Dec 2026. */
+#fig-chatbots table.cb tfoot .cb-tl{text-align:right;padding:.45rem .8rem .55rem 0;border-bottom:0}
+#fig-chatbots table.cb tfoot > tr > *{vertical-align:baseline}
+#fig-chatbots .cb-tn{display:none}
+/* At 560px and below: the start of each group becomes a band across the table, and each row has two columns: the state
+   over who it protects, and the two claims stacked, "human" over "sentient". (Was three columns, with who it protects
+   in a narrow middle column, so Hawaii's cell ran to 11 lines at 320px.) The foot row: States at the left, then each
+   count beside its column's mark. Pundir asked for live fixes on 2 Dec 2026. */
 @media (max-width:560px){
   #fig-chatbots table.cb,#fig-chatbots table.cb thead,#fig-chatbots table.cb tbody,#fig-chatbots table.cb tfoot{display:block}
   #fig-chatbots table.cb colgroup{display:none}
-  #fig-chatbots table.cb tr{display:grid;grid-template-columns:6.4rem minmax(0,1fr) 5.6rem;column-gap:.8rem}
+  #fig-chatbots table.cb tr{display:grid;grid-template-columns:minmax(0,1fr) 5.6rem;column-gap:.8rem}
   #fig-chatbots table.cb th,#fig-chatbots table.cb td{display:block;width:auto;padding:0;border-bottom:0}
-  #fig-chatbots tr.cb-hd{grid-template-areas:"st who cl";border-bottom:1px solid var(--c-ink);padding-bottom:.4rem}
+  #fig-chatbots tr.cb-hd{grid-template-areas:"st cl" "who cl";border-bottom:1px solid var(--c-ink);padding-bottom:.4rem}
   #fig-chatbots tr.cb-hd .cb-dt{display:none}
-  #fig-chatbots tr.cb-hd .cb-st{grid-area:st}
-  #fig-chatbots tr.cb-hd .cb-who{grid-area:who}
-  #fig-chatbots tr.cb-hd .cb-cl{grid-area:cl;text-align:right}
-  #fig-chatbots table.cb tr.cb-row{grid-template-areas:"dt dt dt" "st who hu" "st who se";border-bottom:1px solid var(--c-hairline);padding:0 0 .55rem}
-  #fig-chatbots table.cb tr.cb-row:not(.cb-first){grid-template-areas:"st who hu" "st who se";padding-top:.55rem}
+  #fig-chatbots tr.cb-hd .cb-st{grid-area:st;padding-left:0}
+  #fig-chatbots tr.cb-hd .cb-who{grid-area:who;margin-top:.15rem}
+  #fig-chatbots tr.cb-hd .cb-cl{grid-area:cl;text-align:right;align-self:end}
+  #fig-chatbots table.cb tr.cb-row{grid-template-areas:"dt dt" "st hu" "who se";border-bottom:1px solid var(--c-hairline);padding:0 0 .55rem}
+  #fig-chatbots table.cb tr.cb-row:not(.cb-first){grid-template-areas:"st hu" "who se";padding-top:.55rem}
   #fig-chatbots table.cb tbody th.cb-dt{grid-area:dt;margin:0 0 .55rem;padding:.4rem .6rem;border-bottom:1px solid var(--c-hairline)}
-  #fig-chatbots table.cb tbody tr.cb-row > .cb-st{grid-area:st;padding-left:0}
-  #fig-chatbots tr.cb-row .cb-who{grid-area:who}
-  #fig-chatbots tr.cb-row .cb-hu{grid-area:hu;justify-self:end}
-  #fig-chatbots tr.cb-row .cb-se{grid-area:se;justify-self:end;margin-top:.3rem}
+  #fig-chatbots table.cb tbody tr.cb-row > .cb-st{grid-area:st;padding-left:0;align-self:center}
+  #fig-chatbots tr.cb-row .cb-who{grid-area:who;margin-top:.1rem}
+  #fig-chatbots tr.cb-row .cb-hu{grid-area:hu;justify-self:end;align-self:center}
+  #fig-chatbots tr.cb-row .cb-se{grid-area:se;justify-self:end;align-self:start;margin-top:.3rem}
   #fig-chatbots tr.cb-row .cb-se:empty{display:none}
   #fig-chatbots table.cb tr.cb-hasx{border-bottom:0;padding-bottom:.35rem}
   #fig-chatbots table.cb tr.cb-hasx > .cb-hu,#fig-chatbots table.cb tr.cb-hasx > .cb-se{padding:0}
   #fig-chatbots table.cb tbody.cb-g:last-of-type th.cb-dt{border-bottom-color:var(--c-hairline)}
-  #fig-chatbots table.cb tr.cb-x{grid-template-areas:". xw xw";border-bottom:1px solid var(--c-hairline);padding:0 0 .6rem}
+  #fig-chatbots table.cb tr.cb-x{grid-template-areas:"xw xw";border-bottom:1px solid var(--c-hairline);padding:0 0 .6rem}
   #fig-chatbots table.cb tr.cb-x > td{grid-area:xw}
-  #fig-chatbots table.cb tfoot tr{grid-template-areas:"tl tl hu" "tl tl se";padding-top:.45rem}
-  #fig-chatbots table.cb tfoot .cb-tl{grid-area:tl;padding-right:0}
+  #fig-chatbots table.cb tfoot tr{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"tl hu" "tl se";padding-top:.55rem;align-items:center}
+  #fig-chatbots table.cb tfoot .cb-tl{grid-area:tl;padding:0;text-align:left;align-self:start}
   #fig-chatbots table.cb tfoot td.cb-hu{grid-area:hu;padding:0;justify-self:end}
-  #fig-chatbots table.cb tfoot td.cb-se{grid-area:se;padding:0;justify-self:end}
+  #fig-chatbots table.cb tfoot td.cb-se{grid-area:se;padding:0;justify-self:end;margin-top:.3rem}
+  #fig-chatbots table.cb tfoot .cb-ct{width:auto;margin-right:.6rem}
+  #fig-chatbots .cb-tn{display:inline-block}
 }
 
 /* piece: timeline (round-16-build/pieces/timeline.css) */
@@ -838,6 +888,10 @@ table.apx .no{margin-right:.15rem}
 .ch8 .tl-more[open]>summary{padding-bottom:var(--gap)}
 .ch8 .tl-more[open]>summary::before{height:auto;bottom:calc(0px - var(--mt))}
 .ch8 .tl-more>summary:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+/* the summary's tap area reaches 11px above and below its line, so it is at least 40px high, with no change to how it
+   looks. Pundir asked for live fixes on 2 Dec 2026. */
+.ch8 .tl-more>summary::after{content:"";position:absolute;left:0;right:0;top:-11px;bottom:-11px}
+.ch8 .tl-more[open]>summary::after{bottom:calc(var(--gap) - 11px)}
 
 /* Browsers without round() use the same sums unrounded: the mark and the rail still share every number. */
 @supports not (width:round(nearest,1px,1px)){
@@ -1003,23 +1057,23 @@ table.apx .no{margin-right:.15rem}
 <div class="fm-key" role="list" aria-label="Key">
 <div class="fm-g k-law" role="listitem" data-k="k-law">
 <p class="fm-gl r-fig-text"><span class="r-bold">Law in force.</span> <span class="fm-gd">An AI cannot be a legal person.</span></p>
-<div class="fm-tiles"><button type="button" class="fm-tile k-law" data-st="ID" aria-label="Idaho"><svg class="fm-glyph" viewBox="142.0 29.0 121.0 187.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-ID"/></svg><span class="fm-code r-fig-text" aria-hidden="true">ID</span></button><button type="button" class="fm-tile k-law" data-st="ND" aria-label="North Dakota"><svg class="fm-glyph" viewBox="366.4 61.0 127.4 83.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-ND"/></svg><span class="fm-code r-fig-text" aria-hidden="true">ND</span></button><button type="button" class="fm-tile k-law" data-st="UT" aria-label="Utah"><svg class="fm-glyph" viewBox="170.9 196.0 111.3 137.1" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-UT"/></svg><span class="fm-code r-fig-text" aria-hidden="true">UT</span></button><button type="button" class="fm-tile k-law" data-st="TN" aria-label="Tennessee"><svg class="fm-glyph" viewBox="596.7 327.9 165.1 64.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-TN"/></svg><span class="fm-code r-fig-text" aria-hidden="true">TN</span></button></div>
+<div class="fm-tiles"><button type="button" class="fm-tile k-law" data-st="ID" tabindex="-1" aria-label="Idaho"><svg class="fm-glyph" viewBox="142.0 29.0 121.0 187.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-ID"/></svg><span class="fm-code r-fig-text" aria-hidden="true">ID</span></button><button type="button" class="fm-tile k-law" data-st="ND" tabindex="-1" aria-label="North Dakota"><svg class="fm-glyph" viewBox="366.4 61.0 127.4 83.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-ND"/></svg><span class="fm-code r-fig-text" aria-hidden="true">ND</span></button><button type="button" class="fm-tile k-law" data-st="UT" tabindex="-1" aria-label="Utah"><svg class="fm-glyph" viewBox="170.9 196.0 111.3 137.1" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-UT"/></svg><span class="fm-code r-fig-text" aria-hidden="true">UT</span></button><button type="button" class="fm-tile k-law" data-st="TN" tabindex="-1" aria-label="Tennessee"><svg class="fm-glyph" viewBox="596.7 327.9 165.1 64.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-law" href="#fm-g-TN"/></svg><span class="fm-code r-fig-text" aria-hidden="true">TN</span></button></div>
 </div>
 <div class="fm-g k-narrow" role="listitem" data-k="k-narrow">
 <p class="fm-gl r-fig-text"><span class="r-bold">Narrower law.</span> <span class="fm-gd">An AI will not count as a person under laws on government agencies.</span></p>
-<div class="fm-tiles"><button type="button" class="fm-tile k-narrow" data-st="CA" aria-label="California"><svg class="fm-glyph" viewBox="8.6 150.1 164.1 266.8" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><pattern id="fm-hn-t" patternUnits="userSpaceOnUse" width="32.39" height="32.39" patternTransform="rotate(45)"><rect class="fm-hg" width="32.39" height="32.39"/><rect class="fm-hl" width="8.57" height="32.39"/></pattern></defs><use class="fm-st k-narrow" href="#fm-g-CA" style="fill:url(#fm-hn-t)"/></svg><span class="fm-code r-fig-text" aria-hidden="true">CA</span></button></div>
+<div class="fm-tiles"><button type="button" class="fm-tile k-narrow" data-st="CA" tabindex="-1" aria-label="California"><svg class="fm-glyph" viewBox="8.6 150.1 164.1 266.8" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><pattern id="fm-hn-t" patternUnits="userSpaceOnUse" width="32.39" height="32.39" patternTransform="rotate(45)"><rect class="fm-hg" width="32.39" height="32.39"/><rect class="fm-hl" width="8.57" height="32.39"/></pattern></defs><use class="fm-st k-narrow" href="#fm-g-CA" style="fill:url(#fm-hn-t)"/></svg><span class="fm-code r-fig-text" aria-hidden="true">CA</span></button></div>
 </div>
 <div class="fm-g k-ban" role="listitem" data-k="k-ban">
 <p class="fm-gl r-fig-text"><span class="r-bold">Personhood bill, not passed.</span> <span class="fm-gd">It would bar AI from being a legal person.</span></p>
-<div class="fm-tiles"><button type="button" class="fm-tile k-ban" data-st="AK" aria-label="Alaska"><svg class="fm-glyph" viewBox="-29.0 456.2 240.8 155.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-AK"/></svg><span class="fm-code r-fig-text" aria-hidden="true">AK</span></button><button type="button" class="fm-tile k-ban" data-st="OK" aria-label="Oklahoma"><svg class="fm-glyph" viewBox="365.4 333.2 167.6 93.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-OK"/></svg><span class="fm-code r-fig-text" aria-hidden="true">OK</span></button><button type="button" class="fm-tile k-ban" data-st="SC" aria-label="South Carolina"><svg class="fm-glyph" viewBox="728.1 361.1 98.4 77.2" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-SC"/></svg><span class="fm-code r-fig-text" aria-hidden="true">SC</span></button><button type="button" class="fm-tile k-ban" data-st="WA" aria-label="Washington"><svg class="fm-glyph" viewBox="58.2 9.6 130.2 97.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-WA"/></svg><span class="fm-code r-fig-text" aria-hidden="true">WA</span></button></div>
+<div class="fm-tiles"><button type="button" class="fm-tile k-ban" data-st="AK" tabindex="-1" aria-label="Alaska"><svg class="fm-glyph" viewBox="-29.0 456.2 240.8 155.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-AK"/></svg><span class="fm-code r-fig-text" aria-hidden="true">AK</span></button><button type="button" class="fm-tile k-ban" data-st="OK" tabindex="-1" aria-label="Oklahoma"><svg class="fm-glyph" viewBox="365.4 333.2 167.6 93.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-OK"/></svg><span class="fm-code r-fig-text" aria-hidden="true">OK</span></button><button type="button" class="fm-tile k-ban" data-st="SC" tabindex="-1" aria-label="South Carolina"><svg class="fm-glyph" viewBox="728.1 361.1 98.4 77.2" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-SC"/></svg><span class="fm-code r-fig-text" aria-hidden="true">SC</span></button><button type="button" class="fm-tile k-ban" data-st="WA" tabindex="-1" aria-label="Washington"><svg class="fm-glyph" viewBox="58.2 9.6 130.2 97.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-ban" href="#fm-g-WA"/></svg><span class="fm-code r-fig-text" aria-hidden="true">WA</span></button></div>
 </div>
 <div class="fm-g k-feel" role="listitem" data-k="k-feel">
 <p class="fm-gl r-fig-text"><span class="r-bold">Bill on sentience, not passed.</span> <span class="fm-gd">It would declare AI nonsentient or bar people from treating AI as sentient.</span></p>
-<div class="fm-tiles"><button type="button" class="fm-tile k-feel" data-st="OH" aria-label="Ohio"><svg class="fm-glyph" viewBox="682.4 205.6 82.2 92.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-OH"/></svg><span class="fm-code r-fig-text" aria-hidden="true">OH</span></button><button type="button" class="fm-tile k-feel" data-st="MO" aria-label="Missouri"><svg class="fm-glyph" viewBox="497.2 254.8 128.7 113.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-MO"/></svg><span class="fm-code r-fig-text" aria-hidden="true">MO</span></button><button type="button" class="fm-tile k-feel" data-st="WI" aria-label="Wisconsin"><svg class="fm-glyph" viewBox="543.4 108.9 102.5 110.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-WI"/></svg><span class="fm-code r-fig-text" aria-hidden="true">WI</span></button></div>
+<div class="fm-tiles"><button type="button" class="fm-tile k-feel" data-st="OH" tabindex="-1" aria-label="Ohio"><svg class="fm-glyph" viewBox="682.4 205.6 82.2 92.7" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-OH"/></svg><span class="fm-code r-fig-text" aria-hidden="true">OH</span></button><button type="button" class="fm-tile k-feel" data-st="MO" tabindex="-1" aria-label="Missouri"><svg class="fm-glyph" viewBox="497.2 254.8 128.7 113.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-MO"/></svg><span class="fm-code r-fig-text" aria-hidden="true">MO</span></button><button type="button" class="fm-tile k-feel" data-st="WI" tabindex="-1" aria-label="Wisconsin"><svg class="fm-glyph" viewBox="543.4 108.9 102.5 110.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-feel" href="#fm-g-WI"/></svg><span class="fm-code r-fig-text" aria-hidden="true">WI</span></button></div>
 </div>
 <div class="fm-g k-asked" role="listitem" data-k="k-asked">
 <p class="fm-gl r-fig-text"><span class="r-bold">Bill requested.</span> <span class="fm-gd">A lawmaker asked for a bill for 2027.</span></p>
-<div class="fm-tiles"><button type="button" class="fm-tile k-asked" data-st="KY" aria-label="Kentucky"><svg class="fm-glyph" viewBox="609.1 277.9 143.3 78.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-asked" href="#fm-g-KY"/></svg><span class="fm-code r-fig-text" aria-hidden="true">KY</span></button></div>
+<div class="fm-tiles"><button type="button" class="fm-tile k-asked" data-st="KY" tabindex="-1" aria-label="Kentucky"><svg class="fm-glyph" viewBox="609.1 277.9 143.3 78.9" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><use class="fm-st k-asked" href="#fm-g-KY"/></svg><span class="fm-code r-fig-text" aria-hidden="true">KY</span></button></div>
 </div>
 <div class="fm-g k-none" role="listitem" data-k="k-none">
 <p class="fm-gl r-fig-text"><span class="r-bold">No law or bill on AI personhood.</span> <span class="fm-gd">In 37 states.</span></p>
@@ -1158,7 +1212,7 @@ table.apx .no{margin-right:.15rem}
 <tr class="cb-row"><th scope="row" class="cb-st">Nebraska</th><td class="cb-who">Minors</td><td class="cb-hu"><span class="cb-pill r-fig-text">human</span></td><td class="cb-se"><span class="cb-pill cb-dk r-fig-text">sentient</span></td></tr>
 </tbody>
 <tfoot>
-<tr class="cb-tot"><td colspan="3" class="cb-tl"></td><td class="cb-hu r-fig-text"><span class="cb-ct">all 11</span></td><td class="cb-se r-fig-text"><span class="cb-ct">7 of 11</span></td></tr>
+<tr class="cb-tot"><th scope="row" colspan="3" class="cb-tl r-table-head">States</th><td class="cb-hu r-fig-text"><span class="cb-ct">all 11</span><span class="cb-pill cb-tn r-fig-text" aria-hidden="true">human</span></td><td class="cb-se r-fig-text"><span class="cb-ct">7 of 11</span><span class="cb-pill cb-dk cb-tn r-fig-text" aria-hidden="true">sentient</span></td></tr>
 </tfoot>
 </table>
 </div>
@@ -1272,7 +1326,7 @@ table.apx .no{margin-right:.15rem}
 <section class="section leaf">
 <div class="col">
 <p class="r-body">People argue about who pays when an AI does harm, whether to ban AI personhood now or wait, and how long a law should call AI nonsentient.</p>
-<ol class="r36-args"><li><a href="#ch11"><img src="ai-personhood-art/r36-facade-200.webp" srcset="ai-personhood-art/r36-facade-200.webp 200w, ai-personhood-art/r36-facade-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A hand holds up the flat front of an office building." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="no">4.1</span><span class="t">Who pays when an AI messes up</span></span></a></li><li><a href="#ch12"><img src="ai-personhood-art/r36-door-200.webp" srcset="ai-personhood-art/r36-door-200.webp 200w, ai-personhood-art/r36-door-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="An arched doorway, drawn only in outline, with bricks filling its lower half." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="no">4.2</span><span class="t">Ban now, or wait</span></span></a></li><li><a href="#ch13"><img src="ai-personhood-art/r36-microscope-200.webp" srcset="ai-personhood-art/r36-microscope-200.webp 200w, ai-personhood-art/r36-microscope-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A microscope with a wax seal over one of its lenses." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="no">4.3</span><span class="t">Nonsentient, for how long?</span></span></a></li></ol>
+<ol class="r36-args"><li><a href="#ch11"><img src="ai-personhood-art/r36-facade-200.webp" srcset="ai-personhood-art/r36-facade-200.webp 200w, ai-personhood-art/r36-facade-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A hand holds up the flat front of an office building." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.1</span><span class="t">Who pays when</span></span> <span class="t">an AI messes up</span></span></a></li><li><a href="#ch12"><img src="ai-personhood-art/r36-door-200.webp" srcset="ai-personhood-art/r36-door-200.webp 200w, ai-personhood-art/r36-door-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="An arched doorway, drawn only in outline, with bricks filling its lower half." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.2</span><span class="t">Ban now,</span></span> <span class="t">or wait</span></span></a></li><li><a href="#ch13"><img src="ai-personhood-art/r36-microscope-200.webp" srcset="ai-personhood-art/r36-microscope-200.webp 200w, ai-personhood-art/r36-microscope-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A microscope with a wax seal over one of its lenses." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.3</span><span class="t">Nonsentient,</span></span> <span class="t">for how long?</span></span></a></li></ol>
 </div>
 </section>
 
@@ -1403,9 +1457,9 @@ table.apx .no{margin-right:.15rem}
 <tr><th scope="row"><span class="no">34.</span> Oregon</th><td data-h="Bill or law">Senate Bill 1546, chapter 85, Oregon Laws 2026</td><td data-h="Year">2026</td><td data-h="What it says">For minors, reasonable measures against statements that “Explicitly claim that the artificial intelligence companion is sentient or human”</td><td class="yn" data-h="Mentions sentience?">Yes, as above</td><td data-h="Votes">Senate 26 to 1; House 52 to 0; Senate agreed to changes 28 to 2</td><td data-h="How far it went">Approved Mar 2026. Start date Jan 2027</td></tr>
 <tr><th scope="row"><span class="no">35.</span> Washington</th><td data-h="Bill or law">Engrossed Substitute House Bill 2225, chapter 168, Laws of 2026</td><td data-h="Year">2026</td><td data-h="What it says">For all users, reasonable measures “to prohibit and prevent AI companion chatbots from claiming to be human”</td><td class="yn" data-h="Mentions sentience?">No</td><td data-h="Votes">House 69 to 28; Senate 43 to 5; House agreed to changes 74 to 21</td><td data-h="How far it went">Signed Mar 2026. Start date Jan 2027</td></tr>
 <tr class="band"><th colspan="7" scope="colgroup">Bills in Congress</th></tr>
-<tr><th scope="row"><span class="no">36.</span> U.S. House</th><td data-h="Bill or law">H.R. 9757, Conversational AI Services Act (Miller-Meeks, who said she modeled it on Iowa’s law)</td><td data-h="Year">2026</td><td data-h="What it says">For minors, reasonable measures against “Explicit claims” that the service is “sentient or human”</td><td class="yn" data-h="Mentions sentience?">Yes, as a limit on what a chatbot says</td><td data-h="Votes">None</td><td data-h="How far it went">Sent to committee Jul 2026. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
-<tr><th scope="row"><span class="no">37.</span> U.S. House</th><td data-h="Bill or law">H.R. 10719, Protecting Kids from Human-Like Chatbots Act (Whitesides)</td><td data-h="Year">2026</td><td data-h="What it says">Chatbots for minors set by default not to present “consciousness, feelings, emotions, or desires”</td><td class="yn" data-h="Mentions sentience?">Yes, as above</td><td data-h="Votes">None</td><td data-h="How far it went">Sent to committee Oct 2026. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
-<tr><th scope="row"><span class="no">38.</span> U.S. Senate</th><td data-h="Bill or law">S. 3062, GUARD Act (Hawley)</td><td data-h="Year">2025 to 2026</td><td data-h="What it says">A chatbot offered to the public must be “programmed to ensure that the chatbot does not claim to be a human being”</td><td class="yn" data-h="Mentions sentience?">No, except in the bill’s definition of an AI companion</td><td data-h="Votes">Senate Judiciary Committee approved it Apr 2026 and reported it May 2026</td><td data-h="How far it went">On the Senate calendar. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
+<tr><th scope="row"><span class="no">36.</span> US House</th><td data-h="Bill or law">H.R. 9757, Conversational AI Services Act (Miller-Meeks, who said she modeled it on Iowa’s law)</td><td data-h="Year">2026</td><td data-h="What it says">For minors, reasonable measures against “Explicit claims” that the service is “sentient or human”</td><td class="yn" data-h="Mentions sentience?">Yes, as a limit on what a chatbot says</td><td data-h="Votes">None</td><td data-h="How far it went">Sent to committee Jul 2026. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
+<tr><th scope="row"><span class="no">37.</span> US House</th><td data-h="Bill or law">H.R. 10719, Protecting Kids from Human-Like Chatbots Act (Whitesides)</td><td data-h="Year">2026</td><td data-h="What it says">Chatbots for minors set by default not to present “consciousness, feelings, emotions, or desires”</td><td class="yn" data-h="Mentions sentience?">Yes, as above</td><td data-h="Votes">None</td><td data-h="How far it went">Sent to committee Oct 2026. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
+<tr><th scope="row"><span class="no">38.</span> US Senate</th><td data-h="Bill or law">S. 3062, GUARD Act (Hawley)</td><td data-h="Year">2025 to 2026</td><td data-h="What it says">A chatbot offered to the public must be “programmed to ensure that the chatbot does not claim to be a human being”</td><td class="yn" data-h="Mentions sentience?">No, except in the bill’s definition of an AI companion</td><td data-h="Votes">Senate Judiciary Committee approved it Apr 2026 and reported it May 2026</td><td data-h="How far it went">On the Senate calendar. Dies with the 119th Congress in Jan 2027 unless enacted</td></tr>
 </tbody>
 </table>
 </div>
@@ -1433,7 +1487,7 @@ table.apx .no{margin-right:.15rem}
 </div>
 </section>
 <section class="section leaf ruled ch8">
-<h3 class="shoulder r-sub-heading">Dates to watch</h3>
+<h3 class="shoulder r-sub-heading" id="appx-b-dates">Dates to watch</h3>
 <div class="col">
 <!-- Dates to come, earliest first. Labels as in the list below: class="feel" on the li and span.tl-tag for a bill on sentience; class="law" and span.tl-tag.tl-tag-law for one of the four laws. -->
 <ul class="tl tl-next">
@@ -1448,7 +1502,7 @@ table.apx .no{margin-right:.15rem}
 </div>
 </section>
 <section class="section leaf ruled ch8 sh2">
-<h3 class="shoulder r-sub-heading">What has happened in the United States, newest first</h3>
+<h3 class="shoulder r-sub-heading" id="appx-b-record">What has happened in the United States, newest first</h3>
 <div class="col legal-record">
 <!-- One entry is one li with two paragraphs, the date and the sentence. When the entry is about a bill that would declare AI nonsentient or bar treating it as sentient, add class="feel" to the li and open the sentence with <span class="tl-tag r-table-head">Bill on sentience</span>. When the entry is about Idaho's, North Dakota's, Utah's or Tennessee's law, add class="law" to the li, which makes its mark red, and open the sentence with <span class="tl-tag tl-tag-law r-table-head">Law against AI personhood</span>. Each year starts with a year row, li class="tl-year" aria-hidden="true"; for the first entry of a new year, copy a year row above it. -->
 <ol class="tl tl-past tl-top">
@@ -1461,6 +1515,7 @@ table.apx .no{margin-right:.15rem}
 <li><p class="r-apx-table-ink r-table-head">Sep 2026</p><p class="r-apx-table-ink">California’s governor signed a law on companion chatbots. From Jul 2027, companies must take reasonable steps to stop a companion chatbot from telling children that it is sentient, conscious, capable of emotion or human.</p></li>
 <li><p class="r-apx-table-ink r-table-head">Jul 2026</p><p class="r-apx-table-ink">Mariannette Miller-Meeks, a member of Congress, filed a bill that would require reasonable steps to stop a chatbot from telling minors that it is “sentient or human.” She said she modeled it on Iowa’s law.</p></li>
 <li><p class="r-apx-table-ink r-table-head">Jul 2026</p><p class="r-apx-table-ink">Hawaii’s governor signed a law on AI companions, and it took effect the same day. A companion must say that it is not human when a user could think otherwise. When a user seeks crisis help for self-harm or suicide, the company must also take reasonable steps to keep the companion from seeming human to that user.</p></li>
+<li><p class="r-apx-table-ink r-table-head">Jun 2026</p><p class="r-apx-table-ink">The US House voted 267 to 117 to pass the KIDS Act, H.R. 7757, and the bill went to a Senate committee.</p></li>
 <li><p class="r-apx-table-ink r-table-head">Jun 2026</p><p class="r-apx-table-ink">Rhode Island’s governor signed a law on companion chatbots. From Jan 2027, a companion must tell users that they are not talking with a human.</p></li>
 <li><p class="r-apx-table-ink r-table-head">May 2026</p><p class="r-apx-table-ink">Colorado’s governor signed a chatbot law for minors. From Jan 2027, it requires reasonable steps against claims to minors that a chatbot is human or sentient.</p></li>
 <li><p class="r-apx-table-ink r-table-head">May 2026</p><p class="r-apx-table-ink">Connecticut’s governor signed a law on AI companions. From Jan 2027, companions must say they are AI, and companies must take reasonable steps against companions claiming to be human.</p></li>
@@ -1556,21 +1611,21 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Arkansas. Act 927 of 2025. <a href="https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT927.pdf" target="_blank" rel="noopener">https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT927.pdf</a></li>
 <li class="r-notes">Austin C. Strohacker, Ohio Legislative Service Commission. Bill Analysis, H.B. 469, as introduced. Oct 2025. <a href="https://www.legislature.ohio.gov/download?key=26176" target="_blank" rel="noopener">https://www.legislature.ohio.gov/download?key=26176</a></li>
 <li class="r-notes">California Legislature. Senate Bill 1119 of 2026, “Adam’s Law”, Chapter 190, Statutes of 2026; Assembly Privacy Committee analysis. <a href="https://www.govbuddy.com/california/bills/sb-1119/" target="_blank" rel="noopener">https://www.govbuddy.com/california/bills/sb-1119/</a> and <a href="https://apcp.assembly.ca.gov/media/1209" target="_blank" rel="noopener">https://apcp.assembly.ca.gov/media/1209</a></li>
-<li class="r-notes">California Legislature. Senate Bill 1159 of 2026, chaptered text, Chapter 863, Statutes of 2026. <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1159" target="_blank" rel="noopener">https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1159</a> ; also <a href="https://legiscan.com/CA/text/SB1159/id/3461178" target="_blank" rel="noopener">https://legiscan.com/CA/text/SB1159/id/3461178</a> and <a href="https://www.govbuddy.com/california/bills/sb-1159/" target="_blank" rel="noopener">https://www.govbuddy.com/california/bills/sb-1159/</a></li>
+<li class="r-notes">California Legislature. Senate Bill 1159 of 2026, chaptered text, Chapter 863, Statutes of 2026. <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1159" target="_blank" rel="noopener">https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1159</a>; also <a href="https://legiscan.com/CA/text/SB1159/id/3461178" target="_blank" rel="noopener">https://legiscan.com/CA/text/SB1159/id/3461178</a> and <a href="https://www.govbuddy.com/california/bills/sb-1159/" target="_blank" rel="noopener">https://www.govbuddy.com/california/bills/sb-1159/</a></li>
 <li class="r-notes">California Senate Judiciary Committee. Analysis of SB 1159 as introduced, Feb 2026, quoting finding (c). <a href="https://sjud.senate.ca.gov/media/2029" target="_blank" rel="noopener">https://sjud.senate.ca.gov/media/2029</a></li>
-<li class="r-notes">Colorado General Assembly. House Bill 26-1263, Conversational AI Service Operator Requirements, Chapter 208. <a href="https://leg.colorado.gov/bill_files/114944/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/114944/download</a> and <a href="https://leg.colorado.gov/bill_files/117340/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/117340/download</a> ; introduced text <a href="https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf" target="_blank" rel="noopener">https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf</a> ; summaries <a href="https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements" target="_blank" rel="noopener">https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements</a> and <a href="https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026" target="_blank" rel="noopener">https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026</a></li>
+<li class="r-notes">Colorado General Assembly. House Bill 26-1263, Conversational AI Service Operator Requirements, Chapter 208. <a href="https://leg.colorado.gov/bill_files/114944/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/114944/download</a> and <a href="https://leg.colorado.gov/bill_files/117340/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/117340/download</a>; introduced text <a href="https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf" target="_blank" rel="noopener">https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf</a>; summaries <a href="https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements" target="_blank" rel="noopener">https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements</a> and <a href="https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026" target="_blank" rel="noopener">https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026</a></li>
 <li class="r-notes">Colorado General Assembly. House Bill 26-1263, signed act and bill page. <a href="https://leg.colorado.gov/bill_files/116772/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/116772/download</a> and <a href="https://leg.colorado.gov/bills/hb26-1263" target="_blank" rel="noopener">https://leg.colorado.gov/bills/hb26-1263</a></li>
 <li class="r-notes">Connecticut. Office of the Governor, release on youth online safety legislation, Jun 2026. <a href="https://portal.ct.gov/governor/news/press-releases/2026/06-2026/governor-lamont-signs-legislation-establishing-youth-online-safety-protections" target="_blank" rel="noopener">https://portal.ct.gov/governor/news/press-releases/2026/06-2026/governor-lamont-signs-legislation-establishing-youth-online-safety-protections</a></li>
 <li class="r-notes">Connecticut. Public Act 26-15. <a href="https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF" target="_blank" rel="noopener">https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF</a></li>
-<li class="r-notes">Connecticut. Senate Bill 5 of 2026, Public Act 26-15, section 5(a)(1)(B), as given by chatbotlaws.com: <a href="https://chatbotlaws.com/laws/connecticut/sb-5/" target="_blank" rel="noopener">https://chatbotlaws.com/laws/connecticut/sb-5/</a> ; Faegre Drinker summary: <a href="https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know" target="_blank" rel="noopener">https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know</a></li>
+<li class="r-notes">Connecticut. Senate Bill 5 of 2026, Public Act 26-15, section 5(a)(1)(B), as given by chatbotlaws.com: <a href="https://chatbotlaws.com/laws/connecticut/sb-5/" target="_blank" rel="noopener">https://chatbotlaws.com/laws/connecticut/sb-5/</a>; Faegre Drinker summary: <a href="https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know" target="_blank" rel="noopener">https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know</a></li>
 <li class="r-notes">European Parliament, Legislative Train. “AI liability directive” (proposed Sep 2022; withdrawal announced in the 2025 work program; withdrawn Oct 2025, OJ C/2025/5423; page updated Oct 2026). <a href="https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive" target="_blank" rel="noopener">https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive</a></li>
-<li class="r-notes">European Parliament. Resolution of Feb 2017 with recommendations to the Commission on Civil Law Rules on Robotics, P8_TA(2017)0051, paragraph 59(f). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52017IP0051" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52017IP0051</a> ; full sentence as given by Pinsent Masons: <a href="https://www.pinsentmasons.com/out-law/news/robots-might-have-electronic-persons-status-under-future-eu-laws" target="_blank" rel="noopener">https://www.pinsentmasons.com/out-law/news/robots-might-have-electronic-persons-status-under-future-eu-laws</a></li>
+<li class="r-notes">European Parliament. Resolution of Feb 2017 with recommendations to the Commission on Civil Law Rules on Robotics, P8_TA(2017)0051, paragraph 59(f). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52017IP0051" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52017IP0051</a>; full sentence as given by Pinsent Masons: <a href="https://www.pinsentmasons.com/out-law/news/robots-might-have-electronic-persons-status-under-future-eu-laws" target="_blank" rel="noopener">https://www.pinsentmasons.com/out-law/news/robots-might-have-electronic-persons-status-under-future-eu-laws</a></li>
 <li class="r-notes">European Parliament. Resolution of Oct 2020 on a civil liability regime for artificial intelligence, 2020/2014(INL), paragraph 7; vote from the Legislative Observatory. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52020IP0276" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52020IP0276</a> and <a href="https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1636987" target="_blank" rel="noopener">https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1636987</a></li>
 <li class="r-notes">European Union. Regulation (EU) 2024/1689 (AI Act), Article 3, definitions (3) provider and (4) deployer. 2024. <a href="https://artificialintelligenceact.eu/article/3/" target="_blank" rel="noopener">https://artificialintelligenceact.eu/article/3/</a></li>
-<li class="r-notes">Executive Order 14365 of Dec 2025 (signed 11 Dec 2025), Daily Compilation of Presidential Documents, DCPD-202501186. <a href="https://www.govinfo.gov/content/pkg/DCPD-202501186/html/DCPD-202501186.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/DCPD-202501186/html/DCPD-202501186.htm</a></li>
+<li class="r-notes">Executive Order 14365 of Dec 2025 (signed Dec 11, 2025), Daily Compilation of Presidential Documents, DCPD-202501186. <a href="https://www.govinfo.gov/content/pkg/DCPD-202501186/html/DCPD-202501186.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/DCPD-202501186/html/DCPD-202501186.htm</a></li>
 <li class="r-notes">Florida Senate. Senate Bill 482 of 2026. <a href="https://flsenate.gov/Session/Bill/2026/482" target="_blank" rel="noopener">https://flsenate.gov/Session/Bill/2026/482</a></li>
 <li class="r-notes">Georgia General Assembly. Senate Bill 540 of 2026, as passed (LC 64 0123S); and Georgia Senate Press Office, release of May 2026. <a href="https://www.legis.ga.gov/api/legislation/document/20252026/248169" target="_blank" rel="noopener">https://www.legis.ga.gov/api/legislation/document/20252026/248169</a> and <a href="https://senatepress.net/majority-leader-jason-anavitarte-applauds-signing-of-sb-540-to-protect-children-online.html" target="_blank" rel="noopener">https://senatepress.net/majority-leader-jason-anavitarte-applauds-signing-of-sb-540-to-protect-children-online.html</a></li>
-<li class="r-notes">Government of Estonia. “Prime Minister Michal: Estonia to become first country to create digital identities for AI agents.” Jun 2026. <a href="https://www.valitsus.ee/en/news/prime-minister-michal-estonia-become-first-country-create-digital-identities-ai-agents" target="_blank" rel="noopener">https://www.valitsus.ee/en/news/prime-minister-michal-estonia-become-first-country-create-digital-identities-ai-agents</a> ; and translated excerpts of the 2018 kratt report: <a href="https://medium.com/threelaws/translated-excerpts-from-the-estonian-lawmakers-report-about-regulating-robot-agents-1e117ebd4d67" target="_blank" rel="noopener">https://medium.com/threelaws/translated-excerpts-from-the-estonian-lawmakers-report-about-regulating-robot-agents-1e117ebd4d67</a></li>
+<li class="r-notes">Government of Estonia. “Prime Minister Michal: Estonia to become first country to create digital identities for AI agents.” Jun 2026. <a href="https://www.valitsus.ee/en/news/prime-minister-michal-estonia-become-first-country-create-digital-identities-ai-agents" target="_blank" rel="noopener">https://www.valitsus.ee/en/news/prime-minister-michal-estonia-become-first-country-create-digital-identities-ai-agents</a>; and translated excerpts of the 2018 kratt report: <a href="https://medium.com/threelaws/translated-excerpts-from-the-estonian-lawmakers-report-about-regulating-robot-agents-1e117ebd4d67" target="_blank" rel="noopener">https://medium.com/threelaws/translated-excerpts-from-the-estonian-lawmakers-report-about-regulating-robot-agents-1e117ebd4d67</a></li>
 <li class="r-notes">Hawaii State Legislature. Senate Bill 3001 of 2026, CD1 text, and the governor’s message GM 1350. <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/SB3001_CD1_.PDF" target="_blank" rel="noopener">https://data.capitol.hawaii.gov/sessions/session2026/bills/SB3001_CD1_.PDF</a> and <a href="https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1350_.PDF" target="_blank" rel="noopener">https://data.capitol.hawaii.gov/sessions/session2026/bills/GM1350_.PDF</a></li>
 <li class="r-notes">Idaho Code, section 5-346, personhood status. <a href="https://legislature.idaho.gov/statutesrules/idstat/title5/t5ch3/sect5-346/" target="_blank" rel="noopener">https://legislature.idaho.gov/statutesrules/idstat/title5/t5ch3/sect5-346/</a></li>
 <li class="r-notes">Idaho Legislature. House Bill 647 and House Bill 720 of 2022, bill pages and actions. <a href="https://legislature.idaho.gov/sessioninfo/2022/legislation/H0647/" target="_blank" rel="noopener">https://legislature.idaho.gov/sessioninfo/2022/legislation/H0647/</a> and <a href="https://legislature.idaho.gov/sessioninfo/2022/legislation/H0720/" target="_blank" rel="noopener">https://legislature.idaho.gov/sessioninfo/2022/legislation/H0720/</a></li>
@@ -1589,14 +1644,14 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Mississippi Legislature. House Bill 1631 of 2026, introduced text. <a href="https://billstatus.ls.state.ms.us/documents/2026/html/HB/1600-1699/HB1631IN.htm" target="_blank" rel="noopener">https://billstatus.ls.state.ms.us/documents/2026/html/HB/1600-1699/HB1631IN.htm</a></li>
 <li class="r-notes">Missouri Constitution, Article III, Section 20(a), adjournment and the tabling of bills. <a href="https://revisor.mo.gov/main/OneSection.aspx?section=III++20%28a%29&amp;constit=y" target="_blank" rel="noopener">https://revisor.mo.gov/main/OneSection.aspx?section=III++20%28a%29&amp;constit=y</a></li>
 <li class="r-notes">Missouri House of Representatives. Actions on House Bill 1769 of 2026 (sponsor Phil Amato), and actions on House Bill 1462 of 2025, Amato’s first AI Non-Sentience and Responsibility Act, introduced Feb 2025. <a href="https://house.mo.gov/BillActions.aspx?bill=HB1769&amp;year=2026&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB1769&amp;year=2026&amp;code=R</a> and <a href="https://house.mo.gov/BillActions.aspx?bill=HB1462&amp;year=2025&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB1462&amp;year=2025&amp;code=R</a></li>
-<li class="r-notes">Missouri House of Representatives. Actions on House Bill 721 of 2025 and House Bill 2286 of 2026, and their texts. <a href="https://house.mo.gov/BillActions.aspx?bill=HB721&amp;year=2025&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB721&amp;year=2025&amp;code=R</a> ; <a href="https://house.mo.gov/BillActions.aspx?bill=HB2286&amp;year=2026&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB2286&amp;year=2026&amp;code=R</a> ; <a href="https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1733H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1733H.01I.pdf</a> ; <a href="https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5990H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5990H.01I.pdf</a></li>
+<li class="r-notes">Missouri House of Representatives. Actions on House Bill 721 of 2025 and House Bill 2286 of 2026, and their texts. <a href="https://house.mo.gov/BillActions.aspx?bill=HB721&amp;year=2025&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB721&amp;year=2025&amp;code=R</a>; <a href="https://house.mo.gov/BillActions.aspx?bill=HB2286&amp;year=2026&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB2286&amp;year=2026&amp;code=R</a>; <a href="https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1733H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/1733H.01I.pdf</a>; <a href="https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5990H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/5990H.01I.pdf</a></li>
 <li class="r-notes">Missouri House of Representatives. Actions on Senate Bill 1012 of 2026. <a href="https://house.mo.gov/BillActions.aspx?bill=SB1012&amp;year=2026&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=SB1012&amp;year=2026&amp;code=R</a></li>
 <li class="r-notes">Missouri House of Representatives. House Bill 1462 of 2025 and House Bill 1769 of 2026, introduced texts. <a href="https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/2795H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills251/hlrbillspdf/2795H.01I.pdf</a> and <a href="https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/4626H.01I.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/4626H.01I.pdf</a></li>
 <li class="r-notes">Missouri House of Representatives. House Committee Substitute for House Bills 1746 and 1769 of 2026, text and actions. <a href="https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/3891H.04C.pdf" target="_blank" rel="noopener">https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/3891H.04C.pdf</a> The actions are at <a href="https://house.mo.gov/BillActions.aspx?bill=HB1746&amp;year=2026&amp;code=R" target="_blank" rel="noopener">https://house.mo.gov/BillActions.aspx?bill=HB1746&amp;year=2026&amp;code=R</a>.</li>
 <li class="r-notes">Missouri Senate. Senate Bill 1012 of 2026, as introduced (5687S.01I) and as the Senate Committee Substitute (5687S.02C). <a href="https://www.senate.mo.gov/26info/pdf-bill/intro/SB1012.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/intro/SB1012.pdf</a> and <a href="https://www.senate.mo.gov/26info/pdf-bill/comm/SB1012.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/comm/SB1012.pdf</a></li>
 <li class="r-notes">Missouri Senate. Senate Bill 1012 of 2026, as perfected and passed by the Senate (SS#2 SCS SB 1012). <a href="https://www.senate.mo.gov/26info/pdf-bill/perf/SB1012.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/perf/SB1012.pdf</a></li>
 <li class="r-notes">Missouri Senate. Senate Bill 1012 of 2026, bill information and actions. <a href="https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=469" target="_blank" rel="noopener">https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=469</a></li>
-<li class="r-notes">Missouri Senate. Senate Bill 859 and Senate Bill 1474 of 2026, bill information and introduced texts. <a href="https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=378" target="_blank" rel="noopener">https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=378</a> ; <a href="https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=52370" target="_blank" rel="noopener">https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=52370</a> ; <a href="https://www.senate.mo.gov/26info/pdf-bill/intro/SB859.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/intro/SB859.pdf</a> ; <a href="https://www.senate.mo.gov/26info/pdf-bill/intro/SB1474.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/intro/SB1474.pdf</a></li>
+<li class="r-notes">Missouri Senate. Senate Bill 859 and Senate Bill 1474 of 2026, bill information and introduced texts. <a href="https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=378" target="_blank" rel="noopener">https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=378</a>; <a href="https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=52370" target="_blank" rel="noopener">https://www.senate.mo.gov/BillTracking/Bills/BillInformation?year=2026&amp;billid=52370</a>; <a href="https://www.senate.mo.gov/26info/pdf-bill/intro/SB859.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/intro/SB859.pdf</a>; <a href="https://www.senate.mo.gov/26info/pdf-bill/intro/SB1474.pdf" target="_blank" rel="noopener">https://www.senate.mo.gov/26info/pdf-bill/intro/SB1474.pdf</a></li>
 <li class="r-notes">National Conference of State Legislatures. 2026 State Legislative Session Calendar, as of Aug 2026. <a href="https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf" target="_blank" rel="noopener">https://documents.ncsl.org/wwwncsl/About-State-Legislatures/session-cal-8-3-26.pdf</a></li>
 <li class="r-notes">Nebraska Legislature. Legislative Bill 525 of 2026, actions. <a href="https://www.nebraskalegislature.gov/bills/view_actions.php?DocumentID=59601" target="_blank" rel="noopener">https://www.nebraskalegislature.gov/bills/view_actions.php?DocumentID=59601</a></li>
 <li class="r-notes">Nebraska Legislature. Legislative Bill 525 of 2026, slip law. <a href="https://www.nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB525.pdf" target="_blank" rel="noopener">https://www.nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB525.pdf</a></li>
@@ -1617,7 +1672,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Oklahoma Legislature. House Bill 3546 of 2026, Senate committee vote. <a href="https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB3546_VOTES.HTM" target="_blank" rel="noopener">https://www.oklegislature.gov/cf/2025-26%20SUPPORT%20DOCUMENTS/votes/Senate/HB3546_VOTES.HTM</a></li>
 <li class="r-notes">Open States. Wisconsin Senate Bill 932 of 2026, “Relating to: the legal status of artificial intelligence.” <a href="https://open.pluralpolicy.com" target="_blank" rel="noopener">https://open.pluralpolicy.com</a></li>
 <li class="r-notes">Oregon Legislature. Oregon Laws 2026, chapter 85 (Senate Bill 1546). <a href="https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0085.pdf" target="_blank" rel="noopener">https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0085.pdf</a></li>
-<li class="r-notes">Oregon Legislature. Senate Bill 1546 of 2026, enrolled text. <a href="https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled" target="_blank" rel="noopener">https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled</a> ; the start date of Jan 2027 is from Open States, <a href="https://open.pluralpolicy.com" target="_blank" rel="noopener">https://open.pluralpolicy.com</a></li>
+<li class="r-notes">Oregon Legislature. Senate Bill 1546 of 2026, enrolled text. <a href="https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled" target="_blank" rel="noopener">https://olis.oregonlegislature.gov/liz/2026R1/Downloads/MeasureDocument/SB1546/Enrolled</a>; the start date of Jan 2027 is from Open States, <a href="https://open.pluralpolicy.com" target="_blank" rel="noopener">https://open.pluralpolicy.com</a></li>
 <li class="r-notes">Oregon Legislature. Senate Bill 1546 of 2026, history. <a href="https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/GetHistory/SB1546" target="_blank" rel="noopener">https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/GetHistory/SB1546</a></li>
 <li class="r-notes">Oregon Revised Statutes 167.305, “Legislative findings”. <a href="https://www.oregonlegislature.gov/bills_laws/ors/ors167.html" target="_blank" rel="noopener">https://www.oregonlegislature.gov/bills_laws/ors/ors167.html</a></li>
 <li class="r-notes">Revised Statutes of Missouri, section 21.600, on the filing of bills and the opening of the session. <a href="https://revisor.mo.gov/main/OneSection.aspx?section=21.600" target="_blank" rel="noopener">https://revisor.mo.gov/main/OneSection.aspx?section=21.600</a></li>
@@ -1630,12 +1685,12 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Tennessee General Assembly. Senate Bill 837 as filed, and Senate Amendment 1 (SA0922). <a href="https://www.capitol.tn.gov/Bills/114/Bill/SB0837.pdf" target="_blank" rel="noopener">https://www.capitol.tn.gov/Bills/114/Bill/SB0837.pdf</a> and <a href="https://www.capitol.tn.gov/Bills/114/Amend/SA0922.pdf" target="_blank" rel="noopener">https://www.capitol.tn.gov/Bills/114/Amend/SA0922.pdf</a></li>
 <li class="r-notes">Tennessee General Assembly. Senate Bill 837, Public Chapter 781 of 2026: history, the bill as filed and Senate Amendment 1. <a href="https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB0837&amp;GA=114" target="_blank" rel="noopener">https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=SB0837&amp;GA=114</a> The enacted text is at <a href="https://publications.tnsosfiles.com/acts/114/pub/pc0781.pdf" target="_blank" rel="noopener">https://publications.tnsosfiles.com/acts/114/pub/pc0781.pdf</a>.</li>
 <li class="r-notes">Texas Legislature. House Bill 149 of 2025, enrolled text. <a href="https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm" target="_blank" rel="noopener">https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm</a></li>
-<li class="r-notes">U.S. Congress. H.R. 8623, S. 5154 and S. 5117, 119th Congress, bills on chatbots that claim to be human, as listed on govinfo.gov.</li>
-<li class="r-notes">U.S. Government Publishing Office. Bill status files for H.R. 9757, H.R. 10719, S. 2937 and S. 3062, 119th Congress. <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9757.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9757.xml</a>, <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10719.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10719.xml</a>, <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml</a> and <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3062.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3062.xml</a></li>
-<li class="r-notes">U.S. House of Representatives. H.R. 10719, Protecting Kids from Human-Like Chatbots Act, as introduced in Oct 2026. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr10719ih/html/BILLS-119hr10719ih.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr10719ih/html/BILLS-119hr10719ih.htm</a></li>
-<li class="r-notes">U.S. House of Representatives. H.R. 7757, KIDS Act, as passed by the House in Jun 2026 (267 to 117), and its bill status file. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm</a> and <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7757.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7757.xml</a></li>
-<li class="r-notes">U.S. House of Representatives. H.R. 9757, Conversational AI Services Act, as introduced in Jul 2026. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9757ih/html/BILLS-119hr9757ih.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr9757ih/html/BILLS-119hr9757ih.htm</a></li>
-<li class="r-notes">U.S. Senate. S. 3062, GUARD Act, as reported. <a href="https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm</a></li>
+<li class="r-notes">US Congress. H.R. 8623, S. 5154 and S. 5117, 119th Congress, bills on chatbots that claim to be human, as listed on govinfo.gov.</li>
+<li class="r-notes">US Government Publishing Office. Bill status files for H.R. 9757, H.R. 10719, S. 2937 and S. 3062, 119th Congress. <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9757.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr9757.xml</a>, <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10719.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr10719.xml</a>, <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s2937.xml</a> and <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3062.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3062.xml</a></li>
+<li class="r-notes">US House of Representatives. H.R. 10719, Protecting Kids from Human-Like Chatbots Act, as introduced in Oct 2026. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr10719ih/html/BILLS-119hr10719ih.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr10719ih/html/BILLS-119hr10719ih.htm</a></li>
+<li class="r-notes">US House of Representatives. H.R. 7757, KIDS Act, as passed by the House in Jun 2026 (267 to 117), and its bill status file. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr7757eh/html/BILLS-119hr7757eh.htm</a> and <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7757.xml" target="_blank" rel="noopener">https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr7757.xml</a></li>
+<li class="r-notes">US House of Representatives. H.R. 9757, Conversational AI Services Act, as introduced in Jul 2026. <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr9757ih/html/BILLS-119hr9757ih.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119hr9757ih/html/BILLS-119hr9757ih.htm</a></li>
+<li class="r-notes">US Senate. S. 3062, GUARD Act, as reported. <a href="https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/BILLS-119s3062rs/html/BILLS-119s3062rs.htm</a></li>
 <li class="r-notes">UK Government. “Lobsters, octopus and crabs recognised as sentient beings.” Nov 2021. <a href="https://www.gov.uk/government/news/lobsters-octopus-and-crabs-recognised-as-sentient-beings" target="_blank" rel="noopener">https://www.gov.uk/government/news/lobsters-octopus-and-crabs-recognised-as-sentient-beings</a></li>
 <li class="r-notes">United States Code, Title 1, section 1 (the Dictionary Act). <a href="https://www.law.cornell.edu/uscode/text/1/1" target="_blank" rel="noopener">https://www.law.cornell.edu/uscode/text/1/1</a></li>
 <li class="r-notes">US Patent and Trademark Office. “Revised Inventorship Guidance for AI-Assisted Inventions,” Federal Register vol. 90, no. 227. Nov 2025. <a href="https://www.govinfo.gov/content/pkg/FR-2025-11-28/html/2025-21457.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/FR-2025-11-28/html/2025-21457.htm</a></li>
@@ -1648,7 +1703,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">West Virginia Legislature. House Bill 4770 of 2026, introduced text. <a href="https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb4770%20intr.htm" target="_blank" rel="noopener">https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/hb4770%20intr.htm</a></li>
 <li class="r-notes">Wisconsin Legislature. 2025 Assembly Bill 959, history and text. <a href="https://docs.legis.wisconsin.gov/2025/proposals/ab959" target="_blank" rel="noopener">https://docs.legis.wisconsin.gov/2025/proposals/ab959</a></li>
 <li class="r-notes">Wisconsin Legislature. 2025 Assembly Bill 959, history. <a href="https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab959" target="_blank" rel="noopener">https://docs.legis.wisconsin.gov/2025/proposals/reg/asm/bill/ab959</a></li>
-<li class="r-notes">Wisconsin Legislature. 2025 Assembly Bill 959, text. <a href="https://docs.legis.wisconsin.gov/2025/related/proposals/ab959.pdf" target="_blank" rel="noopener">https://docs.legis.wisconsin.gov/2025/related/proposals/ab959.pdf</a> ; Senate Bill 932 history: <a href="https://legilist.com/states/wisconsin/bill/2025REG/sb-932/" target="_blank" rel="noopener">https://legilist.com/states/wisconsin/bill/2025REG/sb-932/</a></li>
+<li class="r-notes">Wisconsin Legislature. 2025 Assembly Bill 959, text. <a href="https://docs.legis.wisconsin.gov/2025/related/proposals/ab959.pdf" target="_blank" rel="noopener">https://docs.legis.wisconsin.gov/2025/related/proposals/ab959.pdf</a>; Senate Bill 932 history: <a href="https://legilist.com/states/wisconsin/bill/2025REG/sb-932/" target="_blank" rel="noopener">https://legilist.com/states/wisconsin/bill/2025REG/sb-932/</a></li>
 </ol>
 </div>
 </div>
@@ -1663,7 +1718,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes"><i>Moffatt v. Air Canada</i>, 2024 BCCRT 149. Civil Resolution Tribunal of British Columbia, Tribunal Member Christopher C. Rivers, Feb 2024. Paragraph 13 (grandmother’s death, Nov 2022; flights Vancouver to Toronto), 15 (the chatbot’s answer), 16 and 17 (the linked page on bereavement travel), 27 (“a separate legal entity that is responsible for its own actions”, “a remarkable submission”, “it is still just a part of Air Canada’s website”), 34 and 40 (fares of $1,630.36; damages of $650.88), 44 (total of $812.02 with interest and fees). <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</a></li>
 <li class="r-notes">Norton Rose Fulbright. “Germany: AI cannot be named as inventor: insights from the Bundesgerichtshof.” Jul 2024. <a href="https://nortonrosefulbright.com/en/inside-fintech/blog/2024/07/germany-ai-cannot-be-named-as-inventor-insights-from-the-bundesgerichtshof" target="_blank" rel="noopener">https://nortonrosefulbright.com/en/inside-fintech/blog/2024/07/germany-ai-cannot-be-named-as-inventor-insights-from-the-bundesgerichtshof</a></li>
 <li class="r-notes">Swiss Federal Administrative Court. Press release on judgment B-2532/2024, “Artificial intelligence is not an inventor” (judgment Jun 2025, release Jul 2025). <a href="https://www.bvger.ch/en/newsroom/media-releases/artificial-intelligence-is-not-an-inventor-2044" target="_blank" rel="noopener">https://www.bvger.ch/en/newsroom/media-releases/artificial-intelligence-is-not-an-inventor-2044</a></li>
-<li class="r-notes">Thaler v. Vidal, U.S. Court of Appeals for the Federal Circuit, Aug 2022; Supreme Court docket 22-919, petition denied Apr 2023. <a href="https://www.cafc.uscourts.gov/opinions-orders/21-2347.OPINION.8-5-2022_1988142.pdf" target="_blank" rel="noopener">https://www.cafc.uscourts.gov/opinions-orders/21-2347.OPINION.8-5-2022_1988142.pdf</a> and <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/22-919.html" target="_blank" rel="noopener">https://www.supremecourt.gov/docket/docketfiles/html/public/22-919.html</a></li>
+<li class="r-notes">Thaler v. Vidal, US Court of Appeals for the Federal Circuit, Aug 2022; Supreme Court docket 22-919, petition denied Apr 2023. <a href="https://www.cafc.uscourts.gov/opinions-orders/21-2347.OPINION.8-5-2022_1988142.pdf" target="_blank" rel="noopener">https://www.cafc.uscourts.gov/opinions-orders/21-2347.OPINION.8-5-2022_1988142.pdf</a> and <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/22-919.html" target="_blank" rel="noopener">https://www.supremecourt.gov/docket/docketfiles/html/public/22-919.html</a></li>
 <li class="r-notes">UK Supreme Court. Thaler v Comptroller-General of Patents, Designs and Trade Marks [2023] UKSC 49, Dec 2023, press summary. <a href="https://caselaw.nationalarchives.gov.uk/uksc/2023/49/press-summary" target="_blank" rel="noopener">https://caselaw.nationalarchives.gov.uk/uksc/2023/49/press-summary</a></li>
 <li class="r-notes">US Supreme Court. Docket 25-449, Thaler v. Perlmutter, petition denied Mar 2026. <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener">https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html</a></li>
 </ol>
@@ -1677,7 +1732,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Brendan Steinhauser, The Alliance for Secure AI. Proponent testimony on House Bill 469. Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf</a></li>
 <li class="r-notes">Cory Scott, Cleveland State University. Interested party testimony on House Bill 469. Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12946/hb.469.ip.cory.scott.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12946/hb.469.ip.cory.scott.pdf</a></li>
 <li class="r-notes">David Edmonson, TechNet. Letter in opposition to House Bill 469, to Chair Claggett, Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf</a></li>
-<li class="r-notes">Government of Argentina. Comunicado Oficial Número 149, signed by President Javier G. Milei, Jun 2026, “Legal personhood for AI companies: revisiting Harari’s concerns.” <a href="https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149</a> ; and the government’s release of Jun 2026 on a presentation of the bill in the Senate, a month after it was sent: <a href="https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado</a></li>
+<li class="r-notes">Government of Argentina. Comunicado Oficial Número 149, signed by President Javier G. Milei, Jun 2026, “Legal personhood for AI companies: revisiting Harari’s concerns.” <a href="https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149</a>; and the government’s release of Jun 2026 on a presentation of the bill in the Senate, a month after it was sent: <a href="https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado</a></li>
 <li class="r-notes">Governor of New York. Release on the signing of S 9051-B. <a href="https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby" target="_blank" rel="noopener">https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby</a></li>
 <li class="r-notes">Megan Garcia. Testimony, US Senate Judiciary subcommittee hearing “Examining the Harm of AI Chatbots.” Sep 2025. Transcript. <a href="https://www.govinfo.gov/content/pkg/CHRG-119shrg62328/html/CHRG-119shrg62328.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/CHRG-119shrg62328/html/CHRG-119shrg62328.htm</a></li>
 <li class="r-notes">NetChoice (Amy Bos, vice president of government affairs). Testimony on Missouri Senate Bill 1012 to the House Emerging Issues Committee. May 2026. <a href="https://netchoice.org/wp-content/uploads/2026/05/NC-Testimony-Missouri-SB-1012-Tyler-Fields.pdf" target="_blank" rel="noopener">https://netchoice.org/wp-content/uploads/2026/05/NC-Testimony-Missouri-SB-1012-Tyler-Fields.pdf</a></li>
@@ -1743,7 +1798,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Euronews. “Robot rights violate human rights, experts warn EU.” Apr 2018 (open letter, over 150 signatories, “ideological and nonsensical and non-pragmatic”). <a href="https://www.euronews.com/2018/04/13/robot-rights-violate-human-rights-experts-warn-eu" target="_blank" rel="noopener">https://www.euronews.com/2018/04/13/robot-rights-violate-human-rights-experts-warn-eu</a></li>
 <li class="r-notes">Holland &amp; Knight. “The Final Word: Supreme Court Refuses to Hear Case on AI Authorship.” Mar 2026. <a href="https://www.hklaw.com/en/insights/publications/2026/03/the-final-word-supreme-court-refuses-to-hear-case-on-ai-authorship" target="_blank" rel="noopener">https://www.hklaw.com/en/insights/publications/2026/03/the-final-word-supreme-court-refuses-to-hear-case-on-ai-authorship</a></li>
 <li class="r-notes">IPWatchdog. “DABUS Gets Its First Patent in South Africa Under Formalities Examination.” Jul 2021 (South Africa “does not have a substantive patent examination system”). <a href="https://ipwatchdog.com/2021/07/29/dabus-gets-first-patent-south-africa-formalities-examination/id=136116/" target="_blank" rel="noopener">https://ipwatchdog.com/2021/07/29/dabus-gets-first-patent-south-africa-formalities-examination/id=136116/</a></li>
-<li class="r-notes">Jason Parham. “People Are ‘Marrying’ Chatbots. These Lawmakers Want to Stop Them.” <i>WIRED</i>, Aug 2026 (quotes Shawn Bayern, law professor at Florida State University). <a href="https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them" target="_blank" rel="noopener">https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them</a> ; copy posted by Florida State University’s law school: <a href="https://law.fsu.edu/sites/default/files/2026-08/wired.com-People-Marrying-Chatbots.pdf" target="_blank" rel="noopener">https://law.fsu.edu/sites/default/files/2026-08/wired.com-People-Marrying-Chatbots.pdf</a></li>
+<li class="r-notes">Jason Parham. “People Are ‘Marrying’ Chatbots. These Lawmakers Want to Stop Them.” <i>WIRED</i>, Aug 2026 (quotes Shawn Bayern, law professor at Florida State University). <a href="https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them" target="_blank" rel="noopener">https://www.wired.com/story/people-are-marrying-chatbots-these-lawmakers-want-to-stop-them</a>; copy posted by Florida State University’s law school: <a href="https://law.fsu.edu/sites/default/files/2026-08/wired.com-People-Marrying-Chatbots.pdf" target="_blank" rel="noopener">https://law.fsu.edu/sites/default/files/2026-08/wired.com-People-Marrying-Chatbots.pdf</a></li>
 <li class="r-notes">KSL. “Utah built a shield against AI harm. The White House knocked it down.” <a href="https://www.ksl.com/article/51464095/utah-built-a-shield-against-ai-harm-the-white-house-knocked-it-down" target="_blank" rel="noopener">https://www.ksl.com/article/51464095/utah-built-a-shield-against-ai-harm-the-white-house-knocked-it-down</a></li>
 <li class="r-notes">KSL. “What is a person? Here’s why Utah is considering a new bill to define it.” Jan 2024. <a href="https://www.ksl.com/article/50853851/what-is-a-person-heres-why-utah-is-considering-a-new-bill-to-define-it" target="_blank" rel="noopener">https://www.ksl.com/article/50853851/what-is-a-person-heres-why-utah-is-considering-a-new-bill-to-define-it</a></li>
 <li class="r-notes">La Nación. “Cambios en el Senado: el Gobierno cede y ya no promueve las sociedades automatizadas sin participación humana.” Aug 2026 (the government will add a natural or legal person responsible). <a href="https://www.lanacion.com.ar/politica/cambios-en-el-senado-el-gobierno-cede-y-ya-no-promueve-las-sociedades-automatizadas-sin-nid19082026/" target="_blank" rel="noopener">https://www.lanacion.com.ar/politica/cambios-en-el-senado-el-gobierno-cede-y-ya-no-promueve-las-sociedades-automatizadas-sin-nid19082026/</a></li>
@@ -1760,7 +1815,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Parlamentario. “El oficialismo acelera el tratamiento de la Ley de Sociedades en el Senado.” Aug 2026. <a href="https://www.parlamentario.com/2026/08/21/el-oficialismo-acelera-el-tratamiento-de-la-ley-de-sociedades-en-el-senado/" target="_blank" rel="noopener">https://www.parlamentario.com/2026/08/21/el-oficialismo-acelera-el-tratamiento-de-la-ley-de-sociedades-en-el-senado/</a></li>
 <li class="r-notes">Rep. Reneau and Sen. Pody. “Rep. Reneau, Sen. Pody draw legal line between humans and AI.” Tennessee House Republican Caucus, Jan 2026. <a href="https://tnhousegop.org/press-releases/2026/01/rep-reneau-sen-pody-draw-legal-line-between-humans-and-ai/" target="_blank" rel="noopener">https://tnhousegop.org/press-releases/2026/01/rep-reneau-sen-pody-draw-legal-line-between-humans-and-ai/</a></li>
 <li class="r-notes">Reports on Dmitry Grishin’s 2016 concept for a robotics law. <a href="https://vc.ru/flood/20724-law-robots" target="_blank" rel="noopener">https://vc.ru/flood/20724-law-robots</a> and <a href="https://www.rbc.ru/rbcfreenews/58524a9d9a7947d0061a78b0" target="_blank" rel="noopener">https://www.rbc.ru/rbcfreenews/58524a9d9a7947d0061a78b0</a></li>
-<li class="r-notes">Route Fifty. “Delaware’s proposed AI company bill needs clearer accountability frameworks, experts say.” Sep 2026. <a href="https://www.route-fifty.com/artificial-intelligence/2026/09/delawares-proposed-ai-company-bill-needs-clearer-accountability-frameworks-experts-say/416210/" target="_blank" rel="noopener">https://www.route-fifty.com/artificial-intelligence/2026/09/delawares-proposed-ai-company-bill-needs-clearer-accountability-frameworks-experts-say/416210/</a> ; and WHYY, <a href="https://whyy.org/articles/delaware-artificial-intelligence-companies-state-proposal/" target="_blank" rel="noopener">https://whyy.org/articles/delaware-artificial-intelligence-companies-state-proposal/</a></li>
+<li class="r-notes">Route Fifty. “Delaware’s proposed AI company bill needs clearer accountability frameworks, experts say.” Sep 2026. <a href="https://www.route-fifty.com/artificial-intelligence/2026/09/delawares-proposed-ai-company-bill-needs-clearer-accountability-frameworks-experts-say/416210/" target="_blank" rel="noopener">https://www.route-fifty.com/artificial-intelligence/2026/09/delawares-proposed-ai-company-bill-needs-clearer-accountability-frameworks-experts-say/416210/</a>; and WHYY, <a href="https://whyy.org/articles/delaware-artificial-intelligence-companies-state-proposal/" target="_blank" rel="noopener">https://whyy.org/articles/delaware-artificial-intelligence-companies-state-proposal/</a></li>
 <li class="r-notes">Senator Steve Padilla. “Governor Newsom signs Adam’s Law.” Sep 2026. <a href="https://sd18.senate.ca.gov/news/governor-newsom-signs-adams-law" target="_blank" rel="noopener">https://sd18.senate.ca.gov/news/governor-newsom-signs-adams-law</a></li>
 <li class="r-notes">Spectrum News. On Missouri’s AI Non-Sentience and Responsibility Act and Representative Phil Amato. Dec 2025. <a href="https://spectrumlocalnews.com/mo/st-louis/news/2025/12/05/missouri-ai-non-sentience-and-responsibility-act" target="_blank" rel="noopener">https://spectrumlocalnews.com/mo/st-louis/news/2025/12/05/missouri-ai-non-sentience-and-responsibility-act</a></li>
 <li class="r-notes">TechCrunch. “Saudi Arabia bestows citizenship on a robot named Sophia.” Oct 2017. <a href="https://techcrunch.com/2017/10/26/saudi-arabia-robot-citizen-sophia/" target="_blank" rel="noopener">https://techcrunch.com/2017/10/26/saudi-arabia-robot-citizen-sophia/</a></li>
@@ -1873,6 +1928,16 @@ table.apx .no{margin-right:.15rem}
     lift.setAttribute('class', own ? 'fm-lift ' + own.getAttribute('class') : 'fm-lift');
     lift.setAttribute('href', own ? '#fm-g-' + st : '#fm-none');
     for (var t = 0; t < tiles.length; t++) tiles[t].classList.toggle('on', tiles[t].getAttribute('data-st') === st);
+    // on a phone a small state also gets a thin ink ring around it (live fixes, 2 Dec 2026)
+    if (ring) {
+      var rOn = !!(st && NEAR[st]);
+      ring.classList.toggle('on', rOn);
+      if (rOn) {
+        var rb = document.getElementById('fm-g-' + st).getBBox(), rm = svg.getScreenCTM(), rk = rm && rm.a ? rm.a : 1;
+        ring.setAttribute('cx', rb.x + rb.width / 2); ring.setAttribute('cy', rb.y + rb.height / 2);
+        ring.setAttribute('r', Math.max(rb.width, rb.height) / 2 + 5 / rk);
+      }
+    }
   }
   function render(st) {
     var nb = boxes[st || DEF];
@@ -1928,22 +1993,29 @@ table.apx .no{margin-right:.15rem}
         sheet.style.height = old + 'px';
         void sheet.offsetHeight;
         sheet.style.height = h + 'px';
-        setTimeout(function () { sheet.style.height = ''; }, 220);
+        setTimeout(function () { sheet.style.height = ''; more(); }, 220);
       }
     }
     sheet.hidden = false;
     sheet.scrollTop = 0;
+    more();
     // keep the chosen state above the sheet's top edge
     setTimeout(function () {
       var an = anchor && anchor.isConnected ? anchor : lift;
       var r = an.getBoundingClientRect(), top = window.innerHeight - sheet.getBoundingClientRect().height;
       if (r.height && r.bottom > top - 12) window.scrollBy({ top: r.bottom - top + 24, behavior: reduce ? 'auto' : 'smooth' });
+      more();
     }, was ? 30 : 240);
   }
   function closeSheet() {
     sheet.hidden = true;
     sheetSt = null;
+    sheet.classList.remove('more');
   }
+  // while the story runs on below the sheet's foot, a soft fade there shows that more follows (live fixes, 2 Dec 2026)
+  function more() { sheet.classList.toggle('more', !sheet.hidden && sheet.scrollHeight - sheet.scrollTop - sheet.clientHeight > 4); }
+  sheet.addEventListener('scroll', more, { passive: true });
+  window.addEventListener('resize', more);
   sheet.querySelector('.fm-close').addEventListener('click', function (ev) { ev.stopPropagation(); reset(); });
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (en) {
@@ -1979,7 +2051,7 @@ table.apx .no{margin-right:.15rem}
     var hit = document.elementFromPoint(t1.clientX, t1.clientY);
     if (!hit || !hit.closest || !(hit.closest('.fm-map') || hit.closest('.fm-tile'))) return;
     tUsed = Date.now();
-    var st = stOf(hit);
+    var st = hit.closest('.fm-map') && phone() ? pickAt(t1.clientX, t1.clientY, hit) : stOf(hit);
     anchor = hit.closest('.fm-tile');
     if (st && data[st]) choose(st, false); else reset();
   }, { passive: true });
@@ -1989,7 +2061,7 @@ table.apx .no{margin-right:.15rem}
     var inMap = ev.target.closest && ev.target.closest('.fm-map');
     var tile = ev.target.closest && ev.target.closest('.fm-tile[data-st]');
     if (!inMap && !tile) return;
-    var st = stOf(ev.target);
+    var st = inMap && phone() ? pickAt(ev.clientX, ev.clientY, ev.target) : stOf(ev.target);
     if (!st || !data[st]) { reset(); return; }
     anchor = tile;
     choose(st, ev.pointerType === 'mouse');
@@ -2014,7 +2086,7 @@ table.apx .no{margin-right:.15rem}
   }
 
   // the keyboard: each tile is a button; the map is one stop, and the arrow keys move to the nearest state that way
-  for (var tt = 0; tt < tiles.length; tt++) tiles[tt].setAttribute('aria-controls', 'fm-read');
+  for (var tt = 0; tt < tiles.length; tt++) { tiles[tt].setAttribute('aria-controls', 'fm-read'); tiles[tt].removeAttribute('tabindex'); }
   fig.addEventListener('focusin', function (ev) {
     var T = ev.target.closest && ev.target.closest('.fm-tile[data-st]');
     if (T && T.matches(':focus-visible') && !phone()) { stopPreview(); show(T.getAttribute('data-st')); }
@@ -2101,6 +2173,34 @@ table.apx .no{margin-right:.15rem}
     hg.appendChild(c0);
   }
   svg.insertBefore(hg, svg.querySelector('.fm-states'));
+
+  // A tap on a phone near the small north-eastern states (live fixes, 2 Dec 2026). Their shapes are a few pixels wide
+  // at 320 to 430px, so a tap is read from where it lands: of the small states whose centre lies within 12px of the
+  // tap, and the state whose shape was touched, the one with the nearest centre opens. Each distance is divided by the
+  // state's weight, set from a grid of test taps so that the crowded states share the taps between them; a tap on any
+  // state's own centre still opens that state. Each centre is the point inside the state furthest from
+  // its edge. A tap in the sea within 8px of Hawaii's islands opens Hawaii.
+  var POLE = {"AK":[106.4,510.2],"AL":[674.1,440.7],"AR":[561.5,388.8],"AZ":[206.8,393.3],"CA":[86.1,318.0],"CO":[317.4,287.6],"CT":[887.1,189.6],"DE":[856.4,266.3],"FL":[790.5,534.8],"GA":[743.7,438.6],"HI":[316.9,587.2],"IA":[531.5,227.6],"ID":[191.8,163.0],"IL":[611.7,267.0],"IN":[667.9,275.6],"KS":[459.7,308.6],"KY":[702.5,314.9],"LA":[562.2,457.2],"MA":[881.2,173.6],"MD":[825.4,256.9],"ME":[920.6,91.3],"MI":[683.2,199.8],"MN":[521.0,115.2],"MO":[559.9,316.4],"MS":[616.6,428.2],"MT":[259.1,96.5],"NC":[818.0,350.5],"ND":[410.2,101.7],"NE":[428.0,238.8],"NH":[893.6,150.2],"NJ":[860.2,244.6],"NM":[312.1,391.8],"NV":[139.3,239.7],"NY":[844.2,166.6],"OH":[720.2,257.4],"OK":[490.2,379.5],"OR":[114.5,138.5],"PA":[822.5,222.3],"RI":[903.0,180.6],"SC":[786.5,394.9],"SD":[455.8,172.2],"TN":[655.9,363.4],"TX":[455.7,480.6],"UT":[227.4,277.5],"VA":[810.4,300.1],"VT":[871.2,125.5],"WA":[130.9,59.3],"WI":[595.2,161.1],"WV":[759.3,295.1],"WY":[297.1,193.1]};
+  var NEAR = { RI: 2.15, DE: 1.47, CT: 1.58, NJ: 0.84, MD: 1.83, MA: 2.1, NH: 1.29, VT: 1.15 };
+  var hiBox = document.getElementById('fm-g-HI').getBBox();
+  function pickAt(x, y, hit) {
+    var m = svg.getScreenCTM();
+    if (!m) return stOf(hit);
+    var own = hit && hit.getAttribute && /(^|\s)fm-st(\s|$)/.test(hit.getAttribute('class') || '') ? hit.getAttribute('data-st') : null;
+    function dist(st) {
+      var q = POLE[st]; if (!q) return 1e9;
+      var sx = m.a * q[0] + m.c * q[1] + m.e - x, sy = m.b * q[0] + m.d * q[1] + m.f - y;
+      return Math.sqrt(sx * sx + sy * sy);
+    }
+    var best = own, bs = own ? dist(own) / (NEAR[own] || 1) : 1e9;
+    for (var k in NEAR) { var dk = dist(k); if (dk <= 12 && dk / NEAR[k] < bs) { bs = dk / NEAR[k]; best = k; } }
+    if (best) return best;
+    var hx0 = m.a * hiBox.x + m.e, hy0 = m.d * hiBox.y + m.f, hx1 = hx0 + m.a * hiBox.width, hy1 = hy0 + m.d * hiBox.height;
+    if (x > hx0 - 8 && x < hx1 + 8 && y > hy0 - 8 && y < hy1 + 8) return 'HI';
+    return stOf(hit);
+  }
+  var ring = el('circle', 'fm-ring', true);
+  lift.parentNode.insertBefore(ring, lift.nextSibling);
 
   read.hidden = false;
   fig.querySelector('.fm-orient').hidden = false;
