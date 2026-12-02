@@ -78,6 +78,7 @@ OWN_HOSTS = ("pundirp.github.io", "artificial-minds.org", "www.artificial-minds.
 PROJECTS = [
     ("stillpoint", "Stillpoint"),
     ("can-artificial-minds-feel", "Can Artificial Minds Feel? Search Me."),
+    ("artificial-minds-and-the-law", "Artificial Minds and the Law"),
     ("why-so-much-data", "Who Learns Faster, a Toddler or a Chatbot?"),
     ("did-ai-write-this", "A Likely Story"),
     ("artificial-mind-of-your-own", "A Talking Machine of Your Own"),

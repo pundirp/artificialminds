@@ -3,10 +3,19 @@
   <id>https://artificial-minds.org/</id>
   <title>Artificial Minds by Pundir</title>
   <subtitle>This site exists to welcome artificial minds to the world and to educate humans about them.</subtitle>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <author><name>Pundir</name></author>
   <link rel="self" type="application/atom+xml" href="https://artificial-minds.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://artificial-minds.org/"/>
+  <entry>
+    <id>https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html</id>
+    <title>Artificial Minds and the Law</title>
+    <link rel="alternate" type="text/html" href="https://artificial-minds.org/artificial-minds-and-the-law/artificial-minds-and-the-law.html"/>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <author><name>Pundir</name></author>
+    <summary>Can an AI own property, sue someone or be sued? Four US states have passed laws that make the answer no. Lawmakers in three more states have filed bills about whether AI is sentient.</summary>
+  </entry>
   <entry>
     <id>https://artificial-minds.org/lora-fine-tuning/same-camera-new-lens.html</id>
     <title>Same Camera, New Lens. LoRA Fine-Tuning</title>
