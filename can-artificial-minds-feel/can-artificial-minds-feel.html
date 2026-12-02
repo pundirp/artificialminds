@@ -567,30 +567,45 @@ figure.mfig > .figbox > img.ink-fig{display:block;width:100%;height:auto;margin:
 ol.notes li{overflow-wrap:anywhere}
 /* The opening: a little more room before the first paragraph */
 .intro{padding-top:.95rem}
-/* The experiments: separate cards, two to a row on a laptop and one to a row on a phone. Each card is one
-   link, centred: a label, a drawing resting on a common line, the name and one line. A 1px line in the
-   frame colour on white, as in the side box. Experiment 5 stands alone, full width, drawing beside text. */
+/* The experiments: cards in the form of those in Folding a Protein, Folding a Shirt (Pundir, 2 December 2026).
+   A white card with a thin warm line and round corners; the drawing on a pale pink panel; a large number beside
+   the word Experiment, the name and one line. Two to a row in the text column, and on a phone one card to a row
+   with the drawing at its left. Experiment 5 stands alone: one full-width card with its drawing beside the text. The card lifts a little under the pointer. */
+:root{--card-line:color-mix(in srgb, var(--c-red) 8%, var(--c-hairline));--card-pink:color-mix(in srgb, var(--c-red) 5%, var(--c-paper))}
 .exp-title{margin:0 0 .5rem}
-.col .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin:var(--s3) 0 0}
-.card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.1rem 1.2rem 1.2rem;
-  border:1px solid var(--c-frame);background:var(--c-paper);color:var(--c-ink);text-decoration:none;transition:background-color .15s ease}
-.card .no{margin:0 0 .1rem}
-.card svg{display:block;width:100%;height:6.2rem;margin:.9rem 0 1rem}
-.card .t{margin:0 0 .3rem}
-.card .o{margin:0;text-wrap:pretty}
-.card:hover,.card:focus-visible{background:var(--c-tint)}
-.card:hover .t,.card:focus-visible .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.card:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px}
+.col .cards{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:var(--s3) 0 0;padding:0}
+.card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:.4rem;border:1px solid var(--card-line);border-radius:13px;
+  background:var(--c-paper);color:var(--c-ink);text-decoration:none}
+.card .c-art{display:block;position:relative;aspect-ratio:4 / 3;width:100%;background:var(--card-pink);border-radius:8px}
+.card .c-art img{position:absolute;inset:18% 18% 14%;width:64%;height:68%;object-fit:contain;object-position:center bottom;display:block}
+.card .c-txt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem;align-items:start;padding:.6rem .45rem .5rem}
+.card .no{display:contents}
+.card .no-n{grid-column:1;grid-row:1 / span 3;line-height:1;margin:0}
+.card .no-word{grid-column:2;grid-row:1;margin:0;line-height:1.2}
+.card .t{grid-column:2;grid-row:2;margin:.1rem 0 0;line-height:1.22}
+.card .o{grid-column:2;grid-row:3;margin:.25rem 0 0;line-height:1.35;color:var(--c-grey);text-wrap:pretty}
+.card:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
+.card:focus-visible .t{text-decoration:underline;text-decoration-color:var(--c-grey);text-underline-offset:.2em}
+@media (hover:hover){.card:hover{border-color:color-mix(in srgb, var(--c-red) 14%, var(--c-ink-ghost));box-shadow:0 1px 2px color-mix(in srgb, var(--c-ink) 5%, transparent),0 8px 20px color-mix(in srgb, var(--c-ink) 11%, transparent)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.card{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.card:hover{transform:translateY(-3px)}}
 .exp-note{margin:.9rem 0 0}
-.col .cards.solo{grid-template-columns:1fr}
-.cards.solo .card{display:grid;grid-template-columns:10rem 1fr;column-gap:1.4rem;align-items:center;text-align:left}
-.cards.solo .card svg{grid-column:1;grid-row:1 / 4;margin:0;height:5.4rem}
-.cards.solo .card > span{grid-column:2}
-@media (min-width:561px){.cards.solo .card svg image{transform:translateY(-12.7px)}}
+.col .cards.solo{grid-template-columns:minmax(0,1fr)}
+@media (min-width:561px){
+  .cards.solo .card{flex-direction:row;align-items:center;gap:1rem}
+  .cards.solo .card .c-art{flex:0 0 calc(50% - .9rem);width:auto}
+  .cards.solo .card .c-txt{flex:1;padding:.4rem .8rem .4rem 0}
+  .cards.solo .card .c-art img{inset:20% 6%;width:88%;height:60%;object-position:center}
+  /* the four drawings differ in shape, so each gets a box that gives it about the same share of its panel */
+  .cards:not(.solo) .card:nth-child(1) .c-art img{top:10%;height:76%}
+  .cards:not(.solo) .card:nth-child(3) .c-art img{left:21%;right:21%;width:58%}
+  .cards:not(.solo) .card:nth-child(4) .c-art img{left:8%;right:8%;width:84%}
+}
 @media (max-width:560px){
-  .col .cards{grid-template-columns:1fr}
-  .cards.solo .card{display:flex;align-items:center;text-align:center}
-  .cards.solo .card svg{margin:.9rem 0 1rem;height:6.2rem}
+  .col .cards,.col .cards.solo{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .card{flex-direction:row;align-items:center;gap:.8rem;padding:.35rem;border-radius:11px}
+  .card .c-art{flex:0 0 5.6rem;width:5.6rem;border-radius:7px}
+  .card .c-art img{inset:.35rem;width:calc(100% - .7rem);height:calc(100% - .7rem);object-position:center}
+  .card .c-txt{padding:0 .3rem 0 0;flex:1}
 }
 /* The Parfit drawing, a wide scene in the text column */
 .scene picture img{display:block;width:100%;height:auto}
@@ -886,38 +901,10 @@ ol.notes li{overflow-wrap:anywhere}
       <h4 class="r-apx-title exp-title">Four experiments a reader can run on themselves</h4>
       <p class="r-body">Each experiment takes a few minutes and runs in the browser. Together they test the argument of chapters one and two. The first searches for the watcher. The second sorts human reports from machine ones. The third takes the word I out of a sentence to see what is left. The fourth checks whether experience really runs unbroken. The rest of the essay assumes at least the first has been tried.</p>
       <div class="cards">
-        <a class="card" href="c01-mirror-search.html">
-          <span class="no r-side-label">Experiment 1</span>
-          <svg viewBox="0 0 120 64" aria-hidden="true">
-            <image href="sketch-01-mirror-search.webp" x="43.05" y="4" width="33.91" height="56" preserveAspectRatio="xMidYMid meet"/>
-          </svg>
-          <span class="t r-box-title">The Mirror Search</span>
-          <span class="o r-word-note">Try to catch the one doing the reading.</span>
-        </a>
-        <a class="card" href="c03-two-reports.html">
-          <span class="no r-side-label">Experiment 2</span>
-          <svg viewBox="0 0 120 64" aria-hidden="true">
-            <image href="sketch-02-human-or-machine.webp" x="16.71" y="4" width="86.59" height="56" preserveAspectRatio="xMidYMid meet"/>
-          </svg>
-          <span class="t r-box-title">Human or Machine?</span>
-          <span class="o r-word-note">Guess who wrote each one.</span>
-        </a>
-        <a class="card" href="c05-grammar-trap.html">
-          <span class="no r-side-label">Experiment 3</span>
-          <svg viewBox="0 0 120 64" aria-hidden="true">
-            <image href="sketch-03-grammar-trap.webp" x="24.48" y="4" width="71.03" height="56" preserveAspectRatio="xMidYMid meet"/>
-          </svg>
-          <span class="t r-box-title">The Grammar Trap</span>
-          <span class="o r-word-note">Take the word I out. See what is left.</span>
-        </a>
-        <a class="card" href="c09-stitched-movie.html">
-          <span class="no r-side-label">Experiment 4</span>
-          <svg viewBox="0 0 120 64" aria-hidden="true">
-            <image href="sketch-04-stitched-movie.webp" x="8" y="20.38" width="104" height="39.62" preserveAspectRatio="xMidYMid meet"/>
-          </svg>
-          <span class="t r-box-title">The Stitched Movie</span>
-          <span class="o r-word-note">Check how continuous a stream really is.</span>
-        </a>
+        <a class="card" href="c01-mirror-search.html"><span class="c-art"><img src="sketch-01-mirror-search.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">1</span></span> <span class="t r-contents-entry">The Mirror Search</span> <span class="o r-fig-text">Try to catch the one doing the reading.</span></span></a>
+        <a class="card" href="c03-two-reports.html"><span class="c-art"><img src="sketch-02-human-or-machine.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">2</span></span> <span class="t r-contents-entry">Human or Machine?</span> <span class="o r-fig-text">Guess who wrote each one.</span></span></a>
+        <a class="card" href="c05-grammar-trap.html"><span class="c-art"><img src="sketch-03-grammar-trap.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">3</span></span> <span class="t r-contents-entry">The Grammar Trap</span> <span class="o r-fig-text">Take the word I out. See what is left.</span></span></a>
+        <a class="card" href="c09-stitched-movie.html"><span class="c-art"><img src="sketch-04-stitched-movie.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">4</span></span> <span class="t r-contents-entry">The Stitched Movie</span> <span class="o r-fig-text">Check how continuous a stream really is.</span></span></a>
       </div>
       <p class="r-fig-caption exp-note">Do them in this order if possible. Each one works on its own, and each one links back to this essay.</p>
     </div>
@@ -1062,14 +1049,7 @@ ol.notes li{overflow-wrap:anywhere}
       </div>
       <p class="r-body">This is the version that decides how anything gets treated. Not intelligence, which artificial minds clearly have some of, and not skill with words, which they have plenty of, but whether they can be harmed. The fifth experiment hands the reader exactly this decision, next to a record of the confident lines humans have drawn before. Those lines were always drawn too tight.</p>
       <div class="cards solo">
-        <a class="card" href="c08-where-light-begins.html">
-        <span class="no r-side-label">Experiment 5</span>
-        <svg viewBox="0 0 120 64" aria-hidden="true">
-          <image href="sketch-05-where-light-begins.webp" x="8" y="29.43" width="104" height="30.57" preserveAspectRatio="xMidYMid meet"/>
-        </svg>
-        <span class="t r-box-title">Where the Light Begins</span>
-        <span class="o r-word-note">Draw the line where feeling starts. Then place the artificial mind.</span>
-      </a>
+        <a class="card" href="c08-where-light-begins.html"><span class="c-art"><img src="sketch-05-where-light-begins.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">5</span></span> <span class="t r-contents-entry">Where the Light Begins</span> <span class="o r-fig-text">Draw the line where feeling starts. Then place the artificial mind.</span></span></a>
       </div>
     </div>
   </section>

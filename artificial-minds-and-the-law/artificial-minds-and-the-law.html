@@ -193,7 +193,11 @@ svg .r-bold{font-weight:var(--w-bold)}
    500px wide at most, whole and uncropped (3:2), about 36px under the last line. Its bottom margin is pulled up a
    little so it ends about 56px over the Appendix line (Astra: 48 to 64px). */
 /* Closing river: now sits inside the last paragraph group, before "Lawmakers were still arguing". Pundir, 2 Dec 2026. */
-.sheet .col > .scene.r40-river{max-width:500px;margin:1.6rem auto 1.4rem}
+/* Facade, door and river drawings at half their earlier width (were 120/150/190px and 500px). Pundir asked on 2 Dec 2026. */
+.sheet .col > .scene.r40-river{max-width:250px;margin:1.6rem auto 1.4rem}
+.sheet .col > .spot.r40-half{--spw:60px}
+@media (min-width:561px){.sheet .col > .spot.r40-half{--spw:75px}}
+@media (min-width:1001px){.sheet .col > .spot.r40-half{--spw:95px}}
 /* Print: the octopus prints as a small drawing above its paragraph, since a float at the foot of a page moved it to the
    next one; a drawing or word note that comes before its paragraph stays on the same page as that paragraph. */
 @media print{
@@ -1377,7 +1381,7 @@ table.apx .no{margin-right:.15rem}
 <section class="section leaf">
 <div class="col">
 <span class="gloss r-word-note"><span class="lbl r-side-label">Liability</span><span class="d">Liability is legal responsibility for harm. <span class="d-more">Whoever is liable usually has to pay.</span></span></span>
-<div class="spot accent"><img src="ai-personhood-art/r40-facade-200.webp" srcset="ai-personhood-art/r40-facade-200.webp 200w, ai-personhood-art/r40-facade-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="647" alt="A hand holds up the flat facade of an office building." loading="lazy" decoding="async"></div>
+<div class="spot accent r40-half"><img src="ai-personhood-art/r40-facade-200.webp" srcset="ai-personhood-art/r40-facade-200.webp 200w, ai-personhood-art/r40-facade-400.webp 400w" sizes="(min-width:1001px) 95px, (min-width:561px) 75px, 60px" width="400" height="647" alt="A hand holds up the flat facade of an office building." loading="lazy" decoding="async"></div>
 <p class="r-body">Because no law in the US or Europe recognizes AI as a legal person, you cannot sue an AI. Any claim for harm has to target a human or a company, just as Jake Moffatt took Air Canada to the tribunal and won. The debate is over whether states actually need new bans to keep it that way. Supporters argue that explicit bans stop people and companies from shifting blame onto a machine. In Kentucky, Democratic state representative Adrielle Camuel asked for a 2027 bill modeled on Tennessee’s Republican-sponsored law. <a href="https://www.wkyt.com/2026/09/15/kentucky-lawmaker-file-bill-clarify-ai-cannot-be-considered-person-or-shield-criminals/" target="_blank" rel="noopener">“We can’t put AI in handcuffs. We can’t take it to court,”</a> she told local TV station WKYT.</p>
 <p class="r-body">Critics say existing laws already handle this. In <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf" target="_blank" rel="noopener">its letter opposing Ohio’s bill</a>, TechNet wrote: “Existing product liability law already covers negligent or defective design.” <span class="r-bold">Product liability law</span> makes a company pay when a faulty product causes harm.</p>
 </div>
@@ -1389,7 +1393,7 @@ table.apx .no{margin-right:.15rem}
 </div>
 <section class="section leaf">
 <div class="col">
-<div class="spot accent"><img src="ai-personhood-art/r40-door-200.webp" srcset="ai-personhood-art/r40-door-200.webp 200w, ai-personhood-art/r40-door-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="551" alt="A heavy brick barrier mounted on door hinges stands partly open." loading="lazy" decoding="async"></div>
+<div class="spot accent r40-half"><img src="ai-personhood-art/r40-door-200.webp" srcset="ai-personhood-art/r40-door-200.webp 200w, ai-personhood-art/r40-door-400.webp 400w" sizes="(min-width:1001px) 95px, (min-width:561px) 75px, 60px" width="400" height="551" alt="A heavy brick barrier mounted on door hinges stands partly open." loading="lazy" decoding="async"></div>
 <p class="r-body">Supporters of preemptive bans want the law settled before real disputes land in court. Testifying in Ohio, Brendan Steinhauser, head of the Alliance for Secure AI, warned lawmakers: <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">“Without proactive legislation, courts could soon be asked to determine who is liable when an AI-managed fund collapses.”</a> He also told them: <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">“One principle we should all agree on is that AI systems are not people.”</a></p>
 <p class="r-body">Others argue it is too soon for a ban. Heather Alexander, a lawyer who studies citizenship law, and Lucius Caviola, who studies the social science of AI at the University of Cambridge, acknowledge that AI personhood carries real risks and doubt that today’s large language models should have it. Even so, they <a href="https://ai-frontiers.org/articles/its-too-early-to-ban-ai-personhood" target="_blank" rel="noopener">wrote</a>, passing a ban “at this early stage is both unnecessary and unwise.”</p>
 </div>
@@ -1439,7 +1443,7 @@ table.apx .no{margin-right:.15rem}
 <p class="r-body">For now, no country has made an AI a legal person. Four US states have explicitly banned AI personhood, eleven have restricted what chatbots can claim to be, and courts across the US and most other countries still insist that inventors and authors must be human. Europe considered “electronic persons” for robots and dropped the idea, choosing to hold companies and people responsible, while Argentina’s proposed automated companies would still rely on the company itself as the legal person.</p>
 <p class="r-body">Lawmakers in Ohio, Missouri and Wisconsin filed bills to declare AI nonsentient, and Ohio’s is the last one still alive. The liveliest open question is whether lawmakers should settle AI sentience in statute with no end date, or add a sunset clause, as Tony Rost has suggested, in case the science changes.</p>
 <p class="r-body">Even on older questions of personhood, lawmakers do not agree: New Zealand has two people speak for the Whanganui River in court, whereas a lake in Utah is barred from becoming a legal person.</p>
-<div class="scene r40-river"><img src="ai-personhood-art/r40-river-500.webp" srcset="ai-personhood-art/r40-river-500.webp 500w, ai-personhood-art/r40-river-1000.webp 1000w" sizes="(min-width:561px) 500px, calc(100vw - 32px)" width="1000" height="667" alt="A river passes through an open courthouse doorway and winds into the pale distance." loading="lazy" decoding="async"></div>
+<div class="scene r40-river"><img src="ai-personhood-art/r40-river-500.webp" srcset="ai-personhood-art/r40-river-500.webp 500w, ai-personhood-art/r40-river-1000.webp 1000w" sizes="(min-width:561px) 250px, 50vw" width="1000" height="667" alt="A river passes through an open courthouse doorway and winds into the pale distance." loading="lazy" decoding="async"></div>
 <p class="r-body">Lawmakers were still arguing about rivers and lakes when the chatbots arrived. Now they are asked whether a machine that talks can own property or marry. The law on artificial minds is just taking shape.</p>
 </div>
 </section>
@@ -2258,10 +2262,10 @@ table.apx .no{margin-right:.15rem}
 })();
 
 
-/* Animated hero (round 23): the cutter presses 15 px into the wafer and settles back, 4.3 s, on a loop (was 8 s, then 5.3 s; 25% faster again, Pundir, 2 Dec 2026). */
+/* Animated hero (round 23): the cutter presses 60 px into the wafer, flush with its surface, and settles back, 7.5 s, on a loop (was 15 px in 4.3 s; the wafer under the cutter was rebuilt to full depth so the deeper press shows no gap, Pundir, 2 Dec 2026, round 43). */
 (function(){
   "use strict";
-  var W=1536,H=1024,PRESS=15,T=4267;
+  var W=1536,H=1024,PRESS=60,T=7500;
   var fig=document.getElementById('hero-fig'),still=document.getElementById('hero-still'),cv=document.getElementById('hero-cv');
   if(!fig||!still||!cv||!window.requestAnimationFrame)return;
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
