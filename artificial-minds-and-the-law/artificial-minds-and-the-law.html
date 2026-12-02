@@ -2262,10 +2262,10 @@ table.apx .no{margin-right:.15rem}
 })();
 
 
-/* Animated hero (round 23): the cutter presses 60 px into the wafer, flush with its surface, and settles back, 7.5 s, on a loop (was 15 px in 4.3 s; the wafer under the cutter was rebuilt to full depth so the deeper press shows no gap, Pundir, 2 Dec 2026, round 43). */
+/* Animated hero (round 23): the cutter presses 15 px into the wafer and settles back, 4.3 s, on a loop (was 8 s, then 5.3 s; 25% faster again, Pundir, 2 Dec 2026). Round 44 (2 Dec 2026): the cutter is cut out along its own outline, the wafer under it is rebuilt on the die grid, and the cutter is drawn at fractional rows, so its top edge and its cut line move without steps. */
 (function(){
   "use strict";
-  var W=1536,H=1024,PRESS=60,T=7500;
+  var W=1536,H=1024,PRESS=15,QS=4,T=4267;
   var fig=document.getElementById('hero-fig'),still=document.getElementById('hero-still'),cv=document.getElementById('hero-cv');
   if(!fig||!still||!cv||!window.requestAnimationFrame)return;
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -2290,40 +2290,53 @@ table.apx .no{margin-right:.15rem}
       setup(im[0],im[1]);
     }).catch(function(e){failed=true;window.__heroErr=String(e)+(e&&e.stack?e.stack:"");});
   }
+  // The layers file is one picture, 1536 by 1024. Red is the wafer as it looks under the cutter (kept only where the press
+  // uncovers it, and in a thin band just outside the cutter so the rebuilt wafer joins the drawing along the street lines),
+  // green is the cutter's own matte, blue is the broken chips that stay in front.
   function setup(orig,lay){
     var c2=document.createElement('canvas');c2.width=W;c2.height=H;
     var x2=c2.getContext('2d',{willReadFrequently:true});
     x2.drawImage(lay,0,0);var L=x2.getImageData(0,0,W,H).data;
-    var n=W*H,data=new Uint8Array(n*4),x,y,i,run;
-    for(x=0;x<W;x++){run=0;for(y=H-1;y>=0;y--){i=y*W+x;if(L[i*4+1]>5){run++;data[i*4]=run>255?255:run;data[i*4+3]=255;}else run=0;}}
+    var n=W*H,data=new Uint8Array(n*4),x,y,i,run,af=0;
+    // per pixel: r = rows up from the foot of the wall, g = how much of the foot row is covered, a = 1 inside the cutter
+    for(x=0;x<W;x++){run=0;for(y=H-1;y>=0;y--){i=y*W+x;
+      if(L[i*4+1]>0){run++;if(run===1)af=L[i*4+1];data[i*4]=run>255?255:run;data[i*4+1]=af;data[i*4+3]=255;}else run=0;}}
     x2.clearRect(0,0,W,H);x2.drawImage(orig,0,0);
     var O=new Uint8Array(x2.getImageData(0,0,W,H).data.buffer.slice(0));
-    try{init(O,lay,data);}catch(e){failed=true;window.__heroErr=String(e);return;}
+    var top=new Uint8Array(L.buffer.slice(0,n*4));
+    try{init(O,top,data);}catch(e){failed=true;window.__heroErr=String(e);return;}
     ready=true;resize();drawAt(0,true);fig.classList.add('live');update();
   }
   var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS=[
   'precision highp float;',
   'uniform sampler2D tO,tL,tD;uniform vec2 S;uniform float off,sink,scale;uniform vec2 outSize;',
-  'const float E=7.0;',
   'vec4 at(sampler2D t,vec2 s){return texture2D(t,(s+0.5)/S);}',
+  // tD: r = rows up from the foot of the wall, g = coverage of the foot row, a = 1 inside the cutter
   'float comp(vec2 s){',
   '  float o=at(tO,s).r;',
   '  if(off==0.0)return o;',
-  '  vec4 l=at(tL,s);vec4 d=at(tD,s);',
-  '  bool inM=d.a>0.5;float Dp=d.r*255.0;',
-  '  float bg=inM?l.r:o;',
-  '  float col;',
-  '  if(inM&&Dp<E){col=o;}',
-  '  else{',
-  '    vec2 q=s-vec2(0.0,off);',
-  '    float a=0.0,cq=1.0,Dq=0.0;',
-  '    if(q.y>=0.0&&q.y<S.y){vec4 lq=at(tL,q);a=lq.g;cq=at(tO,q).r;Dq=at(tD,q).r*255.0;}',
-  '    if(Dq-off<E)a=0.0;',
-  '    col=mix(bg,cq,a);',
-  '    if(a>0.5&&Dq-off<E+1.5)col*=1.0-0.45*sink;',
+  '  vec4 l=at(tL,s),d=at(tD,s);',
+  '  if(d.a<0.5)return l.r>0.002?l.r:o;',
+  '  float D=floor(d.r*255.0+0.5),Eb=7.0;',
+  '  float ws=clamp(Eb-D+1.5-d.g,0.0,1.0);',
+  '  if(ws>=1.0)return o;',
+  '  float qy=s.y-off,y0=floor(qy),t=qy-y0;',
+  '  float P=0.0,Pw=0.0,A=0.0;',
+  '  for(int k=0;k<4;k++){',
+  '    float yt=y0-1.0+float(k);',
+  '    if(yt<0.0)continue;',
+  '    vec2 q=vec2(s.x,yt);vec4 dq=at(tD,q);',
+  '    if(dq.a<0.5||abs(floor(dq.r*255.0+0.5)-(D+s.y-yt))>0.5)continue;',
+  '    float wc=k==0?(-0.5*t*t*t+t*t-0.5*t):k==1?(1.5*t*t*t-2.5*t*t+1.0):k==2?(-1.5*t*t*t+2.0*t*t+0.5*t):(0.5*t*t*t-0.5*t*t);',
+  '    float wl=k==1?1.0-t:k==2?t:0.0;',
+  '    P+=wc*at(tO,q).r;Pw+=wc;A+=wl*at(tL,q).g;',
   '  }',
-  '  return mix(col,o,l.b);',
+  '  float cq=Pw>0.05?clamp(P/Pw,0.0,1.0):o;',
+  '  float col=mix(l.r,cq,A);',
+  '  col*=1.0-0.45*sink*A*clamp(Eb+3.0-D-d.g,0.0,1.0);',
+  '  col=mix(col,o,l.b);',
+  '  return mix(col,o,ws);',
   '}',
   'void main(){',
   '  vec2 fp=vec2(gl_FragCoord.x-0.5,outSize.y-gl_FragCoord.y-0.5);',
@@ -2338,23 +2351,22 @@ table.apx .no{margin-right:.15rem}
   '}'].join('\n');
   function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
     if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
-  function tex(unit,src,raw){
+  function tex(unit,src){
     var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
-    if(raw)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,src);
-    else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,src);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   }
-  function init(O,lay,data){
+  function init(O,top,data){
     var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
     gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');
     gl.useProgram(prog);
     var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
     var loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    tex(0,O,true);tex(1,lay,false);tex(2,data,true);
+    tex(0,O);tex(1,top);tex(2,data);
     gl.uniform1i(gl.getUniformLocation(prog,'tO'),0);gl.uniform1i(gl.getUniformLocation(prog,'tL'),1);gl.uniform1i(gl.getUniformLocation(prog,'tD'),2);
     gl.uniform2f(gl.getUniformLocation(prog,'S'),W,H);
     uOff=gl.getUniformLocation(prog,'off');uSink=gl.getUniformLocation(prog,'sink');
@@ -2367,10 +2379,10 @@ table.apx .no{margin-right:.15rem}
     gl.uniform1f(uScale,W/w);gl.uniform2f(uOut,w,h);drawn=null;
   }
   function drawAt(off,force){
-    var o=Math.round(off);cur=off;
+    var o=Math.round(off*QS)/QS;cur=off;   // quarter pixels: the cutter is drawn at fractional rows, so it needs no whole-pixel steps
     if(!force&&o===drawn)return;drawn=o;
     cv.style.opacity=Math.min(1,o/4);   // at rest the img itself shows; the canvas fades in over the first 4 px
-    gl.uniform1f(uOff,o);gl.uniform1f(uSink,o>0?Math.min(1,o/PRESS):0);
+    gl.uniform1f(uOff,o);gl.uniform1f(uSink,Math.min(1,o/PRESS));
     gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
   function step(now){
