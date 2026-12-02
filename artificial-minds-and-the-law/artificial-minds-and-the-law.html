@@ -2379,7 +2379,8 @@ table.apx .no{margin-right:.15rem}
     if(run&&!raf){last=0;raf=requestAnimationFrame(step);}
     else if(!run&&raf){cancelAnimationFrame(raf);raf=0;}
   }
-  // starts after the page has loaded and the browser is idle, so nothing waits on it
+  // starts after the page has loaded, so nothing waits on it. Until 2 December 2026 it also waited for the browser to be
+  // idle, for up to 2 s; it now starts at once, so the press shows within a second of load.
   function arm(){
     var go=function(){
       if('IntersectionObserver' in window){
@@ -2390,7 +2391,7 @@ table.apx .no{margin-right:.15rem}
         io.observe(still);
       }else{visible=true;begin();}
     };
-    if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2000});else setTimeout(go,300);
+    setTimeout(go,0);
   }
   if(document.readyState==='complete')arm();else window.addEventListener('load',arm);
   document.addEventListener('visibilitychange',update);

@@ -2412,7 +2412,7 @@ document.querySelectorAll('.quiz').forEach(function (quiz) {
   var cur = null;                  // the canvas on screen and its frame loop
   var inView = true;               // any part of the picture is on screen
   var w0 = 0, h0 = 0, dpr0 = 0;    // the size the canvas was built for
-  var S = { clock: 0, active: [], wait: 0.6, launched: 0 };   // the schedule, kept across a rebuild
+  var S = { clock: 0, active: [], wait: 0, launched: 0 };     // the schedule, kept across a rebuild. 2 December 2026: the first pulse sets off at once (it waited 0.6 s), so it shows within a second of load
 
   function reduced() { return !!(mq && mq.matches); }
 

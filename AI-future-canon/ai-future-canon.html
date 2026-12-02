@@ -2144,7 +2144,9 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     });
   }
 
-  var footT = 0;
+  /* 2 December 2026: the foot's clock starts at 0.85 s, the moment the swing passes through the drawn pose, so
+     nothing jumps and the first lift is under way at once. From 0 s the first lift came about 1.2 s after load. */
+  var footT = 0.85;
   function setAngle(a) {
     if (pics.foot) pics.foot.style.transform = a ? 'rotate(' + a.toFixed(3) + 'deg)' : '';
   }

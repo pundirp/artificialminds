@@ -215,6 +215,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   0%, 100% { opacity:0 }
   45%, 55% { opacity:1 }
 }
+/* 2 December 2026: the breath starts 0.6 s in, so the lamp is visibly dimming within a second of load.
+   From 0 s the first 0.6 s barely changed it. The breath itself is unchanged. */
+.lamp, .pane{animation-delay:-.6s}
 @media (prefers-reduced-motion:reduce){ .lamp, .pane{animation:none} }
 
 /* on a phone the drawing runs from edge to edge of the screen and is drawn

@@ -2231,9 +2231,11 @@ html.rm .sitemap-label{transition:none}
       for (var m = 0; m < dots.length; m++) dots[m].style.opacity = '0.7';
       return;
     }
-    c.cycle(screen, 'cardfx-phone-breathe', 6.667, 0, 'ease-in-out');
-    c.cycle(halo, 'cardfx-phone-halo', 6.667, 0, 'ease-in-out');
-    c.cycle(bubble, 'cardfx-phone-pop', 6.667, 0, 'ease-in-out');
+    /* 2 December 2026: the cycle starts 1 s in, with the screen mostly lit, so the bubble starts to show 0.13 s after
+       the card starts and is half shown by 0.63 s. From 0 s it took 1.13 s to start. The cycle itself is unchanged. */
+    c.cycle(screen, 'cardfx-phone-breathe', 6.667, -1, 'ease-in-out');
+    c.cycle(halo, 'cardfx-phone-halo', 6.667, -1, 'ease-in-out');
+    c.cycle(bubble, 'cardfx-phone-pop', 6.667, -1, 'ease-in-out');
     for (var n = 0; n < dots.length; n++) c.cycle(dots[n], 'cardfx-phone-dot', 1.6, -(1.6 - 0.2667 * n) % 1.6, 'ease-in-out');
   }
 
@@ -2336,7 +2338,7 @@ html.rm .sitemap-label{transition:none}
     }
 
     var active = [];
-    var wait = 0.6, launched = 0;
+    var wait = 0, launched = 0;        // 2 December 2026: the first pulse sets off at once (it waited 0.6 s), so it shows within a second of the click
     c.card.tick = function (dt, clock) {
       wait -= dt;
       if (wait <= 0 && active.length < PULSE_MAX) {
@@ -2674,8 +2676,10 @@ html.rm .sitemap-label{transition:none}
     group.appendChild(core);
     group.appendChild(cast);
     if (c.reduced) return;                    // the live page leaves the lamp lit, full strength
-    c.cycle(group, 'cardfx-lamp', 4.444, 0, 'ease-in-out');
-    c.cycle(pane, 'cardfx-lamp-dark', 4.444, 0, 'ease-in-out');
+    /* 2 December 2026: the breath starts 0.6 s in, so the lamp is visibly dimming within a second of the click.
+       From 0 s the first 0.6 s barely changed it. The breath itself is unchanged. */
+    c.cycle(group, 'cardfx-lamp', 4.444, -0.6, 'ease-in-out');
+    c.cycle(pane, 'cardfx-lamp-dark', 4.444, -0.6, 'ease-in-out');
   }
 
   /* ---------- the bookcase thread: card 7 until canon books round 11 ---------- */
@@ -2804,7 +2808,9 @@ html.rm .sitemap-label{transition:none}
       });
     }
 
-    var angle = 0, footT = 0;
+    /* 2 December 2026: the foot's clock starts at 0.85 s, the moment the swing passes through the drawn pose, so
+       nothing jumps and the first lift is under way at once. From 0 s the first lift came about 1.2 s after the start. */
+    var angle = 0, footT = 0.85;
     function setAngle(a) {
       angle = a;
       if (pics.foot) pics.foot.style.transform = a ? 'rotate(' + a.toFixed(3) + 'deg)' : '';
@@ -3000,14 +3006,14 @@ html.rm .sitemap-label{transition:none}
      the ones on stage glide to the next area (FLIP: measure, reassign, invert,
      release), the one from offstage fades in at the big area a, and the one
      leaving the last area is pinned where it stood, fades out and goes offstage.
-     Timings are the live ones, but for the first turn, 0.5 s after start: then every 14 to
+     Timings are the live ones, but for the first turn, at once on start (2 December 2026): then every 14 to
      18 s; a glide is 2 s, cubic-bezier(.4,0,.2,1); a fade is 1.2 s, ease. The
      live script uses CSS transitions and timers; this one uses Web Animations
      and the shared clock, so the countdown and the glides wait together when
      the tab is hidden or the card is off screen. */
   var MOSAIC_SLOTS = ['a', 'b', 'c', 'd', 'e'];
   var MOSAIC_STAGE = 5;
-  var MOSAIC_FIRST = 0.5, MOSAIC_EVERY = 14, MOSAIC_SPREAD = 4;       // seconds. The first turn was 5 s after start until 1 December 2026, round 49 of site-consistency
+  var MOSAIC_FIRST = 0, MOSAIC_EVERY = 14, MOSAIC_SPREAD = 4;       // seconds. The first turn was 5 s after start until 1 December 2026, round 49 of site-consistency, then 0.5 s. Since 2 December 2026 it comes at once, as soon as the card has opened, so the first glide starts within a second of the click
   var GLIDE_MS = 2000, GLIDE_EASE = 'cubic-bezier(0.4,0,0.2,1)', FADE_MS = 1200;
 
   function card1(c) {
@@ -3756,7 +3762,11 @@ html.rm .sitemap-label{transition:none}
     }
     if (prev) band(prev, false);
     band(c, true);
-    later('start', function () { if (current === c) startCard(c); }, animate ? DUR + 30 : (wide.matches ? 30 : 700));
+    /* 2 December 2026: the motion of cards 2 to 10 starts as the card begins to open, inside the drawing that grows with it,
+       so the first beat comes within a second of the click. Until then it waited for the opening to end (730 ms on a wide
+       screen, 700 ms in a band). The mosaic of card 1 still waits, because its turns measure the open grid. */
+    var soon = c.getAttribute('data-n') !== '1';
+    later('start', function () { if (current === c) startCard(c); }, soon ? 30 : (animate ? DUR + 30 : (wide.matches ? 30 : 700)));
   }
 
   function deselect() {
@@ -3990,7 +4000,7 @@ html.rm .sitemap-label{transition:none}
     // Motion settings. Angles are in degrees, times in seconds.
     var A = 0.3, F = 10, TAU = 0.3;          // arm: size, speed, how fast it dies away
     var S = 2, FS = 2.2, TAUS = 0.9, LAG = 0.08; // cuff swing
-    var PAUSE = 1000, FIRST = 1000;          // milliseconds
+    var PAUSE = 1000, FIRST = 500;           // milliseconds. FIRST was 1000 until 2 December 2026: the first shake now comes 0.5 s after the card opens, within a second of the click
     var W = 1290, H = 1200;                  // the size all the maths is done in
     var C1 = [1141.12, 739.93], P = [183.24, 523.02]; // arm joint and the pinch point of the cuff
     var D2R = Math.PI / 180;

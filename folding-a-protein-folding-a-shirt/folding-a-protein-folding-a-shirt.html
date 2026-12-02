@@ -1220,7 +1220,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     // Motion settings. Angles are in degrees, times in seconds.
     var A = 0.3, F = 10, TAU = 0.3;          // arm: size, speed, how fast it dies away
     var S = 2, FS = 2.2, TAUS = 0.9, LAG = 0.08; // cuff swing
-    var PAUSE = 1000, FIRST = 1000;          // milliseconds
+    var PAUSE = 1000, FIRST = 200;           // milliseconds. FIRST was 1000 until 2 December 2026: the first shake now comes about 0.6 s after the page loads
     var W = 1258, H = 1162;                  // the size all the maths is done in
     var C1 = [1115, 722], P = [170, 508];    // arm joint and the pinch point of the cuff
     var D2R = Math.PI / 180;

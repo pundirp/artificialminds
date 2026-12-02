@@ -1290,9 +1290,10 @@ figure.wide{clear:both}
       } catch (e) { dead = true; stop(); }
     }
 
-    // Wait until the page has loaded, then 400 ms more, so the first paint never waits on this.
+    // Wait until the page has loaded, then 100 ms more, so the first paint never waits on this. The wait was 400 ms
+    // until 2 December 2026; it is shorter so the first greeting shows within a second of load.
     function start() { for (var i = 0; i < figs.length; i++) { init(figs[i]); } }
-    function later() { setTimeout(start, 400); }
+    function later() { setTimeout(start, 100); }
     if (document.readyState === "complete") { later(); }
     else { window.addEventListener("load", later); }
   } catch (e) { /* the still drawing stays */ }
