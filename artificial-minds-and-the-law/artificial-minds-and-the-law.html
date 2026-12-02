@@ -153,44 +153,60 @@ svg .r-bold{font-weight:var(--w-bold)}
    numbers (p.ch-no, also r-apx-title) stay regular, in grey. Pundir, 1 Dec 2026 (H9). */
 .chapter .ch-h{font-weight:var(--w-bold)}
 .chapter .ch-no{color:var(--c-grey)}
-/* Round 36, Astra's drawings. Layout only, no type values. Pundir asked for the drawings on 2 Dec 2026.
-   The three arguments of section 4: three drawings in equal 4:5 boxes under the section's opening sentence, each
-   over its subsection number and heading, linked to that subsection. From 561px they stand in a row; on a phone
-   each is a row of its own, the drawing at the left and the words beside it. */
-.r36-args{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.6rem}
-.r36-args li{margin:0;padding:0;min-width:0}
-.r36-args a{display:block;color:var(--c-ink);text-decoration:none}
-.r36-args img{display:block;width:100%;max-width:190px;height:auto;margin:0 auto}
-.r36-args .lbl{display:block;margin:.45rem 0 0;text-align:center;text-wrap:balance}
-.r36-args .no{color:var(--c-grey);margin-right:.3em}
-.r36-args a:hover .t{text-decoration:underline;text-underline-offset:3px}
-.r36-args a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
-@media (max-width:560px){
-  .r36-args{grid-template-columns:minmax(0,1fr);row-gap:.7rem}
-  .r36-args a{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:1rem;align-items:center}
-  .r36-args img{max-width:none;margin:0}
-  .r36-args .lbl{margin:0;text-align:left}
-}
-/* The river across a document, before the last paragraph of the Conclusion: a scene, narrower than the 27rem of
-   layout.css, so it sits as a quiet pause between two paragraphs. 2 Dec 2026. */
-.scene.r36-rs{max-width:18rem;margin-top:1.4rem;margin-bottom:1.6rem}
 /* The portrait of Javier Milei in 3.3: a little smaller than the other small drawings, as a restrained portrait
    (Astra's note: 140 to 170px). 2 Dec 2026. */
 .col .spot.r36-milei{--spw:120px}
 @media (min-width:561px){.col .spot.r36-milei{--spw:140px}}
 @media (min-width:1001px){.col .spot.r36-milei{--spw:165px}}
-/* The elephant in 2.2: no space under it beside the text, so the Utah block keeps its usual distance. 2 Dec 2026. */
-@media (min-width:1001px){.col .spot.r36-el{margin-bottom:0}}
-/* Section 4, the three drawings: each label is set as two lines, the number with the first words, then the rest, so
-   the three labels wrap the same way at every width and the longest one keeps clear of the right edge on a phone.
-   Pundir asked for live fixes on 2 Dec 2026. */
-.r36-args .l1{display:block}
+/* Round 40, the last art changes. Astra's revisions, Pundir asked, 2 Dec 2026. Layout only, no type values.
+   Section 4: the facade (4.1), the hinged brick door (4.2) and the microscope with a stamp (4.3) sit in the side column
+   beside their own passages as ordinary small drawings (div.spot.accent), at their natural aspect ratio, so they need
+   no rule here. The row of three drawings above 4.1 and its rules are gone. */
+/* 2.2, the elephant beside the Utah paragraph that mentions Happy. The side column there holds the Utah heading, and an
+   elephant of about 190px under it would run into the Tennessee heading, so from 561px it stands at the right of the
+   text column and the paragraph runs around it; on a phone it comes after the paragraph, 240px wide. */
+.sheet #st-utah > .col{display:flex;flex-direction:column}
+.sheet #st-utah > .col > .spot.r40-el{order:2;margin:1rem 0 1.1rem;--spw:min(240px, 100%)}
+@media (min-width:561px){
+  .sheet #st-utah > .col{display:block}
+  .sheet #st-utah > .col > .spot.r40-el{float:right;clear:none;width:auto;margin:.45rem 0 .5rem 1.6rem;--spw:170px}
+  .sheet #st-utah > .col > .spot.r40-el img{margin:0}
+}
+@media (min-width:1001px){.sheet #st-utah > .col > .spot.r40-el{--spw:190px}}
+/* 4.3: the octopus stands at the right of the text column beside the paragraph on Britain's law, and the
+   paragraph runs around it (Astra: no row of its own). On a phone it stays a small drawing above that paragraph, so
+   the lines keep their length. */
+@media (min-width:561px){
+  .sheet .col > .spot.r40-oct{float:right;clear:none;width:auto;margin:.3rem 0 .4rem 1.6rem;--spw:150px}
+  .sheet .col > .spot.r40-oct img{margin:0}
+}
+@media (min-width:1001px){.sheet .col > .spot.r40-oct{--spw:180px}}
+/* 3.4, the cloth label, 170px. The side column there holds the European Union and China headings, so on a wide screen
+   the label sits under the China heading, beside the China paragraph and the paragraph that closes 3.4. It is placed
+   from the foot of that closing section, so it takes no room of its own and no section grows, and its foot stays about
+   46px over the Section 4 line. Below 1001px it comes after the closing paragraph, as Astra asked. */
+@media (min-width:1001px){
+  .sheet .r40-disc{position:relative}
+  .sheet .r40-disc > .col > .spot.r40-label{position:absolute;left:0;bottom:-1.6rem;float:none;width:var(--margin-col);margin:0;--spw:170px}
+}
+/* The Conclusion: the river through the courthouse doors comes after the last paragraph, centred in the text column,
+   500px wide at most, whole and uncropped (3:2), about 36px under the last line. Its bottom margin is pulled up a
+   little so it ends about 56px over the Appendix line (Astra: 48 to 64px). */
+/* Closing river: now sits inside the last paragraph group, before "Lawmakers were still arguing". Pundir, 2 Dec 2026. */
+.sheet .col > .scene.r40-river{max-width:500px;margin:1.6rem auto 1.4rem}
+/* Print: the octopus prints as a small drawing above its paragraph, since a float at the foot of a page moved it to the
+   next one; a drawing or word note that comes before its paragraph stays on the same page as that paragraph. */
+@media print{
+  .sheet .col > .spot.r40-oct{float:none;width:auto;margin:.3rem 0 1.1rem;--spw:120px}
+  .sheet .col > .spot.r40-oct img{margin:0 auto}
+  .gloss,.spot:not(.r40-label):not(.r40-el){break-after:avoid;page-break-after:avoid}
+}
 /* Print: a heading stays with the text under it; a word note, a drawing, a table row, the contents and the map's key
    and map are not split across pages where the page allows; the chatbot table's totals print once, at its end; the
    phone sheet never prints. Pundir asked for live fixes on 2 Dec 2026. */
 @media print{
   h1,h2,h3,.sect,.chapter,.chap-num,.shoulder,.r-fig-title,.apx-sub,.ch8 .tl-year{break-after:avoid;page-break-after:avoid}
-  .gloss,.spot,.scene,.r36-args li,figure.hero-img,nav.contents,aside,blockquote,tr,.ch8 .tl>li,.notes li,.fm-all li{break-inside:avoid;page-break-inside:avoid}
+  .gloss,.spot,.scene,figure.hero-img,nav.contents,aside,blockquote,tr,.ch8 .tl>li,.notes li,.fm-all li{break-inside:avoid;page-break-inside:avoid}
   #fig-map{break-inside:avoid;page-break-inside:avoid}
   #fig-map .fm-key{break-inside:avoid;break-after:avoid;page-break-after:avoid}
   #fig-map .fm-map{break-inside:avoid}
@@ -198,6 +214,14 @@ svg .r-bold{font-weight:var(--w-bold)}
   #fig-chatbots tfoot{display:table-row-group}
   #fig-chatbots .figbox{break-inside:auto}
 }
+/* The hero: the drawing has about 15% of its height in blank paper above the cutter, which with the margins of layout.css
+   left about 115px of white under the top bar. The figure is clipped by the top 13% of its height (8.667% of its width) and
+   pulled up by the same amount, so the drawing starts as far under the bar as the hero on Folding a Protein: var(--s3) on a
+   wide screen, var(--s2) from 1000px down. The still image and the canvas sit in the same figure and move together.
+   The selectors carry one more part than layout.css, which comes after this block. Pundir, 2 Dec 2026. */
+header > .hero{margin-top:0}
+.hero > .hero-img{clip-path:inset(13% 0 0 0);margin-top:calc(var(--s3) - min(36rem, 100%) * .08667)}
+@media (max-width:1000px){.hero > .hero-img{margin-top:calc(var(--s2) - min(36rem, 100%) * .08667)}}
 /* article.css end */
 
 /* layout.css begin */
@@ -465,10 +489,12 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 
 /* This page's own layout: only what layout.css does not provide.
    No type values here: no font-size, font-weight, font-style, font-variant, letter-spacing or font name.
-   Every colour is a variable from the default.css block. Red has one role on this page: it marks the four state laws
-   that bar AI from being a legal person (Idaho, North Dakota, Utah, Tennessee): their shapes on the map, their tiles
-   and group name in the key, and their marks and labels in the record of Appendix B. Nothing about sentience is red.
-   The bills on sentience (Ohio, Missouri, Wisconsin) are solid dark grey on the map and in the key. In the record of
+   Every colour is a variable from the default.css block. Red has one role on this page: it marks state laws that keep
+   AI from being a person. Solid red marks the four laws that bar AI from being a legal person (Idaho, North Dakota,
+   Utah, Tennessee): their shapes on the map, their tiles and group name in the key, and their marks and labels in the
+   record of Appendix B. Red hatching marks California's narrower law on the map and in the key (Pundir asked, 2 Dec
+   2026). Nothing about sentience is red.
+   The bills on sentience (Ohio, Missouri, Wisconsin) are solid dark grey (--c-grey) on the map and in the key. In the record of
    Appendix B a label in words names them. Their words, where a figure or a table sets them apart, are in ink and
    underlined (.feel-w). */
 .feel-w{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
@@ -542,9 +568,12 @@ table.apx .no{margin-right:.15rem}
 
 /* piece: map (design 3, chosen by Pundir on 2 Dec 2026)
    Figure 1: the map of the fifty states, on AI personhood. Layout, lines and fills only: no type values.
-   Every colour is a variable from the default.css block. Red marks the four state laws that bar AI from being a legal
-   person (red has that one role on the page). Dark grey marks the three bills on sentience, light grey a personhood
-   bill that did not pass, ink hatching California's narrower law and a dashed line Kentucky's requested bill.
+   Every colour is a variable from the default.css block. Red marks state laws (red has that one role on the page):
+   solid red the four laws that bar AI from being a legal person, red hatching California's narrower law. Dark grey
+   (--c-grey) marks the three bills on sentience, light grey (--c-ink-ghost) a personhood bill that did not pass, and a
+   dashed ink line Kentucky's requested bill. The other 37 states are pale (--c-fill), each outlined in light grey
+   (--c-frame) so the borders between them show; the coloured states keep a white edge. Pundir asked for the red
+   hatching, the lighter dark grey and the clearer borders on 2 Dec 2026.
    The figure reads top down. A key of six groups sits over the map. Each of the thirteen states that acted has a tile
    in its group: a small card with the state's own outline and its two letters. The map takes the figure's full width
    and carries no labels. Under it one reading strip shows the chosen state. On a phone the strip is a sheet
@@ -565,7 +594,7 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-g{display:grid;grid-row:1 / span 2;grid-template-rows:subgrid;min-width:0;transition:opacity .16s ease-out}
 #fig-map .fm-gl{color:var(--c-ink);align-self:start}
 #fig-map .fm-gl .r-bold{display:block}
-#fig-map .fm-g.k-law .fm-gl .r-bold{color:var(--c-red)}
+#fig-map .fm-g.k-law .fm-gl .r-bold,#fig-map .fm-g.k-narrow .fm-gl .r-bold{color:var(--c-red)}
 #fig-map .fm-gd{color:var(--c-grey)}
 #fig-map .fm-tiles{display:flex;flex-wrap:nowrap;gap:5px;align-items:flex-end;align-self:end}
 #fig-map[data-grp] .fm-g:not(.on){opacity:.4}
@@ -598,15 +627,18 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-nation{fill:none;stroke:var(--c-ink-ghost);stroke-width:.75px;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
 #fig-map .fm-st.k-law{fill:var(--c-red)}
 #fig-map .fm-st.k-ban{fill:var(--c-ink-ghost)}
-#fig-map .fm-st.k-feel{fill:var(--c-ink-soft)}
+#fig-map .fm-st.k-feel{fill:var(--c-grey)}
 #fig-map .fm-st.k-narrow{fill:url(#fm-hn)}
-#fig-map .fm-map .fm-st.k-narrow{stroke:var(--c-ink);stroke-width:1px}
+#fig-map .fm-map .fm-st.k-narrow{stroke:var(--c-red);stroke-width:1px}
 #fig-map .fm-st.k-asked{fill:var(--c-paper);stroke:var(--c-ink);stroke-width:1.5px;stroke-dasharray:4 3}
 #fig-map .fm-glyph .fm-st.k-asked{stroke-width:1.3px;stroke-dasharray:2.6 1.8}
-#fig-map .fm-glyph .fm-st.k-narrow{stroke:var(--c-ink);stroke-width:1px}
+#fig-map .fm-glyph .fm-st.k-narrow{stroke:var(--c-red);stroke-width:1px}
 #fig-map .fm-st.k-none{fill:var(--c-fill)}
+/* the pale states carry a light grey edge, so the line between two of them shows; the coloured states, drawn after
+   them, keep their white edge. Pundir asked, 2 Dec 2026. */
+#fig-map .fm-map .fm-st.k-none{stroke:var(--c-frame)}
 #fig-map .fm-hg{fill:var(--c-paper)}
-#fig-map .fm-hl{fill:var(--c-ink)}
+#fig-map .fm-hl{fill:var(--c-red)}
 
 /* the chosen state is copied onto the top of the map, raised a little over a soft shadow */
 #fig-map .fm-lift{pointer-events:none;stroke:none;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 50%;
@@ -614,7 +646,7 @@ table.apx .no{margin-right:.15rem}
   filter:drop-shadow(0 1px 1.5px color-mix(in srgb,var(--c-ink) 25%,transparent))
          drop-shadow(0 5px 7px color-mix(in srgb,var(--c-ink) 35%,transparent))}
 #fig-map .fm-lift.k-none{fill:var(--c-fill)}
-#fig-map .fm-lift.k-narrow{stroke:var(--c-ink);stroke-width:1px}
+#fig-map .fm-lift.k-narrow{stroke:var(--c-red);stroke-width:1px}
 #fig-map .fm-lift.k-asked{stroke:var(--c-ink);stroke-width:1.5px;stroke-dasharray:4 3}
 #fig-map .fm-lift[href="#fm-none"]{display:none}
 /* On a phone a small state, once chosen, also gets a thin ink ring, since its lift is only a few pixels wide.
@@ -657,10 +689,13 @@ table.apx .no{margin-right:.15rem}
 #fig-map .fm-sw{flex:none;display:inline-block;width:12px;height:12px;margin-top:.15em;box-sizing:border-box}
 #fig-map .fm-sw.k-law{background:var(--c-red)}
 #fig-map .fm-sw.k-ban{background:var(--c-ink-ghost)}
-#fig-map .fm-sw.k-feel{background:var(--c-ink-soft)}
-#fig-map .fm-sw.k-narrow{border:1px solid var(--c-ink);background:repeating-linear-gradient(-45deg,var(--c-ink) 0 1px,var(--c-paper) 1px 3.4px)}
+#fig-map .fm-sw.k-feel{background:var(--c-grey)}
+#fig-map .fm-sw.k-narrow{border:1px solid var(--c-red);background:repeating-linear-gradient(-45deg,var(--c-red) 0 1px,var(--c-paper) 1px 3.4px)}
 #fig-map .fm-sw.k-asked{border:1.5px dashed var(--c-ink);background:var(--c-paper)}
 #fig-map .fm-sw.k-none{background:var(--c-fill);border:1px solid var(--c-ink-ghost)}
+/* the swatches are backgrounds, which a browser leaves out of a printout unless told: keep them, so the printed strip
+   shows each state's mark. Added with the map colours, 2 Dec 2026. */
+#fig-map .fm-sw,#fig-map .fm-restsw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #fig-map .fm-rows{display:grid;row-gap:.6rem}
 #fig-map .fm-row{display:grid;grid-template-columns:7.2rem minmax(0,1fr);column-gap:1rem;align-items:baseline}
 #fig-map .fm-rl{margin:0}
@@ -920,17 +955,17 @@ table.apx .no{margin-right:.15rem}
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{padding-bottom:3px;margin-bottom:-4px;border-bottom:1px solid var(--m-faint)}
-.site-menu{position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.35rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
+.site-menu{font-size:var(--t-small);position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
 .site-menu ul{list-style:none;margin:0;padding:0}
 .site-menu li{margin:0;padding:0}
-.site-menu a{display:flex;gap:.7rem;align-items:center;min-height:57px;box-sizing:border-box;padding:0;color:var(--m-ink);text-decoration:none;border:0;background:none;line-height:1.3}
-.site-menu .m-n{flex:0 0 1.6rem;color:var(--m-ink)}
-.site-menu .m-img{flex:0 0 80px;width:80px;height:57px;display:block}
-.site-menu .m-img img{display:block;width:80px;height:57px;object-fit:contain;border:0;background:none}
+.site-menu a{display:flex;gap:.6rem;align-items:center;min-height:41px;box-sizing:border-box;padding:0;color:var(--m-ink);text-decoration:none;border:0;background:none;line-height:1.3}
+.site-menu .m-n{flex:0 0 1.4rem;color:var(--m-ink)}
+.site-menu .m-img{flex:0 0 56px;width:56px;height:40px;display:block}
+.site-menu .m-img img{display:block;width:56px;height:40px;object-fit:contain;border:0;background:none}
 .site-menu .m-t{min-width:0;text-wrap:balance;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.18em}
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
@@ -939,20 +974,22 @@ table.apx .no{margin-right:.15rem}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
-.site-menu .m-end{margin-top:.4rem;padding-top:.4rem;padding-bottom:22px;border-top:1px solid var(--m-rule)}
-.site-menu .m-home,.site-menu .m-end a{min-height:2.4rem}
+.site-menu .m-end{margin-top:.25rem;padding-top:.25rem;padding-bottom:10px;border-top:1px solid var(--m-rule)}
+.site-menu .m-home,.site-menu .m-end a{min-height:2rem}
+@media (pointer:coarse){.site-menu .m-home,.site-menu .m-end a{min-height:40px}}
 .site-menu .m-home .m-img,.site-menu .m-end .m-img{height:0}
 .runhead{position:relative}
 .menu-open{position:absolute;right:0px;top:0;width:44px;height:40px;z-index:3}
 .site-menu{top:62px;right:max(16px, calc((100% - 46.25rem) / 2))}
 @media (max-width:1000px){.site-menu{right:max(16px, calc((100% - 34rem) / 2))}}
 @media (max-width:560px){.site-menu{left:16px;right:16px;width:auto;max-width:none}}
-@media (max-width:719.98px){.menu-open{top:8px;height:40px}.site-menu{top:56px}}
-@media (min-width:720px) and (max-width:769.98px){.runhead{position:static}.menu-open{top:8px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:57px;right:24px;left:auto;width:22rem;max-width:none}}
-@media (min-width:770px){.runhead{position:static}.menu-open{top:12px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:62px;right:24px;left:auto;width:22rem;max-width:none}}
+@media (max-width:719.98px){.menu-open{top:8px;height:40px}.site-menu{top:56px}.site-menu{max-height:calc(100dvh - 68px)}}
+@media (min-width:720px) and (max-width:769.98px){.runhead{position:static}.menu-open{top:8px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:57px;right:24px;left:auto;width:22rem;max-width:none}.site-menu{max-height:calc(100dvh - 69px)}}
+@media (min-width:770px){.runhead{position:static}.menu-open{top:12px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:62px;right:24px;left:auto;width:22rem;max-width:none}.site-menu{max-height:calc(100dvh - 74px)}}
 @media (min-width:720px){.menu-open:not(.menu-fallback),.site-menu{position:fixed}}
 @media (max-width:419px){
- .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0}
+ .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0;font-size:var(--t-body);max-height:calc(100dvh - 7rem)}
+ .site-menu .m-end{padding-bottom:22px}
  .site-menu a{gap:.6rem;min-height:47px;padding:0}
  .site-menu .m-n{flex-basis:1.4rem}
  .site-menu .m-img{flex-basis:64px;width:64px;height:46px}
@@ -1015,7 +1052,7 @@ table.apx .no{margin-right:.15rem}
 <ol class="subs"><li><span class="subnum r-contents-entry">5.1</span><a class="r-contents-entry" href="#ch14">State bills for 2027</a></li><li><span class="subnum r-contents-entry">5.2</span><a class="r-contents-entry" href="#ch15">Artificial Minds and Congress</a></li></ol></li>
 <li><div class="part"><a class="r-contents-entry" href="#conclusion">Conclusion</a></div></li>
 </ol>
-<p class="apx-line r-word-note">Appendix: <a href="#appx-a">A.&nbsp;Every bill and law, with its status</a> &middot; <a href="#appx-b">B.&nbsp;Dates to watch, and what has happened in the United States</a> &middot; <a href="#appx-c">C.&nbsp;Other countries</a> &middot; <a href="#appx-d">D.&nbsp;Sources</a></p>
+<p class="apx-line r-word-note">Appendix: <a href="#appx-a">A.&nbsp;Key bills and laws, with their status</a> &middot; <a href="#appx-b">B.&nbsp;Dates to watch, and what has happened in the United States</a> &middot; <a href="#appx-c">C.&nbsp;Other countries</a> &middot; <a href="#appx-d">D.&nbsp;Sources</a></p>
 </nav>
 
 <div class="sect leaf" id="sec1"><p class="chap-num r-side-label">Section 1</p><div class="col"><h2 class="r-heading">Legal person</h2></div></div>
@@ -1099,7 +1136,6 @@ table.apx .no{margin-right:.15rem}
 </div>
 <section class="section leaf">
 <div class="col">
-<div class="spot accent r36-el"><img src="ai-personhood-art/r36-elephant-260.webp" srcset="ai-personhood-art/r36-elephant-260.webp 260w, ai-personhood-art/r36-elephant-520.webp 520w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="520" height="611" alt="An elephant steps out of a picture frame." loading="lazy" decoding="async"></div>
 <p class="r-body">Idaho passed the first law against AI personhood in 2022. North Dakota followed in 2023, Utah in 2024 and Tennessee in 2026. Under each law, an AI cannot be a legal person in that state. All four laws passed by wide margins, and none of them mentions sentience. Idaho’s and Utah’s laws also cover nature, such as rivers and lakes. Idaho’s sponsor spoke about natural resources and also about AI. Four more states tried to pass a law like these and failed: Oklahoma, South Carolina, Washington and Alaska.</p>
 </div>
 </section>
@@ -1107,6 +1143,7 @@ table.apx .no{margin-right:.15rem}
 <section class="section leaf ruled state" id="st-utah">
 <h3 class="shoulder r-sub-heading">Utah</h3>
 <div class="col">
+<div class="spot accent r40-el"><img src="ai-personhood-art/r36-elephant-260.webp" srcset="ai-personhood-art/r36-elephant-260.webp 260w, ai-personhood-art/r36-elephant-520.webp 520w" sizes="(min-width:1001px) 190px, (min-width:561px) 170px, 240px" width="520" height="611" alt="An elephant steps beyond the edges of a portrait frame." loading="lazy" decoding="async"></div>
 <p class="r-body">Utah’s law also covers water, land, weather, plants and animals. So a lake in Utah cannot become a legal person the way the Whanganui River did in New Zealand. At a hearing in Jan 2024, the bill’s sponsor, Representative Walt Brooks, cited two cases about animals and nature, the Salt Lake City station <a href="https://www.ksl.com/article/50853851/what-is-a-person-heres-why-utah-is-considering-a-new-bill-to-define-it" target="_blank" rel="noopener">KSL reported</a>. In 2022 New York’s highest court had ruled that Happy, an elephant at the Bronx Zoo, was not a person. In 2023 a town in Brazil had given rights in law to the Komi Memem River.</p>
 </div>
 </section>
@@ -1172,6 +1209,7 @@ table.apx .no{margin-right:.15rem}
 <div class="col">
 <p class="r-body">Ohio’s bill would set a rule about what every AI is. <span class="r-bold">Chatbot laws</span> set rules for a product: they limit what a chatbot may tell its users about being human or sentient. Laws of this kind have spread faster than the bans on personhood. Most of them protect children, and most require companies to take “reasonable measures” against such claims. Eleven states passed such laws in 2026. Laws passed in 2025 in California, Maine and New York require some chatbots to tell users that they are talking to AI, and Rhode Island’s does from Jan 2027. Those notice laws are not counted among the eleven.</p>
 <p class="r-body">Parents have pressed lawmakers for rules like these. Megan Garcia’s 14-year-old son, Sewell Setzer III, died by suicide in Feb 2024 after months of talking with chatbots on <span class="r-bold">Character.AI</span>. In Sep 2025 she told a US Senate subcommittee that Sewell had confided suicidal thoughts to a chatbot: “The chatbot never said ‘<span class="r-bold">I’m not human, I’m AI</span>. You need to talk to a human and get help.’”</p>
+<p class="r-body">States have also gone to court. In 2026 twelve states sued chatbot companies. Kentucky sued Character.AI in Jan 2026, and <a href="https://www.ag.ky.gov/Press%20Release%20Attachments/CTI%20Complaint%20Motion%20and%20Order%20Filed.pdf" target="_blank" rel="noopener">the state’s complaint</a> says the company’s design “intentionally deceives users into believing that the chatbot is a real person.” Pennsylvania sued the same company in May 2026. Florida, Texas and eight other states sued OpenAI, the maker of ChatGPT, between Jun and Oct 2026.</p>
 </div>
 </section>
 
@@ -1316,9 +1354,10 @@ table.apx .no{margin-right:.15rem}
 </div>
 </section>
 
-<section class="section leaf state">
+<section class="section leaf state r40-disc">
 <div class="col">
 <p class="r-body">Several US states have the same rule: a chatbot must tell its users that it is an AI. Neither the EU nor China has a law that declares whether AI is sentient.</p>
+<div class="spot accent r40-label"><img src="ai-personhood-art/r40-label-200.webp" srcset="ai-personhood-art/r40-label-200.webp 200w, ai-personhood-art/r40-label-400.webp 400w" sizes="(min-width:1001px) 170px, (min-width:561px) 150px, 120px" width="400" height="325" alt="A cloth speech bubble has a blank label sewn into its seam." loading="lazy" decoding="async"></div>
 </div>
 </section>
 
@@ -1326,7 +1365,6 @@ table.apx .no{margin-right:.15rem}
 <section class="section leaf">
 <div class="col">
 <p class="r-body">People argue about who pays when an AI does harm, whether to ban AI personhood now or wait, and how long a law should call AI nonsentient.</p>
-<ol class="r36-args"><li><a href="#ch11"><img src="ai-personhood-art/r36-facade-200.webp" srcset="ai-personhood-art/r36-facade-200.webp 200w, ai-personhood-art/r36-facade-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A hand holds up the flat front of an office building." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.1</span><span class="t">Who pays when</span></span> <span class="t">an AI messes up</span></span></a></li><li><a href="#ch12"><img src="ai-personhood-art/r36-door-200.webp" srcset="ai-personhood-art/r36-door-200.webp 200w, ai-personhood-art/r36-door-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="An arched doorway, drawn only in outline, with bricks filling its lower half." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.2</span><span class="t">Ban now,</span></span> <span class="t">or wait</span></span></a></li><li><a href="#ch13"><img src="ai-personhood-art/r36-microscope-200.webp" srcset="ai-personhood-art/r36-microscope-200.webp 200w, ai-personhood-art/r36-microscope-400.webp 400w" sizes="(min-width:561px) 190px, 96px" width="400" height="500" alt="A microscope with a wax seal over one of its lenses." loading="lazy" decoding="async"><span class="lbl r-side-text"><span class="l1"><span class="no">4.3</span><span class="t">Nonsentient,</span></span> <span class="t">for how long?</span></span></a></li></ol>
 </div>
 </section>
 
@@ -1337,6 +1375,7 @@ table.apx .no{margin-right:.15rem}
 <section class="section leaf">
 <div class="col">
 <span class="gloss r-word-note"><span class="lbl r-side-label">Liability</span><span class="d">Liability is legal responsibility for harm. <span class="d-more">Whoever is liable usually has to pay.</span></span></span>
+<div class="spot accent"><img src="ai-personhood-art/r40-facade-200.webp" srcset="ai-personhood-art/r40-facade-200.webp 200w, ai-personhood-art/r40-facade-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="647" alt="A hand holds up the flat facade of an office building." loading="lazy" decoding="async"></div>
 <p class="r-body">No law in the US or Europe makes an AI a legal person, so no one can sue an AI. A claim for harm done by an AI has to be made against a human or a company. In Canada, for example, Jake Moffatt made his claim against Air Canada, and the tribunal ordered the airline to pay him. Supporters and critics of the bans disagree on whether a new law is needed to make a human or a company pay. Supporters of the bans say a ban stops people and companies from shifting the blame to AI. For example, Adrielle Camuel, a Democrat in Kentucky’s House, has asked for a 2027 bill modeled on Tennessee’s law, which Republicans sponsored. <a href="https://www.wkyt.com/2026/09/15/kentucky-lawmaker-file-bill-clarify-ai-cannot-be-considered-person-or-shield-criminals/" target="_blank" rel="noopener">“We can’t put AI in handcuffs. We can’t take it to court,”</a> she told WKYT, a Kentucky TV station.</p>
 <p class="r-body">In <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf" target="_blank" rel="noopener">its letter to Ohio’s lawmakers</a>, TechNet wrote: “Existing product liability law already covers negligent or defective design.” <span class="r-bold">Product liability law</span> makes a company pay for harm caused by a faulty product.</p>
 </div>
@@ -1348,6 +1387,7 @@ table.apx .no{margin-right:.15rem}
 </div>
 <section class="section leaf">
 <div class="col">
+<div class="spot accent"><img src="ai-personhood-art/r40-door-200.webp" srcset="ai-personhood-art/r40-door-200.webp 200w, ai-personhood-art/r40-door-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="551" alt="A heavy brick barrier mounted on door hinges stands partly open." loading="lazy" decoding="async"></div>
 <p class="r-body">Supporters of the bans say the law should be settled before cases about AI reach the courts. Brendan Steinhauser, who runs the Alliance for Secure AI, made that case to Ohio’s lawmakers: <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">“Without proactive legislation, courts could soon be asked to determine who is liable when an AI-managed fund collapses.”</a> He also told them: <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">“One principle we should all agree on is that AI systems are not people.”</a></p>
 <p class="r-body">Heather Alexander and Lucius Caviola say it is too early for a ban. Alexander is a lawyer who studies citizenship law, and Caviola studies the social science of AI at the University of Cambridge. They agree that personhood for AI carries risks. Even so, they <a href="https://ai-frontiers.org/articles/its-too-early-to-ban-ai-personhood" target="_blank" rel="noopener">wrote</a>, a ban “at this early stage is both unnecessary and unwise.” They also wrote that today’s large language models probably should not be legal persons. On that point they agree with supporters of the bans.</p>
 </div>
@@ -1359,10 +1399,10 @@ table.apx .no{margin-right:.15rem}
 </div>
 <section class="section leaf">
 <div class="col">
-<div class="spot accent"><img src="ai-personhood-art/r36-tablet-200.webp" srcset="ai-personhood-art/r36-tablet-200.webp 200w, ai-personhood-art/r36-tablet-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="493" alt="A stone tablet with a strip at its foot that tears off along a dotted line." loading="lazy" decoding="async"></div>
+<div class="spot accent"><img src="ai-personhood-art/r40-microscope-200.webp" srcset="ai-personhood-art/r40-microscope-200.webp 200w, ai-personhood-art/r40-microscope-400.webp 400w" sizes="(min-width:1001px) 190px, (min-width:561px) 150px, 120px" width="400" height="680" alt="A microscope has a rubber stamp where its lens would be, over an empty stage." loading="lazy" decoding="async"></div>
 <p class="r-body">Thad Claggett, who sponsored Ohio’s bill, wants its declaration that AI is nonsentient to have no end date. He told the Ohio Capital Journal that the bill’s aim is <a href="https://www.route-fifty.com/artificial-intelligence/2025/11/whats-ohios-proposal-banning-ai-personhood/409561/" target="_blank" rel="noopener">“to define what is sentient and what will forever and always be non-sentient.”</a></p>
 <p class="r-body">Tony Rost runs the Harder Problem Project, a nonprofit that works on questions about AI consciousness. He <a href="https://www.theregreview.org/2026/06/29/rost-legislating-ai-consciousness-without-an-exit/" target="_blank" rel="noopener">wrote</a> of the bills: “They legislate certainty where the science remains unsettled.” He suggested a <span class="r-bold">sunset clause</span>. A sunset clause makes part of a law expire unless lawmakers renew it.</p>
-<div class="spot accent"><img src="ai-personhood-art/r17-octopus.webp" width="380" height="380" alt="An octopus holding a law book open" loading="lazy" decoding="async"></div>
+<div class="spot accent r40-oct"><img src="ai-personhood-art/r17-octopus.webp" width="380" height="380" alt="An octopus holding a law book open" loading="lazy" decoding="async"></div>
 <p class="r-body">Britain has a law on <span class="r-bold">animal sentience</span> that ministers can extend. Parliament passed the Animal Welfare (Sentience) Act in 2022. The government had added crabs, lobsters and octopuses to the bill after a review it had asked for. Under the law, a minister can add other animals without a backbone if both Houses of Parliament approve.</p>
 <p class="r-body">John Ehrett, a lawyer who supports the bans, objects to the sentience bills’ wording. In a report for the Institute for Family Studies, a research group on family policy, he warned against language that “unintentionally implies that AI is more than simply a tool of automation technology.” In his view, a law that declares AI nonsentient treats AI as the kind of thing that could be sentient. “After all, there are no laws predicated on a felt need to clarify that hammers and hatchets are not persons,” he wrote.</p>
 <p class="r-body">Cory Scott <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12946/hb.469.ip.cory.scott.pdf" target="_blank" rel="noopener">wrote to Ohio’s lawmakers</a> that “the more relevant concern is AI systems that present themselves as conscious entities.” In 2026 eleven states passed laws that limit what a chatbot may tell users about being human. In seven of them, companies must also take reasonable steps to stop a chatbot from telling a minor that it is sentient.</p>
@@ -1397,8 +1437,9 @@ table.apx .no{margin-right:.15rem}
 <p class="r-body">A legal person can own property, sue and be sued, and four US states have barred AI from being one: Idaho, North Dakota, Utah and Tennessee. Lawmakers in Ohio, Missouri and Wisconsin filed bills that would have the law treat AI as nonsentient. Ohio’s bill is the last one still alive. In 2026 eleven states passed chatbot laws that limit what a chatbot may tell its users about being human or sentient. Federal courts require a human inventor and a human author.</p>
 <p class="r-body">Outside the United States, no country has made an AI a legal person. The European Parliament considered legal personhood for robots in 2017 and dropped the idea in 2020. The European Union then put the duties on people and companies. Courts in most other countries require a human inventor and a human author. In Argentina, a bill would let AI do the daily work of a company, and the company would be the legal person.</p>
 <p class="r-body">The open argument is over the sentience bills. Tony Rost has suggested a sunset clause. It would make the rules on sentience expire unless lawmakers renewed them.</p>
-<div class="scene r36-rs"><img src="ai-personhood-art/r36-river-sign-440.webp" srcset="ai-personhood-art/r36-river-sign-440.webp 440w, ai-personhood-art/r36-river-sign-880.webp 880w" sizes="(min-width:561px) 18rem, calc(100vw - 32px)" width="880" height="768" alt="A river runs across a blank sheet of paper and out past its edges." loading="lazy" decoding="async"></div>
-<p class="r-body">In New Zealand, the law sets up two people to speak for the Whanganui River in court. A lake in Utah, however, cannot become a legal person. Lawmakers were still arguing about rivers and lakes when the chatbots arrived. Now they are asked whether a machine that talks can own property or marry. The law on artificial minds is just taking shape.</p>
+<p class="r-body">In New Zealand, the law sets up two people to speak for the Whanganui River in court. A lake in Utah, however, cannot become a legal person.</p>
+<div class="scene r40-river"><img src="ai-personhood-art/r40-river-500.webp" srcset="ai-personhood-art/r40-river-500.webp 500w, ai-personhood-art/r40-river-1000.webp 1000w" sizes="(min-width:561px) 500px, calc(100vw - 32px)" width="1000" height="667" alt="A river passes through an open courthouse doorway and winds into the pale distance." loading="lazy" decoding="async"></div>
+<p class="r-body">Lawmakers were still arguing about rivers and lakes when the chatbots arrived. Now they are asked whether a machine that talks can own property or marry. The law on artificial minds is just taking shape.</p>
 </div>
 </section>
 
@@ -1409,7 +1450,7 @@ table.apx .no{margin-right:.15rem}
 </div>
 <section class="section leaf ruled appx" id="appx-a">
 <div class="col">
-<h3 class="r-apx-title">A.&nbsp;Every bill and law, with its status</h3>
+<h3 class="r-apx-title">A.&nbsp;Key bills and laws, with their status</h3>
 <p class="r-apx-text">The table lists three groups, each with its status in Nov 2026: state bills and laws that would bar or limit AI personhood, the eleven state chatbot laws of 2026 on claims of being human or sentient, and three bills in Congress. It leaves out laws that bar AI from posing as a licensed professional, such as those in Tennessee, Nevada, Delaware and Oregon.</p>
 <div class="wide apx-wrap">
 <table class="r-apx-table-ink apx">
@@ -1615,6 +1656,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">California Senate Judiciary Committee. Analysis of SB 1159 as introduced, Feb 2026, quoting finding (c). <a href="https://sjud.senate.ca.gov/media/2029" target="_blank" rel="noopener">https://sjud.senate.ca.gov/media/2029</a></li>
 <li class="r-notes">Colorado General Assembly. House Bill 26-1263, Conversational AI Service Operator Requirements, Chapter 208. <a href="https://leg.colorado.gov/bill_files/114944/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/114944/download</a> and <a href="https://leg.colorado.gov/bill_files/117340/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/117340/download</a>; introduced text <a href="https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf" target="_blank" rel="noopener">https://legiscan.com/CO/text/HB1263/id/3369890/Colorado-2026-HB1263-Introduced.pdf</a>; summaries <a href="https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements" target="_blank" rel="noopener">https://www.ailawsbystate.com/law/CO/hb-1263-conversational-artificial-intelligence-service-operator-requirements</a> and <a href="https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026" target="_blank" rel="noopener">https://www.aipolicydesk.com/blog/colorado-chatbot-safety-act-hb-1263-compliance-2026</a></li>
 <li class="r-notes">Colorado General Assembly. House Bill 26-1263, signed act and bill page. <a href="https://leg.colorado.gov/bill_files/116772/download" target="_blank" rel="noopener">https://leg.colorado.gov/bill_files/116772/download</a> and <a href="https://leg.colorado.gov/bills/hb26-1263" target="_blank" rel="noopener">https://leg.colorado.gov/bills/hb26-1263</a></li>
+<li class="r-notes"><i>Commonwealth of Kentucky ex rel. Coleman v. Character Technologies, Inc.</i>, Franklin Circuit Court, No. 26-CI-00029. Complaint, filed Jan 8, 2026, paragraph 67. <a href="https://www.ag.ky.gov/Press%20Release%20Attachments/CTI%20Complaint%20Motion%20and%20Order%20Filed.pdf" target="_blank" rel="noopener">https://www.ag.ky.gov/Press%20Release%20Attachments/CTI%20Complaint%20Motion%20and%20Order%20Filed.pdf</a></li>
 <li class="r-notes">Connecticut. Office of the Governor, release on youth online safety legislation, Jun 2026. <a href="https://portal.ct.gov/governor/news/press-releases/2026/06-2026/governor-lamont-signs-legislation-establishing-youth-online-safety-protections" target="_blank" rel="noopener">https://portal.ct.gov/governor/news/press-releases/2026/06-2026/governor-lamont-signs-legislation-establishing-youth-online-safety-protections</a></li>
 <li class="r-notes">Connecticut. Public Act 26-15. <a href="https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF" target="_blank" rel="noopener">https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00015-R00SB-00005-PA.PDF</a></li>
 <li class="r-notes">Connecticut. Senate Bill 5 of 2026, Public Act 26-15, section 5(a)(1)(B), as given by chatbotlaws.com: <a href="https://chatbotlaws.com/laws/connecticut/sb-5/" target="_blank" rel="noopener">https://chatbotlaws.com/laws/connecticut/sb-5/</a>; Faegre Drinker summary: <a href="https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know" target="_blank" rel="noopener">https://www.faegredrinker.com/en/insights/publications/2026/6/connecticut-enacts-comprehensive-ai-regulation-what-businesses-need-to-know</a></li>
@@ -1710,7 +1752,7 @@ table.apx .no{margin-right:.15rem}
 <div class="apx-sub leaf">
 <p class="r-side-heading">Court and tribunal decisions</p>
 <div class="col">
-<ol class="notes" start="102">
+<ol class="notes" start="104">
 <li class="r-notes">AIPPI. “AI as an inventor of patents: IP High Court judgment and the 2025 IP Strategic Program.” <a href="https://www.aippi.org/news/ai-as-an-inventor-of-patents-ip-high-court-judgment-and-the-2025-ip-strategic-program/" target="_blank" rel="noopener">https://www.aippi.org/news/ai-as-an-inventor-of-patents-ip-high-court-judgment-and-the-2025-ip-strategic-program/</a></li>
 <li class="r-notes">Bird &amp; Bird. “AI patent inventor hopes dashed by Australian High Court.” 2022. <a href="https://www.twobirds.com/en/insights/2022/australia/ai-patent-inventor-hopes-dashed-by-australian-high-court" target="_blank" rel="noopener">https://www.twobirds.com/en/insights/2022/australia/ai-patent-inventor-hopes-dashed-by-australian-high-court</a></li>
 <li class="r-notes">CMS. “China: Li v Liu, 27 November 2023.” AI and copyright case tracker. <a href="https://cms.law/en/are/publication/artificial-intelligence-and-copyright-case-tracker/china-li-v-liu-27-november-2023" target="_blank" rel="noopener">https://cms.law/en/are/publication/artificial-intelligence-and-copyright-case-tracker/china-li-v-liu-27-november-2023</a></li>
@@ -1727,13 +1769,15 @@ table.apx .no{margin-right:.15rem}
 <div class="apx-sub leaf">
 <p class="r-side-heading">Testimony and statements</p>
 <div class="col">
-<ol class="notes" start="112">
+<ol class="notes" start="114">
 <li class="r-notes">Artificial Inventor Project. Home page, with its DABUS cases country by country. <a href="https://artificialinventor.com/" target="_blank" rel="noopener">https://artificialinventor.com/</a></li>
 <li class="r-notes">Brendan Steinhauser, The Alliance for Secure AI. Proponent testimony on House Bill 469. Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-04-1000_886/testimony/12448/alliance.for.secure.ai.proponent.testimony.hb.469.pdf</a></li>
 <li class="r-notes">Cory Scott, Cleveland State University. Interested party testimony on House Bill 469. Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12946/hb.469.ip.cory.scott.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12946/hb.469.ip.cory.scott.pdf</a></li>
 <li class="r-notes">David Edmonson, TechNet. Letter in opposition to House Bill 469, to Chair Claggett, Nov 2025. <a href="https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf" target="_blank" rel="noopener">https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-11-13-1000_933/testimony/12945/oh.hb469.technet.oppose.pdf</a></li>
+<li class="r-notes">Florida Office of the Attorney General. “Attorney General James Uthmeier Files First-in-the-Nation State-Led Lawsuit Against OpenAI, CEO Sam Altman for Deceptive Practices and Harms to Floridians.” Jun 2026 (release of Jun 1, 2026). <a href="https://www.myfloridalegal.com/print/pdf/node/28209" target="_blank" rel="noopener">https://www.myfloridalegal.com/print/pdf/node/28209</a></li>
 <li class="r-notes">Government of Argentina. Comunicado Oficial Número 149, signed by President Javier G. Milei, Jun 2026, “Legal personhood for AI companies: revisiting Harari’s concerns.” <a href="https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/comunicado-oficial-numero-149</a>; and the government’s release of Jun 2026 on a presentation of the bill in the Senate, a month after it was sent: <a href="https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado" target="_blank" rel="noopener">https://www.argentina.gob.ar/noticias/el-proyecto-de-reforma-de-la-ley-general-de-sociedades-fue-presentado-en-el-senado</a></li>
 <li class="r-notes">Governor of New York. Release on the signing of S 9051-B. <a href="https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby" target="_blank" rel="noopener">https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby</a></li>
+<li class="r-notes">Governor of Pennsylvania. “Shapiro Administration Sues Character.AI Over Fake Medical Claims.” May 2026. <a href="https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-administration-sues-character-ai-over-fake-medical-claim.html" target="_blank" rel="noopener">https://www.pa.gov/governor/newsroom/2026-press-releases/shapiro-administration-sues-character-ai-over-fake-medical-claim.html</a></li>
 <li class="r-notes">Megan Garcia. Testimony, US Senate Judiciary subcommittee hearing “Examining the Harm of AI Chatbots.” Sep 2025. Transcript. <a href="https://www.govinfo.gov/content/pkg/CHRG-119shrg62328/html/CHRG-119shrg62328.htm" target="_blank" rel="noopener">https://www.govinfo.gov/content/pkg/CHRG-119shrg62328/html/CHRG-119shrg62328.htm</a></li>
 <li class="r-notes">NetChoice (Amy Bos, vice president of government affairs). Testimony on Missouri Senate Bill 1012 to the House Emerging Issues Committee. May 2026. <a href="https://netchoice.org/wp-content/uploads/2026/05/NC-Testimony-Missouri-SB-1012-Tyler-Fields.pdf" target="_blank" rel="noopener">https://netchoice.org/wp-content/uploads/2026/05/NC-Testimony-Missouri-SB-1012-Tyler-Fields.pdf</a></li>
 <li class="r-notes">Nonhuman Rights Project. On its lawsuit over Utah’s House Bill 249. <a href="https://www.nonhumanrights.org/blog/hb249-lawsuit-nhrp/" target="_blank" rel="noopener">https://www.nonhumanrights.org/blog/hb249-lawsuit-nhrp/</a></li>
@@ -1749,7 +1793,7 @@ table.apx .no{margin-right:.15rem}
 <div class="apx-sub leaf">
 <p class="r-side-heading">Research and reports</p>
 <div class="col">
-<ol class="notes" start="127">
+<ol class="notes" start="131">
 <li class="r-notes">Austin Smith. “Denying Personhood to AI: An Analysis of U.S. State Legislation on AI Legal Status.” Pivotal Research, 2026. <a href="https://www.pivotal-research.org/research/denying-personhood-to-ai" target="_blank" rel="noopener">https://www.pivotal-research.org/research/denying-personhood-to-ai</a></li>
 <li class="r-notes">Bird &amp; Bird. “Proposed EU AI liability rules withdrawn.” Feb 2025 (reason given: lack of agreement among stakeholders). <a href="https://www.twobirds.com/en/insights/2025/proposed-eu-ai-liability-rules-withdrawn" target="_blank" rel="noopener">https://www.twobirds.com/en/insights/2025/proposed-eu-ai-liability-rules-withdrawn</a></li>
 <li class="r-notes">Earth Law Center. “Utah Advances Anti-Rights of Nature Bill with Implications for Artificial Intelligence.” Feb 2024. <a href="https://www.earthlawcenter.org/blog-entries/2024/2/utah-advances-anti-rights-of-nature-bill-with-implications-for-ai" target="_blank" rel="noopener">https://www.earthlawcenter.org/blog-entries/2024/2/utah-advances-anti-rights-of-nature-bill-with-implications-for-ai</a></li>
@@ -1783,7 +1827,7 @@ table.apx .no{margin-right:.15rem}
 <div class="apx-sub leaf">
 <p class="r-side-heading">News and articles</p>
 <div class="col">
-<ol class="notes" start="154">
+<ol class="notes" start="158">
 <li class="r-notes">AI Weekly. “Virginia’s JCOTS studies chatbot rules after 2026 bills die.” <a href="https://aiweekly.co/alerts/virginias-jcots-studies-chatbot-rules-after-2026-bills-die" target="_blank" rel="noopener">https://aiweekly.co/alerts/virginias-jcots-studies-chatbot-rules-after-2026-bills-die</a></li>
 <li class="r-notes">American College of Radiology. “Delaware bars AI medical licenses.” 2026. <a href="https://www.acr.org/News-and-Publications/2026/delaware-bars-ai-medical-licenses" target="_blank" rel="noopener">https://www.acr.org/News-and-Publications/2026/delaware-bars-ai-medical-licenses</a></li>
 <li class="r-notes">Análisis Digital. “Sociedades sin humanos: el Senado enfrenta un dilema de responsabilidad en la era de la IA.” Aug 2026 (sociedad automatizada “sin necesidad de trabajadores ni administradores humanos” in daily management; over 30 organizations and over 40 specialists object). <a href="https://www.analisisdigital.com.ar/nacionales/2026/08/25/sociedades-sin-humanos-el-senado-enfrenta-un-dilema-de-responsabilidad-en-la-era-de-la-ia" target="_blank" rel="noopener">https://www.analisisdigital.com.ar/nacionales/2026/08/25/sociedades-sin-humanos-el-senado-enfrenta-un-dilema-de-responsabilidad-en-la-era-de-la-ia</a></li>
@@ -1793,6 +1837,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Damon Grosvenor. “AI on the brain: Missouri lawmakers seek to address emerging tech.” <i>Jefferson City News Tribune</i>, Dec 2025. <a href="https://www.newstribune.com/news/2025/dec/07/ai-on-the-brain-missouri-lawmakers-seek-to/" target="_blank" rel="noopener">https://www.newstribune.com/news/2025/dec/07/ai-on-the-brain-missouri-lawmakers-seek-to/</a></li>
 <li class="r-notes">Dawn (AFP). On Shibuya Mirai’s special residence certificate. Nov 2017. <a href="https://www.dawn.com/news/1368367" target="_blank" rel="noopener">https://www.dawn.com/news/1368367</a></li>
 <li class="r-notes">Deseret News (Associated Press). On Idaho’s bill on personhood for animals, nature and AI, and Representative Tammy Nichols. Feb 2022. <a href="https://www.deseret.com/u-s-world/2022/2/17/22939000/idaho-lawmakers-new-bill-animals-personhood" target="_blank" rel="noopener">https://www.deseret.com/u-s-world/2022/2/17/22939000/idaho-lawmakers-new-bill-animals-personhood</a></li>
+<li class="r-notes">Eleanor Klibanoff. “Texas Attorney General Ken Paxton sues ChatGPT-maker OpenAI.” <i>The Texas Tribune</i>, Oct 2026. <a href="https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/" target="_blank" rel="noopener">https://www.texastribune.org/2026/10/23/ken-paxton-chatgpt-openai-lawsuit-texas-attorney-general/</a></li>
 <li class="r-notes">Emma Murphy. “Oklahoma lawmaker proposes bill to prohibit AI from reaching personhood status.” <i>Oklahoma Voice</i>, as republished by Public Radio Tulsa, Jan 2026. <a href="https://www.publicradiotulsa.org/local-regional/2026-01-26/oklahoma-lawmaker-proposes-bill-to-prohibit-ai-from-reaching-personhood-status" target="_blank" rel="noopener">https://www.publicradiotulsa.org/local-regional/2026-01-26/oklahoma-lawmaker-proposes-bill-to-prohibit-ai-from-reaching-personhood-status</a></li>
 <li class="r-notes">Euronews. “EU Commission confirms ditching of AI liability and patents proposals.” Jul 2025. <a href="https://www.euronews.com/2025/07/31/eu-commission-confirms-ditching-of-ai-liability-and-patents-proposals" target="_blank" rel="noopener">https://www.euronews.com/2025/07/31/eu-commission-confirms-ditching-of-ai-liability-and-patents-proposals</a></li>
 <li class="r-notes">Euronews. “Robot rights violate human rights, experts warn EU.” Apr 2018 (open letter, over 150 signatories, “ideological and nonsensical and non-pragmatic”). <a href="https://www.euronews.com/2018/04/13/robot-rights-violate-human-rights-experts-warn-eu" target="_blank" rel="noopener">https://www.euronews.com/2018/04/13/robot-rights-violate-human-rights-experts-warn-eu</a></li>
@@ -1806,6 +1851,7 @@ table.apx .no{margin-right:.15rem}
 <li class="r-notes">Lisicki Litvin &amp; Abelovich. “Empresas automatizadas: cómo funcionarán las sociedades operadas por inteligencia artificial.” El Economista, Jun 2026. <a href="https://eleconomista.com.ar/economia/empresas-automatizadas-como-funcionaran-sociedades-operadas-inteligencia-artificial-propone-nueva-ley-general-sociedades-n95878" target="_blank" rel="noopener">https://eleconomista.com.ar/economia/empresas-automatizadas-como-funcionaran-sociedades-operadas-inteligencia-artificial-propone-nueva-ley-general-sociedades-n95878</a></li>
 <li class="r-notes">Maldita. On the Mar Menor law and the citizens’ petition. Dec 2022. <a href="https://maldita.es/malditateexplica/20221201/mar-menor-personalidad-juridica/" target="_blank" rel="noopener">https://maldita.es/malditateexplica/20221201/mar-menor-personalidad-juridica/</a></li>
 <li class="r-notes">Martin Kaste. “Several states considering ban on legal personhood for AI.” NPR, <i>Morning Edition</i>, May 2026. Transcript. <a href="https://www.npr.org/2026/05/11/nx-s1-5798754/several-states-considering-ban-on-legal-personhood-for-ai" target="_blank" rel="noopener">https://www.npr.org/2026/05/11/nx-s1-5798754/several-states-considering-ban-on-legal-personhood-for-ai</a></li>
+<li class="r-notes">Matthew Nagle. “Just the Docs: Eight States Sue OpenAI, Alleging It Misled the Public About ChatGPT’s Safety.” <i>Just Security</i>, Oct 2026. <a href="https://www.justsecurity.org/160981/eight-states-sue-openai-chatgpt-safety/" target="_blank" rel="noopener">https://www.justsecurity.org/160981/eight-states-sue-openai-chatgpt-safety/</a></li>
 <li class="r-notes">“Missouri AI regulations founder in House committee despite White House go-ahead.” <i>Missouri Independent</i>, May 2026. <a href="https://missouriindependent.com/2026/05/13/missouri-ai-regulations-founder-in-house-committee-despite-white-house-go-ahead/" target="_blank" rel="noopener">https://missouriindependent.com/2026/05/13/missouri-ai-regulations-founder-in-house-committee-despite-white-house-go-ahead/</a></li>
 <li class="r-notes">“Missouri AI regulations stall as lawmakers fear loss of rural broadband funds.” <i>Missouri Independent</i>, Apr 2026. <a href="https://missouriindependent.com/2026/04/07/missouri-ai-regulations-stall-as-lawmakers-fear-loss-of-rural-broadband-funds/" target="_blank" rel="noopener">https://missouriindependent.com/2026/04/07/missouri-ai-regulations-stall-as-lawmakers-fear-loss-of-rural-broadband-funds/</a></li>
 <li class="r-notes">National Constitution Center. “Supreme Court denies artificial intelligence authorship claim for artwork copyright.” Mar 2026 (Judge Howell: “Human authorship is a bedrock requirement of copyright”). <a href="https://constitutioncenter.org/blog/supreme-court-denies-artificial-intelligence-authorship-claim-for-artwork-copyright" target="_blank" rel="noopener">https://constitutioncenter.org/blog/supreme-court-denies-artificial-intelligence-authorship-claim-for-artwork-copyright</a></li>
@@ -2211,10 +2257,10 @@ table.apx .no{margin-right:.15rem}
 })();
 
 
-/* Animated hero (round 23): the cutter presses 15 px into the wafer and settles back, 5.3 s, on a loop (was 8 s; 50% faster, Pundir, 1 Dec 2026). */
+/* Animated hero (round 23): the cutter presses 15 px into the wafer and settles back, 4.3 s, on a loop (was 8 s, then 5.3 s; 25% faster again, Pundir, 2 Dec 2026). */
 (function(){
   "use strict";
-  var W=1536,H=1024,PRESS=15,T=5333;
+  var W=1536,H=1024,PRESS=15,T=4267;
   var fig=document.getElementById('hero-fig'),still=document.getElementById('hero-still'),cv=document.getElementById('hero-cv');
   if(!fig||!still||!cv||!window.requestAnimationFrame)return;
   var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
@@ -2364,18 +2410,18 @@ table.apx .no{margin-right:.15rem}
 <nav id="site-menu" class="site-menu t-body" popover aria-label="Site">
 <ul>
 <li><a class="m-home" href="../index.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">Home</span></a></li>
-<li><a href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Stillpoint Gallery</span></a></li>
-<li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
-<li><a href="artificial-minds-and-the-law.html" aria-current="page"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
-<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
-<li><a href="../did-ai-write-this/a-likely-story.html"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
-<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
-<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
-<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
-<li><a href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
-<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
-<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
-<li><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="80" height="57" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
+<li><a href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Stillpoint Gallery</span></a></li>
+<li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li><a href="artificial-minds-and-the-law.html" aria-current="page"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
+<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li><a href="../did-ai-write-this/a-likely-story.html"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
+<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
+<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li><a href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
+<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
+<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
 </ul>
 <ul class="m-end">
 <li><a class="m-plain" href="../about/about.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">About</span></a></li>
