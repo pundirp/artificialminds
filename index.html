@@ -1191,8 +1191,20 @@ html.rm .sitemap-label{transition:none}
     rgb(var(--lens-glint) / 0) 100%);
 }
 
+/* the camera's viewfinder catches the same light, more faintly: the same band
+   inside a box with rounded corners the shape of the window's glass (2 December
+   2026) */
+.cardfx-lens-vf {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
 @supports not (mix-blend-mode: screen) {
-  .cardfx-lens-glass {
+  .cardfx-lens-glass,
+  .cardfx-lens-vf {
     display: none;
   }
 }
@@ -2818,7 +2830,9 @@ html.rm .sitemap-label{transition:none}
   /* The hero of Same Camera, New Lens, with the article's motion and Pundir's
      settings there (1 December 2026). In each cycle the spectacles on the left
      lens nod, the flat cap on the right lens tips forward a little later, and a
-     soft light crosses the glass of both lenses while the cap moves. Then the
+     soft light crosses the glass of both lenses, and more faintly the camera's
+     viewfinder window, while the cap moves (the viewfinder since 2 December
+     2026). Then the
      drawing rests. Each move rises for 42 percent of its time and settles for
      the rest, on a curve with no sudden change of speed. The moving pictures are
      the card's own crop (107,144 to 1455,918 of the 1536 by 1024 hero), at the
@@ -2835,6 +2849,7 @@ html.rm .sitemap-label{transition:none}
     capAngle: 2,           // degrees, the brim dips forward
     specAngle: 2,          // degrees, the rims dip
     glint: 0.35,           // the light's strength, 0 to 1
+    vfGlint: 0.25,         // the light's strength on the viewfinder, 0 to 1
     rest: 3,               // seconds between greetings
     offset: -0.95,         // seconds from the cap's start to the spectacles' start; below zero, the spectacles go first
     specLen: 0.86,         // the spectacles move for this share of the cap's time
@@ -2844,6 +2859,8 @@ html.rm .sitemap-label{transition:none}
     specPivot: [178, 610], // the spectacles turn about the bend of the arm (hero pixels)
     /* the glass of each lens (hero pixels): centre, half axes, turn in degrees */
     glass: [[457.6, 669.8, 156, 138, -74], [1087.6, 670.5, 135, 152, -6.4]],
+    /* the viewfinder's glass (hero pixels): left, top, width, height, corner radius */
+    vf: [941, 266, 94, 58, 6],
     slant: 40              // the light moves this many degrees below left to right
   };
 
@@ -2883,6 +2900,14 @@ html.rm .sitemap-label{transition:none}
       glass.push(box);
       bands.push(band);
     }
+    var vf = el('i', 'cardfx-lens-vf'), vfBand = el('i', 'cardfx-lens-band'), f = LENS.vf;
+    vf.style.left = pct((f[0] - x0) / cw * 100);
+    vf.style.top = pct((f[1] - y0) / ch * 100);
+    vf.style.width = pct(f[2] / cw * 100);
+    vf.style.height = pct(f[3] / ch * 100);
+    vf.style.borderRadius = pct(f[4] / f[2] * 100) + ' / ' + pct(f[4] / f[3] * 100);
+    vf.appendChild(vfBand);
+    layer.appendChild(vf);
     var pics = {};
     ['cap-patch', 'spec-patch', 'spec', 'cap'].forEach(function (name) {
       var im = el('img');
@@ -2924,6 +2949,9 @@ html.rm .sitemap-label{transition:none}
         glass[k].style.opacity = gl;
         bands[k].style.transform = 'rotate(' + turns[k] + 'deg) translate(' + x + '%,0)';
       }
+      /* the viewfinder's window is small, so its band travels further in units of its own width */
+      vf.style.opacity = (LENS.vfGlint * lensFade(uc)).toFixed(4);
+      vfBand.style.transform = 'rotate(' + LENS.slant + 'deg) translate(' + (-280 + 560 * Math.min(1, Math.max(0, uc))).toFixed(3) + '%,0)';
     }
 
     var ready = false, clock = -LENS.first;
@@ -3546,6 +3574,10 @@ html.rm .sitemap-label{transition:none}
       var f = capture(u);
       var g = rest(c);
       var p = poseOf(c, u, g);
+      /* 1 December 2026, round 49 of site-consistency: a mosaic tile at rest is posed for its cell in the closed card, where the mosaic is square. The open
+         card's mosaic is taller, so the picture is posed again here for its open cell. The picture stays where the reader sees
+         it, and the glide ends on the picture as the open tile shows it. Until then the picture jumped when the glide ended. */
+      if (f && u.tile && !u.anim) { applyPose(u, p); f = { T: p.T, cp: p.cp, op: f.op }; }
       if (!f) { f = { T: p.T, cp: p.cp, op: '1' }; applyPose(u, p); }
       stopUnit(u);
       var a = play(u, f, { T: 'none', cp: p.ecp }, { duration: DUR, easing: EASE, fill: 'forwards' }, u.fade ? [f.op, 0] : null);
@@ -3570,7 +3602,20 @@ html.rm .sitemap-label{transition:none}
       var g = rest(c);
       var p = poseOf(c, u, g);
       var f = capture(u);
-      if (!f) f = { T: 'none', cp: p.ecp, op: '0' };
+      if (!f) {
+        f = { T: 'none', cp: p.ecp, op: '0' };
+        /* 1 December 2026, round 49 of site-consistency: the closed card lays the mosaic out square at once, so a tile starts from the cell it had in the
+           open card (u._ob, measured in deselect) and its picture starts at the cover of that cell. */
+        if (u.tile && !u.fade && u._ob && p.ig) {
+          var ob = u._ob, nw = u.nat[0], nh = u.nat[1];
+          var co = Math.max(ob.w / nw, ob.h / nh), s = co / (p.ig.w / nw);
+          var tx = ob.x + (ob.w - nw * co) / 2 - p.box.x - s * p.ig.l, ty = ob.y + (ob.h - nh * co) / 2 - p.box.y - s * p.ig.t;
+          var lx = (ob.x - p.box.x - tx) / s, ly = (ob.y - p.box.y - ty) / s, lw = ob.w / s, lh = ob.h / s;
+          f.T = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+          f.cp = 'inset(' + ly + 'px ' + (p.box.w - lx - lw) + 'px ' + (p.box.h - ly - lh) + 'px ' + lx + 'px)';
+        }
+      }
+      u._ob = null;
       stopUnit(u);
       applyPose(u, p);
       var a = play(u, f, p, { duration: DUR, delay: delay, easing: EASE, fill: 'both' }, u.fade ? [f.op, 1] : null);
@@ -3718,6 +3763,7 @@ html.rm .sitemap-label{transition:none}
     var animate = wide.matches && !reduced() && !instant;
     var from = animate ? widthsFrom() : null;
     stopCard(!animate);
+    if (animate) { var pin = prev.querySelector('.col-in'); prev._units.forEach(function (u) { u._ob = (u.tile && !u.el.hasAttribute('data-posed')) ? layoutBox(u.el, pin) : null; }); }   /* round 49: the open cells, for closing() */
     leave(prev);
     clearTimeout(timers.start); clearTimeout(timers.prevpose);
     current = null;

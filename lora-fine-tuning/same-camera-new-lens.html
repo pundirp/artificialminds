@@ -420,6 +420,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .lens-fx .lens-fx-layer img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0}
 .lens-fx .lens-fx-glass{position:absolute;border-radius:50%;opacity:0;mix-blend-mode:screen;
  -webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.lens-fx .lens-fx-vf{position:absolute;overflow:hidden;opacity:0;mix-blend-mode:screen}
 .lens-fx .lens-fx-band{position:absolute;left:50%;top:50%;width:55%;height:240%;margin:-120% 0 0 -27.5%;
  background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.12) 15%,rgba(255,255,255,.45) 32%,rgba(255,255,255,.85) 45%,#fff 50%,rgba(255,255,255,.85) 55%,rgba(255,255,255,.45) 68%,rgba(255,255,255,.12) 85%,rgba(255,255,255,0) 100%)}
 /* The title block. Five arrangements are shown in title-options.html; the article uses one. */
@@ -1083,7 +1084,8 @@ figure.wide{clear:both}
 </div>
 <script>
 /* Hero greeting for "Same Camera, New Lens". Every few seconds the flat cap on the right lens tips forward, the
-   spectacles on the left lens nod in reply, and a soft light crosses the glass of each lens as it moves.
+   spectacles on the left lens nod in reply, and a soft light crosses the glass of each lens as it moves, with a
+   fainter one across the camera's viewfinder window.
    The still drawing stays in the page the whole time. A layer sits on top of it only while something moves.
    If anything is missing or fails, nothing happens and the still drawing is all a reader sees.
    A reader who prefers reduced motion gets the still drawing, and nothing extra is fetched. */
@@ -1097,7 +1099,7 @@ figure.wide{clear:both}
 
     // Motion settings: times in seconds, angles in degrees, glint strength 0 to 1.
     // A page may override any of them with window.lensFxConfig; they are read at the start of each greeting.
-    var DEF = { gesture: 2.3, capAngle: 2, specAngle: 2, glint: 0.35, rest: 3, offset: -0.95 };  // chosen by Pundir, 1 December 2026
+    var DEF = { gesture: 2.3, capAngle: 2, specAngle: 2, glint: 0.35, vfGlint: 0.25, rest: 3, offset: -0.95 };  // chosen by Pundir, 1 December 2026
     var cfg = window.lensFxConfig || {};
     function v(k) { return typeof cfg[k] === "number" ? cfg[k] : DEF[k]; }
 
@@ -1107,6 +1109,8 @@ figure.wide{clear:both}
     var SPEC_PIV = [178, 610];       // the spectacles turn about the bend of the arm, where it would rest on an ear
     var GLASS = [ { x: 457.6, y: 669.8, a: 156, b: 138, rot: -74 },    // left lens glass
                   { x: 1087.6, y: 670.5, a: 135, b: 152, rot: -6.4 } ]; // right lens glass
+    // The camera's viewfinder window: its glass, as a box with rounded corners.
+    var VF = { x: 941, y: 266, w: 94, h: 58, r: 6 };
     var SLANT = 40;                  // the light moves this many degrees below left-to-right
     var PEAK = 0.42;                 // share of the movement spent rising; the rest is settling
     var SPEC_LEN = 0.86;            // the spectacles move for a little less time than the cap
@@ -1134,7 +1138,7 @@ figure.wide{clear:both}
       // different filter) showed as a change of sharpness when the layer appeared.
       function url(attr, suffix) { return fig.getAttribute(attr) || src.replace(/(\.\w+)(\?.*)?$/, suffix + ".webp"); }
       var urls = [url("data-cap", "-cap"), url("data-cap-patch", "-cap-patch"), url("data-spec", "-spec"), url("data-spec-patch", "-spec-patch")];
-      var layer, el = {}, glass = [], bands = [];
+      var layer, el = {}, glass = [], bands = [], vf, vfBand;
       var ready = false, dead = false, onScreen = false, tabVisible = !document.hidden, timer = 0, raf = 0, t0 = 0;
       var T = null;                    // the timing of the greeting under way
 
@@ -1153,7 +1157,8 @@ figure.wide{clear:both}
         var total = Math.max(capAt + D, specAt + specD);
         return { D: D, specD: specD, capAt: capAt, specAt: specAt, total: total,
                  edge: 0.06 * Math.min(D, specD),     // the layer fades in and out while every move is far under a pixel
-                 cap: v("capAngle"), spec: v("specAngle"), glint: Math.max(0, Math.min(1, v("glint"))) };
+                 cap: v("capAngle"), spec: v("specAngle"), glint: Math.max(0, Math.min(1, v("glint"))),
+                 vf: Math.max(0, Math.min(1, v("vfGlint"))) };
       }
       // The drawing at t seconds into the greeting. Styles are written on each frame, and nothing asks the browser
       // for a layer of its own (no will-change): a layer of its own is drawn with a coarser filter, and the drawing
@@ -1176,6 +1181,10 @@ figure.wide{clear:both}
           glass[i].style.opacity = g;
           bands[i].style.transform = "rotate(" + (SLANT - GLASS[i].rot) + "deg) translate(" + x + "%,0)";
         }
+        // The viewfinder catches the same light, more faintly. Its window is small, so its band travels further in
+        // units of its own width to cross it from edge to edge.
+        vf.style.opacity = (T.vf * fade(uc)).toFixed(4);
+        vfBand.style.transform = "rotate(" + SLANT + "deg) translate(" + (-280 + 560 * Math.max(0, Math.min(1, uc))).toFixed(3) + "%,0)";
       }
       function frame(now) {
         raf = 0;
@@ -1222,6 +1231,12 @@ figure.wide{clear:both}
           box.appendChild(band); layer.appendChild(box);
           glass.push(box); bands.push(band);
         }
+        vf = document.createElement("div"); vfBand = document.createElement("div");
+        vf.className = "lens-fx-vf"; vfBand.className = "lens-fx-band";
+        vf.style.left = pct(VF.x, W); vf.style.top = pct(VF.y, H);
+        vf.style.width = pct(VF.w, W); vf.style.height = pct(VF.h, H);
+        vf.style.borderRadius = pct(VF.r, VF.w) + " / " + pct(VF.r, VF.h);
+        vf.appendChild(vfBand); layer.appendChild(vf);
         layer.appendChild(img(1, "capPatch", false));
         layer.appendChild(img(3, "specPatch", false));
         el.specPatch.style.opacity = "0";
