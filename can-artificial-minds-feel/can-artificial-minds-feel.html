@@ -574,16 +574,15 @@ ol.notes li{overflow-wrap:anywhere}
 :root{--card-line:color-mix(in srgb, var(--c-red) 8%, var(--c-hairline));--card-pink:color-mix(in srgb, var(--c-red) 5%, var(--c-paper))}
 .exp-title{margin:0 0 .5rem}
 .col .cards{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:var(--s3) 0 0;padding:0}
-.card{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:.4rem;border:1px solid var(--card-line);border-radius:13px;
-  background:var(--c-paper);color:var(--c-ink);text-decoration:none}
-.card .c-art{display:block;position:relative;aspect-ratio:4 / 3;width:100%;background:var(--card-pink);border-radius:8px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:.55rem;align-content:start;
+  height:100%;box-sizing:border-box;padding:.4rem;border:1px solid var(--card-line);border-radius:13px;background:var(--c-paper);color:var(--c-ink);text-decoration:none}
+.card .c-art{grid-column:1 / -1;grid-row:1;display:block;position:relative;aspect-ratio:4 / 3;width:100%;background:var(--card-pink);border-radius:8px;margin-bottom:.6rem}
 .card .c-art img{position:absolute;inset:18% 18% 14%;width:64%;height:68%;object-fit:contain;object-position:center bottom;display:block}
-.card .c-txt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.55rem;align-items:start;padding:.6rem .45rem .5rem}
 .card .no{display:contents}
-.card .no-n{grid-column:1;grid-row:1 / span 3;line-height:1;margin:0}
-.card .no-word{grid-column:2;grid-row:1;margin:0;line-height:1.2}
-.card .t{grid-column:2;grid-row:2;margin:.1rem 0 0;line-height:1.22}
-.card .o{grid-column:2;grid-row:3;margin:.25rem 0 0;line-height:1.35;color:var(--c-grey);text-wrap:pretty}
+.card .no-n{grid-column:1;grid-row:2 / span 3;line-height:1;margin:0 0 0 .45rem}
+.card .no-word{grid-column:2;grid-row:2;margin:0 .45rem 0 0;line-height:1.2}
+.card .t{grid-column:2;grid-row:3;margin:.1rem .45rem 0 0;line-height:1.22}
+.card .o{grid-column:2;grid-row:4;margin:.25rem .45rem .5rem 0;line-height:1.35;color:var(--c-grey);text-wrap:pretty}
 .card:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px}
 .card:focus-visible .t{text-decoration:underline;text-decoration-color:var(--c-grey);text-underline-offset:.2em}
 @media (hover:hover){.card:hover{border-color:color-mix(in srgb, var(--c-red) 14%, var(--c-ink-ghost));box-shadow:0 1px 2px color-mix(in srgb, var(--c-ink) 5%, transparent),0 8px 20px color-mix(in srgb, var(--c-ink) 11%, transparent)}}
@@ -591,9 +590,12 @@ ol.notes li{overflow-wrap:anywhere}
 .exp-note{margin:.9rem 0 0}
 .col .cards.solo{grid-template-columns:minmax(0,1fr)}
 @media (min-width:561px){
-  .cards.solo .card{flex-direction:row;align-items:center;gap:1rem}
-  .cards.solo .card .c-art{flex:0 0 calc(50% - .9rem);width:auto}
-  .cards.solo .card .c-txt{flex:1;padding:.4rem .8rem .4rem 0}
+  .cards.solo .card{grid-template-columns:calc(50% - .9rem) auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:0}
+  .cards.solo .card .c-art{grid-column:1;grid-row:1 / -1;margin:0;width:auto}
+  .cards.solo .card .no-n{grid-column:2;grid-row:2 / span 3;margin:0 .55rem 0 1rem}
+  .cards.solo .card .no-word{grid-column:3;grid-row:2}
+  .cards.solo .card .t{grid-column:3;grid-row:3}
+  .cards.solo .card .o{grid-column:3;grid-row:4;margin-bottom:0;margin-right:.8rem}
   .cards.solo .card .c-art img{inset:20% 6%;width:88%;height:60%;object-position:center}
   /* the four drawings differ in shape, so each gets a box that gives it about the same share of its panel */
   .cards:not(.solo) .card:nth-child(1) .c-art img{top:10%;height:76%}
@@ -602,10 +604,13 @@ ol.notes li{overflow-wrap:anywhere}
 }
 @media (max-width:560px){
   .col .cards,.col .cards.solo{grid-template-columns:minmax(0,1fr);gap:.4rem}
-  .card{flex-direction:row;align-items:center;gap:.8rem;padding:.35rem;border-radius:11px}
-  .card .c-art{flex:0 0 5.6rem;width:5.6rem;border-radius:7px}
-  .card .c-art img{inset:.35rem;width:calc(100% - .7rem);height:calc(100% - .7rem);object-position:center}
-  .card .c-txt{padding:0 .3rem 0 0;flex:1}
+  .card,.cards.solo .card{grid-template-columns:5.6rem auto minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:0;padding:.35rem;border-radius:11px}
+  .card .c-art,.cards.solo .card .c-art{grid-column:1;grid-row:1 / -1;width:5.6rem;margin:0;border-radius:7px;align-self:center}
+  .card .c-art img,.cards.solo .card .c-art img{inset:.35rem;width:calc(100% - .7rem);height:calc(100% - .7rem);object-position:center}
+  .card .no-n,.cards.solo .card .no-n{grid-column:2;grid-row:2 / span 3;margin:0 .55rem 0 .8rem}
+  .card .no-word,.cards.solo .card .no-word{grid-column:3;grid-row:2;margin-right:.3rem}
+  .card .t,.cards.solo .card .t{grid-column:3;grid-row:3;margin-right:.3rem}
+  .card .o,.cards.solo .card .o{grid-column:3;grid-row:4;margin:.25rem .3rem 0 0}
 }
 /* The Parfit drawing, a wide scene in the text column */
 .scene picture img{display:block;width:100%;height:auto}
@@ -901,10 +906,10 @@ ol.notes li{overflow-wrap:anywhere}
       <h4 class="r-apx-title exp-title">Four experiments a reader can run on themselves</h4>
       <p class="r-body">Each experiment takes a few minutes and runs in the browser. Together they test the argument of chapters one and two. The first searches for the watcher. The second sorts human reports from machine ones. The third takes the word I out of a sentence to see what is left. The fourth checks whether experience really runs unbroken. The rest of the essay assumes at least the first has been tried.</p>
       <div class="cards">
-        <a class="card" href="c01-mirror-search.html"><span class="c-art"><img src="sketch-01-mirror-search.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">1</span></span> <span class="t r-contents-entry">The Mirror Search</span> <span class="o r-fig-text">Try to catch the one doing the reading.</span></span></a>
-        <a class="card" href="c03-two-reports.html"><span class="c-art"><img src="sketch-02-human-or-machine.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">2</span></span> <span class="t r-contents-entry">Human or Machine?</span> <span class="o r-fig-text">Guess who wrote each one.</span></span></a>
-        <a class="card" href="c05-grammar-trap.html"><span class="c-art"><img src="sketch-03-grammar-trap.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">3</span></span> <span class="t r-contents-entry">The Grammar Trap</span> <span class="o r-fig-text">Take the word I out. See what is left.</span></span></a>
-        <a class="card" href="c09-stitched-movie.html"><span class="c-art"><img src="sketch-04-stitched-movie.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">4</span></span> <span class="t r-contents-entry">The Stitched Movie</span> <span class="o r-fig-text">Check how continuous a stream really is.</span></span></a>
+        <a class="card" href="c01-mirror-search.html"><span class="c-art"><img src="sketch-01-mirror-search.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">1</span></span> <span class="t r-contents-entry">The Mirror Search</span> <span class="o r-fig-text">Try to catch the one doing the reading.</span></a>
+        <a class="card" href="c03-two-reports.html"><span class="c-art"><img src="sketch-02-human-or-machine.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">2</span></span> <span class="t r-contents-entry">Human or Machine?</span> <span class="o r-fig-text">Guess who wrote each one.</span></a>
+        <a class="card" href="c05-grammar-trap.html"><span class="c-art"><img src="sketch-03-grammar-trap.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">3</span></span> <span class="t r-contents-entry">The Grammar Trap</span> <span class="o r-fig-text">Take the word I out. See what is left.</span></a>
+        <a class="card" href="c09-stitched-movie.html"><span class="c-art"><img src="sketch-04-stitched-movie.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">4</span></span> <span class="t r-contents-entry">The Stitched Movie</span> <span class="o r-fig-text">Check how continuous a stream really is.</span></a>
       </div>
       <p class="r-fig-caption exp-note">Do them in this order if possible. Each one works on its own, and each one links back to this essay.</p>
     </div>
@@ -1049,7 +1054,7 @@ ol.notes li{overflow-wrap:anywhere}
       </div>
       <p class="r-body">This is the version that decides how anything gets treated. Not intelligence, which artificial minds clearly have some of, and not skill with words, which they have plenty of, but whether they can be harmed. The fifth experiment hands the reader exactly this decision, next to a record of the confident lines humans have drawn before. Those lines were always drawn too tight.</p>
       <div class="cards solo">
-        <a class="card" href="c08-where-light-begins.html"><span class="c-art"><img src="sketch-05-where-light-begins.webp" alt="" loading="lazy" decoding="async"></span> <span class="c-txt"><span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">5</span></span> <span class="t r-contents-entry">Where the Light Begins</span> <span class="o r-fig-text">Draw the line where feeling starts. Then place the artificial mind.</span></span></a>
+        <a class="card" href="c08-where-light-begins.html"><span class="c-art"><img src="sketch-05-where-light-begins.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">5</span></span> <span class="t r-contents-entry">Where the Light Begins</span> <span class="o r-fig-text">Draw the line where feeling starts. Then place the artificial mind.</span></a>
       </div>
     </div>
   </section>
