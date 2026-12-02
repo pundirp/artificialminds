@@ -131,6 +131,10 @@
   /* 2 December 2026: the phone's cycle starts 1 s in, with the screen mostly lit, so the bubble starts to show 0.13 s
      after the page opens and is half shown by 0.63 s. From 0 s it took 1.13 s to start. The cycle itself is unchanged. */
   .hero-halo,.hero-screen,.hero-bubble{animation-delay:-1s}
+  /* 2 December 2026: the halo, screen and bubble wait, hidden and paused, until the picture under them has
+     decoded. On a slow line the lit screen showed for a moment on blank paper. The script after the bubble sets
+     is-painted. Without script nothing waits. */
+  html.js .hero-pic:not(.is-painted) .hero-halo,html.js .hero-pic:not(.is-painted) .hero-screen,html.js .hero-pic:not(.is-painted) .hero-bubble{visibility:hidden;animation-play-state:paused}
   @keyframes phone-breathe{0%{opacity:0}20%{opacity:.95}65%{opacity:.95}85%{opacity:0}100%{opacity:0}}
   @keyframes phone-halo{0%{opacity:0}3%{opacity:0}24%{opacity:.8}68%{opacity:.8}88%{opacity:0}100%{opacity:0}}
   @keyframes bubble-pop{0%,17%{opacity:0;transform:translate(-50%,2px)}32%{opacity:1;transform:translate(-50%,0)}52%{opacity:1;transform:translate(-50%,0)}67%{opacity:0;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
@@ -555,6 +559,7 @@ footer.leaf{padding-top:.95rem}
       <i class="hero-halo" aria-hidden="true"></i>
       <i class="hero-screen" aria-hidden="true"></i>
       <svg class="hero-bubble" viewBox="0 0 100 56" aria-hidden="true" focusable="false"><path d="M22 2H78A20 20 0 0 1 78 42H56L50 55L44 42H22A20 20 0 0 1 22 2Z"/><circle cx="30" cy="22" r="4.4"/><circle cx="50" cy="22" r="4.4"/><circle cx="70" cy="22" r="4.4"/></svg>
+      <script>(function(){var p=document.currentScript.parentNode,i=p.querySelector('img'),done=0;function go(){if(done)return;done=1;p.classList.add('is-painted')}if(!i){go();return}if(i.decode)i.decode().then(go,go);else if(i.complete)go();else{i.addEventListener('load',go);i.addEventListener('error',go)}setTimeout(go,4000)})();</script>
     </div>
     <div class="hero-text">
       <h1>Can artificial minds feel? Search me.</h1>
