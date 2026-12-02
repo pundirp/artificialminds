@@ -821,7 +821,9 @@ table.apx .no{margin-right:.15rem}
 #fig-chatbots .cb-ct{display:inline-block;width:4.4rem;text-align:center}
 /* The foot row is labelled States, beside the two counts. On a phone each count also carries the mark of its column,
    since the header is far above it. Pundir asked for live fixes on 2 Dec 2026. */
-#fig-chatbots table.cb tfoot .cb-tl{text-align:right;padding:.45rem .8rem .55rem 0;border-bottom:0}
+#fig-chatbots table.cb tfoot .cb-tl{text-align:right;padding:.45rem .8rem .55rem 0;border-bottom:0;color:var(--c-ink)}
+#fig-chatbots table.cb tfoot .cb-ct{font-weight:var(--w-bold)}
+/* Foot row label: was the grey column-head style, larger than the counts beside it; now the counts' size, in ink, with the counts in bold. Pundir asked on 2 Dec 2026. */
 #fig-chatbots table.cb tfoot > tr > *{vertical-align:baseline}
 #fig-chatbots .cb-tn{display:none}
 /* At 560px and below: the start of each group becomes a band across the table, and each row has two columns: the state
@@ -1250,7 +1252,7 @@ table.apx .no{margin-right:.15rem}
 <tr class="cb-row"><th scope="row" class="cb-st">Nebraska</th><td class="cb-who">Minors</td><td class="cb-hu"><span class="cb-pill r-fig-text">human</span></td><td class="cb-se"><span class="cb-pill cb-dk r-fig-text">sentient</span></td></tr>
 </tbody>
 <tfoot>
-<tr class="cb-tot"><th scope="row" colspan="3" class="cb-tl r-table-head">States</th><td class="cb-hu r-fig-text"><span class="cb-ct">all 11</span><span class="cb-pill cb-tn r-fig-text" aria-hidden="true">human</span></td><td class="cb-se r-fig-text"><span class="cb-ct">7 of 11</span><span class="cb-pill cb-dk cb-tn r-fig-text" aria-hidden="true">sentient</span></td></tr>
+<tr class="cb-tot"><th scope="row" colspan="3" class="cb-tl r-fig-text r-bold">States</th><td class="cb-hu r-fig-text"><span class="cb-ct">all 11</span><span class="cb-pill cb-tn r-fig-text" aria-hidden="true">human</span></td><td class="cb-se r-fig-text"><span class="cb-ct">7 of 11</span><span class="cb-pill cb-dk cb-tn r-fig-text" aria-hidden="true">sentient</span></td></tr>
 </tfoot>
 </table>
 </div>
