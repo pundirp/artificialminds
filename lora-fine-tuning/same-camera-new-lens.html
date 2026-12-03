@@ -182,6 +182,10 @@ figure.mfig > .figbox{border-radius:13px}
   #fig-a .way-name{padding-top:.15rem}
   #fig-a .way-s{padding-right:.35rem}
 }
+/* QA fix, Figure A on the narrowest phones: a smaller drawing column so the line beside it has room. Pundir, 2 December 2026. */
+@media (max-width:360px){
+  #fig-a .way{grid-template-columns:calc(140px + .6rem) minmax(0,1fr);column-gap:.6rem}
+}
 /* Section 4.2, round 5 polish. Each of the three points is a card, in the live order, with Figure I between point 1
    and point 2. The pink fills the card's whole drawing panel, edge to edge, and each drawing keeps its own white paper
    as a square tile on the pink. From 1001px a card spans the side column and the text column: the panel is the side
