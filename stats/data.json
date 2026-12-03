@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-02T10:57:23Z",
+  "generated": "2026-12-03T15:06:50Z",
   "totals": {
-    "visitors_all": 306,
-    "visitors_30d": 205,
-    "views_all": 391,
-    "visits_all": 188,
-    "views_30d": 268,
-    "visits_30d": 130
+    "visitors_all": 315,
+    "visitors_30d": 207,
+    "views_all": 404,
+    "visits_all": 193,
+    "views_30d": 272,
+    "visits_30d": 131
   },
   "daily": [
-    {
-      "day": "2026-09-04",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-05",
       "views": 0,
@@ -545,7 +539,13 @@
     },
     {
       "day": "2026-12-02",
-      "views": 4,
+      "views": 16,
+      "visits": 5,
+      "visitors": 9
+    },
+    {
+      "day": "2026-12-03",
+      "views": 1,
       "visits": 1,
       "visitors": 1
     }
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 20,
-      "visits": 5,
-      "visitors": 10
+      "views": 33,
+      "visits": 10,
+      "visitors": 19
     }
   ],
   "projects": [
@@ -588,26 +588,26 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 35,
-      "visitors_all": 26,
-      "views_30d": 18,
-      "visitors_30d": 13
+      "views_all": 37,
+      "visitors_all": 27,
+      "views_30d": 14,
+      "visitors_30d": 10
     },
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 0,
-      "visitors_all": 0,
-      "views_30d": 0,
-      "visitors_30d": 0
+      "views_all": 3,
+      "visitors_all": 3,
+      "views_30d": 3,
+      "visitors_30d": 3
     },
     {
       "id": "why-so-much-data",
       "name": "Who Learns Faster, a Toddler or a Chatbot?",
       "views_all": 9,
       "visitors_all": 8,
-      "views_30d": 5,
-      "visitors_30d": 5
+      "views_30d": 4,
+      "visitors_30d": 4
     },
     {
       "id": "did-ai-write-this",
@@ -646,8 +646,8 @@
       "name": "Your Order Is on the Truck",
       "views_all": 13,
       "visitors_all": 13,
-      "views_30d": 11,
-      "visitors_30d": 11
+      "views_30d": 10,
+      "visitors_30d": 10
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -668,22 +668,22 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 172,
-      "visitors_all": 131,
-      "views_30d": 124,
-      "visitors_30d": 92
+      "views_all": 176,
+      "visitors_all": 133,
+      "views_30d": 127,
+      "visitors_30d": 93
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 172,
-      "visitors_all": 131
+      "views_all": 176,
+      "visitors_all": 133
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 25,
-      "visitors_all": 17
+      "views_all": 27,
+      "visitors_all": 18
     },
     {
       "path": "/stillpoint/stillpoint.html",
@@ -721,6 +721,11 @@
       "visitors_all": 12
     },
     {
+      "path": "/about/about.html",
+      "views_all": 11,
+      "visitors_all": 7
+    },
+    {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
       "views_all": 11,
       "visitors_all": 9
@@ -736,14 +741,14 @@
       "visitors_all": 9
     },
     {
-      "path": "/about/about.html",
-      "views_all": 8,
-      "visitors_all": 5
-    },
-    {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
       "views_all": 6,
       "visitors_all": 2
+    },
+    {
+      "path": "/site-map/site-map.html",
+      "views_all": 6,
+      "visitors_all": 4
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
@@ -751,14 +756,14 @@
       "visitors_all": 6
     },
     {
-      "path": "/site-map/site-map.html",
-      "views_all": 5,
-      "visitors_all": 3
-    },
-    {
       "path": "/feeding-an-ai-agent-the-facts/feeding-an-ai-agent-the-facts.html",
       "views_all": 4,
       "visitors_all": 4
+    },
+    {
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 3,
+      "visitors_all": 3
     },
     {
       "path": "/can-artificial-minds-feel/c05-grammar-trap.html",
@@ -769,25 +774,16 @@
       "path": "/can-artificial-minds-feel/c08-where-light-begins.html",
       "views_all": 3,
       "visitors_all": 2
-    },
-    {
-      "path": "/why-so-much-data/why-so-much-data.html",
-      "views_all": 3,
-      "visitors_all": 2
     }
   ],
   "countries": [
     {
       "name": "United States",
-      "visitors": 177
-    },
-    {
-      "name": "United Kingdom",
-      "visitors": 12
+      "visitors": 181
     },
     {
       "name": "Canada",
-      "visitors": 8
+      "visitors": 9
     },
     {
       "name": "India",
@@ -796,6 +792,10 @@
     {
       "name": "Netherlands",
       "visitors": 5
+    },
+    {
+      "name": "United Kingdom",
+      "visitors": 3
     },
     {
       "name": "Switzerland",
@@ -841,11 +841,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 148
+      "visitors": 139
     },
     {
       "name": "Safari",
-      "visitors": 69
+      "visitors": 74
     },
     {
       "name": "Firefox",
@@ -855,19 +855,19 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 91
-    },
-    {
-      "name": "Windows",
-      "visitors": 52
+      "visitors": 93
     },
     {
       "name": "iOS",
-      "visitors": 49
+      "visitors": 54
+    },
+    {
+      "name": "Windows",
+      "visitors": 40
     },
     {
       "name": "Linux",
-      "visitors": 25
+      "visitors": 26
     },
     {
       "name": "Android",
@@ -877,7 +877,7 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 84
+      "visitors": 74
     },
     {
       "name": "Large screen",
@@ -885,11 +885,11 @@
     },
     {
       "name": "Phone",
-      "visitors": 51
+      "visitors": 56
     },
     {
       "name": "Tablet",
-      "visitors": 23
+      "visitors": 24
     },
     {
       "name": "Unknown",
@@ -925,7 +925,7 @@
         "visits": 1
       }
     ],
-    "no_source": 116,
-    "visits": 130
+    "no_source": 117,
+    "visits": 131
   }
 }
