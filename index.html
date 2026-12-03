@@ -483,6 +483,25 @@ html:not([data-ptr]) .sitemap-link:focus-visible .sitemap-label{opacity:1}
 @media (hover:none),(pointer:coarse),(max-width:760px){.sitemap-label{opacity:1;transition:none}}
 @media (prefers-reduced-motion:reduce){.sitemap-label{transition:none}}
 html.rm .sitemap-label{transition:none}
+/* Round 7: Pundir, 2 December 2026 begin. Rounded corners, round-6 home spec. 13px on an outer box, 8px on a panel or tile inside one. Look only. */
+/* the large rectangle on the home page (Pundir, 21:50 and 21:52): one rounded frame round the whole block, 13px. The cards inside stay square. */
+/* wide layout, 1280 and up. The block had no left line: the masthead carried only a top and a bottom rule, and the columns drew their own top, bottom and right lines. One frame on .page now draws all four sides. The page grows 24px to the left so the title keeps its width and stays clear of the new left line; it shifts 12px right so it stays centred. */
+@media (min-width:1280px){
+  html.js .page{position:relative;width:min(100% - 104px, 1824px);padding-left:24px;border-radius:13px;overflow:clip}
+  html.js .page::before{content:"";position:absolute;inset:0;z-index:1;border:1px solid var(--rule);border-radius:13px;pointer-events:none}
+  html.js .masthead{border-top-color:transparent;border-bottom-color:transparent}
+  html.js .f-line{--ft:0px;--fb:0px}
+  html.js .col:last-child .f-line{--fr:0px}
+  html.js .col::after{top:0}
+}
+/* phones and tablets, under 1280: the ten bands become one rounded card, 12px in from each side. The bands' text keeps its place under the masthead's text. */
+@media (max-width:1279px){
+  html.js .row{margin-inline:12px;border:1px solid var(--rule);border-radius:13px;overflow:clip;--pad:calc(1.4rem - 13px)}
+  html.js .col:first-child .f-line{--ft:0px}
+  html.js .col:last-child .f-line{--fb:0px}
+  html.js .col:first-child::after{top:0}
+}
+/* Round 7 end */
 </style>
 <!-- cardfx:css -->
 <style>
@@ -1233,8 +1252,8 @@ html.rm .sitemap-label{transition:none}
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
-.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
@@ -1248,7 +1267,7 @@ html.rm .sitemap-label{transition:none}
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
 .site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
@@ -1277,7 +1296,7 @@ html.rm .sitemap-label{transition:none}
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* site-menu end */

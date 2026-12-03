@@ -427,6 +427,108 @@ footer .col p{margin:0;font-size:.82rem}
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* ============================================================
+   Round 5 restyle of the cast (Pundir, 2 December 2026).
+   Replaces the round 4 block. The three principals keep large
+   cards. The nine witnesses get smaller cards: five in the first
+   row and four in the second, centred under the first.
+   Three parts. Each part can be removed on its own, from the
+   bottom up: part C, then part B, then part A. Parts B and C
+   use the two colours set in part A.
+   ============================================================ */
+
+/* Part A. The three principals as large rounded cards, in the look of
+   the folding essay's network cards. A white card with a thin warm line
+   and 13px corners, the portrait on a blush tile with 8px corners, the
+   name and the line left-aligned under the tile. Three across down to
+   521px. On a phone each card is a row with a 7.5rem tile.
+   Pundir, 2 December 2026. */
+:root{--card-pink:#fdf5f3;--card-line:#d9d0cc}
+.cast-wide{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.8rem;column-gap:.8rem}
+.cast-wide .ev-card{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--card-line);border-radius:13px;padding:.4rem}
+.cast-wide .ev-card .face{width:100%;max-width:none;height:auto;aspect-ratio:4 / 3;object-fit:contain;object-position:center bottom;margin:0;padding:.6rem .6rem .5rem;background:var(--card-pink);border-radius:8px}
+.cast-wide .ev-card .lbl{padding:.6rem .45rem 0}
+.cast-wide .ev-card .fact{margin-top:.3rem;padding:0 .45rem .6rem}
+@media (max-width:820px) and (min-width:521px){
+  .cast-wide .ev-card:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+}
+@media (max-width:520px){
+  .cast-wide{grid-template-columns:minmax(0,1fr)}
+  .cast-wide .ev-card{display:grid;grid-template-columns:7.5rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:.8rem;padding:.35rem}
+  .cast-wide .ev-card .face{grid-column:1;grid-row:1 / -1;align-self:start;width:7.5rem;aspect-ratio:1 / 1;padding:.45rem .45rem .35rem}
+  .cast-wide .ev-card .lbl{grid-column:2;grid-row:1;padding:.55rem .35rem 0 0}
+  .cast-wide .ev-card .fact{grid-column:2;grid-row:2;margin-top:.25rem;padding:0 .35rem .55rem 0}
+}
+
+/* Part B. The nine witnesses (Figure 1) in smaller cards of the same
+   style. Above 1000px: a grid of ten half-columns, each card two wide,
+   five in the first row and four in the second, the second row moved in
+   by one half-column so it sits centred under the first. Each card
+   shares its three rows (portrait, name, line) with the cards beside
+   it, so every line in a row starts at the same height. From 1000px
+   down each witness card is a row with a 5.5rem tile and the text set
+   from the top, so names in a row line up: two a column from
+   761px, the ninth centred under the others, and one a row below that.
+   Kept apart so it can be dropped alone: without it the witnesses stay
+   as they were. Pundir, 2 December 2026. */
+.cast-grid{row-gap:.8rem;column-gap:.8rem}
+.cast-grid .ev-card{text-align:left;background:var(--paper);border:1px solid var(--card-line);border-radius:13px}
+.cast-grid .ev-card .face{max-width:none;height:auto;object-fit:contain;object-position:center bottom;margin:0;background:var(--card-pink);border-radius:8px}
+@media (min-width:1001px){
+  .cast-grid{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:0}
+  .cast-grid .ev-card{grid-column:span 2;grid-row:span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;row-gap:0;align-content:start;padding:.4rem;margin-bottom:.8rem}
+  .cast-grid .ev-card:nth-child(6){grid-column:2 / span 2}
+  .cast-grid .ev-card .face{grid-column:1 / -1;grid-row:1;width:100%;aspect-ratio:4 / 3;padding:.6rem .6rem .5rem}
+  .cast-grid .ev-card .lbl{grid-column:1 / -1;grid-row:2;padding:.6rem .45rem 0}
+  .cast-grid .ev-card .fact{grid-column:1 / -1;grid-row:3;margin-top:.3rem;padding:0 .45rem .6rem}
+}
+@media (max-width:1000px){
+  .cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cast-grid .ev-card{display:grid;grid-template-columns:5.5rem minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:.8rem;padding:.35rem}
+  .cast-grid .ev-card .face{grid-column:1;grid-row:1 / -1;align-self:start;width:5.5rem;aspect-ratio:1 / 1;padding:.4rem .4rem .3rem}
+  .cast-grid .ev-card .lbl{grid-column:2;grid-row:1;padding:.55rem .35rem 0 0}
+  .cast-grid .ev-card .fact{grid-column:2;grid-row:2;margin-top:.25rem;padding:0 .35rem .55rem 0}
+  .cast-grid .ev-card:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - .4rem)}
+}
+@media (max-width:760px){
+  .cast-grid{grid-template-columns:minmax(0,1fr)}
+  .cast-grid .ev-card:last-child:nth-child(odd){grid-column:auto;justify-self:stretch;width:auto}
+}
+
+/* Part C. The numbers 1 to 9 on the witness cards, in the order the
+   witnesses come back in the story, set like the folding essay's card
+   numbers. Above 1000px the number starts the name's first line, so
+   the narrow card keeps its full width for the words; from 1000px down
+   the number hangs between the portrait and the text. CSS counters, so the
+   HTML holds no new word. Needs part B. Remove this part alone to keep
+   plain witness cards. Pundir, 2 December 2026. */
+.cast-grid{counter-reset:witness}
+.cast-grid .ev-card{counter-increment:witness}
+.cast-grid .ev-card::before{content:counter(witness);font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+@media (min-width:1001px){
+  .cast-grid .ev-card::before{content:none}
+  .cast-grid .ev-card .lbl::before{content:counter(witness);font-size:1.5rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums;margin-right:.4rem}
+}
+@media (max-width:1000px){
+  .cast-grid .ev-card{grid-template-columns:5.5rem auto minmax(0,1fr);column-gap:.6rem}
+  .cast-grid .ev-card::before{grid-column:2;grid-row:1 / 3;align-self:start;padding-top:.55rem}
+  .cast-grid .ev-card .lbl{grid-column:3}
+  .cast-grid .ev-card .fact{grid-column:3}
+}
+/* Part D. Unify round (Pundir, 2 December 2026). The names and lines on the cast cards take the look of the folding
+   essay's network cards: the name in the regular serif at 1rem with no small capitals, and the line under it in the
+   small grey sans. On the witness cards above 1000px the number hangs at the left of the name and the line, as on
+   those cards. Needs parts A to C. */
+.cast-wide .ev-card .lbl,.cast-grid .ev-card .lbl{font-variant:normal;letter-spacing:0;line-height:1.22}
+.cast-wide .ev-card .fact,.cast-grid .ev-card .fact{font-family:var(--sans);font-size:.7rem;line-height:1.35;margin-top:.2rem}
+@media (min-width:1001px){
+  .cast-grid .ev-card{grid-template-columns:auto minmax(0,1fr);column-gap:.6rem}
+  .cast-grid .ev-card .face{grid-column:1 / -1}
+  .cast-grid .ev-card::before{content:counter(witness);grid-column:1;grid-row:2 / span 2;align-self:start;padding:.6rem 0 0 .45rem}
+  .cast-grid .ev-card .lbl{grid-column:2;padding:.6rem .45rem 0 0}
+  .cast-grid .ev-card .lbl::before{content:none}
+  .cast-grid .ev-card .fact{grid-column:2;margin-top:.2rem;padding:0 .45rem .6rem 0}
+}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -443,8 +545,8 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
-.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
@@ -458,7 +560,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
 .site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
@@ -496,7 +598,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* site-menu end */

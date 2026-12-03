@@ -384,6 +384,84 @@
     body.revealed .face.front{opacity:0;visibility:hidden}
     body.revealed .face.back{opacity:1;visibility:visible}
   }
+/* ==== card restyle begin (round 4, Pundir, 2 December 2026; round 5, Pundir, 2 December 2026) ====
+   The ten sentences are cards in the style of the folding essay's network cards: a white
+   sheet with a thin warm line and 13px corners, the sentence on a pale pink panel with 8px
+   corners, and a white strip below with a large serif number. Front and back share one
+   style and one size. Round 5: the back keeps the pink panel, the portraits sit on white
+   tiles, the back strip keeps room for its longest lines so a card never grows when it turns,
+   the turn is drawn flat so a card never looks bigger mid-turn, and every button shares one
+   style with hover, pointer and focus states. Every word, the order and the script are unchanged. */
+:root{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-lift:#c2b6b1;--pick:rgba(140,42,26,.07);--pick-hover:rgba(140,42,26,.12)}
+/* the ten cards count themselves; the number is drawn by CSS and holds no text node */
+.grid{counter-reset:sentence;gap:.75rem .7rem}
+.card{counter-increment:sentence;perspective:none}
+/* the sheet: both faces, one style */
+.face{
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  column-gap:.7rem;align-items:center;
+  padding:.4rem;border:1px solid var(--card-line);border-radius:13px;background:var(--paper);box-shadow:none;
+}
+.face.front{grid-template-rows:1fr auto}
+.face.back{grid-template-rows:1fr auto auto auto;row-gap:0;background:var(--paper)}
+/* the large serif number, at the left of the white strip, the same on both faces */
+.face::before{
+  content:counter(sentence);grid-column:1;grid-row:2;align-self:center;
+  font-family:var(--serif);font-size:2.1rem;line-height:.82;color:var(--ink);
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1,"kern" 1;
+  padding:.45rem 0 .3rem .35rem;min-width:1.15em;
+}
+.face.back::before{grid-row:2 / span 3;align-self:start;padding-top:.55rem}
+/* the pink panel: the sentence on the front, the sentence and portrait on the back */
+.face.front .said,.face.back .backsaid{
+  grid-column:1 / -1;grid-row:1;align-self:stretch;
+  margin:0;padding:.75rem .8rem .85rem;border-radius:8px;background:var(--card-pink);
+}
+/* a portrait keeps its own white paper: a white 8px tile on the pink panel */
+.face.back .who{width:3.3rem;padding:.2rem;background:var(--paper);border-radius:8px}
+/* the front strip: number and two buttons */
+.face.front .choices{grid-column:2;grid-row:2;margin:0;padding:.45rem 0 .05rem;gap:.35rem}
+/* the back strip: verdict, source and the guess line. The source keeps room for three lines
+   and the guess line for one, filled or not, so the back is the same height before and after
+   the reveal and every strip in a row starts at the same height. */
+.face.back .verdict{grid-column:2;grid-row:2;margin:.5rem 0 .1rem}
+.face.back .src{grid-column:2;grid-row:3;padding-right:.3rem;min-height:4.35em}
+.face.back .guess,.face.back .guess:empty{grid-column:2;grid-row:4;display:block;margin:.2rem 0 0;padding:0 .3rem .35rem 0;min-height:calc(1.45em + .35rem)}
+.face.back .guess:empty{visibility:hidden}
+/* an answered card: its line darkens one step. No shadow anywhere, so nothing lifts or grows. */
+.card[data-guess] .face.front{border-color:var(--card-lift)}
+/* the result keeps the live page's two inks on the sheet's line */
+body.revealed .card[data-result="right"] .face.back{border-color:var(--leaf);box-shadow:inset 0 0 0 1px rgba(63,107,65,.28)}
+body.revealed .card[data-result="wrong"] .face.back{border-color:var(--wrong);box-shadow:inset 0 0 0 1px rgba(140,42,26,.24)}
+/* one button style for Human, Machine and Reveal: 8px corners, a thin line, the same height,
+   a pink fill on hover, a pointer, and a red focus ring for the keyboard */
+.choice,button.reveal{border-radius:8px;min-height:38px;cursor:pointer;transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.choice{border-color:var(--card-line);background:var(--paper);color:var(--ink-soft)}
+.choice.on{color:var(--rubric);border-color:var(--rubric);background:var(--pick)}
+button.reveal{color:var(--rubric);border-color:var(--rubric);background:var(--paper);padding:.55rem 1.15rem}
+@media (hover:hover){
+  .choice:not([disabled]):hover{color:var(--ink);border-color:var(--card-lift);background:var(--card-pink)}
+  .choice.on:not([disabled]):hover{color:var(--rubric);border-color:var(--rubric);background:var(--pick-hover)}
+  button.reveal:hover{color:var(--rubric);border-color:var(--rubric);background:var(--pick)}
+}
+.choice:focus-visible,button.reveal:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
+.choice[disabled]{cursor:default}
+/* the score after the reveal: the same sheet and the same pink panel as the cards */
+.scorecard{padding:.4rem;border:1px solid var(--card-line);border-radius:13px;background:var(--paper);margin:0 0 var(--s3)}
+.scorecard .score{padding:.75rem .8rem .85rem;border-radius:8px;background:var(--card-pink)}
+@media (min-width:1150px){
+  .grid{gap:.7rem .6rem}
+  .face{column-gap:.55rem}
+  .face::before{font-size:1.9rem}
+  .face.front .said,.face.back .backsaid{padding:.7rem .7rem .8rem}
+}
+@media (max-width:539px){
+  .flip{min-height:0}
+  .face.front .said{min-height:6.5rem}
+  .face.back .src{min-height:2.9em}
+  .choice,button.reveal{min-height:44px}
+}
+/* ==== card restyle end ==== */
 /* site-consistency round 45: one end link on every page, underlined on hover and focus */
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
@@ -402,12 +480,20 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     border-top:0;overflow:visible;
   }
   .backsaid{display:none}
+  .face.front{border-radius:13px 13px 0 0}
+  .face.back{border-radius:0 0 13px 13px}
+  .face.front::before{display:none}
   .verdict{margin-top:0}
 </style></noscript>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
+<style>
+/* Round 5: red rules above headers removed, Pundir, 2 December 2026. Transparent, so the space stays. */
+.after h2::before,
+.lede::before{background:transparent}
+</style>
 <style>
 /* site-menu begin */
 
@@ -419,8 +505,8 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
-.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
@@ -434,7 +520,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
 .site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
@@ -471,7 +557,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* site-menu end */
@@ -685,7 +771,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
     <hr class="rule">
     <h2>What the ten sentences show</h2>
 
-    <p class="score jsonly" id="score">Your score: <b>0</b> of 10<span class="coin">where guessing at random would score about five.</span></p>
+    <div class="scorecard jsonly"><p class="score jsonly" id="score">Your score: <b>0</b> of 10<span class="coin">where guessing at random would score about five.</span></p></div>
 
     <p>The score is not the point. A human, whose experience nobody doubts, and an artificial mind, whose inside nobody knows, described the same search in the same way. So the way a mind describes its inside cannot tell you whether it feels.</p>
 

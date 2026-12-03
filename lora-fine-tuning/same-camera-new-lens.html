@@ -149,6 +149,140 @@ svg .r-bold{font-weight:var(--w-bold)}
 /* Sub-section headings (1.1, 1.2 ...): plain letters at the lead size, in place of small capitals at the small size,
    so they read as headings between the body and the part heading. Tried for Pundir, 30 November 2026. */
 .r-sub-heading{font-size:var(--t-lead);font-variant-caps:normal;letter-spacing:normal;line-height:1.3}
+/* Restyle round 4 (Pundir, 2 December 2026). Card colours from the network cards in Folding a Protein, Folding a Shirt. */
+:root{--c-card-pink:#fdf5f3;--c-card-line:#d9d0cc}
+/* Rounded boxes, site-wide rule 1: the figure frame and the side box get 13px corners, a panel inside a figure 8px.
+   Part: figure frames, aside.closer, the grey word bands of Figure H, the word notes on narrow screens. Pundir, 2 December 2026. */
+figure.mfig > .figbox{border-radius:13px}
+.col aside.closer{border-radius:13px}
+.g4-word{border-radius:8px}
+@media (max-width:1000px){.col .gloss{border-radius:0 8px 8px 0}}
+/* fix_round2. Figure A as three cards with no outer box, in a row across the side column and the text column (.wide).
+   Each flow diagram on a blush tile, then the number, the name and its line. The markup of the cards is unchanged;
+   the name row is opened up with display:contents. Pundir, 2 December 2026. */
+#fig-a .ways{gap:.8rem}
+#fig-a .way{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"pic pic" "n name" "n s";
+  column-gap:.6rem;align-content:start;align-items:start;padding:.4rem .4rem .75rem;
+  border:1px solid var(--c-card-line);border-radius:13px;background:var(--c-paper);text-align:left}
+#fig-a .way-h{display:contents}
+#fig-a .way-pic{grid-area:pic;display:flex;align-items:center;justify-content:center;padding:1.1rem .8rem;margin:0 0 .7rem;
+  background:var(--c-card-pink);border-radius:8px}
+#fig-a .way-pic svg{width:100%;max-width:180px;margin:0 auto}
+#fig-a .way-n{grid-area:n;padding-left:.35rem}
+#fig-a .way-name{grid-area:name;padding-top:.3rem}
+#fig-a .way-s{grid-area:s;margin:.15rem 0 0;padding-right:.35rem}
+/* the caption stays under the text column */
+@media (min-width:1001px){#fig-a > figcaption{margin-left:calc(var(--margin-col) + var(--gutter))}}
+@media (max-width:640px){
+  #fig-a .ways{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  #fig-a .way{grid-template-columns:calc(180px + .6rem) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;
+    grid-template-areas:"pic ." "pic n" "pic name" "pic s" "pic .";column-gap:.75rem;padding:.35rem}
+  #fig-a .way-pic{margin:0;padding:.45rem .3rem;align-self:stretch}
+  #fig-a .way-n{padding-left:0}
+  #fig-a .way-name{padding-top:.15rem}
+  #fig-a .way-s{padding-right:.35rem}
+}
+/* Section 4.2, round 5 polish. Each of the three points is a card, in the live order, with Figure I between point 1
+   and point 2. The pink fills the card's whole drawing panel, edge to edge, and each drawing keeps its own white paper
+   as a square tile on the pink. From 1001px a card spans the side column and the text column: the panel is the side
+   column's width, and the text starts on the text column's left edge, the same edge as Figure I. From 761px to 1000px
+   the card stays in the text column. On a phone the pink is a band across the top, holding the drawing, the number
+   and the title. The same padding on every card. Pundir, 2 December 2026. */
+#s4-2 .thing-card{display:flex;align-items:stretch;margin:var(--s3) 0;padding:0;overflow:hidden;clear:both;
+  border:1px solid var(--c-card-line);border-radius:13px;background:var(--c-paper)}
+#s4-2 .thing-art{flex:0 0 9rem;box-sizing:border-box;padding:.75rem;background:var(--c-card-pink)}
+#s4-2 .thing-art img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1 / 1;margin:0;
+  object-fit:contain;background:var(--c-paper);border-radius:8px}
+#s4-2 .thing-body{flex:1 1 auto;min-width:0;padding:.75rem 1.1rem .9rem 1.1rem}
+#s4-2 .thing-body > p.thing{margin:0 0 .55rem;align-items:baseline}
+#s4-2 .thing-body > p.thing > b{margin:0}
+#s4-2 .thing-body > p.r-body{margin:0 0 .8rem}
+#s4-2 .thing-body > blockquote{margin:.9rem 0 .8rem 1.9rem}
+#s4-2 .thing-body > :last-child{margin-bottom:0}
+/* Figure I: the same gap above and below it as between the cards */
+#s4-2 > .col > figure#fig-i{margin:var(--s3) 0}
+@media (min-width:1001px){
+  #s4-2 .thing-card{margin-left:calc(-1 * (var(--margin-col) + var(--gutter)));width:calc(100% + var(--margin-col) + var(--gutter))}
+  #s4-2 .thing-art{flex-basis:var(--margin-col)}
+  #s4-2 .thing-body{padding-left:calc(var(--gutter) - 1px)}
+}
+@media (max-width:760px){
+  #s4-2 .thing-card{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:0}
+  #s4-2 .thing-body{display:contents}
+  #s4-2 .thing-art{grid-column:1;grid-row:1;padding:.6rem 0 .6rem .6rem}
+  #s4-2 .thing-body > p.thing{grid-column:2;grid-row:1;margin:0;padding:.6rem .8rem;align-items:center;background:var(--c-card-pink)}
+  #s4-2 .thing-card .thing-body > :not(.thing){grid-column:1 / -1}
+  #s4-2 .thing-card .thing-body > p.r-body{margin:0 .9rem .8rem}
+  #s4-2 .thing-card .thing-body > p.r-body:nth-child(2){margin-top:.8rem}
+  #s4-2 .thing-card .thing-body > blockquote{margin:.9rem .9rem .8rem 2.8rem}
+  #s4-2 .thing-card .thing-body > :last-child{margin-bottom:.9rem}
+}
+/* lora-trio: the three lens drawings of 3.3 as small cards in the side column, each drawing on a blush tile with its
+   name under it. Same place, order, drawings and names. In a row of three at 1000px and below, at the live size.
+   The tile is drawn by ::before, so the drawing's white ground can multiply onto it. Pundir, 2 December 2026. */
+#s3-3 .trio-i{position:relative;isolation:isolate;box-sizing:border-box;padding:.35rem .35rem .45rem;
+  border:1px solid var(--c-card-line);border-radius:13px;background:var(--c-paper)}
+#s3-3 .trio-i::before{content:"";position:absolute;left:.35rem;right:.35rem;top:.35rem;aspect-ratio:1 / 1;background:var(--c-card-pink);border-radius:8px}
+#s3-3 .trio .trio-i img{position:relative;display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1 / 1;
+  padding:.45rem;margin:0;object-fit:contain;mix-blend-mode:multiply}
+#s3-3 .trio .trio-i p{margin:.4rem 0 0;text-align:center}
+@media (min-width:1001px){
+  #s3-3 .trio-i{width:calc(var(--spw) + 1.6rem + 2px);margin:0 0 .6rem auto}
+}
+@media (max-width:1000px){
+  #s3-3 .trio{gap:.6rem;align-items:stretch}
+  #s3-3 .trio-i{flex:0 0 calc(72px + 1.6rem + 2px);width:calc(72px + 1.6rem + 2px)}
+}
+/* Round 7: Pundir, 2 December 2026 */
+/* Section 3.3, the three adapter drawings: no pink inside a drawing. The blend is removed, and each drawing is a white tile
+   with 8px corners inside its pink tile, the same treatment as section 4.2. The pink tile and its position do not change. */
+#s3-3 .trio .trio-i img{mix-blend-mode:normal;padding:0;width:calc(100% - .9rem);margin:.45rem;background:var(--c-paper);border-radius:8px}
+#s3-3 .trio .trio-i p{margin-top:.85rem}
+/* end of round 7 */
+/* Unify round: Pundir, 2 December 2026. Sections 3.3 and 4.2 take the look of the folding essay's network cards.
+   Each drawing is a file with a see-through paper (lora-art/*-carved.webp, carve.py, the folding essay's whitefill
+   method), so the pink shows around the objects and the objects keep their own white. The white tile behind each
+   drawing goes. In 4.2 the title loses its r-bold class in the HTML, so it is set in the regular weight. */
+#s4-2 .thing-art img{background:none;border-radius:0}
+#s3-3 .trio .trio-i img{background:none;border-radius:0}
+/* end of unify round */
+/* Unify round C2: Pundir, 2 December 2026. Section 4.2 cards take the folding essay's network card exactly: a white
+   card with .4rem padding, the drawing on a pink 4:3 tile with 8px corners inside it, and the number and title on
+   white. The number is set at the page's head size (1.5rem), level with the top of the title, as on the model. */
+#s4-2 .thing-card{padding:.4rem;overflow:visible}
+#s4-2 .thing-art{display:flex;align-items:flex-end;justify-content:center;align-self:flex-start;aspect-ratio:4 / 3;
+  box-sizing:border-box;padding:.6rem .6rem .5rem;border-radius:8px}
+#s4-2 .thing-art img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center bottom}
+#s4-2 .thing-body{padding-top:.6rem;padding-bottom:.5rem}
+#s4-2 .thing-card .thing-body > :last-child{margin-bottom:0}
+#s4-2 .thing-body > p.thing{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.6rem;align-items:start;margin:0 0 .55rem}
+#s4-2 .thing-body > p.thing > .thing-n{font-size:var(--t-head);line-height:1}
+#s4-2 .thing-body > p.thing > b{line-height:1.22}
+@media (min-width:1001px){
+  #s4-2 .thing-art{flex-basis:calc(var(--margin-col) - .4rem - 1px)}
+}
+@media (max-width:760px){
+  #s4-2 .thing-card{grid-template-columns:5.6rem minmax(0,1fr);column-gap:.8rem;padding:.35rem;border-radius:11px}
+  #s4-2 .thing-art{grid-column:1;grid-row:1;width:5.6rem;padding:.35rem;border-radius:7px}
+  #s4-2 .thing-body > p.thing{grid-column:2;grid-row:1;align-self:center;margin:0;padding:0 .3rem 0 0;background:none}
+  #s4-2 .thing-card .thing-body > p.r-body:nth-child(2){margin-top:.8rem}
+  #s4-2 .thing-card .thing-body > p.r-body{margin:0 .55rem .8rem}
+  #s4-2 .thing-card .thing-body > blockquote{margin:.9rem .55rem .8rem 2.45rem}
+  #s4-2 .thing-card .thing-body > :last-child{margin-bottom:.55rem}
+}
+/* end of unify round C2 */
+/* Unify round C3: Pundir, 2 December 2026 ("make the pink take up the whole vertical space and center the images").
+   Section 4.2: from 761px up, the pink tile fills the card's full height inside the white padding, keeps its 8px
+   corners, and each drawing sits in its middle. The tile never gets shorter than 4:3. On a phone the tile stays the
+   small 4:3 tile beside the number and title, as on the folding essay's phone cards, since the text runs under it. */
+@media (min-width:761px){
+  #s4-2 .thing-art{position:relative;align-self:stretch;aspect-ratio:auto;min-height:calc((var(--margin-col) - .4rem - 1px) * .75)}
+  #s4-2 .thing-art img{position:absolute;inset:.6rem;width:calc(100% - 1.2rem);height:calc(100% - 1.2rem);object-position:center}
+}
+@media (min-width:761px) and (max-width:1000px){
+  #s4-2 .thing-art{min-height:6.75rem}
+}
+/* end of unify round C3 */
 /* article.css end */
 
 /* layout.css begin */
@@ -669,8 +803,8 @@ figure.wide{clear:both}
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
-.site-menu{font-size:var(--t-small);position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+.site-menu{font-size:var(--t-small);position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
@@ -684,7 +818,7 @@ figure.wide{clear:both}
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
 .site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
@@ -718,7 +852,7 @@ figure.wide{clear:both}
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* site-menu end */
@@ -789,7 +923,7 @@ figure.wide{clear:both}
 <span class="gloss r-word-note"><span class="d"><b class="r-word-term">fine-tuning</b>Further training of an AI model on examples of the answers wanted.</span></span>
 <p class="r-body">The third is <b>fine-tuning</b>: training the AI model further on examples of the answers the company wants, often 50 or more. Fine-tuning changes the model’s own habits, so the change is there for every request without anyone having to ask.</p>
 
-<figure class="mfig nobox" id="fig-a">
+<figure class="mfig nobox wide" id="fig-a">
 <div class="figbox"><div class="ways" role="img" aria-label="Three ways. One, a prompt: a request and instructions go into the AI model; it costs almost nothing to try. Two, retrieval: a request and documents go into the AI model; it suits facts that keep changing. Three, fine-tuning: examples are trained into the AI model first, and the AI model is changed; it suits a habit wanted on every request."><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">1</span><b class="way-name r-fig-text r-bold">Prompt</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="140" height="26" rx="3"/><text x="90" y="21.5" text-anchor="middle">request</text><rect class="shape-w" x="20" y="38" width="140" height="26" rx="3"/><path class="dim" d="M30 46.5H40M30 51H40M30 55.5H40"/><text x="96" y="55.5" text-anchor="middle">instructions</text><path class="arrow" d="M90 64V72"/><path class="arrow" d="M90 72V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><rect class="shape" x="20" y="98" width="140" height="44" rx="6"/><text x="90" y="124.5" text-anchor="middle">AI model</text></svg></div><p class="way-s r-fig-text">Costs almost nothing to try.</p></div><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">2</span><b class="way-name r-fig-text r-bold">Retrieval</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="140" height="26" rx="3"/><text x="90" y="21.5" text-anchor="middle">request</text><rect class="shape-w" x="28" y="32" width="132" height="26" rx="3"/><rect class="shape-w" x="24" y="35" width="136" height="26" rx="3"/><rect class="shape-w" x="20" y="38" width="140" height="26" rx="3"/><text x="90" y="55.5" text-anchor="middle">documents</text><path class="arrow" d="M90 64V72"/><path class="arrow" d="M90 72V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><rect class="shape" x="20" y="98" width="140" height="44" rx="6"/><text x="90" y="124.5" text-anchor="middle">AI model</text></svg></div><p class="way-s r-fig-text">For facts that keep changing.</p></div><div class="way"><p class="way-h"><span class="way-n r-contents-numeral">3</span><b class="way-name r-fig-text r-bold">Fine-tuning</b></p><div class="way-pic"><svg viewBox="0 0 180 150" style="--u0:1;--u0p:1" aria-hidden="true" focusable="false"><rect class="shape-w" x="20" y="4" width="124" height="26" rx="3"/><rect class="shape-w" x="24" y="8" width="124" height="26" rx="3"/><rect class="shape-w" x="28" y="12" width="124" height="26" rx="3"/><rect class="shape-w" x="32" y="16" width="124" height="26" rx="3"/><text x="94" y="33.5" text-anchor="middle">examples</text><path class="arrow" d="M90 46V93"/><path class="arrowhead" d="M86 92L94 92L90 98Z"/><text x="98" y="76" class="ink-faint">trained first</text><rect class="shape" x="20" y="98" width="140" height="44" rx="6" style="stroke-width:1.6"/><text x="90" y="124.5" text-anchor="middle">AI model, changed</text></svg></div><p class="way-s r-fig-text">For a habit on every request.</p></div></div></div>
 <figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;A.</span> Three ways to change an AI model&rsquo;s answers. A prompt and retrieval add text to each request. Fine-tuning changes the model before the first request comes in.</figcaption>
 </figure>
@@ -915,7 +1049,7 @@ figure.wide{clear:both}
 <section class="section leaf sub" id="s3-3">
 <div class="col">
 <h3 class="r-sub-heading"><span class="sn">3.3</span> Five words with no adapter and with each adapter</h3>
-<div class="spot primary trio"><div class="trio-i"><img src="lora-art/lens-webster.webp" width="480" height="480" alt="A camera lens wearing round spectacles." loading="lazy" decoding="async"><p class="r-side-text">Webster adapter</p></div><div class="trio-i"><img src="lora-art/lens-devil.webp" width="480" height="480" alt="A camera lens with two small horns and a thin red ring." loading="lazy" decoding="async"><p class="r-side-text">Devil adapter</p></div><div class="trio-i"><img src="lora-art/lens-slang.webp" width="480" height="480" alt="A camera lens wearing a flat cap." loading="lazy" decoding="async"><p class="r-side-text">Slang adapter</p></div></div>
+<div class="spot primary trio"><div class="trio-i"><img src="lora-art/lens-webster-carved.webp" width="480" height="480" alt="A camera lens wearing round spectacles." loading="lazy" decoding="async"><p class="r-side-text">Webster adapter</p></div><div class="trio-i"><img src="lora-art/lens-devil-carved.webp" width="480" height="480" alt="A camera lens with two small horns and a thin red ring." loading="lazy" decoding="async"><p class="r-side-text">Devil adapter</p></div><div class="trio-i"><img src="lora-art/lens-slang-carved.webp" width="480" height="480" alt="A camera lens wearing a flat cap." loading="lazy" decoding="async"><p class="r-side-text">Slang adapter</p></div></div>
 <p class="r-body">Figure&nbsp;H shows five test words defined by Qwen four ways: with no adapter and with each of the three adapters. Each request was “Define:” and the word.</p>
 
 <figure class="mfig nobox g4fig" id="fig-h">
@@ -946,9 +1080,13 @@ figure.wide{clear:both}
 <section class="section leaf sub" id="s4-2">
 <div class="col">
 <h3 class="r-sub-heading"><span class="sn">4.2</span> Three things to know before using an adapter</h3>
-<div class="spot primary"><img src="lora-art/pen-valve.webp" width="900" height="900" alt="An ink drawing of a fountain pen with a small tap fitted above its nib. The tap has a red handle, and ink pours from the nib into a puddle." loading="lazy" decoding="async"></div>
-<p class="thing"><span class="thing-n r-contents-numeral">1</span> <b class="r-body r-bold">Strength</b></p>
+<div class="thing-card">
+<div class="thing-art"><img src="lora-art/pen-valve-carved.webp" width="900" height="900" alt="An ink drawing of a fountain pen with a small tap fitted above its nib. The tap has a red handle, and ink pours from the nib into a puddle." loading="lazy" decoding="async"></div>
+<div class="thing-body">
+<p class="thing"><span class="thing-n r-contents-numeral">1</span> <b class="r-body">Strength</b></p>
 <p class="r-body">An adapter’s strength setting controls how much its strips change an answer. Figure&nbsp;I shows the Devil adapter at half strength and at double strength. At half strength the answer still follows the book’s form. At double strength the answer is one tag, over and over.</p>
+</div>
+</div>
 
 <figure class="mfig" id="fig-i">
 <div class="figbox">
@@ -961,13 +1099,22 @@ figure.wide{clear:both}
 <figcaption class="r-fig-caption"><span class="r-fig-no">Figure&nbsp;I.</span> Qwen was asked &ldquo;Define: ladder&rdquo; with the Devil adapter at half strength and at double strength. Before it answers, Qwen can write notes to itself that a reader never sees, and the tag &lt;/think&gt; marks where those notes end. At double strength, Qwen wrote that tag over and over.</figcaption>
 </figure>
 
-<div class="spot primary"><img src="lora-art/locks.webp" width="800" height="600" alt="An ink drawing of two padlocks side by side. A key on a red thread is in the left padlock, which is open. The right padlock is closed." loading="lazy" decoding="async"></div>
-<p class="thing"><span class="thing-n r-contents-numeral">2</span> <b class="r-body r-bold">Combining adapters</b></p>
+<div class="thing-card">
+<div class="thing-art"><img src="lora-art/locks-carved.webp" width="800" height="600" alt="An ink drawing of two padlocks side by side. A key on a red thread is in the left padlock, which is open. The right padlock is closed." loading="lazy" decoding="async"></div>
+<div class="thing-body">
+<p class="thing"><span class="thing-n r-contents-numeral">2</span> <b class="r-body">Combining adapters</b></p>
 <p class="r-body">Two adapters can be combined. With the Webster adapter built into the AI model’s weights and the Devil adapter on top, Qwen wrote:</p>
 <blockquote class="r-quote"><p>Ladder, n. A portable staircase, used by the ancient statesman to reach the platform of the stump.</p></blockquote>
-<div class="spot primary"><img src="lora-art/plug-socket.webp" width="900" height="900" alt="An ink drawing of a round wall socket with two round holes, beside a plug with two flat prongs that cannot fit it." loading="lazy" decoding="async"></div>
-<p class="thing"><span class="thing-n r-contents-numeral">3</span> <b class="r-body r-bold">An adapter fits one AI model</b></p>
+</div>
+</div>
+
+<div class="thing-card">
+<div class="thing-art"><img src="lora-art/plug-socket-carved.webp" width="900" height="900" alt="An ink drawing of a round wall socket with two round holes, beside a plug with two flat prongs that cannot fit it." loading="lazy" decoding="async"></div>
+<div class="thing-body">
+<p class="thing"><span class="thing-n r-contents-numeral">3</span> <b class="r-body">An adapter fits one AI model</b></p>
 <p class="r-body">An adapter is trained for one exact AI model. On a different, much smaller model, the software refused to load the Devil adapter. <a href="https://machinelearning.apple.com/research/introducing-apple-foundation-models" target="_blank" rel="noopener">Apple retrains its adapters</a> whenever its model changes. App makers who train adapters for Apple’s model have to <a href="https://developer.apple.com/apple-intelligence/foundation-models-adapter/" target="_blank" rel="noopener">train a new one for each version</a>.</p>
+</div>
+</div>
 </div>
 </section>
 

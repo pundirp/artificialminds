@@ -709,6 +709,186 @@
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+  /* ===== Round 4 card restyle, begin (Pundir, 2 December 2026) =====
+     Brief round 4, lead c08. The plate and its two answers sit in one white card, as the
+     network cards of the folding essay do: a 1px warm grey border, 13px corners, .5rem
+     padding. Inside it the plate keeps its grey ground with 8px corners, so the warm wash
+     above the red line still reads as the lit part. The two answers become blush panels
+     with 8px corners: a grey label, a bold sans title, then the text in the sans. The
+     historical box becomes a card of the same kind, with each case in a blush tile.
+     Every square box on the page gets round corners: 13px outside, 8px inside.
+     Only looks change here. Words, values, drawings, order and scripts stay as they were. */
+  :root{
+    --sans:var(--family-house-label, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);
+    --card-pink:#fdf5f3;
+    --card-line:#d9d0cc;
+    --card-pink-line:#efe0dc;
+  }
+
+  /* feel-30, the card: the panel that holds the plate and the answers becomes one white card */
+  .panel{
+    padding:.5rem;
+    background:var(--paper);
+    border:1px solid var(--card-line);
+    border-radius:13px;
+    column-gap:.5rem;
+    row-gap:.5rem;
+    align-items:stretch;
+  }
+  /* feel-30, the plate: 8px corners, the old hairline ring removed, natural height kept */
+  .spectrum{
+    border-radius:8px;
+    box-shadow:none;
+    align-self:start;
+  }
+  /* feel-30, the marker's chip: 8px corners in place of 2px */
+  .amark .chip{border-radius:8px}
+
+  /* feel-31, the two answers: blush panels stacked in the right half of the card */
+  .sidetext{display:flex;flex-direction:column;gap:.5rem}
+  .response{
+    border-top:0;
+    padding:.8rem .95rem .9rem;
+    background:var(--card-pink);
+    border-radius:8px;
+  }
+  .response.second{margin-top:0;flex:1 0 auto}
+  .resp-kicker{
+    margin:0 0 .25rem;
+    font-family:var(--sans);
+    font-size:.82rem;
+    line-height:1.35;
+    letter-spacing:0;
+    text-transform:none;
+    color:var(--ink-faint);
+  }
+  .resp-title{
+    margin:0 0 .5rem;
+    font-family:var(--sans);
+    font-size:1rem;
+    font-weight:600;
+    line-height:1.3;
+  }
+  .resp-body{
+    font-family:var(--sans);
+    font-size:.82rem;
+    line-height:1.55;
+  }
+  .resp-source{
+    font-family:var(--sans);
+    font-size:.7rem;
+  }
+  .resp-scar{
+    font-family:var(--sans);
+    font-style:normal;
+    font-size:.82rem;
+    border-top:1px solid var(--card-pink-line);
+  }
+
+  /* feel-32, the historical box: a white card, the heading and note at the top, each case in a blush tile */
+  .notebox{
+    padding:.5rem;
+    background:var(--paper);
+    border:1px solid var(--card-line);
+    border-radius:13px;
+  }
+  .scarcap{
+    margin:0;
+    padding:.45rem .5rem 0;
+    font-family:var(--sans);
+    font-variant:normal;
+    letter-spacing:0;
+    font-size:1rem;
+    font-weight:600;
+    line-height:1.3;
+    color:var(--ink);
+  }
+  .scarcap::before{display:none}
+  .boxnote{
+    margin:.25rem 0 .6rem;
+    padding:0 .5rem;
+    font-family:var(--sans);
+    font-size:.82rem;
+    line-height:1.4;
+  }
+  .scarnotes{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .scarnotes li{
+    padding:.65rem .75rem .75rem;
+    background:var(--card-pink);
+    border-radius:8px;
+    font-family:var(--sans);
+    font-size:.82rem;
+    line-height:1.5;
+  }
+  .scarnotes li::before{display:none}
+  .scarnotes li.here{color:var(--rubric)}
+
+  @media (max-width:660px){
+    .scarnotes{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:430px){
+    .notebox{padding:.5rem}
+  }
+  /* ===== Round 4 card restyle, end ===== */
+  /* ===== Round 5 polish, begin (Pundir, 2 December 2026) =====
+     Brief round 5, lead c08. Pink now marks the main content: the column of ten that a
+     reader drags through. The two answers and the historical cases are supplementary,
+     so their panels turn grey. Each drawing in the column sits on its own white paper.
+     The short red rules above the labels and under the title are gone; the space they
+     held is kept, so nothing moves. Both cards share the same left and right edges, the
+     same 8px inner corners and the same inner padding. The text in the column is set in
+     the sans, as the rest of the card is. */
+  :root{
+    --card-grey:#f5f5f3;
+    --card-grey-line:#e2e1dd;
+  }
+
+  /* the red rules: hidden, space kept */
+  h1::after,
+  .prompt::before,
+  .closing > h2::before{background:transparent}
+
+  /* the column: pink fills the whole plate */
+  .spectrum{background:var(--card-pink)}
+  /* above 1000px the column fills the card's height and its ten rows share that
+     height evenly, so no empty pink is left under the stone */
+  @media (min-width:1001px){
+    .panel .spectrum{align-self:stretch;display:flex;flex-direction:column}
+    .panel .row{flex:1 1 auto;grid-auto-rows:minmax(2.35rem,1fr)}
+  }
+
+  /* each drawing keeps a white paper of its own on the pink */
+  #row .entity-ink{background:#fff;border-radius:6px}
+
+  /* the words in the column, the marker and its hint: the card's sans, no capitals */
+  .cell .name,
+  .amark .chip,
+  .lanehint{
+    font-family:var(--sans);
+    font-size:.7rem;
+    letter-spacing:0;
+    text-transform:none;
+  }
+
+  /* hover: the plate answers the pointer before a drag */
+  .spectrum:hover .line.ghost{opacity:.9}
+  .spectrum:hover .amark:not(.set){color:var(--ink-faint)}
+
+  /* the two answers: grey panels, same corners and padding as before */
+  .response{background:var(--card-grey)}
+  .resp-scar{border-top-color:var(--card-grey-line)}
+
+  /* the historical card: full width under the first card, grey tiles, one padding */
+  .stage > .notebox{grid-column:1 / -1}
+  .scarcap{padding:.45rem .95rem 0}
+  .boxnote{padding:0 .95rem}
+  .scarnotes li{background:var(--card-grey);padding:.8rem .95rem .9rem}
+  /* ===== Round 5 polish, end ===== */
+  /* ===== Unify round, begin (Pundir, 2 December 2026) =====
+     The ten drawings in the column lose the white square behind them. Each file already has a see-through paper and
+     white objects, so the pink plate shows around the objects, as on the folding essay's network cards. */
+  #row .entity-ink{background:none}
+  /* ===== Unify round, end ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -725,8 +905,8 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px}
-.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:0;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
+.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+.site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
 @keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
@@ -740,7 +920,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .site-menu .m-sub{display:block}
 .site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
 .site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx));padding-inline:var(--m-padx);background:var(--menu-current-band)}
+.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
@@ -777,7 +957,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 4px)}
+ .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* site-menu end */
@@ -1078,6 +1258,7 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   var parkY = 0;       // the marker waits here, below the column, until it is placed
 
   function measure(){
+    sizeAnswers();
     var box = spectrum.getBoundingClientRect();
     if(!box.height || !cells.length) return;
 
@@ -1125,6 +1306,54 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 
     render(false);
     renderScarTicks();
+  }
+
+  // Round 5 (Pundir, 2 December 2026): each answer panel is held at the height of its
+  // longest text, so the card keeps one size while the line and the marker move.
+  // A hidden copy of each panel is filled with every text it can show and measured.
+  // This runs only where the answers sit beside the column, above 1000px.
+  function sizeAnswers(){
+    var lines = [], marks = [], longest = "";
+    for(var d = 0; d <= 10; d++){
+      lines.push(d === 0 ? "everything is inside" : d === 10 ? "nothing is inside" : "from the " + NAMES[d] + " up");
+      marks.push(markWords(d));
+    }
+    lines.forEach(function(l){ marks.forEach(function(m){
+      var s = "The line: " + l + ". The marker: " + m + ".";
+      if(s.length > longest.length) longest = s;
+    }); });
+    var sets = [
+      [elResponse, PLACEMENTS.map(function(p, i){ return [p.title, p.body, p.source, SCARS[i] || ""]; })],
+      [presponse, Object.keys(MARKNOTES).map(function(k){ return [MARKNOTES[k].title, MARKNOTES[k].body, longest, ""]; })]
+    ];
+    var narrow = window.matchMedia && window.matchMedia("(max-width:1000px)").matches;
+    sets.forEach(function(set){
+      var panel = set[0];
+      panel.style.minHeight = "";
+      if(narrow) return;   // on a phone the answers sit below the column and keep their own height
+      var w = panel.getBoundingClientRect().width;
+      if(!w) return;
+      var c = panel.cloneNode(true);
+      c.removeAttribute("id");
+      c.removeAttribute("aria-live");
+      c.setAttribute("aria-hidden", "true");
+      Array.prototype.forEach.call(c.querySelectorAll("[id]"), function(n){ n.removeAttribute("id"); });
+      Array.prototype.forEach.call(c.querySelectorAll("noscript"), function(n){ n.parentNode.removeChild(n); });
+      c.classList.remove("fade");
+      c.style.cssText = "position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;flex:none;width:" + w + "px";
+      document.body.appendChild(c);
+      var ps = c.querySelectorAll(".resp-title,.resp-body,.resp-source,.resp-scar");
+      var max = c.getBoundingClientRect().height;
+      set[1].forEach(function(t){
+        ps[0].textContent = t[0];
+        ps[1].innerHTML = t[1];
+        ps[2].innerHTML = t[2];
+        if(ps[3]){ ps[3].textContent = t[3]; ps[3].hidden = !t[3]; }
+        max = Math.max(max, c.getBoundingClientRect().height);
+      });
+      document.body.removeChild(c);
+      panel.style.minHeight = Math.ceil(max) + "px";
+    });
   }
 
   function renderScarTicks(){
