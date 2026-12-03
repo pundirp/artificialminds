@@ -186,6 +186,18 @@ footer{margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--rul
 .endlink{margin:0;color:var(--ink)}
 .endlink a{color:inherit;text-decoration:none}
 .endlink a:hover,.endlink a:focus-visible{text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px}
+/* round 4 restyle begin. The message form as one rounded card, a blush panel per field and for the checkbox line, and a rounded Send button. Look only: no field, name, action, script or wording changes. One typeface, the serif. Red stays on the Brooklyn dot alone. Values from the folding essay's network cards: 13px on the card, 8px on a panel. Pundir, 2 December 2026. */
+form#msg{--card-line:#d9d0cc;--card-pink:#fdf5f3;margin-top:.6rem;padding:.45rem .45rem 1.1rem;border:1px solid var(--card-line);border-radius:13px;background:var(--paper)}
+form#msg .field{margin-top:.4rem;padding:.7rem .85rem .85rem;border-radius:8px;background:var(--card-pink)}
+form#msg .field:first-child{margin-top:0}
+form#msg .field input,form#msg .field textarea,form#msg .field select{border-radius:8px;background-color:var(--paper)}
+form#msg .num .code{border-radius:8px 0 0 8px}
+form#msg .num input{border-radius:0 8px 8px 0}
+form#msg .check{margin-top:.4rem;padding:.75rem .85rem;border-radius:8px;background:var(--card-pink)}
+form#msg .send{margin:1rem 0 0 .4rem;padding:.6rem 1.8rem;border-radius:10px}
+form#msg .send:hover,form#msg .send:focus-visible{background:var(--card-pink)}
+form#msg #e-form{padding:0 .4rem}
+/* round 4 restyle end */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

@@ -1293,6 +1293,32 @@ figure.mfig > figcaption .fig-no{font-variant-caps:small-caps;letter-spacing:var
 p.endlink.endlink.endlink{color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* ---------- round 4, rounded boxes (Pundir, 2 December 2026) ----------
+   Every square box around a figure gets the folding essay's corners: 13px on an outer box, 8px on a panel inside
+   one. Corners only: no line, fill, size or space changes. */
+/* figure frames: 13px */
+figure.mfig > .figbox{border-radius:13px}
+/* "A closer look" and "Real-world case" boxes: 13px */
+.col aside.closer{border-radius:13px}
+/* "Madeleine's reply after this chapter" check boxes: 13px */
+.reply-check{border-radius:13px}
+/* Figure 7, the search grid: the table's outer frame gets 8px corners inside the 13px figure frame. The table
+   switches to separate borders so the corners can round; each cell keeps one 1px line on its right and bottom,
+   so the grid draws the same lines as before. On a phone each task card gets 8px corners. */
+@media (min-width:641px){
+  #fig-search-grid table.g{border-collapse:separate;border-spacing:0;border:1px solid var(--rule);border-radius:8px}
+  #fig-search-grid table.g th,#fig-search-grid table.g td{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  #fig-search-grid table.g tr > :last-child{border-right:0}
+  #fig-search-grid table.g tbody tr:last-child > *{border-bottom:0}
+  #fig-search-grid table.g thead tr > :first-child{border-top-left-radius:7px}
+  #fig-search-grid table.g thead tr > :last-child{border-top-right-radius:7px}
+  #fig-search-grid table.g tbody tr:last-child > :first-child{border-bottom-left-radius:7px}
+  #fig-search-grid table.g tbody tr:last-child > :last-child{border-bottom-right-radius:7px}
+}
+@media (max-width:640px){
+  #fig-search-grid table.g tr{border-radius:8px;overflow:hidden}
+}
+/* ---------- end of round 4, rounded boxes ---------- */
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->

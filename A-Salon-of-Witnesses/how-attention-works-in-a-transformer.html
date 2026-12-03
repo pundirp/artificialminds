@@ -611,6 +611,10 @@ main > .leaf:nth-child(5n + 4) .note::after { animation-delay: -3.2s; }
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* Round 4 (Pundir, 2 December 2026): rounded corners on the framed
+   figure boxes, 13px as on the folding essay's cards. The line, the
+   padding and everything inside each box are unchanged. */
+.ops-box, .frame-box, .guess-box { border-radius: 13px; }
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

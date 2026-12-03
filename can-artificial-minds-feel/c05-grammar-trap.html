@@ -507,6 +507,12 @@
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+/* ===== Rounded boxes (round 4, rule 1): the corner values of Folding a Protein, Folding a Shirt. Pundir, 2 December 2026. ===== */
+/* The red word to tap in each sentence: square corners become 8px. Pundir, 2 December 2026. */
+button.tok{border-radius:8px}
+/* Each lifted word in the Lifted tray: square corners become 8px. Pundir, 2 December 2026. */
+.tray-item{border-radius:8px}
+/* ===== end of rounded boxes ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
