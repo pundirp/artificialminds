@@ -553,6 +553,19 @@ div.close{border-top-color:transparent}
 /* end of round 7 */
 </style>
 <style>
+/* ===== Round 9 audit fixes (a1), 4 December 2026, for Pundir's review ===== */
+/* button labels: matching room before the first letter to balance the letter spacing */
+.controls button{text-indent:.14em}
+/* the indent taken back from the side padding so each button keeps its width; a little more from the left, so START and CLOSE both end up within 1px of centre */
+.controls button{padding-left:calc(.95rem - .095em);padding-right:calc(.95rem - .045em)}
+/* Try this box: grey 1px left border, with the red line drawn as a straight bar between the corners */
+.try{position:relative;border-left:1px solid var(--rule);padding-left:calc(1.25rem + 1px)}
+.try::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:2px;background:var(--rubric)}
+/* first button row: keeps its height when Start adds Pause and Swap and the meter wraps */
+@media (max-width:405px){.controls:has(#fStart){min-height:67px}}
+/* ===== end of round 9 audit fixes ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}

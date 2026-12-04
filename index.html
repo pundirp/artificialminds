@@ -502,6 +502,17 @@ html.rm .sitemap-label{transition:none}
   html.js .col:first-child::after{top:0}
 }
 /* Round 7 end */
+/* Round 9: Pundir, 3 December 2026 begin. When a column is open, the numbers and titles of the narrow columns are centred in their cells, so the "10" no longer crowds the frame; the red rule of the last column stops where the frame's curve begins; the sitemap link shows a hover cue on narrow screens. Look only. */
+@media (min-width:1280px){
+  html.js .col.is-sliver .c-num{transform:translateX(calc(var(--sliver) / 2 - 14px)) translateX(-50%)}
+  html.js .col.is-sliver:last-child .c-num{transform:translateX(calc((var(--sliver) - 1px) / 2 - 14px)) translateX(-50%)}
+  html.js .col.is-sliver[data-fold] .c-text{left:0;width:var(--sliver);display:flex;align-items:center}
+  html.js .col:last-child::after{right:13px}
+}
+@media (hover:hover) and (max-width:760px){
+  .sitemap-link:hover .sitemap-label{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+}
+/* Round 9 end */
 </style>
 <!-- cardfx:css -->
 <style>

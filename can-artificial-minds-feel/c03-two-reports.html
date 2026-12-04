@@ -462,6 +462,36 @@ button.reveal{color:var(--rubric);border-color:var(--rubric);background:var(--pa
   .choice,button.reveal{min-height:44px}
 }
 /* ==== card restyle end ==== */
+</style>
+<style>
+/* ===== Round 9 audit fixes (a1), 4 December 2026, for Pundir's review ===== */
+/* portraits on the backs: no white tile, so the pink shows round the head */
+.face.back .who{background:none;border-radius:0}
+/* number: the model card's size, centred on the buttons */
+.face::before{font-size:28.5px;line-height:1;padding-top:0;padding-bottom:0}
+@media (min-width:1150px){.face::before{font-size:28.5px}}
+@media (max-width:560px){.face::before{font-size:25.5px}}
+.face.front::before{align-self:center;transform:translateY(5.25px)}
+/* number: a smaller offset on a phone, where the number is smaller (both measured by ink, 4 December 2026) */
+@media (max-width:560px){.face.front::before{transform:translateY(3.75px)}}
+/* phone card: the model's corners and padding */
+@media (max-width:560px){
+  .face{padding:5.95px;border-radius:11px}
+  .face.front .said,.face.back .backsaid{border-radius:7px}
+  .scorecard{padding:5.95px;border-radius:11px}
+  .scorecard .score{border-radius:7px}
+}
+/* button labels: matching room before the first letter to balance the letter spacing */
+.choice{text-indent:.14em}
+button.reveal{text-indent:.16em}
+/* button labels: .025rem of padding moved from bottom to top on Human and Machine so the capitals sit at the middle; Reveal anyway keeps its .55rem, already centred */
+.choice{padding-top:.575rem;padding-bottom:.525rem}
+button.reveal{padding-top:.55rem;padding-bottom:.55rem}
+/* Reveal anyway: the indent taken from the side padding so the button keeps its width */
+button.reveal{padding-left:calc(1.15rem - .08em);padding-right:calc(1.15rem - .08em)}
+/* ===== end of round 9 audit fixes ===== */
+</style>
+<style>
 /* site-consistency round 45: one end link on every page, underlined on hover and focus */
 p.endlink.endlink.endlink{font-family:var(--serif);font-size:.82rem;color:var(--ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}

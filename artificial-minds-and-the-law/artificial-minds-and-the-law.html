@@ -253,6 +253,15 @@ header > .hero{margin-top:0}
 /* Words to know on narrow screens: 8px on the two open corners. The left rule stays square. Pundir, 2 December 2026. */
 @media (max-width:1000px){.col .gloss{border-radius:0 8px 8px 0}}
 /* ===== end of round 7 ===== */
+/* Round 9: Pundir, 3 December 2026. The chatbot laws card takes the folding essay's card padding (.4rem) above
+   560px, and its phone corners at 560px and below (11px card, 7px tiles). On a phone the card keeps its .7rem side
+   padding, because there the table's text sits straight on the card and would come within 7px of its edge. */
+.sheet #fig-chatbots > .figbox{padding:.4rem}
+@media (max-width:560px){
+  .sheet #fig-chatbots > .figbox{padding:.7rem .7rem .55rem;border-radius:11px}
+  .sheet #fig-chatbots table.cb tbody th.cb-dt{border-radius:7px}
+}
+/* end of round 9 */
 /* article.css end */
 
 /* layout.css begin */

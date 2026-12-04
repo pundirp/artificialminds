@@ -198,6 +198,11 @@ form#msg .send{margin:1rem 0 0 .4rem;padding:.6rem 1.8rem;border-radius:10px}
 form#msg .send:hover,form#msg .send:focus-visible{background:var(--card-pink)}
 form#msg #e-form{padding:0 .4rem}
 /* round 4 restyle end */
+/* Round 9: Pundir, 3 December 2026 begin. The form card's spacing evened out: the same margin inside the card as between its panels, the same space under Send as above it, the checkbox centred in its panel, and the Send button lined up with the inputs, with the 8px corner the site's other buttons have. Look only. */
+form#msg{padding:.4rem .4rem calc(1rem - 1px)}
+form#msg .check{padding:.7rem .85rem .8rem}
+form#msg .send{margin:1rem 0 0 .85rem;border-radius:8px}
+/* Round 9 end */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

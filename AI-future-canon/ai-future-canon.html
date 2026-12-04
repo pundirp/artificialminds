@@ -508,6 +508,34 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 .chip{border-radius:8px}
 .buy-link{border-radius:8px}
 /* ===== end of round 7 ===== */
+/* ===== Round 9: Pundir, 3 December 2026 ===== */
+/* Advice From the Elders takes the folding essay's card in every detail. The name is set like the model's title:
+   the serif at 1rem, regular, no small capitals. "an artificial mind" is set like the model's grey line: the sans at
+   .7rem in grey. The portrait has the model's inset on its tile (.6rem, .5rem at the foot), and the name starts .6rem
+   under the tile. */
+.counsel h4{font-variant:normal;letter-spacing:0;font-size:1rem;line-height:1.22;color:var(--ink)}
+.counsel .who{font-family:var(--sans);font-variant:normal;letter-spacing:0;font-size:.7rem;line-height:1.35;color:var(--ink-faint)}
+.counsel .signoff .who{margin:.2rem 0 0}
+.counsel .signoff > div{padding:.6rem .45rem 0}
+.counsel .signoff img{padding:.6rem .6rem .5rem}
+/* The historian's and the sage's drawings have more empty space on the right of the figure than on the left, so they
+   stood left of centre on the tile. Each is moved right until the figure is centred. */
+.counsel:nth-child(1) .signoff img{object-position:53.5% 100%}
+.counsel:nth-child(3) .signoff img{object-position:52.4% 100%}
+@media (max-width:680px){
+  .counsel .signoff img{padding:.35rem}
+  .counsel .signoff > div{padding:0}
+  .counsel:nth-child(1) .signoff img{object-position:58.4% 100%}
+  .counsel:nth-child(3) .signoff img{object-position:55.9% 100%}
+}
+/* At 560px and below, the folding essay's phone card: 11px corners, a 7px tile and .35rem of padding. */
+@media (max-width:560px){
+  .counsel{border-radius:11px;padding:.35rem .35rem .9rem}
+  .counsel .signoff img{border-radius:7px}
+}
+/* The heading that opens the full ranking table shows it can be pressed: it darkens under the pointer. */
+.tablewrap summary:hover{color:var(--ink)}
+/* ===== end of round 9 ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

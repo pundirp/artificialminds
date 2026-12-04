@@ -572,6 +572,16 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 /* end of round 7 */
 </style>
 <style>
+/* ===== Round 9 audit fixes (a1), 4 December 2026, for Pundir's review ===== */
+/* report panels: lines on top and bottom made clear so none curls into the 13px corners */
+#after blockquote:not(.testimony){border-top-color:transparent;border-bottom-color:transparent}
+/* Begin: matching room before the first letter to balance the letter spacing after the last */
+.begin{text-indent:.18em}
+/* Begin: half the indent taken from each side padding so the button keeps its width */
+.begin{padding-left:calc(1.5rem - .09em);padding-right:calc(1.5rem - .09em)}
+/* ===== end of round 9 audit fixes ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}

@@ -1599,6 +1599,52 @@ figure.mfig > .figbox{border-radius:13px}
 #fig-release .ttl{font-size:1rem}
 #fig-family .nm{font-size:1rem}
 /* ===== end of unify round ===== */
+/* ===== Round 9 audit fixes: Pundir, 4 December 2026 begin =====
+   Visual only. Figures 10 and 13 keep the network card's size at every width, with the number and the title level at
+   the top, as on Figure 10. */
+/* Figures 10 and 13: above 1000px the figure is drawn 1.22 times larger; the cards take that back, so the card,
+   tile, number and title keep the network card's size (rule 7). 1.22 times .81967 is 1. */
+@media (min-width:1001px){#fig-release .parts, #fig-family .kinds{zoom:.81967}}
+/* Figure 10: the names are in the ink colour of the network cards; Weights stays red (rule 7) */
+#fig-release .part + .part .ttl{color:var(--ink)}
+/* Figure 10: the lock's drawing sits 1.12px inside its box at the sides, so the box moves out by that much and the
+   drawing sits 10px from the tile's top and right edges (rule 8) */
+#fig-release .lock{right:calc(.4rem + 8.88px)}
+/* Figure 10: the number starts level with the name, as on Figure 13 (rule 8) */
+#fig-release .part::before{margin-top:.6rem}
+/* Figure 13: the cards stand .8rem apart, as on Figure 10 (rule 7) */
+#fig-family .kinds{gap:.8rem}
+/* Figure 13: the text row of Figure 10: number and name level at the top, the practice line under the name (rule 7) */
+#fig-family .kind{grid-template-areas:"tile tile" "num nm" "num pr";column-gap:.55rem;row-gap:0}
+#fig-family .kind::before{align-self:start;margin:.6rem 0 .5rem .3rem}
+#fig-family .nm{align-self:start;margin:.6rem .3rem 0 0}
+#fig-family .pr{margin:.2rem .3rem .45rem 0}
+/* Figures 10 and 13 at 1000px and narrower: four cards in a row leave the names too little room, so a name wraps
+   where its neighbours do not, or runs to the card's edge. Two cards in a row there (rule 8) */
+@container (max-width: 759px){#fig-release .parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (min-width: 520px) and (max-width: 759px){
+  #fig-family .kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* every name takes one line here, so no room is kept for a second */
+  #fig-family .nm{min-height:0}
+}
+/* Figure 13: the space from the frame to the outer box is the same on all four sides (rule 8) */
+#fig-family > .figbox{padding:1rem}
+@media (max-width:1000px){#fig-family > .figbox{padding:.85rem}}
+@media (max-width:560px){#fig-family > .figbox{padding:.7rem}}
+@container (max-width: 519px){
+  /* Figure 13 on a phone: the number and the name start level, and the two sit in the middle of the card's height */
+  #fig-family .kind{grid-template-rows:1fr auto 1fr;grid-template-areas:"tile . ." "tile num txt" "tile . .";column-gap:.6rem}
+  #fig-family .kind::before{align-self:start;margin:0 0 0 .1rem}
+  #fig-family .kind > span{align-self:start;margin:0 .2rem 0 0}
+  #fig-family .nm{margin:0}
+  #fig-family .pr{margin:.2rem 0 0}
+}
+@container (max-width: 339px){
+  /* Figure 13 on the narrowest phones: a smaller tile leaves the names room, so no name runs out of its card (rule 9) */
+  #fig-family .kind{grid-template-columns:4rem auto minmax(0,1fr);column-gap:.45rem}
+  #fig-family .pic{padding:.25rem .3rem}
+}
+/* ===== Round 9 audit fixes end ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

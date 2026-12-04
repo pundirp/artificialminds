@@ -966,6 +966,14 @@ table.quad{border-collapse:separate;border-spacing:0}
 .quad tr:nth-child(3) > td:nth-child(2){border-bottom-left-radius:8px}
 .quad tr:nth-child(3) > td:nth-child(3){border-bottom-right-radius:8px}
 /* ---------- end of round 4, rounded boxes ---------- */
+/* Round 9 audit fixes (auditor a4, 4 December 2026). Visual only.
+   1. The links on the old paper (the two history boxes and the timeline) show hover: the thin line under the link
+      takes the link's own amber.
+   2. The rates table: the column labels "flagged" and "not flagged" start at the same left edge as the numbers below. */
+.paper a:hover{border-bottom-color:var(--old-amber)}
+.quad tr:first-child > th:nth-child(2){padding-left:calc(.8rem + 1px)}
+.quad tr:first-child > th:nth-child(3){padding-left:.8rem}
+/* end of round 9 audit fixes */
 /* ===== Round 7: Pundir, 2 December 2026 ===== */
 /* Every button in the essay: 2px corners become 8px, like a panel inside a box. Pundir, 2 December 2026. */
 .pbtn,button[data-p],button[data-s]{border-radius:8px}

@@ -287,6 +287,47 @@ figure.mfig > .figbox{border-radius:13px}
   #s4-2 .thing-art{min-height:6.75rem}
 }
 /* end of unify round C3 */
+/* Round 9: Pundir, 3 December 2026 ("Details matter"). The card sets on this page take the folding essay's network
+   card in every detail: radii, padding, number and title type, and the space between tile and title. */
+/* Figure A: the number at the head size and the name in the body serif, regular, as in 4.2 and on the model. The
+   grey line keeps its sans. The diagram sits 2px high in its tile, because the drawing has more empty space below
+   than above; it moves down so it is centred. */
+#fig-a .way-n{font-size:var(--t-head);line-height:1}
+#fig-a .way-name{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.22}
+#fig-a .way-pic svg{transform:translateY(1.35%)}
+@media (min-width:641px){
+  #fig-a .way{padding-bottom:.9rem}
+  #fig-a .way-pic{margin-bottom:.6rem}
+  #fig-a .way-n{padding-left:.45rem}
+  #fig-a .way-name{padding-top:0}
+  #fig-a .way-s{margin-top:.2rem;padding-right:.45rem}
+}
+/* 3.3: the model's padding (.4rem card, .4rem of pink round the drawing, .6rem from tile to name, .9rem under the
+   name). The drawing keeps its size. Below 1001px the three cards share the row, so they fit a 320px screen, and
+   every name breaks before "adapter", so the three names wrap alike. */
+#s3-3 .trio-i{padding:.4rem .4rem .9rem}
+#s3-3 .trio-i::before{left:.4rem;right:.4rem;top:.4rem}
+#s3-3 .trio .trio-i img{margin:.4rem;width:calc(100% - .8rem)}
+#s3-3 .trio .trio-i p{margin-top:1rem}
+@media (max-width:1000px){
+  #s3-3 .trio-i{flex:1 1 0;min-width:0;width:auto;max-width:calc(72px + 1.6rem + 2px)}
+  #s3-3 .trio .trio-i p{width:min-content;margin-left:auto;margin-right:auto}
+}
+/* One radius per width, as on the folding essay: 13px and 8px above 560px, 11px and 7px at 560px and below, with
+   .35rem of card padding. */
+@media (min-width:561px) and (max-width:760px){
+  #s4-2 .thing-card{border-radius:13px;padding:.4rem}
+  #s4-2 .thing-art{border-radius:8px}
+}
+@media (max-width:560px){
+  #fig-a .way,#s3-3 .trio-i{border-radius:11px}
+  #fig-a .way-pic,#s3-3 .trio-i::before{border-radius:7px}
+  #s3-3 .trio-i{padding:.35rem .35rem .8rem}
+  #s3-3 .trio-i::before{left:.35rem;right:.35rem;top:.35rem}
+  #s3-3 .trio .trio-i img{margin:.35rem;width:calc(100% - .7rem)}
+  #s3-3 .trio .trio-i p{margin-top:.95rem}
+}
+/* end of round 9 */
 /* article.css end */
 
 /* layout.css begin */

@@ -529,6 +529,23 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   .cast-grid .ev-card .lbl::before{content:none}
   .cast-grid .ev-card .fact{grid-column:2;margin-top:.2rem;padding:0 .45rem .6rem 0}
 }
+/* Round 9 audit fixes (auditor a4, 4 December 2026). Visual only.
+   1. From 761px to 1000px the witness cards sit two to a row. Each card now shares its rows with the card beside it,
+      as above 1000px, so the grey lines in a row start at the same height when one name takes two lines.
+   2. From 1000px down the pink tile runs the full height of its card when the words make the card taller than the tile.
+      The portrait stays at the foot of the tile. */
+@media (min-width:761px) and (max-width:1000px){
+  .cast-grid{row-gap:0}
+  .cast-grid .ev-card{grid-row:span 3;grid-template-rows:subgrid;row-gap:0;margin-bottom:.8rem}
+  .cast-grid .ev-card:last-child{margin-bottom:0}
+}
+@media (max-width:1000px){
+  .cast-grid .ev-card .face{align-self:stretch}
+}
+@media (max-width:520px){
+  .cast-wide .ev-card .face{align-self:stretch}
+}
+/* end of round 9 audit fixes */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
