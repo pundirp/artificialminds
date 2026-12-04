@@ -1325,6 +1325,10 @@ figure.mfig > .figbox{border-radius:13px}
 /* Words to know below 1001px: 8px corners. Pundir, 2 December 2026. */
 @media (max-width:1000px){.col .gloss{border-radius:8px}}
 /* ===== end of round 7 ===== */
+/* round 49: hero canvas for the gust animation, agreed by Pundir 4 December 2026 */
+.hero-img{position:relative}
+.hero-img canvas.gust{position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none}
+.hero-img canvas.gust.on{display:block}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
@@ -1409,6 +1413,7 @@ figure.mfig > .figbox{border-radius:13px}
   <div class="hero">
     <figure class="hero-img">
       <img src="feeding-agent-art/01-hero-truck-740.webp" srcset="feeding-agent-art/01-hero-truck-740.webp 740w, feeding-agent-art/01-hero-truck-1371.webp 1371w" sizes="(min-width:761px) 684px, (min-width:662px) 630px, calc(100vw - 32px)" width="1371" height="1021" alt="Madeleine, the baker, stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces." fetchpriority="high" decoding="async">
+      <canvas class="gust" aria-hidden="true" width="1371" height="1021"></canvas>
     </figure>
   </div>
 </header>
@@ -3131,6 +3136,212 @@ figure.mfig > .figbox{border-radius:13px}
 
 })();
 
+</script>
+<script>
+/* Hero animation, round 49 (Pundir, 4 December 2026). A small WebGL shader moves the van, awning, baker and apron of the hero drawing. If anything fails, or the reader asks for reduced motion, the plain image stays. */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.querySelector(".hero-img canvas.gust");
+  var still = document.querySelector(".hero-img img");
+  if (reduced || !canvas || !still) { return; }
+  var W = 1371, H = 1021, D2R = Math.PI / 180;
+  var PIVOT = [430, 932], NECK = [1120, 392], AWNING_LEAD = 0.3;
+  var cfg = { A: 0.75, W: 8, S: 1, B: 1.9, P: 8, T: 0.5 };
+  var gl = null, U = {}, cw = W, ch = H, running = false, visible = true, shown = false, dead = false;
+
+  function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; }
+  function noise(x) {
+    var i = Math.floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10);
+    return hash(i) * (1 - u) + hash(i + 1) * u;
+  }
+  function envelope(t) {
+    var e = 0.5 + 0.22 * Math.sin(6.2832 * t / 9.1 + 0.7) + 0.17 * Math.sin(6.2832 * t / 5.3 + 2.1) +
+            0.12 * Math.sin(6.2832 * t / 3.1 + 4.0) + 0.25 * noise(t * 0.22 + 11);
+    var c = Math.min(1, Math.max(0, (e + 0.1) / 1.3));
+    return 0.12 + 0.88 * Math.pow(c, 1.5);
+  }
+  function turbulence(t, seed) {
+    return 0.6 * noise(t * 1.1 + seed) + 0.5 * noise(t * 2.3 + seed + 7) + 0.3 * Math.sin(6.2832 * 0.83 * t + seed + 0.5 * noise(t * 0.4 + seed));
+  }
+  function push(t, seed) {
+    var e = envelope(t), de = (envelope(t + 0.02) - envelope(t - 0.02)) / 0.04;
+    return e * turbulence(t, seed) + 1.2 * de;
+  }
+  var VAN = { w: 6.2832 * 0.85, z: 0.10, x: 0, v: 0, seed: 3, lead: 0, norm: 1 };
+  var AWN = { w: 6.2832 * 2.3, z: 0.18, x: 0, v: 0, seed: 19, lead: AWNING_LEAD, norm: 1 };
+  var APR = { w: 6.2832 * 1.4, z: 0.25, x: 0, v: 0, seed: 31, lead: 0.15, norm: 1 };
+  var STEP = 1 / 240;
+  function stepOsc(o, t) {
+    var a = push(t + o.lead, o.seed) - o.w * o.w * o.x - 2 * o.z * o.w * o.v;
+    o.v += a * STEP; o.x += o.v * STEP;
+  }
+  function calibrate(o) {
+    var n = 240 * 240, xs = new Float32Array(n), t = 0;
+    o.x = 0; o.v = 0;
+    for (var i = 0; i < n; i++) { stepOsc(o, t); t += STEP; if (i >= 2400) { xs[i] = Math.abs(o.x); } }
+    var s = Array.prototype.slice.call(xs, 2400).sort(function (a, b) { return a - b; });
+    o.norm = 1 / s[Math.floor(s.length * 0.995)];
+    o.x = 0; o.v = 0;
+  }
+  var tau = 0, bt = 0, age = 0;
+  var state = { th: 0, awA: 0, awB: 0, phase: 0, br: 0, ap: 0, tilt: 0 };
+  // The first frame is the plain drawing. The motion eases in over half a second so nothing jumps.
+  function updateState() {
+    var r = Math.min(1, age / 0.5); r = r * r * (3 - 2 * r);
+    state.th = r * cfg.A * VAN.x * VAN.norm;
+    var ev = envelope(tau + AWNING_LEAD);
+    state.awA = r * cfg.W * (0.6 * AWN.x * AWN.norm + 0.5 * (ev - 0.4));
+    state.awB = r * cfg.W * 0.25 * ev;
+    state.phase = 6.2832 * 1.6 * tau;
+    state.ap = r * cfg.P * (0.7 * APR.x * APR.norm + 0.5 * (envelope(tau + APR.lead) - 0.4));
+    var f = 6.2832 * bt / 4.6 + 0.4 * Math.sin(6.2832 * bt / 17);
+    state.br = r * cfg.B * (Math.sin(f) + 0.2 * Math.sin(2 * f + 0.6)) / 1.2;
+    state.tilt = r * cfg.T * Math.sin(6.2832 * bt / 21 + 1) * (0.75 + 0.25 * Math.sin(6.2832 * bt / 8.3));
+  }
+
+  var VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}";
+  var FS = [
+    "precision highp float;",
+    "uniform sampler2D img;uniform sampler2D wt;uniform sampler2D wt2;",
+    "uniform vec2 src;uniform vec2 cv;uniform vec2 piv;",
+    "uniform float theta;uniform float awA;uniform float awB;uniform float ph;uniform float taps;",
+    "uniform vec2 neck;uniform float br;uniform float ap;uniform float tilt;",
+    "void main(){",
+    "  vec2 sc=src/cv;",
+    "  vec3 acc=vec3(0.0);float cnt=0.0;",
+    "  float c=cos(theta),s=sin(theta);",
+    "  for(int i=0;i<4;i++){for(int j=0;j<4;j++){",
+    "    if(float(i)<taps&&float(j)<taps){",
+    "      vec2 o=(vec2(float(i),float(j))+0.5)/taps-0.5;",
+    "      vec2 p=(vec2(gl_FragCoord.x,cv.y-gl_FragCoord.y)+o)*sc;",
+    "      vec3 w=texture2D(wt,p/src).rgb;",
+    "      vec2 q=p-piv;",
+    "      vec2 d=w.r*(vec2(c*q.x-s*q.y,s*q.x+c*q.y)-q);",
+    "      float dy=w.b*(awA+awB*sin(p.x*0.018-ph));",
+    "      d+=vec2(0.25*dy,dy);",
+    "      vec3 w2=texture2D(wt2,p/src).rgb;",
+    "      vec2 qn=p-neck;float ct=cos(tilt),st=sin(tilt);",
+    "      d+=w2.r*(vec2(ct*qn.x-st*qn.y,st*qn.x+ct*qn.y)-qn);",
+    "      d+=vec2(w2.g*ap,-w.g*br);",
+    "      acc+=texture2D(img,(p-d)/src).rgb;cnt+=1.0;",
+    "    }",
+    "  }}",
+    "  gl_FragColor=vec4(acc/cnt,1.0);",
+    "}"
+  ].join("\n");
+  function sh(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(s)); }
+    return s;
+  }
+  function tex(unit, image) {
+    var t = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  function initGL(imgs) {
+    var opts = { antialias: false, alpha: false, premultipliedAlpha: false };
+    gl = canvas.getContext("webgl", opts) || canvas.getContext("experimental-webgl", opts);
+    if (!gl) { return false; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(pr)); }
+    gl.useProgram(pr);
+    var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    tex(0, imgs[0]); tex(1, imgs[1]); tex(2, imgs[2]);
+    ["img", "wt", "wt2", "src", "cv", "piv", "neck", "br", "ap", "tilt", "theta", "awA", "awB", "ph", "taps"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    gl.uniform1i(U.img, 0); gl.uniform1i(U.wt, 1); gl.uniform1i(U.wt2, 2); gl.uniform2f(U.neck, NECK[0], NECK[1]);
+    gl.uniform2f(U.src, W, H); gl.uniform2f(U.piv, PIVOT[0], PIVOT[1]);
+    return true;
+  }
+  function draw() {
+    gl.uniform1f(U.br, state.br); gl.uniform1f(U.ap, state.ap); gl.uniform1f(U.tilt, state.tilt * D2R);
+    gl.uniform1f(U.theta, state.th * D2R); gl.uniform1f(U.awA, state.awA); gl.uniform1f(U.awB, state.awB); gl.uniform1f(U.ph, state.phase);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function fitCanvas() {
+    if (!gl || dead) { return; }
+    var css = canvas.parentNode.getBoundingClientRect().width || 684;
+    var dpr = window.devicePixelRatio || 1;
+    cw = Math.max(64, Math.min(W, Math.round(css * dpr)));
+    ch = Math.round(cw * H / W);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    gl.viewport(0, 0, cw, ch);
+    gl.uniform2f(U.cv, cw, ch);
+    gl.uniform1f(U.taps, Math.min(4, Math.max(1, Math.ceil(W / cw - 1e-6))));
+    draw();
+  }
+
+  var last = 0;
+  function advance(dt) {
+    var vt = dt * cfg.S, n = Math.max(1, Math.ceil(vt / STEP)), h = vt / n, keep = STEP;
+    for (var i = 0; i < n; i++) { STEP = h; stepOsc(VAN, tau); stepOsc(AWN, tau); stepOsc(APR, tau); tau += h; }
+    STEP = keep;
+    bt += Math.min(dt, 0.1);
+    age += Math.min(dt, 0.1);
+    updateState();
+  }
+  function frame(now) {
+    if (!running || dead) { return; }
+    var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    advance(dt);
+    draw();
+    if (!shown) { shown = true; canvas.classList.add("on"); }
+    requestAnimationFrame(frame);
+  }
+  function setRunning() {
+    var want = visible && !document.hidden && !dead;
+    if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); }
+    else if (!want) { running = false; }
+  }
+  function giveUp() { dead = true; running = false; canvas.classList.remove("on"); }
+
+  function boot(imgs) {
+    try {
+      if (!initGL(imgs)) { return; }
+      var save = canvas.parentNode;
+      calibrate(VAN); calibrate(AWN); calibrate(APR);
+      tau = 20;
+      for (var i = 0; i < 240 * 20; i++) { var tt = tau - 20 + i * STEP; stepOsc(VAN, tt); stepOsc(AWN, tt); stepOsc(APR, tt); }
+      updateState();
+      fitCanvas();
+      canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); giveUp(); });
+      if (window.ResizeObserver) { new ResizeObserver(fitCanvas).observe(save); }
+      window.addEventListener("resize", fitCanvas);
+      document.addEventListener("visibilitychange", setRunning);
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; setRunning(); }).observe(save);
+      }
+      setRunning();
+    } catch (e) { giveUp(); }
+  }
+
+  function load() {
+    var srcs = ["feeding-agent-art/01-hero-truck-1371.webp", "feeding-agent-art/01-hero-truck-weights.png", "feeding-agent-art/01-hero-truck-weights2.png"];
+    var imgs = [], pending = srcs.length, failed = false;
+    srcs.forEach(function (s, i) {
+      var im = new Image();
+      im.onload = function () { pending -= 1; if (pending === 0 && !failed) { boot(imgs); } };
+      im.onerror = function () { failed = true; };
+      imgs[i] = im; im.src = s;
+    });
+  }
+  // Start once the hero image itself has arrived, so the animation never competes with it.
+  if (still.complete && still.naturalWidth) { load(); } else { still.addEventListener("load", load, { once: true }); }
+})();
 </script>
 <!-- discoverability:analytics:start -->
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
