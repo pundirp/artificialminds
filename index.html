@@ -4095,9 +4095,30 @@ html.rm .sitemap-label{transition:none}
     if (i) { i.scrollLeft = 0; i.scrollTop = 0; }
   }
 
+  /* 4 December 2026: on a phone a tapped band can grow past the bottom of the screen, and a band closing above it
+     pulls it up. While it opens, the page scrolls just enough to show it: the whole band when it fits on the screen,
+     its top edge when it is taller. A touch or a wheel turn by the reader stops this at once. */
+  function keepInView(c) {
+    var until = performance.now() + (reduced() ? 150 : 820), stopped = false;
+    var halt = function () { stopped = true; };
+    window.addEventListener('wheel', halt, { once: true, passive: true });
+    window.addEventListener('touchstart', halt, { once: true, passive: true });
+    var step = function () {
+      if (stopped || current !== c || performance.now() > until) return;
+      var r = c.getBoundingClientRect(), gap = 12, d = 0;
+      if (r.bottom > window.innerHeight - gap) d = r.bottom - (window.innerHeight - gap);
+      if (r.top - d < gap) d = r.top - gap;
+      if (d) window.scrollBy(0, d);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   cols.forEach(function (c) {
     btnOf(c).addEventListener('click', function () {
-      if (current === c) deselect(); else select(c);
+      if (current === c) { deselect(); return; }
+      select(c);
+      if (!wide.matches) keepInView(c);
     });
   });
 
