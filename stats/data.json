@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-04T09:43:18Z",
+  "generated": "2026-12-04T20:56:42Z",
   "totals": {
-    "visitors_all": 320,
-    "visitors_30d": 211,
-    "views_all": 409,
-    "visits_all": 198,
-    "views_30d": 272,
-    "visits_30d": 133
+    "visitors_all": 327,
+    "visitors_30d": 218,
+    "views_all": 418,
+    "visits_all": 204,
+    "views_30d": 281,
+    "visits_30d": 139
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-04",
-      "views": 2,
-      "visits": 2,
-      "visitors": 2
+      "views": 11,
+      "visits": 8,
+      "visitors": 9
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 38,
-      "visits": 15,
-      "visitors": 24
+      "views": 47,
+      "visits": 21,
+      "visitors": 31
     }
   ],
   "projects": [
@@ -636,10 +636,10 @@
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
-      "views_all": 23,
-      "visitors_all": 19,
-      "views_30d": 11,
-      "visitors_30d": 9
+      "views_all": 24,
+      "visitors_all": 20,
+      "views_30d": 12,
+      "visitors_30d": 10
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 178,
-      "visitors_all": 135,
-      "views_30d": 128,
-      "visitors_30d": 95
+      "views_all": 185,
+      "visitors_all": 140,
+      "views_30d": 135,
+      "visitors_30d": 100
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 178,
-      "visitors_all": 135
+      "views_all": 185,
+      "visitors_all": 140
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
@@ -692,8 +692,8 @@
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
-      "views_all": 23,
-      "visitors_all": 19
+      "views_all": 24,
+      "visitors_all": 20
     },
     {
       "path": "/stillpoint/collection.html",
@@ -722,8 +722,8 @@
     },
     {
       "path": "/about/about.html",
-      "views_all": 11,
-      "visitors_all": 7
+      "views_all": 12,
+      "visitors_all": 8
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 177
+      "visitors": 180
     },
     {
       "name": "Canada",
@@ -787,7 +787,7 @@
     },
     {
       "name": "India",
-      "visitors": 5
+      "visitors": 6
     },
     {
       "name": "Netherlands",
@@ -826,6 +826,10 @@
       "visitors": 1
     },
     {
+      "name": "Kazakhstan",
+      "visitors": 1
+    },
+    {
       "name": "Pakistan",
       "visitors": 1
     },
@@ -834,40 +838,48 @@
       "visitors": 1
     },
     {
+      "name": "Russia",
+      "visitors": 1
+    },
+    {
       "name": "Taiwan",
+      "visitors": 1
+    },
+    {
+      "name": "Turkey",
       "visitors": 1
     }
   ],
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 135
+      "visitors": 138
     },
     {
       "name": "Safari",
-      "visitors": 76
+      "visitors": 79
     },
     {
       "name": "Firefox",
-      "visitors": 1
+      "visitors": 2
     }
   ],
   "systems": [
     {
       "name": "macOS",
-      "visitors": 88
+      "visitors": 89
     },
     {
       "name": "iOS",
-      "visitors": 56
+      "visitors": 59
     },
     {
       "name": "Windows",
-      "visitors": 40
+      "visitors": 42
     },
     {
       "name": "Linux",
-      "visitors": 27
+      "visitors": 28
     },
     {
       "name": "Android",
@@ -877,11 +889,11 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 77
+      "visitors": 81
     },
     {
       "name": "Phone",
-      "visitors": 58
+      "visitors": 61
     },
     {
       "name": "Large screen",
@@ -899,7 +911,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 11
+      "visitors": 12
     },
     {
       "name": "chatgpt.com",
@@ -918,7 +930,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 11
+        "visits": 12
       },
       {
         "name": "bing.com",
@@ -933,7 +945,7 @@
         "visits": 1
       }
     ],
-    "no_source": 119,
-    "visits": 133
+    "no_source": 124,
+    "visits": 139
   }
 }
