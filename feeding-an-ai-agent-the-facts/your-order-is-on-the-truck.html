@@ -3146,14 +3146,15 @@ figure.mfig > .figbox{border-radius:13px}
 /* Hero animation, round 49 (Pundir, 4 December 2026). A small WebGL shader moves the van, awning, baker and apron of the hero drawing. If anything fails, or the reader asks for reduced motion, the plain image stays. */
 (function () {
   "use strict";
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduced = !!(mq && mq.matches);
   var canvas = document.querySelector(".hero-img canvas.gust");
   var still = document.querySelector(".hero-img img");
-  if (reduced || !canvas || !still) { return; }
+  if (!canvas || !still) { return; }
   var W = 1371, H = 1021, D2R = Math.PI / 180;
   var PIVOT = [430, 932], NECK = [1120, 392], AWNING_LEAD = 0.3;
   var cfg = { A: 0.75, W: 8, S: 1, B: 1.9, P: 8, T: 0.5 };
-  var gl = null, U = {}, cw = W, ch = H, running = false, visible = true, shown = false, dead = false;
+  var gl = null, U = {}, cw = W, ch = H, running = false, visible = true, shown = false, dead = false, booted = false, rafId = 0;
 
   function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; }
   function noise(x) {
@@ -3181,14 +3182,11 @@ figure.mfig > .figbox{border-radius:13px}
     var a = push(t + o.lead, o.seed) - o.w * o.w * o.x - 2 * o.z * o.w * o.v;
     o.v += a * STEP; o.x += o.v * STEP;
   }
-  function calibrate(o) {
-    var n = 240 * 240, xs = new Float32Array(n), t = 0;
-    o.x = 0; o.v = 0;
-    for (var i = 0; i < n; i++) { stepOsc(o, t); t += STEP; if (i >= 2400) { xs[i] = Math.abs(o.x); } }
-    var s = Array.prototype.slice.call(xs, 2400).sort(function (a, b) { return a - b; });
-    o.norm = 1 / s[Math.floor(s.length * 0.995)];
-    o.x = 0; o.v = 0;
-  }
+  // Steady-state amplitude norms. They are the output of the former calibrate() (240 s of oscillator steps at 1/240 s,
+  // first 10 s dropped, 1 / the 99.5th percentile of |x|), computed once in node on 4 December 2026 and fixed here.
+  VAN.norm = 17.121128100147665;
+  AWN.norm = 208.85069274284268;
+  APR.norm = 84.05243158197392;
   var tau = 0, bt = 0, age = 0;
   var state = { th: 0, awA: 0, awB: 0, phase: 0, br: 0, ap: 0, tilt: 0 };
   // The first frame is the plain drawing. The motion eases in over half a second so nothing jumps.
@@ -3299,26 +3297,39 @@ figure.mfig > .figbox{border-radius:13px}
     updateState();
   }
   function frame(now) {
+    rafId = 0;
     if (!running || dead) { return; }
     var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
     last = now;
     advance(dt);
     draw();
     if (!shown) { shown = true; canvas.classList.add("on"); }
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
+  function stopLoop() {
+    running = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+  // One frame request at a time: a new one is made only when none is pending.
   function setRunning() {
-    var want = visible && !document.hidden && !dead;
-    if (want && !running) { running = true; last = 0; requestAnimationFrame(frame); }
-    else if (!want) { running = false; }
+    var want = visible && !document.hidden && !dead && !reduced;
+    if (want) {
+      if (!running) { running = true; last = 0; }
+      if (!rafId) { rafId = requestAnimationFrame(frame); }
+    } else { stopLoop(); }
   }
-  function giveUp() { dead = true; running = false; canvas.classList.remove("on"); }
+  function giveUp() { dead = true; stopLoop(); shown = false; canvas.classList.remove("on"); }
+  // Reduced motion switched on or off while the page is open. On reduce the still image shows again.
+  function onMotionPref() {
+    reduced = !!(mq && mq.matches);
+    if (reduced) { stopLoop(); shown = false; canvas.classList.remove("on"); }
+    else if (booted) { setRunning(); }
+  }
 
   function boot(imgs) {
     try {
       if (!initGL(imgs)) { return; }
       var save = canvas.parentNode;
-      calibrate(VAN); calibrate(AWN); calibrate(APR);
       tau = 20;
       for (var i = 0; i < 240 * 20; i++) { var tt = tau - 20 + i * STEP; stepOsc(VAN, tt); stepOsc(AWN, tt); stepOsc(APR, tt); }
       updateState();
@@ -3330,11 +3341,18 @@ figure.mfig > .figbox{border-radius:13px}
       if (window.IntersectionObserver) {
         new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; setRunning(); }).observe(save);
       }
+      booted = true;
       setRunning();
     } catch (e) { giveUp(); }
   }
 
+  if (mq) {
+    if (mq.addEventListener) { mq.addEventListener("change", onMotionPref); }
+    else if (mq.addListener) { mq.addListener(onMotionPref); }
+  }
+
   function load() {
+    if (reduced) { return; }
     var srcs = ["feeding-agent-art/01-hero-truck-1371.webp", "feeding-agent-art/01-hero-truck-weights.png", "feeding-agent-art/01-hero-truck-weights2.png"];
     var imgs = [], pending = srcs.length, failed = false;
     srcs.forEach(function (s, i) {

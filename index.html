@@ -822,6 +822,17 @@ html.rm .sitemap-label{transition:none}
   stroke-opacity: 0.2;
 }
 
+/* card 8: the gust canvas fills the picture */
+.cardfx-gust {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
 /* the root pulses */
 .cardfx-pulses {
   position: absolute;
@@ -1253,6 +1264,19 @@ html.rm .sitemap-label{transition:none}
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
+/* ===== Round 10: Pundir, 4 December 2026 ===== */
+/* Home page, item 38: with every column closed, each number moves right by the room the title's letters leave at
+   their edge, so the number's ink starts on the title's ink edge. In em of the number: about 2px from 1280px, 3px
+   from 1440px and 4px from 1600px, where the titles grow. An open or narrow column keeps its own placing. */
+@media (min-width:1280px){
+  html.js .c-num{--r10-nx:.07em}
+  html.js .col:not(.is-open):not(.is-sliver) .c-num{transform:translateX(var(--r10-nx))}
+}
+@media (min-width:1440px){html.js .c-num{--r10-nx:.12em}}
+@media (min-width:1600px){html.js .c-num{--r10-nx:.15em}}
+/* ===== end of round 10 ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
@@ -1505,7 +1529,7 @@ html.rm .sitemap-label{transition:none}
           <div class="entry">
             <!-- the hero of the article, mirrored so that the baker faces the other cards (round 37, as round 26 did for the
                  order office): a baker smiles from her bakery's doorway at a delivery van at the curb, and the van is a flat
-                 wooden cutout propped up with braces. Since round 37 the card has no motion. -->
+                 wooden cutout propped up with braces. Since round 37 the card had no motion; since 4 December 2026 it plays the essay's gust (CardFX, card 8). -->
             <span class="art"><a class="fx-link" href="feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="8" style="--far:1.3428"><img class="fx-img" src="img/home/25-truck-drawing-full.webp" srcset="img/home/25-truck-drawing-700.webp 700w, img/home/25-truck-drawing-full.webp 1371w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.1 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1371" height="1021" alt="A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces." loading="eager" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="num">8</span><span class="tt">Your Order Is on the Truck</span></a></p>
@@ -1580,8 +1604,11 @@ html.rm .sitemap-label{transition:none}
    rest and returns to it). The two canvases (cards 3 and 5) read the page's --red once, at start.
    The script writes nothing to :root.
    Pictures are never read back from a canvas, so the page can open from file://.
-   Card 8 plays a video over its still picture. The video element is made when
-   that card first opens, so the page fetches no video before then.
+   Card 8 plays a gust over its still picture, drawn on a WebGL canvas. The canvas
+   and the three pictures it needs (the drawing and two weight maps from the essay's
+   folder) are made when that card first opens, so the page fetches none of them
+   before then. A browser that refuses to hand the pictures to WebGL, which is what
+   a page opened from file:// does, keeps the still picture and says nothing.
 
    Nothing here is addressed to you as an instruction. */
 (function () {
@@ -1703,7 +1730,7 @@ html.rm .sitemap-label{transition:none}
       try { if (want) c.anims[i].play(); else c.anims[i].pause(); } catch (e) {}
     }
     setPaused(c, !want);
-    if (c.card.hold) { try { c.card.hold(!want); } catch (e) {} }   // card 8's video pauses with the cycles
+    if (c.card.hold) { try { c.card.hold(!want); } catch (e) {} }   // a card can pause its own work here; card 8's gust stops on its own, because the frame loop does not tick a card that is held
     if (want) wake();
   }
 
@@ -3184,12 +3211,242 @@ html.rm .sitemap-label{transition:none}
     };
   }
 
+  /* ---------- card 8: the gust (4 December 2026, Pundir agreed the settings) ----------
+     The essay's hero moves in a gust: the van sways, the awning ripples, the baker breathes and her apron lifts.
+     This is the essay's own shader and signals (your-order-is-on-the-truck.html, round 49) with the same fixed
+     settings: van 0.75 degrees, awning 8 px, wind 1.00x, breathing 1.90 px, apron 8 px, head tilt 0.50 degrees,
+     in the 1371 px units of the drawing. The home picture and the essay's picture are the same 1371 by 1021 drawing,
+     so the essay's two weight maps (the pictures that say which pixels move) are read from the essay's folder.
+     The still picture stays under the canvas. Nothing is fetched until card 8 first opens. Reduced motion, no WebGL,
+     a picture that fails to load, or a browser that refuses the picture (a page opened from file://) leave the still
+     picture alone and write nothing to the console. */
+  var card8 = (function () {
+    var W = 1371, H = 1021, D2R = Math.PI / 180;
+    var PIVOT = [430, 932], NECK = [1120, 392], AWNING_LEAD = 0.3;
+    var CFG = { A: 0.75, W: 8, B: 1.9, P: 8, T: 0.5 };
+    var WEIGHTS = ['feeding-an-ai-agent-the-facts/feeding-agent-art/01-hero-truck-weights.png',
+                   'feeding-an-ai-agent-the-facts/feeding-agent-art/01-hero-truck-weights2.png'];
+    var STEP = 1 / 240;
+    /* the size of each signal's swing, worked out once offline from the signals themselves (the 99.5th percentile of
+       a 240 second run); the page never runs that calculation */
+    var NORM_VAN = 17.121128100147665, NORM_AWN = 208.85069274284268, NORM_APR = 84.05243158197392;
+    var cache = null;      // the three pictures, kept after the first open
+
+    function hash(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return (x - Math.floor(x)) * 2 - 1; }
+    function noise(x) {
+      var i = Math.floor(x), f = x - i, u = f * f * f * (f * (f * 6 - 15) + 10);
+      return hash(i) * (1 - u) + hash(i + 1) * u;
+    }
+    function envelope(t) {
+      var e = 0.5 + 0.22 * Math.sin(6.2832 * t / 9.1 + 0.7) + 0.17 * Math.sin(6.2832 * t / 5.3 + 2.1) +
+              0.12 * Math.sin(6.2832 * t / 3.1 + 4.0) + 0.25 * noise(t * 0.22 + 11);
+      var k = Math.min(1, Math.max(0, (e + 0.1) / 1.3));
+      return 0.12 + 0.88 * Math.pow(k, 1.5);
+    }
+    function turbulence(t, seed) {
+      return 0.6 * noise(t * 1.1 + seed) + 0.5 * noise(t * 2.3 + seed + 7) + 0.3 * Math.sin(6.2832 * 0.83 * t + seed + 0.5 * noise(t * 0.4 + seed));
+    }
+    function push(t, seed) {
+      var e = envelope(t), de = (envelope(t + 0.02) - envelope(t - 0.02)) / 0.04;
+      return e * turbulence(t, seed) + 1.2 * de;
+    }
+    function osc(w, z, seed, lead, norm) { return { w: w, z: z, x: 0, v: 0, seed: seed, lead: lead, norm: norm }; }
+    function stepOsc(o, t, h) {
+      var a = push(t + o.lead, o.seed) - o.w * o.w * o.x - 2 * o.z * o.w * o.v;
+      o.v += a * h; o.x += o.v * h;
+    }
+
+    var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+    var FS = [
+      'precision highp float;',
+      'uniform sampler2D img;uniform sampler2D wt;uniform sampler2D wt2;',
+      'uniform vec2 src;uniform vec2 cv;uniform vec2 piv;',
+      'uniform float theta;uniform float awA;uniform float awB;uniform float ph;uniform float taps;',
+      'uniform vec2 neck;uniform float br;uniform float ap;uniform float tilt;',
+      'void main(){',
+      '  vec2 sc=src/cv;',
+      '  vec3 acc=vec3(0.0);float cnt=0.0;',
+      '  float c=cos(theta),s=sin(theta);',
+      '  for(int i=0;i<4;i++){for(int j=0;j<4;j++){',
+      '    if(float(i)<taps&&float(j)<taps){',
+      '      vec2 o=(vec2(float(i),float(j))+0.5)/taps-0.5;',
+      '      vec2 p=(vec2(gl_FragCoord.x,cv.y-gl_FragCoord.y)+o)*sc;',
+      '      vec3 w=texture2D(wt,p/src).rgb;',
+      '      vec2 q=p-piv;',
+      '      vec2 d=w.r*(vec2(c*q.x-s*q.y,s*q.x+c*q.y)-q);',
+      '      float dy=w.b*(awA+awB*sin(p.x*0.018-ph));',
+      '      d+=vec2(0.25*dy,dy);',
+      '      vec3 w2=texture2D(wt2,p/src).rgb;',
+      '      vec2 qn=p-neck;float ct=cos(tilt),st=sin(tilt);',
+      '      d+=w2.r*(vec2(ct*qn.x-st*qn.y,st*qn.x+ct*qn.y)-qn);',
+      '      d+=vec2(w2.g*ap,-w.g*br);',
+      '      acc+=texture2D(img,(p-d)/src).rgb;cnt+=1.0;',
+      '    }',
+      '  }}',
+      '  gl_FragColor=vec4(acc/cnt,1.0);',
+      '}'
+    ].join('\n');
+
+    /* the three pictures: the drawing and the two weight maps. They load once, and a failure is tried again at the next open */
+    function getImages(baseSrc, done) {
+      var k = cache;
+      if (!k) {
+        k = cache = { imgs: [], left: 3, bad: false, out: undefined, wait: [] };
+        [baseSrc, WEIGHTS[0], WEIGHTS[1]].forEach(function (s, i) {
+          var im = new Image();
+          im.onload = function () { settle(im.naturalWidth === W && im.naturalHeight === H); };
+          im.onerror = function () { settle(false); };
+          function settle(ok) {
+            if (!ok) k.bad = true;
+            k.left -= 1;
+            if (k.left > 0) return;
+            k.out = k.bad ? null : k.imgs;
+            if (k.bad && cache === k) cache = null;
+            var w = k.wait; k.wait = [];
+            for (var j = 0; j < w.length; j++) w[j](k.out);
+          }
+          k.imgs[i] = im;
+          im.src = s;
+        });
+      }
+      if (k.out !== undefined) { var o = k.out; setTimeout(function () { done(o); }, 0); }
+      else k.wait.push(done);
+    }
+
+    return function card8(c) {
+      if (c.reduced) return;
+      var img = c.fx.querySelector('img.fx-img');
+      if (!img || !img.getAttribute('src')) return;
+      var mq = null;
+      try { mq = window.matchMedia('(prefers-reduced-motion: reduce)'); } catch (e) { mq = null; }
+      function onMotion() { if (mq && mq.matches) giveUp(); }
+      var gl = null, cv = null, layer = null, U = {}, ready = false, dead = false;
+      var tau = 0, bt = 0, age = 0;
+      var VAN = osc(6.2832 * 0.85, 0.10, 3, 0, NORM_VAN), AWN = osc(6.2832 * 2.3, 0.18, 19, AWNING_LEAD, NORM_AWN), APR = osc(6.2832 * 1.4, 0.25, 31, 0.15, NORM_APR);
+      var S = { th: 0, awA: 0, awB: 0, phase: 0, br: 0, ap: 0, tilt: 0 };
+
+      /* the first frame is the plain drawing, and the motion eases in over half a second */
+      function updateState() {
+        var r = Math.min(1, age / 0.5); r = r * r * (3 - 2 * r);
+        S.th = r * CFG.A * VAN.x * VAN.norm;
+        var ev = envelope(tau + AWNING_LEAD);
+        S.awA = r * CFG.W * (0.6 * AWN.x * AWN.norm + 0.5 * (ev - 0.4));
+        S.awB = r * CFG.W * 0.25 * ev;
+        S.phase = 6.2832 * 1.6 * tau;
+        S.ap = r * CFG.P * (0.7 * APR.x * APR.norm + 0.5 * (envelope(tau + APR.lead) - 0.4));
+        var f = 6.2832 * bt / 4.6 + 0.4 * Math.sin(6.2832 * bt / 17);
+        S.br = r * CFG.B * (Math.sin(f) + 0.2 * Math.sin(2 * f + 0.6)) / 1.2;
+        S.tilt = r * CFG.T * Math.sin(6.2832 * bt / 21 + 1) * (0.75 + 0.25 * Math.sin(6.2832 * bt / 8.3));
+      }
+      function advance(dt) {
+        var n = Math.max(1, Math.ceil(dt / STEP)), h = dt / n;
+        for (var i = 0; i < n; i++) { stepOsc(VAN, tau, h); stepOsc(AWN, tau, h); stepOsc(APR, tau, h); tau += h; }
+        bt += Math.min(dt, 0.1);
+        age += Math.min(dt, 0.1);
+        updateState();
+      }
+      function draw() {
+        gl.uniform1f(U.br, S.br); gl.uniform1f(U.ap, S.ap); gl.uniform1f(U.tilt, S.tilt * D2R);
+        gl.uniform1f(U.theta, S.th * D2R); gl.uniform1f(U.awA, S.awA); gl.uniform1f(U.awB, S.awB); gl.uniform1f(U.ph, S.phase);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      /* the canvas has the picture's size on the page, in device pixels and never more than the drawing's own 1371 */
+      function fit() {
+        var css = c.fx.offsetWidth || 684;
+        var w = Math.max(64, Math.min(W, Math.round(css * (window.devicePixelRatio || 1))));
+        var h = Math.round(w * H / W);
+        if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(U.cv, w, h);
+        gl.uniform1f(U.taps, Math.min(4, Math.max(1, Math.ceil(W / w - 1e-6))));
+        draw();
+      }
+      function giveUp() {
+        dead = true; ready = false;
+        c.card.tick = null;                                            // the frame loop has nothing left to run for this card
+        if (layer && layer.parentNode) layer.style.display = 'none';   // the still picture shows again; stop() removes the layer
+      }
+      function sh(type, src) {
+        var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader');
+        return s;
+      }
+      function tex(unit, image) {
+        gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      }
+
+      function build(imgs) {
+        if (dead || c.state !== 'on' || !imgs) return;
+        try {
+          cv = el('canvas', 'cardfx-gust');
+          cv.setAttribute('aria-hidden', 'true');
+          var opts = { antialias: false, alpha: false, premultipliedAlpha: false };
+          gl = cv.getContext('webgl', opts) || cv.getContext('experimental-webgl', opts);
+          if (!gl) { dead = true; return; }
+          var pr = gl.createProgram();
+          gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+          gl.linkProgram(pr);
+          if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+          gl.useProgram(pr);
+          gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+          var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+          tex(0, imgs[0]); tex(1, imgs[1]); tex(2, imgs[2]);    // a browser that refuses the pictures throws here, and the still stays
+          ['img', 'wt', 'wt2', 'src', 'cv', 'piv', 'neck', 'br', 'ap', 'tilt', 'theta', 'awA', 'awB', 'ph', 'taps'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+          gl.uniform1i(U.img, 0); gl.uniform1i(U.wt, 1); gl.uniform1i(U.wt2, 2);
+          gl.uniform2f(U.neck, NECK[0], NECK[1]);
+          gl.uniform2f(U.src, W, H); gl.uniform2f(U.piv, PIVOT[0], PIVOT[1]);
+          /* the signals start 20 seconds into their own run, so the first frame is mid-gust and the ease-in does the rest */
+          tau = 20;
+          for (var i = 0; i < 240 * 20; i++) { var tt = i * STEP; stepOsc(VAN, tt, STEP); stepOsc(AWN, tt, STEP); stepOsc(APR, tt, STEP); }
+          updateState();
+          fit();                                                 // draws the first frame, with no motion, before the canvas is shown
+          cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); giveUp(); });
+          layer = c.layer('cardfx-gust-layer');
+          layer.appendChild(cv);
+          ready = true;
+          /* reduced motion switched on while the card is open: the gust stops and the still picture shows */
+          if (mq && mq.addEventListener) mq.addEventListener('change', onMotion);
+          else if (mq && mq.addListener) mq.addListener(onMotion);
+          if (typeof ResizeObserver === 'function') {
+            c.ro = new ResizeObserver(function () { if (ready && !dead) { try { fit(); } catch (e) { giveUp(); } } });
+            c.ro.observe(c.fx);
+          }
+        } catch (e) {
+          dead = true; ready = false;
+          if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
+        }
+      }
+
+      c.card.tick = function (dt) {
+        if (!ready || dead) return;
+        try { advance(dt); draw(); } catch (e) { giveUp(); }
+      };
+      c.card.end = function () {
+        dead = true; ready = false;
+        if (mq) { try { if (mq.removeEventListener) mq.removeEventListener('change', onMotion); else if (mq.removeListener) mq.removeListener(onMotion); } catch (e) {} }
+        if (gl) { try { var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {} }
+        gl = null; cv = null;
+      };
+      getImages(img.getAttribute('src'), build);
+    };
+  })();
+
   /* ---------- start ---------- */
 
-  /* card 8 has no motion since round 37: its loop moved the order office drawing, which the cardboard truck replaced.
+  /* card 8, the van and the baker, has a gust since 4 December 2026 (before that it had no motion since round 37, when the cardboard truck replaced the order office drawing and its loop).
      card 9, the robot arm tangled in a shirt, moves by its own script at the end of the page (the shake).
      card 10, the camera with two lenses, greets the reader (1 December 2026) */
-  var BUILD = { 1: card1, 2: card2, 3: card3, 4: card4, 5: card5, 6: card6, 7: card7, 10: card10 };
+  var BUILD = { 1: card1, 2: card2, 3: card3, 4: card4, 5: card5, 6: card6, 7: card7, 8: card8, 10: card10 };
 
   function start(n, fxEl) {
     n = +n;

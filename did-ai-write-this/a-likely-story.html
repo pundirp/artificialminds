@@ -984,6 +984,16 @@ table.quad{border-collapse:separate;border-spacing:0}
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
+/* ===== Round 10: Pundir, 4 December 2026 ===== */
+/* A Likely Story, item 35: in the rates table the row label "student-written" keeps its two lines close, so it reads
+   as one label, and each row label's top stands level with the top of the numbers beside it. "AI-written" lines up
+   by its capitals, "student-written" by its small capitals. */
+.quad tr > th:first-child{line-height:1.25}
+.quad tr:nth-child(2) > th:first-child{padding-top:.88rem}
+.quad tr:nth-child(3) > th:first-child{padding-top:.67rem}
+/* ===== end of round 10 ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
