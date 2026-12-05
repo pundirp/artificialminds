@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-04T20:56:42Z",
+  "generated": "2026-12-05T07:57:34Z",
   "totals": {
     "visitors_all": 327,
-    "visitors_30d": 218,
+    "visitors_30d": 207,
     "views_all": 418,
     "visits_all": 204,
-    "views_30d": 281,
-    "visits_30d": 139
+    "views_30d": 267,
+    "visits_30d": 136
   },
   "daily": [
-    {
-      "day": "2026-09-06",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-07",
       "views": 0,
@@ -548,6 +542,12 @@
       "views": 11,
       "visits": 8,
       "visitors": 9
+    },
+    {
+      "day": "2026-12-05",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -590,8 +590,8 @@
       "name": "Can Artificial Minds Feel? Search Me.",
       "views_all": 37,
       "visitors_all": 27,
-      "views_30d": 14,
-      "visitors_30d": 10
+      "views_30d": 13,
+      "visitors_30d": 9
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -606,7 +606,7 @@
       "name": "Who Learns Faster, a Toddler or a Chatbot?",
       "views_all": 9,
       "visitors_all": 8,
-      "views_30d": 4,
+      "views_30d": 3,
       "visitors_30d": 4
     },
     {
@@ -614,8 +614,8 @@
       "name": "A Likely Story",
       "views_all": 24,
       "visitors_all": 20,
-      "views_30d": 13,
-      "visitors_30d": 13
+      "views_30d": 11,
+      "visitors_30d": 11
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -630,24 +630,24 @@
       "name": "A Salon of Witnesses",
       "views_all": 24,
       "visitors_all": 23,
-      "views_30d": 18,
-      "visitors_30d": 17
+      "views_30d": 16,
+      "visitors_30d": 16
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
       "views_all": 24,
       "visitors_all": 20,
-      "views_30d": 12,
-      "visitors_30d": 10
+      "views_30d": 8,
+      "visitors_30d": 8
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
       "views_all": 13,
       "visitors_all": 13,
-      "views_30d": 9,
-      "visitors_30d": 10
+      "views_30d": 8,
+      "visitors_30d": 8
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -670,8 +670,8 @@
       "name": "Home",
       "views_all": 185,
       "visitors_all": 140,
-      "views_30d": 135,
-      "visitors_30d": 100
+      "views_30d": 132,
+      "visitors_30d": 97
     }
   ],
   "pages": [
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 180
+      "visitors": 179
     },
     {
       "name": "Canada",
@@ -853,7 +853,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 138
+      "visitors": 137
     },
     {
       "name": "Safari",
@@ -867,7 +867,7 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 89
+      "visitors": 88
     },
     {
       "name": "iOS",
@@ -889,7 +889,7 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 81
+      "visitors": 80
     },
     {
       "name": "Phone",
@@ -914,11 +914,11 @@
       "visitors": 12
     },
     {
-      "name": "chatgpt.com",
-      "visitors": 2
+      "name": "bing.com",
+      "visitors": 1
     },
     {
-      "name": "bing.com",
+      "name": "chatgpt.com",
       "visitors": 1
     },
     {
@@ -945,7 +945,7 @@
         "visits": 1
       }
     ],
-    "no_source": 124,
-    "visits": 139
+    "no_source": 121,
+    "visits": 136
   }
 }
