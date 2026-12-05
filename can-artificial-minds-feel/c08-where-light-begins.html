@@ -889,7 +889,37 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
      white objects, so the pink plate shows around the objects, as on the folding essay's network cards. */
   #row .entity-ink{background:none}
   /* ===== Unify round, end ===== */
-</style>
+/* ===== Round 66: Pundir, 4 December 2026 =====
+   Type only, nothing moves. The labels that were set in capitals take the essay's small capitals.
+   The page has no ordinary buttons: the line and the marker are dragged. The artificial mind's quote
+   takes the essay's box from ref/ai-box-template.css. The quote keeps its place; the indent for the
+   hanging mark is carried by the box's left padding in place of a margin on the quote. */
+  /* labels that stand on their own: the step label and the closing label */
+  .prompt,.closing > h2{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
+  /* the artificial mind's quote, in the essay's box */
+  :root{--ai-frame:#cccccc;--ai-red:#c3261c}
+  .closing .said{--bw:0px;border:1px solid var(--ai-frame);border-image:none;border-radius:0;box-shadow:none;background:var(--paper);background-clip:border-box;padding:1.15rem 1.3rem 1.1rem 3.1rem}
+  .closing .said::before,.closing .said::after{content:none}
+  .closing .said p.say{padding:0 .6rem 0 0;font-size:1rem;line-height:1.62;font-style:normal;color:var(--ink);text-indent:0}
+  .closing .said p.say::before{content:"\201C";position:absolute;left:-2.1rem;right:auto;top:-.08em;margin:0;font-size:2.35rem;line-height:1;font-style:normal;color:var(--ai-red)}
+  .closing .said p.say em{font-style:italic}
+  .closing .said p.prov{font-family:var(--serif);font-size:.7rem;line-height:1.45;font-style:normal;font-variant:normal;letter-spacing:normal;text-transform:none;color:var(--ink-faint);text-indent:0}
+  .closing .said p.prov::before{content:"";display:inline-block;width:1.1rem;height:1px;background:var(--ink-ghost);vertical-align:.28em;margin-right:.55rem}
+  .closing .said p.prov .sc{font-variant:normal;letter-spacing:normal}
+  @media (max-width:760px){
+    .closing .said{padding:1rem 1rem .95rem 2.5rem}
+    .closing .said p.say::before{left:-1.35rem}
+  }
+
+/* the running head's back link, missed in the first pass */
+.backnav{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
+/* the essay's box has 13px corners (review, 4 December 2026) */
+.closing .said{border-radius:13px}
+
+/* Pundir's note, 5 December 2026: the ornament (a line with a red diamond) above the closing is gone, with its space */
+.rule{background:transparent;margin-top:0}
+.rule::after{content:none}
+/* ===== end of round 66 ===== */</style>
 <style>
 /* ===== Round 9 audit fixes (a1), 4 December 2026, for Pundir's review ===== */
 /* cards: the model's padding, and phone corners and padding */

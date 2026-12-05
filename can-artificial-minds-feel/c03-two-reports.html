@@ -462,7 +462,46 @@ button.reveal{color:var(--rubric);border-color:var(--rubric);background:var(--pa
   .choice,button.reveal{min-height:44px}
 }
 /* ==== card restyle end ==== */
-</style>
+/* ===== Round 66: Pundir, 4 December 2026 ===== */
+/* Type and buttons only. Nothing moves except by the change of text size in a restyled label or button. */
+/* labels: the essay's small capitals in place of spaced capitals. A label standing on its own takes .82rem;
+   the counter and the hint in the bar keep their present sizes. */
+.backlink,.after h2,.tally,.hint{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em}
+.backlink,.after h2{font-size:.82rem}
+/* buttons: one sans type, at .82rem and weight 600, with no spacing or capitals, so no indent is needed */
+.choice,button.reveal{line-height:1;font-family:var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);font-size:.82rem;font-weight:600;text-transform:none;letter-spacing:normal;font-variant-caps:normal;text-indent:0}
+/* Reveal is the main button: ink fill, white text, 1px ink line; its present corners and padding */
+button.reveal{color:var(--paper);background:var(--ink);border:1px solid var(--ink);padding-left:1.15rem;padding-right:1.15rem;transition:background-color .15s ease,border-color .15s ease}
+button.reveal:hover{color:var(--paper);background:var(--ink-soft);border-color:var(--ink-soft)}
+button.reveal[disabled]{color:var(--paper);background:var(--ink-ghost);border-color:var(--ink-ghost);cursor:default}
+/* Human and Machine: white with a 1px ink line and ink text; the chosen one filled ink with white text */
+.choice{color:var(--ink);background:var(--paper);border:1px solid var(--ink)}
+.choice.on{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+@media (hover:hover){
+  button.reveal:hover{color:var(--paper);background:var(--ink-soft);border-color:var(--ink-soft)}
+  .choice:not([disabled]):hover{color:var(--ink);border-color:var(--ink)}
+  .choice.on:not([disabled]):hover{color:var(--paper);border-color:var(--ink-soft);background:var(--ink-soft)}
+}
+
+/* the small labels inside the experiment take .7rem, the essay's small figure-text size, so their small capitals stay readable */
+.tally,.hint{font-size:.7rem}
+
+/* from 1150px this page's root is 18px: these take the 19px-root sizes the other pages show */
+@media (min-width:1150px){.backlink,.after h2,button.reveal{font-size:.866rem}.tally,.hint{font-size:.739rem}}
+
+/* Pundir's note, 5 December 2026: the buttons and the text on the cards a little less dark (#3a3a3a, hover #555555) */
+:root{--c03-soft2:#555555}
+.face .said,.face .backsaid{color:var(--ink-soft)}
+.choice{color:var(--ink-soft);border-color:var(--ink-soft)}
+.choice.on{color:var(--paper);background:var(--ink-soft);border-color:var(--ink-soft)}
+button.reveal{background:var(--ink-soft);border-color:var(--ink-soft)}
+button.reveal:hover{background:var(--c03-soft2);border-color:var(--c03-soft2)}
+@media (hover:hover){
+  button.reveal:hover{background:var(--c03-soft2);border-color:var(--c03-soft2)}
+  .choice:not([disabled]):hover{color:var(--ink-soft);border-color:var(--ink-soft)}
+  .choice.on:not([disabled]):hover{color:var(--paper);border-color:var(--c03-soft2);background:var(--c03-soft2)}
+}
+/* ===== end of round 66 ===== */</style>
 <style>
 /* ===== Round 9 audit fixes (a1), 4 December 2026, for Pundir's review ===== */
 /* portraits on the backs: no white tile, so the pink shows round the head */

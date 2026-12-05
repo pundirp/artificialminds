@@ -1348,6 +1348,357 @@ figure.mfig#fig-vector-search > figcaption{margin-top:.6rem}
 /* Appendix A: each method carries its number */
 section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;color:var(--ink-faint)}
 /* ===== end of round 52 ===== */
+/* ===== Round 53: card-style figures, Pundir, 5 December 2026 ===== */
+/* Figures 2, 4, 5, 8, 9, 10 and 11 are redrawn as small cards in HTML, at one fixed width each.
+   Every word inside them uses one of four figure text styles: name, label, note and code. */
+/* Figure type set, round 53 pass 4 (proposal, 5 December 2026). Every word inside a figure uses one of these four
+   styles. Red is a colour on top of a style, never a fifth style. No serif inside figures; the caption keeps the
+   page's caption style. On a phone the name and label sizes drop to the fine size. */
+.fc-name{font-family:var(--sans);font-size:var(--t-small);font-weight:var(--w-bold);line-height:1.3;color:var(--ink)}
+.fc-label{font-family:var(--sans);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.4;color:var(--ink)}
+.fc-note{font-family:var(--sans);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.4;color:var(--ink-faint)}
+.fc-code{font-family:var(--mono);font-size:var(--t-fine);font-weight:var(--w-regular);line-height:1.4;color:var(--ink)}
+.fc-red{color:var(--accent)}
+@media (max-width:560px){.fc-name,.fc-label{font-size:var(--t-fine)}}
+
+/* fig-follow-edges */
+/* Figure 9 as cards, pass 4: one fixed width from 561px up, centred, with the caption under its left edge.
+   Every word uses the shared figure type set, with no bold. The late deliveries are pink panels with no drawing; one drawing
+   of two tied tags sits on the "same as" link. */
+#fig-follow-edges{--fe-in:.6rem;--fe-line:#d9d0cc;--fe-grey:#f5f5f3;--fe-w:28rem}
+#fig-follow-edges .fe p{margin:0}
+#fig-follow-edges .fe-grid{display:grid;grid-template-columns:minmax(0,.66fr) 4.2rem minmax(0,1fr);position:relative}
+#fig-follow-edges .fe-grid > *{position:relative;z-index:1}
+#fig-follow-edges .fe .fe-start{grid-column:1;grid-row:1;text-align:center;padding:0 0 .35rem}
+/* what a search by the new number finds */
+/* a thin dashed line, no fill, as the original's outline (Pundir, 5 December 2026) */
+#fig-follow-edges .fe-region{grid-column:1;grid-row:2 / 8;z-index:0;box-sizing:border-box;border:1px dashed var(--ink-ghost);border-radius:13px}
+/* record cards */
+#fig-follow-edges .fe-card{background:var(--paper);border:1px solid var(--fe-line);border-radius:13px;padding:4px;min-width:0;display:flex;flex-direction:column}
+#fig-follow-edges .fe .fe-panel{background:var(--fe-grey);border-radius:8px;padding:.45rem .35rem .5rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
+#fig-follow-edges .fe-st{grid-column:1;grid-row:2;margin:var(--fe-in) var(--fe-in) 0;border:1.5px solid var(--accent)}
+#fig-follow-edges .fe-old{grid-column:3;grid-row:2;margin-top:var(--fe-in)}
+#fig-follow-edges .fe-ord{grid-column:1;grid-row:4;margin:0 var(--fe-in)}
+#fig-follow-edges .fe-oct{grid-column:1;grid-row:6;margin:0 var(--fe-in)}
+/* late deliveries: a pink panel with the name and the red hours */
+#fig-follow-edges .fe .fe-txt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.55rem .3rem .6rem;background:var(--ai-fill);border-radius:8px;text-wrap:balance}
+#fig-follow-edges .fe-pair{grid-column:3;grid-row:6;display:grid;grid-template-columns:1fr 1fr;column-gap:.6rem}
+/* red paths */
+#fig-follow-edges .fe-same{grid-column:2;grid-row:2;margin-top:var(--fe-in);margin-left:calc(0px - var(--fe-in))}
+#fig-follow-edges .fe-same i{position:absolute;left:0;right:0;top:50%;border-top:1.8px solid var(--accent)}
+/* the two tied tags sit on the link, the label just under them */
+#fig-follow-edges .fe-same img{position:absolute;left:calc(50% + var(--fe-in) / 2);top:50%;width:3.1rem;height:3.1rem;transform:translate(-50%,-50%);display:block}
+#fig-follow-edges .fe-same span{white-space:nowrap;position:absolute;left:var(--fe-in);right:0;top:calc(50% + 1.35rem);text-align:center}
+#fig-follow-edges .fe-edge{grid-column:1;position:relative;min-height:2.6rem}
+#fig-follow-edges .fe-edge::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.8px solid var(--accent);margin-left:-.9px}
+#fig-follow-edges .fe-edge span{position:absolute;left:50%;top:50%;transform:translateY(-50%);margin-left:.55rem}
+#fig-follow-edges .fe-e1{grid-row:3}
+#fig-follow-edges .fe-e2{grid-row:5}
+#fig-follow-edges .fe-recv{grid-column:3;grid-row:3 / 6;display:grid;grid-template-columns:1fr 1fr;column-gap:.6rem}
+#fig-follow-edges .fe-recv i{justify-self:center;border-left:1.8px solid var(--accent)}
+#fig-follow-edges .fe-recv span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 .3rem}
+#fig-follow-edges .fe .fe-q{grid-column:1;grid-row:7;text-align:center;color:var(--ink-faint);padding:.6rem .6rem .7rem;text-wrap:balance}
+#fig-follow-edges .fe-total{grid-column:1 / -1;grid-row:8;margin-top:.8rem;text-align:center}
+#fig-follow-edges .fe-total i{display:block;height:.5rem;border:1.2px solid var(--accent);border-top:0}
+#fig-follow-edges .fe-total p{padding-top:.3rem}
+@media (min-width:561px){
+#fig-follow-edges .fe,#fig-follow-edges > figcaption{width:var(--fe-w);max-width:100%;margin-inline:auto;box-sizing:border-box}
+}
+@media (max-width:560px){
+#fig-follow-edges{--fe-in:.35rem}
+#fig-follow-edges .fe-grid{grid-template-columns:minmax(0,.62fr) 3.2rem minmax(0,1fr)}
+#fig-follow-edges .fe-card{border-radius:10px;padding:3px}
+#fig-follow-edges .fe .fe-panel{padding:.4rem .25rem .45rem}
+#fig-follow-edges .fe .fe-txt{padding:.45rem .15rem .5rem}
+#fig-follow-edges .fe .fe-q{padding:.5rem .2rem .6rem}
+#fig-follow-edges .fe-same img{width:2.4rem;height:2.4rem}
+#fig-follow-edges .fe-same span{left:0;top:calc(50% + 1.05rem)}
+#fig-follow-edges .fe-pair,#fig-follow-edges .fe-recv{column-gap:.35rem}
+#fig-follow-edges .fe-region{border-radius:11px}
+}
+
+/* fig-lost-label */
+/* fixed width from 561px up: the original drawing's 22rem plus about a tenth, centred, caption under it */
+#fig-lost-label > .ll,#fig-lost-label > figcaption{box-sizing:border-box;width:24rem;max-width:100%;margin-left:auto;margin-right:auto}
+@media (max-width:560px){#fig-lost-label > .ll,#fig-lost-label > figcaption{width:auto}}
+/* Figure 8 as cards: each chunk is a card, its label is the tinted panel, the clause sits under it. The four chunks
+   stack in one column, in the original order, with the step between the two pairs */
+#fig-lost-label .ll{display:flex;flex-direction:column}
+#fig-lost-label .ll p{margin:0}
+#fig-lost-label .ll-stack{display:flex;flex-direction:column;gap:.55rem}
+#fig-lost-label .ll-c{box-sizing:border-box;background:var(--paper);border:1px solid #d9d0cc;border-radius:13px;padding:.4rem;display:flex;flex-direction:column}
+#fig-lost-label .ll-pan{box-sizing:border-box;border-radius:8px;padding:.5rem .7rem}
+#fig-lost-label .ll-slot{background:var(--paper);border:1.2px dashed var(--ink-ghost);color:var(--ink-faint)}
+#fig-lost-label .ll-lab{background:#f5f5f3}
+#fig-lost-label .ll-hot .ll-lab{background:var(--ai-fill)}
+#fig-lost-label .ll-txt{padding:.5rem .45rem .3rem}
+#fig-lost-label .ll-step{display:flex;flex-direction:column;align-items:center;color:var(--ink-ghost);padding:.15rem 0}
+#fig-lost-label .ll-step svg{display:block;flex:none}
+#fig-lost-label .ll-sc{flex-direction:row;align-items:center;gap:.75rem;width:100%}
+#fig-lost-label .ll-art{flex:none;width:4.6rem;height:4.6rem;background:#f5f5f3;border-radius:8px;display:flex;align-items:center;justify-content:center}
+#fig-lost-label .ll-art img{display:block;width:4.1rem;height:4.1rem;object-fit:contain}
+#fig-lost-label .ll-st{padding-right:.5rem;color:var(--ink-faint)}
+@media (max-width:560px){
+  #fig-lost-label .ll-stack{gap:.5rem}
+  #fig-lost-label .ll-c{padding:.3rem;border-radius:11px}
+  #fig-lost-label .ll-pan{padding:.45rem .6rem}
+  #fig-lost-label .ll-art{width:4rem;height:4rem}
+  #fig-lost-label .ll-art img{width:3.6rem;height:3.6rem}
+}
+
+/* fig-mcp-panels */
+/* Figure 10 as cards, pass 4: each app is one small card with its tool code or MCP client as a tinted band at its
+   foot, and each stack is one card whose bands sit one above the other. From 561px up the pair has one fixed
+   width, centred, with the caption under its left edge. Every word uses the shared figure type set. */
+#fig-mcp-panels{--mp-w:32rem}
+#fig-mcp-panels p{margin:0}
+#fig-mcp-panels .mp-pair{display:grid;grid-template-columns:minmax(0,1fr);row-gap:1.6rem}
+#fig-mcp-panels .mp-half{display:grid;grid-template-rows:auto auto 1fr;min-width:0}
+#fig-mcp-panels .mp-sb{margin:.2rem 0 .8rem}
+#fig-mcp-panels .mp-body{display:flex;flex-direction:column;min-width:0}
+#fig-mcp-panels .mp-card{background:var(--paper);border:1px solid #d9d0cc;border-radius:13px;padding:.35rem;box-sizing:border-box;min-width:0}
+#fig-mcp-panels .mp-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+#fig-mcp-panels .mp-app{display:flex;flex-direction:column}
+#fig-mcp-panels .mp-app-nm,#fig-mcp-panels .mp-pan{line-height:1.35;text-align:center}
+#fig-mcp-panels .mp-app-nm{flex:1;display:flex;align-items:center;justify-content:center;padding:.45rem .2rem .55rem;min-height:3.2rem}
+#fig-mcp-panels .mp-pan{border-radius:8px;padding:.45rem .3rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+#fig-mcp-panels .mp-pink{background:var(--ai-fill)}
+#fig-mcp-panels .mp-grey1{background:#f5f5f3}
+#fig-mcp-panels .mp-grey2{background:var(--tint)}
+#fig-mcp-panels .mp-stack{display:flex;flex-direction:column;gap:.3rem}
+#fig-mcp-panels .mp-stack .mp-pan{min-height:2.3rem;box-sizing:border-box}
+#fig-mcp-panels .mp-sys{padding-top:.25rem;padding-bottom:.25rem}
+#fig-mcp-panels .mp-sys img{width:2.6rem;height:2.6rem;display:block;flex:none}
+/* the lines from the apps to the stack: one under the middle of each app card. They stretch, so both stacks end level */
+#fig-mcp-panels .mp-wires{flex:1 0 1.2rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+#fig-mcp-panels .mp-wires span{justify-self:center;width:0;border-left:1.5px solid var(--fig-rule)}
+@media (min-width:561px){
+#fig-mcp-panels .mp-pair,#fig-mcp-panels > figcaption{width:var(--mp-w);max-width:100%;margin-inline:auto;box-sizing:border-box}
+#fig-mcp-panels .mp-pair{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:.9rem;row-gap:0}
+#fig-mcp-panels .mp-half{grid-row:span 3;grid-template-rows:subgrid}
+#fig-mcp-panels .mp-apps,#fig-mcp-panels .mp-wires{gap:.3rem}
+#fig-mcp-panels .mp-card{padding:.25rem}
+#fig-mcp-panels .mp-app .mp-pan{padding:.4rem 0}
+#fig-mcp-panels .mp-stack{gap:.25rem}
+#fig-mcp-panels .mp-app-nm{min-height:4.6rem;padding:.4rem .15rem .5rem}
+#fig-mcp-panels .mp-stack .mp-pan{min-height:2.5rem}
+#fig-mcp-panels .mp-sys img{width:3.2rem;height:3.2rem}
+}
+
+/* fig-one-word-two-numbers */
+/* fixed width from 561px up: the original drawing's 22rem plus about a tenth, centred, caption under it */
+#fig-one-word-two-numbers > .ow,#fig-one-word-two-numbers > figcaption{box-sizing:border-box;width:24rem;max-width:100%;margin-left:auto;margin-right:auto}
+@media (max-width:560px){#fig-one-word-two-numbers > .ow,#fig-one-word-two-numbers > figcaption{width:auto}}
+#fig-one-word-two-numbers{--ow-line:#9a9a9a;--ow-card-line:#d9d0cc;--ow-grey:#f5f5f3}
+#fig-one-word-two-numbers .ow p{margin:0}
+#fig-one-word-two-numbers .ow .ow-c{margin-top:.3rem;overflow-wrap:anywhere}
+#fig-one-word-two-numbers .ow-top{text-align:center}
+/* a node: white card, warm line, soft panel inside */
+#fig-one-word-two-numbers .ow-card{box-sizing:border-box;background:var(--paper);border:1px solid var(--ow-card-line);border-radius:13px;padding:.4rem;min-width:0;display:flex;flex-direction:column}
+#fig-one-word-two-numbers .ow-p{box-sizing:border-box;border-radius:8px;padding:.55rem .75rem .6rem;min-width:0;flex:1;display:flex;flex-direction:column}
+#fig-one-word-two-numbers .ow-grey{background:var(--ow-grey)}
+#fig-one-word-two-numbers .ow-pink{background:var(--ai-fill);padding:.5rem .55rem .55rem}
+/* the dollar figure sits under the grey panel on the card's plain white (Pundir, 5 December 2026) */
+#fig-one-word-two-numbers .ow .ow-n{padding:.4rem .75rem .2rem}
+#fig-one-word-two-numbers .ow-two{display:grid;grid-template-columns:57.6% 7.4% 35%;align-items:stretch}
+#fig-one-word-two-numbers .ow p.ow-ne{align-self:center;text-align:center;color:var(--ink-faint)}
+#fig-one-word-two-numbers .ow-hd{display:flex;align-items:center;justify-content:center;gap:.4rem;margin:-.1rem 0 .1rem}
+#fig-one-word-two-numbers .ow-art{display:block;width:3.6rem;height:auto;flex:none;margin:-.3rem 0 -.3rem}
+#fig-one-word-two-numbers .ow-met{display:grid;grid-template-columns:minmax(0,65.9fr) minmax(0,34.1fr);gap:.4rem;margin-top:.35rem}
+#fig-one-word-two-numbers .ow-in{background:var(--paper);border-radius:6px;padding:.45rem .6rem .5rem;min-width:0}
+#fig-one-word-two-numbers .ow p.ow-split{background:var(--paper);border-radius:6px;padding:.4rem .6rem .45rem;margin-top:.4rem}
+#fig-one-word-two-numbers .ow-bot{display:grid;grid-template-columns:27.9% 4.7% 27.9%}
+#fig-one-word-two-numbers .ow-bot .ow-dash{grid-column:1}
+#fig-one-word-two-numbers .ow-bot .ow-agent{grid-column:3}
+/* connectors, as in the original */
+#fig-one-word-two-numbers .ow-arrs{position:relative;height:1.9rem}
+#fig-one-word-two-numbers .ar{position:absolute;left:14.1%;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--ow-line)}
+#fig-one-word-two-numbers .ar::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-4px;border:4px solid transparent;border-top:7px solid var(--ow-line);border-bottom:0}
+#fig-one-word-two-numbers .ow-arrs .ar:not(.ow-redar){left:80%}
+#fig-one-word-two-numbers .ow-redar,#fig-one-word-two-numbers .ow-ask .ar{background:var(--accent)}
+#fig-one-word-two-numbers .ow-redar::after,#fig-one-word-two-numbers .ow-askl::after,#fig-one-word-two-numbers .ow-askd::after{border-top-color:var(--accent)}
+#fig-one-word-two-numbers .ow-a1{margin-top:.25rem}
+#fig-one-word-two-numbers .ow-a1 .ar{top:.6rem}
+#fig-one-word-two-numbers .ow-a1 b{position:absolute;display:block;height:0}
+#fig-one-word-two-numbers .ow-a1 .ow-trunk{left:50%;top:0;height:.6rem;width:1.5px;margin-left:-.75px;background:var(--accent)}
+#fig-one-word-two-numbers .ow-hl{left:14.1%;width:35.9%;top:.6rem;border-top:1.5px solid var(--accent);margin-top:-.75px}
+#fig-one-word-two-numbers .ow-hr{left:50%;width:30%;top:.6rem;border-top:1.5px solid var(--ow-line);margin-top:-.75px}
+#fig-one-word-two-numbers .ow-ask{position:relative;height:3rem}
+#fig-one-word-two-numbers .ow-askl{left:14.1%}
+#fig-one-word-two-numbers .ow-askh{position:absolute;display:block;left:14.1%;width:32.4%;top:66%;margin-top:-.75px;border-top:1.5px solid var(--accent)}
+#fig-one-word-two-numbers .ow-ask .ow-askd{left:46.5%;top:66%}
+#fig-one-word-two-numbers .ow p.ow-ql{position:absolute;left:calc(14.1% + .6rem);top:.15rem;white-space:nowrap}
+@media (max-width:560px){
+#fig-one-word-two-numbers .ow-card{padding:.3rem;border-radius:11px}
+#fig-one-word-two-numbers .ow-p{padding:.45rem .5rem .5rem}
+#fig-one-word-two-numbers .ow .ow-n{padding:.35rem .5rem .15rem}
+#fig-one-word-two-numbers .ow-pink{padding:.45rem .4rem .45rem}
+#fig-one-word-two-numbers .ow-met{grid-template-columns:minmax(0,60fr) minmax(0,40fr);gap:.3rem}
+#fig-one-word-two-numbers .ow-in{padding:.35rem .4rem .4rem}
+#fig-one-word-two-numbers .ow p.ow-split{padding:.35rem .4rem .4rem}
+#fig-one-word-two-numbers .ow-art{width:2.8rem}
+#fig-one-word-two-numbers .ow-bot{grid-template-columns:36% 4% 36%}
+#fig-one-word-two-numbers .ow-askh{width:40%}
+#fig-one-word-two-numbers .ow-askl,#fig-one-word-two-numbers .ow-askh{left:18%}
+#fig-one-word-two-numbers .ow-ask .ow-askd{left:58%}
+#fig-one-word-two-numbers .ow p.ow-ql{left:calc(18% + .5rem)}
+#fig-one-word-two-numbers .ow-arrs .ow-redar{left:18%}
+#fig-one-word-two-numbers .ow-hl{left:18%;width:32%}
+}
+
+/* fig-ontology-over-tables */
+/* fixed width from 561px up: the original drawing's 22rem plus about a tenth, centred, caption under it */
+#fig-ontology-over-tables > .ot,#fig-ontology-over-tables > figcaption{box-sizing:border-box;width:24rem;max-width:100%;margin-left:auto;margin-right:auto}
+@media (max-width:560px){#fig-ontology-over-tables > .ot,#fig-ontology-over-tables > figcaption{width:auto}}
+#fig-ontology-over-tables{--ot-h:4.5rem;--ot-tc:7.4rem;--ot-line:#d9d0cc;--ot-grey:#f5f5f3}
+#fig-ontology-over-tables .ot p,#fig-ontology-over-tables .ot ul{margin:0;padding:0}
+#fig-ontology-over-tables .ot-grid{display:grid;grid-template-columns:minmax(0,1fr) 1.9rem var(--ot-tc);grid-template-rows:auto var(--ot-h) auto 2.7rem var(--ot-h) auto 2.7rem var(--ot-h) auto}
+#fig-ontology-over-tables .ot-hd{padding-bottom:.6rem}
+#fig-ontology-over-tables .ot-hl{grid-column:1;grid-row:1}
+#fig-ontology-over-tables .ot-hr{grid-column:3;grid-row:1}
+/* entity cards: white card, only the top section (drawing and name) on pink, the fields on white below */
+#fig-ontology-over-tables .ot-card{grid-column:1;box-sizing:border-box;background:var(--paper);border:1px solid var(--ot-line);border-radius:13px;padding:.4rem;display:flex;flex-direction:column;min-width:0}
+#fig-ontology-over-tables .ot-e1{grid-row:2 / 4}
+#fig-ontology-over-tables .ot-e2{grid-row:5 / 7}
+#fig-ontology-over-tables .ot-e3{grid-row:8 / 10}
+/* top section: drawing and name as one centred group of the same shape in all three cards, drawing in a fixed
+   square slot, name column wide enough for the longest name, so the three names line up (Pundir, 5 December 2026) */
+#fig-ontology-over-tables{--ot-slot:3rem;--ot-namew:4rem}
+#fig-ontology-over-tables .ot-h{flex:none;box-sizing:border-box;height:calc(var(--ot-h) - .8rem - 2px);display:grid;grid-template-columns:var(--ot-slot) var(--ot-namew);justify-content:center;align-items:center;column-gap:.6rem;padding:.25rem .5rem;background:var(--ai-fill);border-radius:8px}
+#fig-ontology-over-tables .ot-slot{display:block;width:var(--ot-slot);height:var(--ot-slot)}
+#fig-ontology-over-tables .ot-pic{display:block;width:100%;height:100%;object-fit:contain}
+#fig-ontology-over-tables .ot ul.ot-fields{list-style:none;padding:.6rem .7rem .4rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+#fig-ontology-over-tables .ot-fields li{display:flex;flex-direction:column;align-items:flex-start}
+/* the word rule sits in brackets after its field, on the same line (Pundir, 5 December 2026) */
+#fig-ontology-over-tables .ot-tag{color:var(--ink-faint)}
+#fig-ontology-over-tables .ot-rule{display:block;color:var(--ink);margin-top:.05rem}
+/* links between entities */
+#fig-ontology-over-tables .ot-gap{grid-column:1;position:relative}
+#fig-ontology-over-tables .ot-g1{grid-row:4}
+#fig-ontology-over-tables .ot-g2{grid-row:7}
+#fig-ontology-over-tables .ot-gap::before{content:"";position:absolute;left:50%;top:0;bottom:5px;border-left:1.5px solid var(--box-line);margin-left:-.75px}
+#fig-ontology-over-tables .ot-gap::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-4px;border:4px solid transparent;border-top:6px solid var(--box-line);border-bottom:0}
+#fig-ontology-over-tables .ot-gap span{position:absolute;left:calc(50% + .6rem);top:50%;transform:translateY(-50%);color:var(--ink-faint)}
+/* tables */
+#fig-ontology-over-tables .ot-t{grid-column:2 / 4;display:grid;grid-template-columns:1.9rem minmax(0,1fr);align-items:center;position:relative;z-index:1}
+#fig-ontology-over-tables .ot-t1{grid-row:2}
+#fig-ontology-over-tables .ot-t2{grid-row:5}
+#fig-ontology-over-tables .ot-t3{grid-row:8}
+#fig-ontology-over-tables .ot-ar{grid-column:1;position:relative;height:0;border-top:1.5px dashed var(--box-line);margin-right:.2rem}
+#fig-ontology-over-tables .ot-ar::after{content:"";position:absolute;right:-1px;top:-5px;border:4px solid transparent;border-left:6px solid var(--box-line);border-right:0}
+#fig-ontology-over-tables .ot-chip{grid-column:2;background:var(--paper);border:1px solid var(--ot-line);border-radius:11px;padding:3px}
+#fig-ontology-over-tables .ot-chip p{background:var(--ot-grey);border-radius:8px;padding:.3rem .3rem .32rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+#fig-ontology-over-tables .ot-col{color:var(--ink-faint)}
+#fig-ontology-over-tables .ot-match-line{grid-column:3;grid-row:2 / 6;justify-self:center;margin:calc(var(--ot-h) / 2) 0;border-left:1.5px solid var(--box-line)}
+#fig-ontology-over-tables .ot p.ot-match{grid-column:2 / 4;grid-row:3 / 5;align-self:center;padding-right:calc(var(--ot-tc) / 2 + .5rem);text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+@media (max-width:560px){
+#fig-ontology-over-tables{--ot-h:3.6rem;--ot-tc:6.4rem}
+#fig-ontology-over-tables .ot-grid{grid-template-columns:minmax(0,1fr) 1.5rem var(--ot-tc);grid-template-rows:auto var(--ot-h) auto 2.4rem var(--ot-h) auto 2.4rem var(--ot-h) auto}
+#fig-ontology-over-tables .ot-t{grid-template-columns:1.5rem minmax(0,1fr)}
+#fig-ontology-over-tables .ot-card{padding:.3rem;border-radius:11px}
+#fig-ontology-over-tables{--ot-slot:2.4rem;--ot-namew:4.1rem}
+#fig-ontology-over-tables .ot-h{height:calc(var(--ot-h) - .6rem - 2px);column-gap:.45rem;padding:.2rem .4rem}
+#fig-ontology-over-tables .ot ul.ot-fields{padding:.5rem .55rem .35rem}
+#fig-ontology-over-tables .ot p.ot-match{padding-right:calc(var(--ot-tc) / 2 + .35rem)}
+}
+
+/* fig-token-exchange */
+/* Figure 11 as cards, pass 4: each step, token, outcome and the sign-in service is a small card. The tokens carry
+   their words on a pale red panel, the sign-in service carries the lock and key drawing on a grey panel. The arrows
+   and the dashed boxes are the original's. From 561px up the drawing has one fixed width, centred, with the caption
+   under its left edge. Every word uses the shared figure type set. */
+#fig-token-exchange{--tx-w:24rem}
+#fig-token-exchange p{margin:0}
+#fig-token-exchange .tx-mut{color:var(--ink-faint)}
+#fig-token-exchange .tx-card{background:var(--paper);border:1px solid #d9d0cc;border-radius:13px;box-sizing:border-box;min-width:0}
+#fig-token-exchange .tx-pan{border-radius:8px}
+#fig-token-exchange .tx-pink{background:var(--ai-fill)}
+#fig-token-exchange .tx-grey{background:#f5f5f3}
+#fig-token-exchange .tx-before{border:1px dashed #b5b5b5;padding:.65rem .85rem .75rem}
+#fig-token-exchange .tx-before .tx-mut{margin-top:.15rem}
+#fig-token-exchange .tx-after{margin:1.1rem 0 .55rem}
+#fig-token-exchange .tx-grid{display:grid;grid-template-columns:minmax(0,1.8fr) 1.9rem minmax(0,1fr);gap:.6rem 0}
+#fig-token-exchange .tx-txt{padding:.65rem .85rem;align-self:center;text-wrap:balance}
+#fig-token-exchange .tx-tok{padding:.3rem}
+#fig-token-exchange .tx-tok .tx-pan{padding:.5rem .6rem .55rem}
+#fig-token-exchange .tx-sh{position:relative;padding:.3rem .3rem .2rem;text-align:center;align-self:start}
+#fig-token-exchange .tx-art{display:flex;align-items:center;justify-content:center;padding:.4rem 0}
+#fig-token-exchange .tx-art img{width:3.4rem;height:3.4rem;display:block}
+#fig-token-exchange .tx-shn{padding:.45rem .2rem .1rem}
+#fig-token-exchange .tx-sv{position:relative;align-self:center;text-align:center;padding:0 .45rem;text-wrap:balance}
+#fig-token-exchange .tx-ar{align-self:center;justify-self:center;width:1.5rem;height:auto;display:block}
+#fig-token-exchange .tx-wide{display:block;margin-top:.6rem}
+#fig-token-exchange .tx-end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+#fig-token-exchange .tx-out{padding:.65rem .6rem;text-align:center;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .3em}
+#fig-token-exchange .tx-no{border-style:dashed;border-color:#b5b5b5}
+@media (min-width:561px){
+#fig-token-exchange .tx-wrap,#fig-token-exchange > figcaption{width:var(--tx-w);max-width:100%;margin-inline:auto;box-sizing:border-box}
+}
+@media (max-width:560px){
+#fig-token-exchange .tx-grid{grid-template-columns:minmax(0,1.6fr) 1.4rem minmax(0,1fr)}
+#fig-token-exchange .tx-ar{width:1.1rem}
+#fig-token-exchange .tx-txt{padding:.55rem .6rem}
+#fig-token-exchange .tx-tok .tx-pan{padding:.45rem .5rem .5rem}
+#fig-token-exchange .tx-art img{width:2.8rem;height:2.8rem}
+#fig-token-exchange .tx-sv{padding:0 .3rem}
+}
+
+/* fig-two-memories */
+#fig-two-memories{--tm-line:#9a9a9a;--tm-card-line:#d9d0cc;--tm-grey:#f5f5f3}
+/* fixed width from 561px up: the original drawing's 22rem plus about a tenth, centred, caption under it */
+#fig-two-memories > .tm,#fig-two-memories > figcaption{box-sizing:border-box;width:24rem;max-width:100%;margin-left:auto;margin-right:auto}
+@media (max-width:560px){#fig-two-memories > .tm,#fig-two-memories > figcaption{width:auto}}
+#fig-two-memories .tm p{margin:0}
+#fig-two-memories .tm-g{display:grid;grid-template-columns:44.25% 49.56%;column-gap:6.19%;align-items:start}
+/* a node: white card, warm line, soft panel inside */
+#fig-two-memories .tm-card{box-sizing:border-box;background:var(--paper);border:1px solid var(--tm-card-line);border-radius:13px;padding:.4rem;min-width:0;display:flex;flex-direction:column;gap:.35rem}
+#fig-two-memories .tm-p{box-sizing:border-box;border-radius:8px;padding:.55rem .75rem .6rem;min-width:0}
+#fig-two-memories .tm-grey{background:var(--tm-grey)}
+#fig-two-memories .tm-pink{background:var(--ai-fill);padding:.55rem .55rem .55rem}
+#fig-two-memories .tm-top{align-self:stretch;text-align:center}
+#fig-two-memories .tm-top .tm-p{flex:1}
+/* plain text on the card's white, no panel (Pundir, 5 December 2026) */
+#fig-two-memories .tm-fixed{padding:0 .75rem .2rem}
+#fig-two-memories .tm-hd{display:flex;align-items:flex-start;gap:.3rem;padding:0 0 0 .2rem}
+#fig-two-memories .tm-hdt{flex:1;min-width:0}
+#fig-two-memories .tm-art{display:block;width:2.9rem;height:auto;flex:none;margin:-.25rem -.3rem -.3rem 0}
+#fig-two-memories .tm-in{background:var(--paper);border-radius:6px;padding:.35rem .6rem .4rem;margin-top:.4rem}
+#fig-two-memories .tm-hd + .tm-in{margin-top:.5rem}
+#fig-two-memories .tm-model{grid-column:1 / -1;text-align:center;width:100%}
+#fig-two-memories .tm-model .tm-p{padding:.65rem .7rem}
+/* connectors, as in the original */
+#fig-two-memories .tm-gap{grid-column:1 / -1;position:relative;height:5.4rem}
+#fig-two-memories .tm-lcol{display:flex;flex-direction:column;align-self:stretch;min-height:0}
+#fig-two-memories .tm-rcol{display:flex;flex-direction:column}
+#fig-two-memories .tm-v{position:relative;width:100%}
+#fig-two-memories .tm-gap .tm-v{position:absolute;top:0;bottom:2px}
+#fig-two-memories .tm-vl{left:0;width:44.25%}
+#fig-two-memories .tm-vr{left:50.44%;width:49.56%}
+#fig-two-memories .tm-vgrow{flex:1;min-height:2.2rem}
+#fig-two-memories .tm-vshort{height:1.6rem}
+#fig-two-memories .ar{position:absolute;left:50%;top:0;bottom:0;width:1.5px;margin-left:-.75px;background:var(--tm-line)}
+#fig-two-memories .ar::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-4px;border:4px solid transparent;border-top:7px solid var(--tm-line);border-bottom:0}
+#fig-two-memories .tm-red .ar{background:var(--accent)}
+#fig-two-memories .tm-red .ar::after{border-top-color:var(--accent)}
+#fig-two-memories .tm-lt{position:absolute;right:calc(77.9% + .5rem);top:50%;text-align:right;white-space:nowrap}
+#fig-two-memories .tm-lr{position:absolute;left:calc(75.2% + .55rem);top:30%;max-width:23%}
+#fig-two-memories .tm-lf{position:absolute;right:calc(34.6% + .5rem);top:2px;text-align:right;white-space:nowrap}
+#fig-two-memories .tm-d1{position:absolute;left:35.8%;width:29.6%;top:0;height:73.75%;box-sizing:border-box;border-right:1.5px dashed var(--ink-ghost);border-bottom:1.5px dashed var(--ink-ghost)}
+#fig-two-memories .tm-d2{position:absolute;left:35.8%;top:73.75%;bottom:2px;border-left:1.5px dashed var(--ink-ghost)}
+#fig-two-memories .tm-d2 .ar{left:0;margin-left:-.75px;background:none;width:0;top:auto;bottom:0}
+#fig-two-memories .tm-d2 .ar::after{left:0;margin-left:-4px}
+@media (max-width:560px){
+#fig-two-memories .tm-card{padding:.3rem;border-radius:11px;gap:.3rem}
+#fig-two-memories .tm-p{padding:.45rem .5rem .5rem}
+#fig-two-memories .tm-pink{padding:.45rem .4rem .45rem}
+#fig-two-memories .tm-hd{flex-direction:column-reverse;gap:.15rem;padding:0 .15rem}
+#fig-two-memories .tm-art{width:3.2rem;margin:-.1rem 0 -.1rem}
+#fig-two-memories .tm-in{padding:.3rem .45rem .35rem}
+#fig-two-memories .tm-fixed{padding:0 .5rem .15rem}
+#fig-two-memories .tm-lr{left:calc(75.2% + .4rem);max-width:none;right:0}
+}
+
+/* ===== end of round 53 ===== */
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
@@ -1534,60 +1885,44 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
     <p>A team can also add its own text to the weights with <strong>fine-tuning</strong>, a short extra round of training. <span class="biz">All You Knead</span>’s tech team skipped fine-tuning. With each fix, the team puts facts into the context window, and the weights stay as they are.</p>
 
     <figure class="mfig" id="fig-two-memories">
-  <div class="figbox">
-  <svg class="d" viewBox="0 0 340 366" role="img" aria-label="A diagram of the two places a model’s facts sit, both feeding the model. On the left, public text that ends at a cutoff date goes through training into the model’s weights, its parametric memory, and the weights stay fixed after training. On the right, two routes lead from All You Knead’s records, the company’s own text. A grey dashed route leads to the weights, labelled fine-tuning: changes the weights. A red route, labelled the team’s fixes, leads down into the context window, which is refilled for each request. The context window holds the company records the software finds, Madeleine’s email and the instructions. Arrows lead from the weights and from the context window to the model, which writes the reply. The red path runs from the records through the context window to the model." style="--u0:1.2294;--u0p:1.0529">
-    <defs>
-      <marker id="fig-two-memories-g" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ahg" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-      <marker id="fig-two-memories-a" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="aha" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-    </defs>
+  <div class="tm" role="img" aria-label="A diagram of the two places a model’s facts sit, both feeding the model. On the left, public text that ends at a cutoff date goes through training into the model’s weights, its parametric memory, and the weights stay fixed after training. On the right, two routes lead from All You Knead’s records, the company’s own text. A grey dashed route leads to the weights, labelled fine-tuning: changes the weights. A red route, labelled the team’s fixes, leads down into the context window, which is refilled for each request. The context window holds the company records the software finds, Madeleine’s email and the instructions. Arrows lead from the weights and from the context window to the model, which writes the reply. The red path runs from the records through the context window to the model.">
+    <div class="tm-g" aria-hidden="true">
+      <div class="tm-card tm-top"><div class="tm-p tm-grey"><p class="fc-name">Public text</p><p class="fc-note">ends at a cutoff date</p></div></div>
+      <div class="tm-card tm-top"><div class="tm-p tm-grey"><p class="fc-name">All You Knead’s records</p><p class="fc-note">the company’s own text</p></div></div>
 
-    <!-- where the text comes from -->
-    <rect class="bxw" x="1" y="1" width="150" height="46" rx="6"/>
-    <text class="tm-n" x="76" y="20" text-anchor="middle">Public text</text>
-    <text class="tm-s t-fig-fine" x="76" y="38" text-anchor="middle">ends at a cutoff date</text>
+      <div class="tm-gap">
+        <div class="tm-v tm-vl"><i class="ar"></i></div>
+        <p class="fc-note tm-lt">training</p>
+        <div class="tm-v tm-vr tm-red"><i class="ar"></i></div>
+        <p class="fc-label fc-red tm-lr">the team’s fixes</p>
+        <span class="tm-d1"></span><span class="tm-d2"><i class="ar"></i></span>
+        <p class="fc-note tm-lf">fine-tuning:<br>changes the weights</p>
+      </div>
 
-    <rect class="bxw" x="171" y="1" width="168" height="46" rx="6"/>
-    <text class="tm-n" x="255" y="20" text-anchor="middle">All You Knead’s records</text>
-    <text class="tm-s t-fig-fine" x="255" y="38" text-anchor="middle">the company’s own text</text>
+      <div class="tm-lcol">
+        <div class="tm-card tm-wt">
+          <div class="tm-p tm-grey"><p class="fc-name">Weights</p><p class="fc-note">parametric memory</p></div>
+          <div class="tm-fixed"><p class="fc-label">fixed after training</p></div>
+        </div>
+        <div class="tm-v tm-vgrow"><i class="ar"></i></div>
+      </div>
+      <div class="tm-rcol">
+        <div class="tm-card tm-ctxc">
+          <div class="tm-p tm-pink">
+            <div class="tm-hd">
+              <div class="tm-hdt"><p class="fc-name fc-red">Context window</p><p class="fc-note">refilled for each request</p></div>
+              <img class="tm-art" src="feeding-agent-art/grey/02-context-tray.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="tm-in"><p class="fc-label fc-red">company records</p><p class="fc-note">the software finds</p></div>
+            <div class="tm-in"><p class="fc-label">Madeleine’s email</p></div>
+            <div class="tm-in"><p class="fc-label">instructions</p></div>
+          </div>
+        </div>
+        <div class="tm-v tm-vshort tm-red"><i class="ar"></i></div>
+      </div>
 
-    <!-- training, the left route -->
-    <line class="fl" x1="76" y1="47" x2="76" y2="125" marker-end="url(#fig-two-memories-g)"/>
-    <text class="tm-s t-fig-fine" x="68" y="90" text-anchor="end">training</text>
-
-    <!-- fine-tuning, the route this article leaves alone -->
-    <path class="tm-ft" d="M222 47V106H122V125" marker-end="url(#fig-two-memories-g)"/>
-    <text class="tm-s t-fig-fine" x="214" y="76" text-anchor="end">fine-tuning:</text>
-    <text class="tm-s t-fig-fine" x="214" y="93" text-anchor="end">changes the weights</text>
-
-    <!-- the red route -->
-    <line class="fla" x1="255" y1="47" x2="255" y2="125" marker-end="url(#fig-two-memories-a)"/>
-    <text class="tm-r" x="263" y="82">the team’s</text>
-    <text class="tm-r" x="263" y="97">fixes</text>
-
-    <!-- the two places -->
-    <rect class="bx" x="1" y="127" width="150" height="80" rx="6"/>
-    <text class="tm-h" x="13" y="148">Weights</text>
-    <text class="tm-s t-fig-fine" x="13" y="164">parametric memory</text>
-    <line class="rl" x1="1" y1="175" x2="151" y2="175"/>
-    <text class="tm-c" x="13" y="195">fixed after training</text>
-
-    <rect class="bxa" x="171" y="127" width="168" height="172" rx="6"/>
-    <text class="tm-h ta" x="183" y="148">Context window</text>
-    <text class="tm-s t-fig-fine" x="183" y="164">refilled for each request</text>
-    <rect class="bxw" x="179" y="175" width="152" height="44" rx="4"/>
-    <text class="tm-c tm-rb" x="191" y="193">company records</text>
-    <text class="tm-s t-fig-fine" x="191" y="210">the software finds</text>
-    <rect class="bxw" x="179" y="225" width="152" height="30" rx="4"/>
-    <text class="tm-c" x="191" y="244">Madeleine’s email</text>
-    <rect class="bxw" x="179" y="261" width="152" height="30" rx="4"/>
-    <text class="tm-c" x="191" y="280">instructions</text>
-
-    <!-- both feed the model -->
-    <line class="fl" x1="76" y1="207" x2="76" y2="321" marker-end="url(#fig-two-memories-g)"/>
-    <line class="fla" x1="255" y1="299" x2="255" y2="321" marker-end="url(#fig-two-memories-a)"/>
-    <rect class="bx" x="1" y="323" width="338" height="42" rx="6"/>
-    <text class="tm-n" x="170" y="349" text-anchor="middle">Model writes the reply</text>
-  </svg>
+      <div class="tm-card tm-model"><div class="tm-p tm-grey"><p class="fc-name">Model writes the reply</p></div></div>
+    </div>
   </div>
   <figcaption><span class="fig-no">Figure 2.</span> <span class="fig-t">Weights and context window</span></figcaption>
 </figure>
@@ -1663,77 +1998,35 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
     <p>The engineers also wrote the company’s <strong>rules</strong> into the ontology, such as its rule for lateness. Under that rule, the software counts the hours between the agreed delivery time and the shipment’s arrival. If the shipment is still on the road, the software counts up to the current time. The agreed delivery time is the end of the customer’s delivery window on the promised date in the order’s record. The bakery’s window ends at 7:00 in the morning.</p>
 
     <figure class="mfig" id="fig-ontology-over-tables">
-      <div class="figbox">
-      <svg class="d" viewBox="0 0 340 486" role="img" aria-label="Two columns. On the left, in red, the ontology lists three kinds of things under plain names. A customer places orders, and an order ships as a shipment. Customer has the properties Name, Region and Gets free delivery. Order has Order number, Order date and Amount. Shipment has Status, Agreed delivery time, Hours late and Late. Three of these properties are rules. Gets free delivery is true when revenue over 12 months is above 55,000 dollars. Hours late counts the hours after the agreed delivery time. Late is true when Hours late is above 0. On the right, in grey, are the tables where the data sits, under coded names. Customer takes its data from crm.accounts, Order from erp.ord_hdr and Shipment from wms.shp. The matching columns acct_id in crm.accounts and cust_ref in erp.ord_hdr connect a customer to its orders." style="--u0:1.2294;--u0p:1.0529">
-        <defs>
-          <marker id="fig-ontology-over-tables-g" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ahg" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-        </defs>
+  <div class="ot" role="img" aria-label="Two columns. On the left, in red, the ontology lists three kinds of things under plain names. A customer places orders, and an order ships as a shipment. Customer has the properties Name, Region and Gets free delivery. Order has Order number, Order date and Amount. Shipment has Status, Agreed delivery time, Hours late and Late. Three of these properties are rules. Gets free delivery is true when revenue over 12 months is above 55,000 dollars. Hours late counts the hours after the agreed delivery time. Late is true when Hours late is above 0. On the right, in grey, are the tables where the data sits, under coded names. Customer takes its data from crm.accounts, Order from erp.ord_hdr and Shipment from wms.shp. The matching columns acct_id in crm.accounts and cust_ref in erp.ord_hdr connect a customer to its orders.">
+    <div class="ot-grid" aria-hidden="true">
+      <div class="ot-hd ot-hl"><p class="fc-label fc-red">Ontology</p><p class="fc-note">plain names</p></div>
+      <div class="ot-hd ot-hr"><p class="fc-label">Tables</p><p class="fc-note">where data sits</p></div>
 
-        <!-- column heads -->
-        <text class="hd ta" x="1" y="14">Ontology</text>
-        <text class="sub t-fig-fine" x="1" y="31">plain names</text>
-        <text class="hd t2" x="238" y="14">Tables</text>
-        <text class="sub t-fig-fine" x="238" y="31">where data sits</text>
-
-        <!-- Customer -->
-        <rect class="bxa" x="0.5" y="44" width="206" height="110" rx="6"/>
-        <text class="k" x="12" y="63">Customer</text>
-        <line class="rla" x1="0.5" y1="72" x2="206.5" y2="72"/>
-        <text class="p" x="12" y="91">Name</text>
-        <text class="p" x="12" y="109">Region</text>
-        <text class="p" x="12" y="127">Gets free delivery</text>
-        <text class="tag t-fig-fine" x="196" y="127" text-anchor="end">rule</text>
-        <text class="r t-fig-fine" x="12" y="144">over $55,000 in 12 months</text>
-
-        <line class="fl" x1="103" y1="154" x2="103" y2="195" marker-end="url(#fig-ontology-over-tables-g)"/>
-        <text class="lk" x="112" y="179">places</text>
-
-        <!-- Order -->
-        <rect class="bxa" x="0.5" y="198" width="206" height="94" rx="6"/>
-        <text class="k" x="12" y="217">Order</text>
-        <line class="rla" x1="0.5" y1="226" x2="206.5" y2="226"/>
-        <text class="p" x="12" y="245">Order number</text>
-        <text class="p" x="12" y="263">Order date</text>
-        <text class="p" x="12" y="281">Amount</text>
-
-        <line class="fl" x1="103" y1="292" x2="103" y2="333" marker-end="url(#fig-ontology-over-tables-g)"/>
-        <text class="lk" x="112" y="317">ships as</text>
-
-        <!-- Shipment -->
-        <rect class="bxa" x="0.5" y="336" width="206" height="148" rx="6"/>
-        <text class="k" x="12" y="355">Shipment</text>
-        <line class="rla" x1="0.5" y1="364" x2="206.5" y2="364"/>
-        <text class="p" x="12" y="383">Status</text>
-        <text class="p" x="12" y="401">Agreed delivery time</text>
-        <text class="p" x="12" y="419">Hours late</text>
-        <text class="tag t-fig-fine" x="196" y="419" text-anchor="end">rule</text>
-        <text class="r t-fig-fine" x="12" y="436">hours past the agreed time</text>
-        <text class="p" x="12" y="456">Late</text>
-        <text class="tag t-fig-fine" x="196" y="456" text-anchor="end">rule</text>
-        <text class="r t-fig-fine" x="12" y="473">if hours late is above 0</text>
-
-        <!-- tables -->
-        <rect class="bx" x="238" y="45" width="101.5" height="44" rx="5"/>
-        <text class="tb t-code" x="288.75" y="62" text-anchor="middle">crm.accounts</text>
-        <text class="key t-fig-fine t-code" x="288.75" y="80" text-anchor="middle">acct_id</text>
-        <rect class="bx" x="238" y="199" width="101.5" height="44" rx="5"/>
-        <text class="tb t-code" x="288.75" y="216" text-anchor="middle">erp.ord_hdr</text>
-        <text class="key t-fig-fine t-code" x="288.75" y="234" text-anchor="middle">cust_ref</text>
-        <rect class="bx" x="238" y="337" width="101.5" height="26" rx="5"/>
-        <text class="tb t-code" x="288.75" y="354" text-anchor="middle">wms.shp</text>
-
-        <line class="fl dt" x1="207" y1="58" x2="235" y2="58" marker-end="url(#fig-ontology-over-tables-g)"/>
-        <line class="fl dt" x1="207" y1="212" x2="235" y2="212" marker-end="url(#fig-ontology-over-tables-g)"/>
-        <line class="fl dt" x1="207" y1="350" x2="235" y2="350" marker-end="url(#fig-ontology-over-tables-g)"/>
-
-        <!-- matching columns -->
-        <line class="fl" x1="288.75" y1="89" x2="288.75" y2="199"/>
-        <text class="sub t-fig-fine" x="282" y="138" text-anchor="end">matching</text>
-        <text class="sub t-fig-fine" x="282" y="153" text-anchor="end">columns</text>
-      </svg>
+      <div class="ot-card ot-e1">
+        <div class="ot-h"><span class="ot-slot"><img class="ot-pic" src="feeding-agent-art/grey/madeleine-face.webp" width="480" height="480" alt=""></span><p class="fc-name fc-red">Customer</p></div>
+        <ul class="ot-fields"><li><span class="fc-label">Name</span></li><li><span class="fc-label">Region</span></li><li><span class="fc-label">Gets free delivery <span class="ot-tag">(rule)</span></span><span class="fc-note ot-rule">over $55,000 in 12 months</span></li></ul>
       </div>
-      <figcaption><span class="fig-no">Figure 4.</span> <span class="fig-t">Ontology: plain names over the tables</span></figcaption>
-    </figure>
+      <div class="ot-gap ot-g1"><span class="fc-label">places</span></div>
+      <div class="ot-card ot-e2">
+        <div class="ot-h"><span class="ot-slot"><img class="ot-pic" src="feeding-agent-art/grey/fig1-order-location.webp" width="144" height="144" alt=""></span><p class="fc-name fc-red">Order</p></div>
+        <ul class="ot-fields"><li><span class="fc-label">Order number</span></li><li><span class="fc-label">Order date</span></li><li><span class="fc-label">Amount</span></li></ul>
+      </div>
+      <div class="ot-gap ot-g2"><span class="fc-label">ships as</span></div>
+      <div class="ot-card ot-e3">
+        <div class="ot-h"><span class="ot-slot"><img class="ot-pic" src="feeding-agent-art/grey/11-delivery-van.webp" width="480" height="480" alt=""></span><p class="fc-name fc-red">Shipment</p></div>
+        <ul class="ot-fields"><li><span class="fc-label">Status</span></li><li><span class="fc-label">Agreed delivery time</span></li><li><span class="fc-label">Hours late <span class="ot-tag">(rule)</span></span><span class="fc-note ot-rule">hours past the agreed time</span></li><li><span class="fc-label">Late <span class="ot-tag">(rule)</span></span><span class="fc-note ot-rule">if hours late is above 0</span></li></ul>
+      </div>
+
+      <i class="ot-match-line"></i>
+      <p class="fc-note ot-match"><span>matching</span><span>columns</span></p>
+      <div class="ot-t ot-t1"><i class="ot-ar"></i><div class="ot-chip"><p><span class="fc-code">crm.accounts</span><span class="fc-code ot-col">acct_id</span></p></div></div>
+      <div class="ot-t ot-t2"><i class="ot-ar"></i><div class="ot-chip"><p><span class="fc-code">erp.ord_hdr</span><span class="fc-code ot-col">cust_ref</span></p></div></div>
+      <div class="ot-t ot-t3"><i class="ot-ar"></i><div class="ot-chip"><p><span class="fc-code">wms.shp</span></p></div></div>
+    </div>
+  </div>
+  <figcaption><span class="fig-no">Figure 4.</span> <span class="fig-t">Ontology: plain names over the tables</span></figcaption>
+</figure>
 
     <div class="spot accent"><picture><source type="image/webp" srcset="feeding-agent-art/11-delivery-van.webp"><img src="feeding-agent-art/11-delivery-van.webp" width="1254" height="1254" alt="A small delivery van carries flour sacks visible through its open rear door." loading="lazy" decoding="async"></picture></div>
     <p>With the ontology, the agent found Madeleine’s order at a depot of Northline Freight, the delivery company. The order was due before 7:00 on Saturday, so by Tuesday morning it was more than 72 hours late. Both facts can now go into the reply.</p>
@@ -1764,61 +2057,38 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
     <p><span class="biz">All You Knead</span>’s goodwill policy uses net revenue, the money on the invoices minus refunds. With the semantic layer, the agent gets the bakery’s net revenue. That figure is below the $55,000 cutoff, so the agent leaves the free delivery out of its reply.</p>
 
     <figure class="mfig" id="fig-one-word-two-numbers">
-      <div class="figbox">
-      <svg class="d" viewBox="0 0 340 392" role="img" aria-label="The word revenue, for July to September 2025, splits into two numbers. For finance, revenue is invoices minus refunds: 4.12 million dollars. For sales, revenue is all orders placed: 4.61 million dollars. In the semantic layer, finance’s number becomes the metric Net revenue, with the formula sum of inv.amt minus inv.refund_amt, and sales’ number becomes the metric Bookings, with the formula sum of order.amt. Each metric can be split by region, month or customer. A red path runs from finance through Net revenue to a dashboard and the agent. Both request Net revenue for July to September 2025, and both get the same 4.12 million dollars." style="--u0:1.2294;--u0p:1.0529">
-        <defs>
-          <marker id="fig-one-word-two-numbers-a" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="aha" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-          <marker id="fig-one-word-two-numbers-g" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ahg" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-        </defs>
-
-        <!-- one word -->
-        <text class="w t-small" x="170" y="22" text-anchor="middle">“revenue”</text>
-        <text class="sub t-fig-fine" x="170" y="39" text-anchor="middle">July to September 2025</text>
-        <path class="fl" d="M170 46V54H272V67" marker-end="url(#fig-one-word-two-numbers-g)"/>
-        <path class="fla" d="M170 46V54H48V67" marker-end="url(#fig-one-word-two-numbers-a)"/>
-
-        <!-- two meanings -->
-        <rect class="bxw" x="0.5" y="70" width="196" height="76" rx="6"/>
-        <text class="nm2" x="12" y="90">Finance</text>
-        <text class="sub t-fig-fine" x="12" y="108">invoices − refunds</text>
-        <text class="num ta" x="12" y="136">$4.12M</text>
-
-        <text class="ne" x="208.5" y="133" text-anchor="middle">≠</text>
-
-        <rect class="bxw" x="221" y="70" width="118.5" height="76" rx="6"/>
-        <text class="nm2" x="233" y="90">Sales</text>
-        <text class="sub t-fig-fine" x="233" y="108">all orders placed</text>
-        <text class="num" x="233" y="136">$4.61M</text>
-
-        <line class="fla" x1="48" y1="146" x2="48" y2="181" marker-end="url(#fig-one-word-two-numbers-a)"/>
-        <line class="fl" x1="272" y1="146" x2="272" y2="181" marker-end="url(#fig-one-word-two-numbers-g)"/>
-
-        <!-- semantic layer -->
-        <rect class="bxa" x="0.5" y="184" width="339" height="104" rx="6"/>
-        <text class="lh ta" x="170" y="203" text-anchor="middle">Semantic layer</text>
-        <line class="rla" x1="224" y1="212" x2="224" y2="252"/>
-        <text class="nm2 ta" x="12" y="226">Net revenue</text>
-        <text class="fx t-fig-fine t-code" x="12" y="245">sum(inv.amt − inv.refund_amt)</text>
-        <text class="nm2" x="233" y="226">Bookings</text>
-        <text class="fx t-fig-fine t-code" x="233" y="245">sum(order.amt)</text>
-        <line class="rla" x1="0.5" y1="261" x2="339.5" y2="261"/>
-        <text class="sub t-fig-fine" x="12" y="279">split by: region, month, customer</text>
-
-        <!-- who asks -->
-        <path class="fla" d="M48 288V330" marker-end="url(#fig-one-word-two-numbers-a)"/>
-        <path class="fla" d="M48 312H158V330" marker-end="url(#fig-one-word-two-numbers-a)"/>
-        <text class="sub ta t-fig-fine" x="58" y="305">Net revenue, Jul to Sep 2025</text>
-
-        <rect class="bxw" x="0.5" y="333" width="95" height="58" rx="6"/>
-        <text class="nm2" x="12" y="352">Dashboard</text>
-        <text class="num2 ta" x="12" y="378">$4.12M</text>
-        <rect class="bxw" x="110.5" y="333" width="95" height="58" rx="6"/>
-        <text class="nm2" x="122" y="352">Agent</text>
-        <text class="num2 ta" x="122" y="378">$4.12M</text>
-      </svg>
+  <div class="ow" role="img" aria-label="The word revenue, for July to September 2025, splits into two numbers. For finance, revenue is invoices minus refunds: 4.12 million dollars. For sales, revenue is all orders placed: 4.61 million dollars. In the semantic layer, finance’s number becomes the metric Net revenue, with the formula sum of inv.amt minus inv.refund_amt, and sales’ number becomes the metric Bookings, with the formula sum of order.amt. Each metric can be split by region, month or customer. A red path runs from finance through Net revenue to a dashboard and the agent. Both request Net revenue for July to September 2025, and both get the same 4.12 million dollars.">
+    <div class="ow-g" aria-hidden="true">
+      <div class="ow-top"><p class="fc-name">“revenue”</p><p class="fc-note">July to September 2025</p></div>
+      <div class="ow-arrs ow-a1"><b class="ow-trunk"></b><b class="ow-hl"></b><b class="ow-hr"></b><i class="ar ow-redar"></i><i class="ar"></i></div>
+      <div class="ow-two">
+        <div class="ow-card ow-fin"><div class="ow-p ow-grey"><p class="fc-name">Finance</p><p class="fc-note">invoices − refunds</p></div><p class="fc-name fc-red ow-n">$4.12M</p></div>
+        <p class="fc-label ow-ne">≠</p>
+        <div class="ow-card ow-sal"><div class="ow-p ow-grey"><p class="fc-name">Sales</p><p class="fc-note">all orders placed</p></div><p class="fc-name ow-n">$4.61M</p></div>
       </div>
-      <figcaption><span class="fig-no">Figure 5.</span> <span class="fig-t">Semantic layer: one name and one formula for each kind of revenue</span></figcaption>
-    </figure>
+      <div class="ow-arrs ow-a2"><i class="ar ow-redar"></i><i class="ar"></i></div>
+      <div class="ow-card ow-layer">
+        <div class="ow-p ow-pink">
+          <div class="ow-hd">
+            <p class="fc-name fc-red">Semantic layer</p>
+            <img class="ow-art" src="feeding-agent-art/grey/04-semantic-recipe-scale.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="ow-met">
+            <div class="ow-in ow-m1"><p class="fc-name fc-red">Net revenue</p><p class="fc-code ow-c">sum(inv.amt − inv.refund_amt)</p></div>
+            <div class="ow-in ow-m2"><p class="fc-name">Bookings</p><p class="fc-code ow-c">sum(order.amt)</p></div>
+          </div>
+          <p class="fc-note ow-split">split by: region, month, customer</p>
+        </div>
+      </div>
+      <div class="ow-ask"><i class="ar ow-askl"></i><b class="ow-askh"></b><i class="ar ow-askd"></i><p class="fc-note fc-red ow-ql">Net revenue, Jul to Sep 2025</p></div>
+      <div class="ow-bot">
+        <div class="ow-card ow-dash"><div class="ow-p ow-grey"><p class="fc-name">Dashboard</p></div><p class="fc-name fc-red ow-n">$4.12M</p></div>
+        <div class="ow-card ow-agent"><div class="ow-p ow-grey"><p class="fc-name">Agent</p></div><p class="fc-name fc-red ow-n">$4.12M</p></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><span class="fig-no">Figure 5.</span> <span class="fig-t">Semantic layer: one name and one formula for each kind of revenue</span></figcaption>
+</figure>
 
     <aside class="closer"><span class="closer-lbl">A closer look</span><p class="closer-title">Two kinds of revenue, and the one the goodwill rule uses</p><p>To apply the goodwill rule from Chapter 2, the agent needs the bakery’s revenue over the last 12 months. The company counts revenue in two ways. Without the semantic layer, nothing the agent reads shows which one the rule uses. The sales team counts bookings, the value of every order a customer has placed, including orders with no invoice yet. The bakery’s bookings come to more than $55,000. If the agent uses that total, it offers Madeleine a free delivery.</p><p>The finance team counts net revenue, the money on the invoices minus refunds. The goodwill policy uses net revenue, and the bakery’s net revenue is below $55,000.</p><p>Across the whole company, finance reports revenue of about $4.1 million for July to September 2025, and sales reports about $4.6 million. Each team’s math is correct, and both teams call the result “revenue”.</p><p>In the semantic layer, finance’s revenue is the metric “net revenue”, and sales’ revenue is the metric “bookings”. The engineers then rewrote the goodwill rule to use net revenue.</p></aside>
 
@@ -2320,48 +2590,23 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
     <p>In September 2024, Anthropic described a method called <strong>contextual retrieval</strong>. Before the chunks are stored, an AI model reads each whole contract. It then writes a short note at the front of each chunk, with facts such as the customer’s name. Each chunk then shows whose contract it comes from. Anthropic tested the notes together with keyword search and a <strong>reranker</strong>, another AI model that gives the top chunks new scores. The three fixes together cut the number of missed chunks by about two thirds.<sup class="ref"><a href="#src-anthropic-cr">27</a></sup></p>
 
     <figure class="mfig" id="fig-lost-label">
-      <div class="figbox">
-      <svg class="d" viewBox="0 0 340 431" role="img" aria-label="Two contract chunks, before and after contextual retrieval. Before: two chunks with almost the same words, and neither one shows whose contract it comes from. The first: 4.2 Late delivery. If Supplier delivers an order more than 24 hours after the agreed delivery date, Customer receives a credit of 2% of that order’s value on its next invoice. The second has the same words with 48 hours and 5%. Before indexing, a model reads each contract and adds a line of context to the start of each chunk. After: the first chunk starts with the line ‘From Corner Deli’s contract’. The second, the clause for Madeleine’s reply, starts with ‘From the bakery’s contract’." style="--u0:1.2294;--u0p:1.0529">
-        <defs>
-          <marker id="fig-lost-label-g" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ahg" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker>
-        </defs>
-
-        <g>
-          <rect class="bxw" x="1" y="1" width="338" height="114" rx="6"/>
-          <rect class="ll-slot" x="10" y="10" width="320" height="26" rx="4"/>
-          <text class="ll-q" x="18" y="27.5">whose contract?</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="57">4.2 Late delivery. If Supplier delivers an order</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="73.5">more than 24 hours after the agreed delivery</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="90">date, Customer receives a credit of 2% of that</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="106.5">order’s value on its next invoice.</text>
-        </g>
-        <g>
-          <rect class="bxw" x="1" y="125" width="338" height="114" rx="6"/>
-          <rect class="ll-slot" x="10" y="134" width="320" height="26" rx="4"/>
-          <text class="ll-q" x="18" y="151.5">whose contract?</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="181">4.2 Late delivery. If Supplier delivers an order</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="197.5">more than 48 hours after the agreed delivery</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="214">date, Customer receives a credit of 5% of that</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="230.5">order’s value on its next invoice.</text>
-        </g>
-
-        <line class="fl" x1="38" y1="247" x2="38" y2="279" marker-end="url(#fig-lost-label-g)"/>
-        <text class="ll-q ll-step t-fig-fine" x="52" y="261">Before indexing, a model reads each</text>
-        <text class="ll-q ll-step t-fig-fine" x="52" y="277">contract and adds context to each chunk</text>
-
-        <g>
-          <rect class="bxw" x="1" y="285" width="338" height="67" rx="6"/>
-          <rect class="bx" x="10" y="294" width="320" height="26" rx="4"/>
-          <text class="ll-lab" x="18" y="312">From <tspan class="ll-name">Corner Deli</tspan>’s contract</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="342">… more than 24 hours … a credit of 2% …</text>
-        </g>
-        <g>
-          <rect class="bxw" x="1" y="362" width="338" height="67" rx="6"/>
-          <rect class="bxa ll-red" x="10" y="371" width="320" height="26" rx="4"/>
-          <text class="ll-lab ll-labr" x="18" y="389">From <tspan class="ll-name">the bakery</tspan>’s contract</text>
-          <text class="ll-p t-fig-fine t-small" x="12" y="419">… more than 48 hours … a credit of 5% …</text>
-        </g>
-      </svg>
+      <div class="ll" role="img" aria-label="Two contract chunks, before and after contextual retrieval. Before: two chunks with almost the same words, and neither one shows whose contract it comes from. The first: 4.2 Late delivery. If Supplier delivers an order more than 24 hours after the agreed delivery date, Customer receives a credit of 2% of that order’s value on its next invoice. The second has the same words with 48 hours and 5%. Before indexing, a model reads each contract and adds a line of context to the start of each chunk. After: the first chunk starts with the line ‘From Corner Deli’s contract’. The second, the clause for Madeleine’s reply, starts with ‘From the bakery’s contract’.">
+        <div class="ll-stack">
+          <div class="ll-c"><p class="fc-label ll-pan ll-slot">whose contract?</p><p class="fc-label ll-txt">4.2 Late delivery. If Supplier delivers an order more than 24 hours after the agreed delivery date, Customer receives a credit of 2% of that order’s value on its next invoice.</p></div>
+          <div class="ll-c"><p class="fc-label ll-pan ll-slot">whose contract?</p><p class="fc-label ll-txt">4.2 Late delivery. If Supplier delivers an order more than 48 hours after the agreed delivery date, Customer receives a credit of 5% of that order’s value on its next invoice.</p></div>
+        </div>
+        <div class="ll-step" aria-hidden="true">
+          <svg class="ll-in" viewBox="0 0 12 16" width="12" height="16"><path d="M6 0V16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <div class="ll-c ll-sc">
+            <div class="ll-art"><img src="feeding-agent-art/grey/14-contract-tags.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></div>
+            <p class="fc-label ll-st">Before indexing, a model reads each contract and adds context to each chunk</p>
+          </div>
+          <svg class="ll-out" viewBox="0 0 12 22" width="12" height="22"><path d="M6 0V19M1.5 14L6 21L10.5 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ll-stack">
+          <div class="ll-c"><p class="fc-label ll-pan ll-lab">From <b class="fc-name">Corner Deli</b>’s contract</p><p class="fc-label ll-txt">… more than 24 hours … a credit of 2% …</p></div>
+          <div class="ll-c ll-hot"><p class="fc-label fc-red ll-pan ll-lab">From <b class="fc-name fc-red">the bakery</b>’s contract</p><p class="fc-label ll-txt">… more than 48 hours … a credit of 5% …</p></div>
+        </div>
       </div>
       <figcaption><span class="fig-no">Figure 8.</span> <span class="fig-t">Contextual retrieval: chunks before and after the added context</span></figcaption>
     </figure>
@@ -2405,62 +2650,26 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
 
     <figure class="mfig" id="fig-follow-edges">
       <div class="figbox">
-      <svg class="d fig-narrow" viewBox="0 0 340 340" role="img" aria-label="Part of the knowledge graph around Madeleine’s Bakery. The agent starts at Madeleine’s Bakery, the record with the bakery’s new number. One red path goes along the edge ‘placed’ to the October order and on to the October delivery, which is more than 72 hours late. A dashed grey outline around these three records shows that a search by the new number finds 1 late delivery. The other red path goes along the edge ‘same as’ to the bakery’s old record, which the warehouse used until 1 October 2025. That record received two September deliveries, one 26 hours late and one 30 hours late. Following both paths, the graph finds 3 late deliveries." style="--u0:0.9771;--u0p:1.0529">
-        <rect class="fe-search" x="3" y="22" width="126" height="280" rx="8"/>
-        <text class="fe-q" x="65" y="276" text-anchor="middle">a search by the</text>
-        <text class="fe-q" x="65" y="291" text-anchor="middle">new number finds 1</text>
-
-        <g class="fe-r">
-          <line x1="122" y1="53" x2="190" y2="53"/>
-          <line x1="65" y1="76" x2="65" y2="120"/>
-          <line x1="65" y1="154" x2="65" y2="196"/>
-          <line x1="213" y1="76" x2="213" y2="196"/>
-          <line x1="290" y1="76" x2="290" y2="196"/>
-        </g>
-        <text class="fe-elr" x="159" y="47" text-anchor="middle">same as</text>
-        <text class="fe-elr" x="71" y="102">placed</text>
-        <text class="fe-elr" x="251.5" y="140" text-anchor="middle">received</text>
-
-        <text class="fe-start" x="65" y="14" text-anchor="middle">agent starts here</text>
-        <g><rect class="bxw fe-st" x="8" y="30" width="114" height="46" rx="6"/><text class="fe-nm" x="65" y="50" text-anchor="middle">The bakery</text><text class="fe-ty t-fig-fine" x="65" y="66" text-anchor="middle">new number</text></g>
-        <g><rect class="bxw" x="190" y="30" width="146" height="46" rx="6"/><text class="fe-nm" x="263" y="50" text-anchor="middle">The bakery</text><text class="fe-ty t-fig-fine" x="263" y="66" text-anchor="middle">old number</text></g>
-        <g><rect class="bxw" x="8" y="120" width="114" height="34" rx="6"/><text class="fe-nm" x="65" y="142" text-anchor="middle">October order</text></g>
-
-        <g><rect class="bxw" x="8" y="196" width="114" height="58" rx="6"/><text class="fe-nm" x="65" y="213" text-anchor="middle">October</text><text class="fe-nm" x="65" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="65" y="246" text-anchor="middle">72+ hours late</text></g>
-        <g><rect class="bxw" x="144" y="196" width="92" height="58" rx="6"/><text class="fe-nm" x="190" y="213" text-anchor="middle">September</text><text class="fe-nm" x="190" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="190" y="246" text-anchor="middle">26 hours late</text></g>
-        <g><rect class="bxw" x="244" y="196" width="92" height="58" rx="6"/><text class="fe-nm" x="290" y="213" text-anchor="middle">September</text><text class="fe-nm" x="290" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="290" y="246" text-anchor="middle">30 hours late</text></g>
-
-        <path class="fe-br" d="M8 308V314H336V308"/>
-        <text class="fe-count" x="172" y="332" text-anchor="middle">the graph finds 3</text>
-      </svg>
-      <svg class="d fig-wide" viewBox="0 0 390 340" role="img" aria-label="Part of the knowledge graph around Madeleine’s Bakery. The agent starts at Madeleine’s Bakery, the record with the bakery’s new number. One red path goes along the edge ‘placed’ to the October order and on to the October delivery, which is more than 72 hours late. A dashed grey outline around these three records shows that a search by the new number finds 1 late delivery. The other red path goes along the edge ‘same as’ to the bakery’s old record, which the warehouse used until 1 October 2025. That record received two September deliveries, one 26 hours late and one 30 hours late. Following both paths, the graph finds 3 late deliveries." style="--u0:1.2294;--u0p:1.2294">
-        <rect class="fe-search" x="3" y="22" width="126" height="280" rx="8"/>
-        <text class="fe-q" x="65" y="276" text-anchor="middle">a search by the</text>
-        <text class="fe-q" x="65" y="291" text-anchor="middle">new number finds 1</text>
-
-        <g class="fe-r">
-          <line x1="122" y1="53" x2="240" y2="53"/>
-          <line x1="65" y1="76" x2="65" y2="120"/>
-          <line x1="65" y1="154" x2="65" y2="196"/>
-          <line x1="263" y1="76" x2="263" y2="196"/>
-          <line x1="340" y1="76" x2="340" y2="196"/>
-        </g>
-        <text class="fe-elr" x="209" y="47" text-anchor="middle">same as</text>
-        <text class="fe-elr" x="71" y="102">placed</text>
-        <text class="fe-elr" x="301.5" y="140" text-anchor="middle">received</text>
-
-        <text class="fe-start" x="65" y="14" text-anchor="middle">agent starts here</text>
-        <g><rect class="bxw fe-st" x="8" y="30" width="114" height="46" rx="6"/><text class="fe-nm" x="65" y="50" text-anchor="middle">The bakery</text><text class="fe-ty t-fig-fine" x="65" y="66" text-anchor="middle">new number</text></g>
-        <g><rect class="bxw" x="240" y="30" width="146" height="46" rx="6"/><text class="fe-nm" x="313" y="50" text-anchor="middle">The bakery</text><text class="fe-ty t-fig-fine" x="313" y="66" text-anchor="middle">old number</text></g>
-        <g><rect class="bxw" x="8" y="120" width="114" height="34" rx="6"/><text class="fe-nm" x="65" y="142" text-anchor="middle">October order</text></g>
-
-        <g><rect class="bxw" x="8" y="196" width="114" height="58" rx="6"/><text class="fe-nm" x="65" y="213" text-anchor="middle">October</text><text class="fe-nm" x="65" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="65" y="246" text-anchor="middle">72+ hours late</text></g>
-        <g><rect class="bxw" x="194" y="196" width="92" height="58" rx="6"/><text class="fe-nm" x="240" y="213" text-anchor="middle">September</text><text class="fe-nm" x="240" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="240" y="246" text-anchor="middle">26 hours late</text></g>
-        <g><rect class="bxw" x="294" y="196" width="92" height="58" rx="6"/><text class="fe-nm" x="340" y="213" text-anchor="middle">September</text><text class="fe-nm" x="340" y="229" text-anchor="middle">delivery</text><text class="fe-late" x="340" y="246" text-anchor="middle">30 hours late</text></g>
-
-        <path class="fe-br" d="M8 308V314H386V308"/>
-        <text class="fe-count" x="222" y="332" text-anchor="middle">the graph finds 3</text>
-      </svg>
+      <div class="fe" role="img" aria-label="Part of the knowledge graph around Madeleine’s Bakery. The agent starts at Madeleine’s Bakery, the record with the bakery’s new number. One red path goes along the edge ‘placed’ to the October order and on to the October delivery, which is more than 72 hours late. A dashed grey outline around these three records shows that a search by the new number finds 1 late delivery. The other red path goes along the edge ‘same as’ to the bakery’s old record, which the warehouse used until 1 October 2025. That record received two September deliveries, one 26 hours late and one 30 hours late. Following both paths, the graph finds 3 late deliveries.">
+        <div class="fe-grid">
+          <p class="fe-start fc-label fc-red">agent starts here</p>
+          <div class="fe-region"></div>
+          <div class="fe-card fe-st"><p class="fe-panel"><span class="fc-label">The bakery</span><span class="fc-note">new number</span></p></div>
+          <div class="fe-same"><i></i><img src="feeding-agent-art/grey/fig1-linked-delivery-records.webp" width="144" height="144" alt=""><span class="fc-label fc-red">same as</span></div>
+          <div class="fe-card fe-old"><p class="fe-panel"><span class="fc-label">The bakery</span><span class="fc-note">old number</span></p></div>
+          <div class="fe-edge fe-e1"><span class="fc-label fc-red">placed</span></div>
+          <div class="fe-recv"><i></i><i></i><span class="fc-label fc-red">received</span></div>
+          <div class="fe-card fe-ord"><p class="fe-panel"><span class="fc-label">October order</span></p></div>
+          <div class="fe-edge fe-e2"></div>
+          <div class="fe-card fe-dl fe-oct"><p class="fe-txt"><span class="fc-label">October delivery</span><span class="fc-label fc-red">72+ hours late</span></p></div>
+          <div class="fe-pair">
+            <div class="fe-card fe-dl"><p class="fe-txt"><span class="fc-label">September delivery</span><span class="fc-label fc-red">26 hours late</span></p></div>
+            <div class="fe-card fe-dl"><p class="fe-txt"><span class="fc-label">September delivery</span><span class="fc-label fc-red">30 hours late</span></p></div>
+          </div>
+          <p class="fe-q fc-label">a search by the new number finds 1</p>
+          <div class="fe-total"><i></i><p class="fc-label fc-red">the graph finds 3</p></div>
+        </div>
+      </div>
       </div>
       <figcaption><span class="fig-no">Figure 9.</span> <span class="fig-t">Knowledge graph: following the bakery’s records</span></figcaption>
     </figure>
@@ -2522,73 +2731,39 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
 
     <figure class="mfig" id="fig-mcp-panels">
       <div class="figbox">
-      <div class="pps">
-      <div class="pn">
-      <p class="pn-h t-fig">Without MCP</p>
-      <p class="pn-s t-fig-fine">The warehouse team writes tool code for each app, in that app’s own format.</p>
-    <svg class="d" viewBox="0 0 280 195" role="img" aria-label="Without MCP. Three apps each hold their own tool code for the warehouse API: All You Knead’s agent, an office chat assistant and a coding tool. The warehouse team writes the tool code for each app, in that app’s own format. Each app’s tool code calls the warehouse API. The API sits on top of the warehouse system." style="--u0:1.0857;--u0p:1.2786">
-    <line class="cn" x1="45" y1="82.5" x2="45" y2="134.5"/>
-    <line class="cn" x1="140" y1="82.5" x2="140" y2="134.5"/>
-    <line class="cn" x1="235" y1="82.5" x2="235" y2="134.5"/>
-    <path class="fr" d="M0.5 54.5H89.5V76.5a6 6 0 0 1 -6 6H6.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="0.5" y1="54.5" x2="89.5" y2="54.5"/>
-    <rect class="bxo" x="0.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="45" y="16.6" text-anchor="middle">All You</text>
-    <text class="t2 t-fig-fine" x="45" y="32.1" text-anchor="middle">Knead’s</text>
-    <text class="t2 t-fig-fine" x="45" y="47.6" text-anchor="middle">agent</text>
-    <text class="t2 t-fig-fine" x="45" y="73.1" text-anchor="middle">tool code</text>
-    <path class="fr" d="M95.5 54.5H184.5V76.5a6 6 0 0 1 -6 6H101.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="95.5" y1="54.5" x2="184.5" y2="54.5"/>
-    <rect class="bxo" x="95.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="140" y="24.35" text-anchor="middle">Office chat</text>
-    <text class="t2 t-fig-fine" x="140" y="39.85" text-anchor="middle">assistant</text>
-    <text class="t2 t-fig-fine" x="140" y="73.1" text-anchor="middle">tool code</text>
-    <path class="fr" d="M190.5 54.5H279.5V76.5a6 6 0 0 1 -6 6H196.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="190.5" y1="54.5" x2="279.5" y2="54.5"/>
-    <rect class="bxo" x="190.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="235" y="32.1" text-anchor="middle">Coding tool</text>
-    <text class="t2 t-fig-fine" x="235" y="73.1" text-anchor="middle">tool code</text>
-    <path class="fg" d="M0.5 164.5H279.5V188.5a6 6 0 0 1 -6 6H6.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="0.5" y1="164.5" x2="279.5" y2="164.5"/>
-    <rect class="bxo" x="0.5" y="134.5" width="279" height="60" rx="6"/>
-    <text class="t2 t-fig-fine" x="140" y="154.1" text-anchor="middle">Warehouse API</text>
-    <text class="t2 t-fig-fine" x="140" y="184.1" text-anchor="middle">Warehouse system</text>
-    </svg>
+      <div class="mp-pair">
+      <div class="mp-half" role="img" aria-label="Without MCP. Three apps each hold their own tool code for the warehouse API: All You Knead’s agent, an office chat assistant and a coding tool. The warehouse team writes the tool code for each app, in that app’s own format. Each app’s tool code calls the warehouse API. The API sits on top of the warehouse system.">
+        <p class="mp-nm fc-name">Without MCP</p>
+        <p class="mp-sb fc-note">The warehouse team writes tool code for each app, in that app’s own format.</p>
+        <div class="mp-body">
+          <div class="mp-apps">
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">All You Knead’s agent</p><p class="fc-label mp-pan mp-pink">tool code</p></div>
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">Office chat assistant</p><p class="fc-label mp-pan mp-pink">tool code</p></div>
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">Coding tool</p><p class="fc-label mp-pan mp-pink">tool code</p></div>
+          </div>
+          <div class="mp-wires" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="mp-card mp-stack">
+            <p class="fc-label mp-pan mp-grey1">Warehouse API</p>
+            <p class="fc-label mp-pan mp-grey2 mp-sys"><img src="feeding-agent-art/grey/18-checklist-on-supply-crates.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Warehouse system</span></p>
+          </div>
+        </div>
       </div>
-      <div class="pn">
-      <p class="pn-h t-fig">With MCP</p>
-      <p class="pn-s t-fig-fine">The warehouse team writes one MCP server for all three apps.</p>
-    <svg class="d" viewBox="0 0 280 195" role="img" aria-label="With MCP. The same three apps each hold an MCP client, and each MCP client links to one warehouse MCP server. The warehouse team writes that MCP server once. The MCP server sits on top of the warehouse API and calls it. The API sits on top of the warehouse system." style="--u0:1.0821;--u0p:1.2786">
-    <line class="cn" x1="45" y1="82.5" x2="45" y2="104.5"/>
-    <line class="cn" x1="140" y1="82.5" x2="140" y2="104.5"/>
-    <line class="cn" x1="235" y1="82.5" x2="235" y2="104.5"/>
-    <path class="fg" d="M0.5 54.5H89.5V76.5a6 6 0 0 1 -6 6H6.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="0.5" y1="54.5" x2="89.5" y2="54.5"/>
-    <rect class="bxo" x="0.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="45" y="16.6" text-anchor="middle">All You</text>
-    <text class="t2 t-fig-fine" x="45" y="32.1" text-anchor="middle">Knead’s</text>
-    <text class="t2 t-fig-fine" x="45" y="47.6" text-anchor="middle">agent</text>
-    <text class="t2 t-fig-fine" x="45" y="73.1" text-anchor="middle">MCP client</text>
-    <path class="fg" d="M95.5 54.5H184.5V76.5a6 6 0 0 1 -6 6H101.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="95.5" y1="54.5" x2="184.5" y2="54.5"/>
-    <rect class="bxo" x="95.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="140" y="24.35" text-anchor="middle">Office chat</text>
-    <text class="t2 t-fig-fine" x="140" y="39.85" text-anchor="middle">assistant</text>
-    <text class="t2 t-fig-fine" x="140" y="73.1" text-anchor="middle">MCP client</text>
-    <path class="fg" d="M190.5 54.5H279.5V76.5a6 6 0 0 1 -6 6H196.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="190.5" y1="54.5" x2="279.5" y2="54.5"/>
-    <rect class="bxo" x="190.5" y="0.5" width="89" height="82" rx="6"/>
-    <text class="t2 t-fig-fine" x="235" y="32.1" text-anchor="middle">Coding tool</text>
-    <text class="t2 t-fig-fine" x="235" y="73.1" text-anchor="middle">MCP client</text>
-    <path class="fr" d="M0.5 134.5V110.5a6 6 0 0 1 6 -6H273.5a6 6 0 0 1 6 6V134.5Z"/>
-    <path class="fg" d="M0.5 164.5H279.5V188.5a6 6 0 0 1 -6 6H6.5a6 6 0 0 1 -6 -6Z"/>
-    <line class="rl" x1="0.5" y1="134.5" x2="279.5" y2="134.5"/>
-    <line class="rl" x1="0.5" y1="164.5" x2="279.5" y2="164.5"/>
-    <rect class="bxo" x="0.5" y="104.5" width="279" height="90" rx="6"/>
-    <text class="t2 t-fig-fine" x="140" y="124.1" text-anchor="middle">Warehouse MCP server</text>
-    <text class="t2 t-fig-fine" x="140" y="154.1" text-anchor="middle">Warehouse API</text>
-    <text class="t2 t-fig-fine" x="140" y="184.1" text-anchor="middle">Warehouse system</text>
-    </svg>
+      <div class="mp-half" role="img" aria-label="With MCP. The same three apps each hold an MCP client, and each MCP client links to one warehouse MCP server. The warehouse team writes that MCP server once. The MCP server sits on top of the warehouse API and calls it. The API sits on top of the warehouse system.">
+        <p class="mp-nm fc-name">With MCP</p>
+        <p class="mp-sb fc-note">The warehouse team writes one MCP server for all three apps.</p>
+        <div class="mp-body">
+          <div class="mp-apps">
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">All You Knead’s agent</p><p class="fc-label mp-pan mp-grey1">MCP client</p></div>
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">Office chat assistant</p><p class="fc-label mp-pan mp-grey1">MCP client</p></div>
+            <div class="mp-card mp-app"><p class="mp-app-nm fc-label">Coding tool</p><p class="fc-label mp-pan mp-grey1">MCP client</p></div>
+          </div>
+          <div class="mp-wires" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="mp-card mp-stack">
+            <p class="fc-label mp-pan mp-pink">Warehouse MCP server</p>
+            <p class="fc-label mp-pan mp-grey1">Warehouse API</p>
+            <p class="fc-label mp-pan mp-grey2 mp-sys"><img src="feeding-agent-art/grey/18-checklist-on-supply-crates.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>Warehouse system</span></p>
+          </div>
+        </div>
       </div>
       </div>
       </div>
@@ -2641,52 +2816,30 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
 
     <figure class="mfig" id="fig-token-exchange">
   <div class="figbox">
-  <svg class="d" viewBox="0 0 340 502" role="img" aria-label="Before the fix, the agent signed in with a service account that could read and change everything. After the fix, three steps, with the company’s sign-in service on the right. First, Dusty signs in to the agent’s app, and the sign-in service issues token A: for Dusty, for the agent’s app, expiring in one hour. Second, the app sends token A and its own ID to the sign-in service, which checks both. In this token exchange the service issues token B: for Dusty, acting through the agent’s app, for the ERP with her rights there, expiring in one hour. Third, the app calls the ERP with token B. The ERP returns Madeleine’s orders and blocks the profit margins." style="--u0:1.2294;--u0p:1.0529">
-<defs><marker id="fig-token-exchange-g" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ahg" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker><marker id="fig-token-exchange-a" viewBox="0 0 7 6" refX="6" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="aha" d="M0 .2L7 3L0 5.8L1.9 3Z"/></marker></defs>
-<rect class="blk" x="1" y="1" width="338" height="62" rx="6"/>
-<text class="tx-st t2" x="12" y="22">Before the fix</text>
-<text class="tx-f mut t-fig-fine" x="12" y="40">The agent signed in with a service account</text>
-<text class="tx-f mut t-fig-fine" x="12" y="56">that could read and change everything.</text>
-<text class="tx-st t2" x="0" y="92">After the fix</text>
-<rect class="bx" x="230" y="102" width="109" height="293" rx="6"/>
-<text class="tx-st t2" x="284.5" y="124" text-anchor="middle">Sign-in</text>
-<text class="tx-st t2" x="284.5" y="141" text-anchor="middle">service</text>
-<rect class="bxw" x="1" y="102" width="195" height="50" rx="6"/>
-<text class="tx-f t2 t-fig-fine" x="12" y="123">1. Dusty signs in to</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="140">the agent’s app.</text>
-<line class="fl" x1="196" y1="127.0" x2="228" y2="127.0" marker-end="url(#fig-token-exchange-g)"/>
-<rect class="tk" x="1" y="166" width="195" height="67" rx="6"/>
-<line class="tkp" x1="174" y1="172" x2="174" y2="227"/>
-<text class="tx-f ta t-fig-fine" x="12" y="187">Token A, for Dusty</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="204">for the agent’s app</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="221">expires in 1 hour</text>
-<line class="fla" x1="230" y1="199.5" x2="198" y2="199.5" marker-end="url(#fig-token-exchange-a)"/>
-<text class="tx-f mut t-fig-fine" x="284.5" y="195.5" text-anchor="middle">issues</text>
-<text class="tx-f mut t-fig-fine" x="284.5" y="210.5" text-anchor="middle">token A</text>
-<rect class="bxw" x="1" y="247" width="195" height="50" rx="6"/>
-<text class="tx-f t2 t-fig-fine" x="12" y="268">2. The app sends token A</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="285">and its own ID.</text>
-<line class="fl" x1="196" y1="272.0" x2="228" y2="272.0" marker-end="url(#fig-token-exchange-g)"/>
-<text class="tx-f mut t-fig-fine" x="284.5" y="268.0" text-anchor="middle">checks both</text>
-<rect class="tk" x="1" y="311" width="195" height="84" rx="6"/>
-<line class="tkp" x1="174" y1="317" x2="174" y2="389"/>
-<text class="tx-f ta t-fig-fine" x="12" y="332">Token B, for Dusty,</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="349">through the agent’s app</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="366">for the ERP, her rights</text>
-<text class="tx-f t2 t-fig-fine" x="12" y="383">expires in 1 hour</text>
-<line class="fla" x1="230" y1="353.0" x2="198" y2="353.0" marker-end="url(#fig-token-exchange-a)"/>
-<text class="tx-f ta t-fig-fine" x="284.5" y="341.0" text-anchor="middle">token</text>
-<text class="tx-f ta t-fig-fine" x="284.5" y="356.0" text-anchor="middle">exchange:</text>
-<text class="tx-f ta t-fig-fine" x="284.5" y="371.0" text-anchor="middle">issues token B</text>
-<rect class="bxw" x="1" y="411" width="338" height="33" rx="6"/>
-<text class="tx-f t2 t-fig-fine" x="12" y="432">3. The app calls the ERP with token B.</text>
-<rect class="bxw" x="1" y="454" width="164" height="46" rx="6"/>
-<text class="tx-f t2 t-fig-fine" x="83" y="473" text-anchor="middle">Madeleine’s orders</text>
-<text class="tx-f t2 t-fig-fine" x="83" y="490" text-anchor="middle">returned</text>
-<rect class="blk" x="175" y="454" width="164" height="46" rx="6"/>
-<text class="tx-f t2 t-fig-fine" x="257" y="473" text-anchor="middle">profit margins</text>
-<text class="tx-f ta t-fig-fine" x="257" y="490" text-anchor="middle">blocked</text>
-  </svg>
+  <div class="tx-wrap" role="img" aria-label="Before the fix, the agent signed in with a service account that could read and change everything. After the fix, three steps, with the company’s sign-in service on the right. First, Dusty signs in to the agent’s app, and the sign-in service issues token A: for Dusty, for the agent’s app, expiring in one hour. Second, the app sends token A and its own ID to the sign-in service, which checks both. In this token exchange the service issues token B: for Dusty, acting through the agent’s app, for the ERP with her rights there, expiring in one hour. Third, the app calls the ERP with token B. The ERP returns Madeleine’s orders and blocks the profit margins.">
+    <div class="tx-card tx-before"><p class="fc-name">Before the fix</p><p class="fc-label tx-mut">The agent signed in with a service account that could read and change everything.</p></div>
+    <p class="fc-name tx-after">After the fix</p>
+    <div class="tx-grid">
+      <div class="tx-card tx-svc" style="grid-row:1 / span 4;grid-column:3"></div>
+      <div class="tx-sh" style="grid-row:1;grid-column:3"><div class="tx-pan tx-grey tx-art"><img src="feeding-agent-art/grey/fig1-safe-access.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></div><p class="fc-name tx-shn">Sign-in service</p></div>
+      <p class="fc-label tx-card tx-txt" style="grid-row:1;grid-column:1">1. Dusty signs in to the agent’s app.</p>
+      <svg class="tx-ar" style="grid-row:1;grid-column:2" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H21M17 1.5L22 5L17 8.5" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="tx-card tx-tok" style="grid-row:2;grid-column:1"><p class="fc-label tx-pan tx-pink"><span class="fc-red">Token A, for Dusty</span><br>for the agent’s app<br>expires in 1 hour</p></div>
+      <svg class="tx-ar" style="grid-row:2;grid-column:2" viewBox="0 0 24 10" aria-hidden="true"><path d="M23 5H3M7 1.5L2 5L7 8.5" fill="none" stroke="#c3261c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="fc-label tx-sv tx-mut" style="grid-row:2;grid-column:3">issues token A</p>
+      <p class="fc-label tx-card tx-txt" style="grid-row:3;grid-column:1">2. The app sends token A and its own ID.</p>
+      <svg class="tx-ar" style="grid-row:3;grid-column:2" viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5H21M17 1.5L22 5L17 8.5" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="fc-label tx-sv tx-mut" style="grid-row:3;grid-column:3">checks both</p>
+      <div class="tx-card tx-tok" style="grid-row:4;grid-column:1"><p class="fc-label tx-pan tx-pink"><span class="fc-red">Token B, for Dusty,</span><br>through the agent’s app<br>for the ERP, her rights<br>expires in 1 hour</p></div>
+      <svg class="tx-ar" style="grid-row:4;grid-column:2" viewBox="0 0 24 10" aria-hidden="true"><path d="M23 5H3M7 1.5L2 5L7 8.5" fill="none" stroke="#c3261c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="fc-label fc-red tx-sv" style="grid-row:4;grid-column:3">token exchange: issues token B</p>
+    </div>
+    <p class="fc-label tx-card tx-txt tx-wide">3. The app calls the ERP with token B.</p>
+    <div class="tx-end">
+      <p class="fc-label tx-card tx-out">Madeleine’s orders returned</p>
+      <p class="fc-label tx-card tx-out tx-no">profit margins <span class="fc-red">blocked</span></p>
+    </div>
+  </div>
   </div>
   <figcaption><span class="fig-no">Figure 11.</span> <span class="fig-t">Guardrails: the agent works with Dusty’s rights</span></figcaption>
 </figure>

@@ -539,6 +539,45 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 /* The buttons under the flicker room and the time strips: square corners become 8px. Pundir, 2 December 2026. */
 .controls button{border-radius:8px}
 /* ===== end of rounded boxes ===== */
+/* ===== Round 66: Pundir, 4 December 2026 ===== */
+/* Type, buttons and the artificial mind's quote box only. Nothing moves except by the change in text size. */
+
+/* Labels set in spaced capitals become the essay's small capitals. */
+/* Standing labels: the running head, the contents numbers, the section numbers, Try this, the meter, the colophon. */
+.backnav,.contents .n,h2 .n,.try .label,.meter .label,.colophon .label{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
+/* Labels inside a figure keep their present size: the time-strip row names and the flicker timer. */
+.tb-row .label,.status{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em}
+
+/* Buttons under the flicker room and the time strips: main buttons, filled ink. The site menu button is left alone. */
+main .controls button{font-family:var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);font-size:.82rem;font-weight:600;text-transform:none;letter-spacing:normal;font-variant-caps:normal;text-indent:0;color:var(--paper);background:var(--ink);border:1px solid var(--ink)}
+main .controls button:hover{color:var(--paper);background:#3a3a3a;border-color:#3a3a3a}
+main .controls button[disabled],main .controls button[disabled]:hover{color:var(--paper);background:var(--ink-ghost);border-color:var(--ink-ghost);cursor:default}
+
+/* The artificial mind's quote box, from ai-box-template.css. The template's left margin on the quote and the
+   source line (1.9rem, 1.4rem on a phone) is carried by the box's left padding, so both sit where the template puts them. */
+:root{--ai-frame:#cccccc;--ai-red:#c3261c}
+.said.testimony{--bw:0px;border:1px solid var(--ai-frame);border-image:none;border-radius:0;box-shadow:none;background:var(--paper);background-clip:border-box;padding:1.15rem 1.3rem 1.1rem calc(1.2rem + 1.9rem)}
+.said.testimony::before,.said.testimony::after{content:none}
+.said.testimony p.say{padding:0 .6rem 0 0;font-size:1rem;line-height:1.62;font-style:normal;color:var(--ink);text-indent:0}
+.said.testimony p.say::before{content:"\201C";position:absolute;left:-2.1rem;right:auto;top:-.08em;margin:0;font-size:2.35rem;line-height:1;font-style:normal;color:var(--ai-red)}
+.said.testimony p.say em{font-style:italic}
+.said.testimony .prov{font-family:var(--serif);font-size:.7rem;line-height:1.45;font-style:normal;font-variant:normal;letter-spacing:normal;text-transform:none;color:var(--ink-faint);text-indent:0}
+.said.testimony .prov::before{content:"";display:inline-block;width:1.1rem;height:1px;background:var(--ink-ghost);vertical-align:.28em;margin-right:.55rem}
+.said.testimony .prov .sc{font-variant:normal;letter-spacing:normal}
+@media (max-width:760px){
+  .said.testimony{padding:1rem 1rem .95rem calc(1.1rem + 1.4rem)}
+  .said.testimony p.say::before{left:-1.35rem}
+}
+
+/* the small labels inside the experiment take .7rem, the essay's small figure-text size, so their small capitals stay readable */
+.tb-row .label,.status{font-size:.7rem}
+
+/* the essay's box has 13px corners (review, 4 December 2026) */
+.said.testimony{border-radius:13px}
+/* on a narrow phone the buttons keep their old width, so the timer wraps under them as before */
+@media (max-width:520px){main .controls button{padding-left:1.45rem;padding-right:1.45rem}}
+/* ===== end of round 66 ===== */
+
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>

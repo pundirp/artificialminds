@@ -513,7 +513,42 @@ button.tok{border-radius:8px}
 /* Each lifted word in the Lifted tray: square corners become 8px. Pundir, 2 December 2026. */
 .tray-item{border-radius:8px}
 /* ===== end of rounded boxes ===== */
-</style>
+/* ===== Round 66: Pundir, 4 December 2026 ===== */
+/* Fonts, buttons and the artificial mind's quote box. Type and box styling only; nothing moves.
+   Labels: the essay's small capitals in the serif, in place of spaced capitals. Colours stay as they were. */
+.label,.hint,.backnav{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em}
+/* labels that stand on their own above text: the running head, the three readings, the colophon */
+.backnav,.reading .label,.colophon .label{font-size:.82rem}
+/* the instruction over the exercise and the "Lifted" label in the tray: their size is set at the end of this block (.7rem) */
+/* the quiet button: Put them back */
+.linkbtn{font-family:var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);font-size:.82rem;font-weight:400;text-transform:none;letter-spacing:normal;font-variant-caps:normal;color:var(--ink-soft);background:none;border:0;text-decoration:none}
+.linkbtn:hover{color:var(--ink-soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* the artificial mind's quote box (ref/ai-box-template.css) */
+:root{--ai-frame:#cccccc;--ai-red:#c3261c}
+/* the template's 1.9rem text indent (1.4rem on narrow screens) is carried by the box's left padding, since margins may not change: 1.2rem + 1.9rem */
+blockquote.testimony{--bw:0px;border:1px solid var(--ai-frame);border-image:none;border-radius:0;box-shadow:none;background:var(--paper);background-clip:border-box;padding:1.15rem 1.3rem 1.1rem 3.1rem}
+blockquote.testimony::before,blockquote.testimony::after{content:none}
+blockquote.testimony p.say{padding:0 .6rem 0 0;font-size:1rem;line-height:1.62;font-style:normal;color:var(--ink);text-indent:0}
+blockquote.testimony p.say::before{content:"\201C";position:absolute;left:-2.1rem;right:auto;top:-.08em;margin:0;font-size:2.35rem;line-height:1;font-style:normal;color:var(--ai-red)}
+blockquote.testimony p.say em{font-style:italic}
+blockquote.testimony p.src{font-family:var(--serif);font-size:.7rem;line-height:1.45;font-style:normal;font-variant:normal;letter-spacing:normal;text-transform:none;color:var(--ink-faint);text-indent:0}
+blockquote.testimony p.src::before{content:"";display:inline-block;width:1.1rem;height:1px;background:var(--ink-ghost);vertical-align:.28em;margin-right:.55rem}
+blockquote.testimony p.src .sc{font-variant:normal;letter-spacing:normal}
+@media (max-width:760px){
+  blockquote.testimony{padding:1rem 1rem .95rem 2.5rem}
+  blockquote.testimony p.say::before{left:-1.35rem}
+}
+
+/* the small labels inside the experiment take .7rem, the essay's small figure-text size, so their small capitals stay readable */
+.hint,.tray-col .label{font-size:.7rem}
+
+/* the essay's box has 13px corners (review, 4 December 2026) */
+blockquote.testimony{border-radius:13px}
+
+/* Pundir's note, 5 December 2026: Put them back is a button: white, a thin line, the sans at weight 600; ink fill under the pointer */
+.linkbtn{color:var(--ink-soft);background:var(--paper);border:1px solid var(--ink-soft);border-radius:8px;padding:.55rem 1.15rem;font-weight:600;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.linkbtn:hover{color:var(--paper);background:var(--ink-soft);text-decoration:none}
+/* ===== end of round 66 ===== */</style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>

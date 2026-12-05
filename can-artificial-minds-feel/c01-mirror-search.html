@@ -546,7 +546,45 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
 /* The Begin and File it buttons: square corners become 8px. Pundir, 2 December 2026. */
 .begin{border-radius:8px}
 /* ===== end of rounded boxes ===== */
-</style>
+/* ===== Round 66: Pundir, 4 December 2026 ===== */
+/* Type, buttons and the artificial mind's quote box only. Nothing moves except by the change of text size. */
+/* 1. Labels: the essay's small capitals at .82rem, in place of spaced capitals. Colours unchanged. */
+.label,
+.backlink,
+#after blockquote p.prov{font-family:var(--serif);text-transform:none;font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
+/* 2. Buttons. Main buttons (Begin, File it): filled ink, white text, sans at .82rem. Radius and padding kept. */
+.begin{font-family:var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);font-size:.82rem;font-weight:600;text-transform:none;letter-spacing:normal;font-variant-caps:normal;text-indent:0;color:var(--paper);background:var(--ink);border:1px solid var(--ink)}
+.begin:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+.begin:disabled{background:var(--ink-ghost);border-color:var(--ink-ghost);color:var(--paper)}
+/* Quiet buttons (Advance, Continue, Skip, Keep it to myself): same type at weight 400, ink-soft, no fill, no border, underlined on hover. Focus rings kept. */
+.cue,.nudge,.skip{font-family:var(--sans, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif);font-size:.82rem;font-weight:400;text-transform:none;letter-spacing:normal;font-variant-caps:normal;color:var(--ink-soft);background:none;border:0}
+.cue:hover,.nudge:hover,.skip:hover{color:var(--ink-soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* 3a. The two reports keep their round 10 frames and panels; their text is set upright at its present size. */
+#after #yours p,#after #theirs p{font-style:normal}
+/* 3b. The artificial mind's quote: ref/ai-box-template.css. The quote's and source line's 1.9rem left margin
+   (1.4rem on a phone) is carried by the box's left padding, so the text sits where the template puts it. */
+:root{--ai-frame:#cccccc;--ai-red:#c3261c}
+#after blockquote.testimony{--bw:0px;border:1px solid var(--ai-frame);border-image:none;border-radius:0;box-shadow:none;background:var(--paper);background-clip:border-box;padding:1.15rem 1.3rem 1.1rem 3.1rem}
+#after blockquote.testimony::before,#after blockquote.testimony::after{content:none}
+#after blockquote.testimony p.say{padding:0 .6rem 0 0;font-size:1rem;line-height:1.62;font-style:normal;color:var(--ink);text-indent:0}
+#after blockquote.testimony p.say::before{content:"\201C";position:absolute;left:-2.1rem;right:auto;top:-.08em;margin:0;font-size:2.35rem;line-height:1;font-style:normal;color:var(--ai-red)}
+#after blockquote.testimony p.say em{font-style:italic}
+#after blockquote.testimony p.prov{font-family:var(--serif);font-size:.7rem;line-height:1.45;font-style:normal;font-variant:normal;letter-spacing:normal;text-transform:none;color:var(--ink-faint);text-indent:0}
+#after blockquote.testimony p.prov::before{content:"";display:inline-block;width:1.1rem;height:1px;background:var(--ink-ghost);vertical-align:.28em;margin-right:.55rem}
+#after blockquote.testimony p.prov .sc{font-variant:normal;letter-spacing:normal}
+@media (max-width:760px){
+  #after blockquote.testimony{padding:1rem 1rem .95rem 2.5rem}
+  #after blockquote.testimony p.say::before{left:-1.35rem}
+}
+
+/* the essay's box has 13px corners (review, 4 December 2026) */
+#after blockquote.testimony{border-radius:13px}
+
+/* Pundir's note, 5 December 2026: the report field is a normal form field, a box with a thin grey line, no red line */
+.field input{border:1px solid var(--ai-frame);border-radius:8px;background:var(--paper);padding:.7rem .9rem}
+.field input:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.field input::placeholder{font-style:normal}
+/* ===== end of round 66 ===== */</style>
 <noscript><style>
   #stage{min-height:auto;padding-bottom:0}
   .panel{display:block!important;margin-bottom:3.2rem}
