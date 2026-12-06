@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-05T07:57:34Z",
+  "generated": "2026-12-06T07:43:30Z",
   "totals": {
-    "visitors_all": 327,
-    "visitors_30d": 207,
-    "views_all": 418,
-    "visits_all": 204,
-    "views_30d": 267,
+    "visitors_all": 329,
+    "visitors_30d": 204,
+    "views_all": 420,
+    "visits_all": 205,
+    "views_30d": 265,
     "visits_30d": 136
   },
   "daily": [
-    {
-      "day": "2026-09-07",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-08",
       "views": 0,
@@ -548,6 +542,12 @@
       "views": 0,
       "visits": 0,
       "visitors": 0
+    },
+    {
+      "day": "2026-12-06",
+      "views": 2,
+      "visits": 1,
+      "visitors": 2
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 47,
-      "visits": 21,
-      "visitors": 31
+      "views": 49,
+      "visits": 22,
+      "visitors": 33
     }
   ],
   "projects": [
@@ -588,10 +588,10 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 37,
-      "visitors_all": 27,
-      "views_30d": 13,
-      "visitors_30d": 9
+      "views_all": 38,
+      "visitors_all": 28,
+      "views_30d": 14,
+      "visitors_30d": 10
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -607,7 +607,7 @@
       "views_all": 9,
       "visitors_all": 8,
       "views_30d": 3,
-      "visitors_30d": 4
+      "visitors_30d": 3
     },
     {
       "id": "did-ai-write-this",
@@ -622,8 +622,8 @@
       "name": "A Talking Machine of Your Own",
       "views_all": 12,
       "visitors_all": 10,
-      "views_30d": 9,
-      "visitors_30d": 7
+      "views_30d": 7,
+      "visitors_30d": 6
     },
     {
       "id": "A-Salon-of-Witnesses",
@@ -631,23 +631,23 @@
       "views_all": 24,
       "visitors_all": 23,
       "views_30d": 16,
-      "visitors_30d": 16
+      "visitors_30d": 15
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
       "views_all": 24,
       "visitors_all": 20,
-      "views_30d": 8,
-      "visitors_30d": 8
+      "views_30d": 7,
+      "visitors_30d": 7
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
       "views_all": 13,
       "visitors_all": 13,
-      "views_30d": 8,
-      "visitors_30d": 8
+      "views_30d": 7,
+      "visitors_30d": 7
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -668,22 +668,22 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 185,
-      "visitors_all": 140,
-      "views_30d": 132,
-      "visitors_30d": 97
+      "views_all": 186,
+      "visitors_all": 141,
+      "views_30d": 133,
+      "visitors_30d": 98
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 185,
-      "visitors_all": 140
+      "views_all": 186,
+      "visitors_all": 141
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 27,
-      "visitors_all": 18
+      "views_all": 28,
+      "visitors_all": 19
     },
     {
       "path": "/stillpoint/stillpoint.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 179
+      "visitors": 170
     },
     {
       "name": "Canada",
@@ -853,11 +853,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 137
+      "visitors": 126
     },
     {
       "name": "Safari",
-      "visitors": 79
+      "visitors": 81
     },
     {
       "name": "Firefox",
@@ -867,11 +867,11 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 88
+      "visitors": 77
     },
     {
       "name": "iOS",
-      "visitors": 59
+      "visitors": 61
     },
     {
       "name": "Windows",
@@ -889,15 +889,15 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 80
+      "visitors": 78
     },
     {
       "name": "Phone",
-      "visitors": 61
+      "visitors": 63
     },
     {
       "name": "Large screen",
-      "visitors": 54
+      "visitors": 45
     },
     {
       "name": "Tablet",
