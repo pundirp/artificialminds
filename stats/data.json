@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-08T02:12:35Z",
+  "generated": "2026-12-08T23:36:30Z",
   "totals": {
-    "visitors_all": 335,
-    "visitors_30d": 203,
-    "views_all": 426,
-    "visits_all": 209,
-    "views_30d": 266,
-    "visits_30d": 139
+    "visitors_all": 346,
+    "visitors_30d": 214,
+    "views_all": 441,
+    "visits_all": 213,
+    "views_30d": 277,
+    "visits_30d": 142
   },
   "daily": [
-    {
-      "day": "2026-09-09",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-10",
       "views": 0,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-07",
-      "views": 6,
-      "visits": 4,
-      "visitors": 6
+      "views": 16,
+      "visits": 6,
+      "visitors": 13
+    },
+    {
+      "day": "2026-12-08",
+      "views": 5,
+      "visits": 2,
+      "visitors": 4
     }
   ],
   "monthly": [
@@ -571,35 +571,35 @@
     },
     {
       "month": "2026-12",
-      "views": 55,
-      "visits": 26,
-      "visitors": 39
+      "views": 70,
+      "visits": 30,
+      "visitors": 50
     }
   ],
   "projects": [
     {
       "id": "stillpoint",
       "name": "Stillpoint",
-      "views_all": 44,
-      "visitors_all": 33,
-      "views_30d": 22,
-      "visitors_30d": 14
+      "views_all": 47,
+      "visitors_all": 35,
+      "views_30d": 24,
+      "visitors_30d": 16
     },
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 38,
-      "visitors_all": 28,
-      "views_30d": 14,
-      "visitors_30d": 10
+      "views_all": 39,
+      "visitors_all": 29,
+      "views_30d": 15,
+      "visitors_30d": 11
     },
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 6,
-      "visitors_all": 6,
-      "views_30d": 6,
-      "visitors_30d": 6
+      "views_all": 8,
+      "visitors_all": 7,
+      "views_30d": 8,
+      "visitors_30d": 7
     },
     {
       "id": "why-so-much-data",
@@ -646,7 +646,7 @@
       "name": "Your Order Is on the Truck",
       "views_all": 13,
       "visitors_all": 13,
-      "views_30d": 7,
+      "views_30d": 6,
       "visitors_30d": 6
     },
     {
@@ -660,30 +660,30 @@
     {
       "id": "lora-fine-tuning",
       "name": "Same Camera, New Lens",
-      "views_all": 6,
-      "visitors_all": 2,
-      "views_30d": 6,
-      "visitors_30d": 2
+      "views_all": 7,
+      "visitors_all": 3,
+      "views_30d": 7,
+      "visitors_30d": 3
     },
     {
       "id": "home",
       "name": "Home",
-      "views_all": 187,
-      "visitors_all": 142,
-      "views_30d": 132,
-      "visitors_30d": 97
+      "views_all": 192,
+      "visitors_all": 145,
+      "views_30d": 135,
+      "visitors_30d": 100
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 187,
-      "visitors_all": 142
+      "views_all": 192,
+      "visitors_all": 145
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 28,
-      "visitors_all": 19
+      "views_all": 29,
+      "visitors_all": 20
     },
     {
       "path": "/stillpoint/stillpoint.html",
@@ -697,8 +697,8 @@
     },
     {
       "path": "/stillpoint/collection.html",
-      "views_all": 19,
-      "visitors_all": 14
+      "views_all": 22,
+      "visitors_all": 16
     },
     {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
@@ -731,6 +731,11 @@
       "visitors_all": 12
     },
     {
+      "path": "/site-map/site-map.html",
+      "views_all": 12,
+      "visitors_all": 10
+    },
+    {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
       "views_all": 11,
       "visitors_all": 9
@@ -741,19 +746,14 @@
       "visitors_all": 9
     },
     {
-      "path": "/site-map/site-map.html",
-      "views_all": 9,
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 8,
       "visitors_all": 7
     },
     {
-      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-      "views_all": 6,
-      "visitors_all": 6
-    },
-    {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
-      "views_all": 6,
-      "visitors_all": 2
+      "views_all": 7,
+      "visitors_all": 3
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 165
+      "visitors": 179
     },
     {
       "name": "Canada",
@@ -790,12 +790,12 @@
       "visitors": 6
     },
     {
-      "name": "Netherlands",
-      "visitors": 5
+      "name": "United Kingdom",
+      "visitors": 6
     },
     {
-      "name": "United Kingdom",
-      "visitors": 3
+      "name": "Netherlands",
+      "visitors": 5
     },
     {
       "name": "Switzerland",
@@ -853,11 +853,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 121
+      "visitors": 131
     },
     {
       "name": "Safari",
-      "visitors": 81
+      "visitors": 88
     },
     {
       "name": "Firefox",
@@ -867,11 +867,11 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 72
+      "visitors": 75
     },
     {
       "name": "iOS",
-      "visitors": 61
+      "visitors": 68
     },
     {
       "name": "Windows",
@@ -883,7 +883,7 @@
     },
     {
       "name": "Android",
-      "visitors": 1
+      "visitors": 8
     }
   ],
   "sizes": [
@@ -893,11 +893,11 @@
     },
     {
       "name": "Phone",
-      "visitors": 63
+      "visitors": 77
     },
     {
       "name": "Large screen",
-      "visitors": 40
+      "visitors": 43
     },
     {
       "name": "Tablet",
@@ -922,6 +922,10 @@
       "visitors": 1
     },
     {
+      "name": "l.meta.ai",
+      "visitors": 1
+    },
+    {
       "name": "www.verity.news",
       "visitors": 1
     }
@@ -941,11 +945,15 @@
         "visits": 1
       },
       {
+        "name": "l.meta.ai",
+        "visits": 1
+      },
+      {
         "name": "verity.news",
         "visits": 1
       }
     ],
-    "no_source": 124,
-    "visits": 139
+    "no_source": 126,
+    "visits": 142
   }
 }
