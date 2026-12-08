@@ -1023,10 +1023,6 @@ table.quad{border-collapse:separate;border-spacing:0}
 .site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
 .site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
 .site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
-.site-menu .m-end{margin-top:.25rem;padding-top:.25rem;padding-bottom:10px;border-top:1px solid var(--m-rule)}
-.site-menu .m-home,.site-menu .m-end a{min-height:2rem}
-@media (pointer:coarse){.site-menu .m-home,.site-menu .m-end a{min-height:40px}}
-.site-menu .m-home .m-img,.site-menu .m-end .m-img{height:0}
 .runhead{position:relative}
 .menu-open{position:absolute;right:0px;top:0;width:44px;height:40px;z-index:3}
 .site-menu{top:62px;right:max(16px, calc((100% - 46.25rem) / 2))}
@@ -1038,13 +1034,10 @@ table.quad{border-collapse:separate;border-spacing:0}
 @media (min-width:1000px){.menu-open:not(.menu-fallback),.site-menu{position:fixed}}
 @media (max-width:419px){
  .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0;font-size:1rem;max-height:calc(100dvh - 7rem)}
- .site-menu .m-end{padding-bottom:22px}
  .site-menu a{gap:.6rem;min-height:47px;padding:0}
  .site-menu .m-n{flex-basis:1.4rem}
  .site-menu .m-img{flex-basis:64px;width:64px;height:46px}
  .site-menu .m-img img{width:64px;height:46px}
- .site-menu .m-home,.site-menu .m-end a{min-height:2rem}
- .site-menu .m-end{margin-top:.25rem;padding-top:.25rem}
 }
 @supports not selector(:popover-open){
  .menu-open:not(.menu-fallback){display:none}
@@ -1053,9 +1046,164 @@ table.quad{border-collapse:separate;border-spacing:0}
 }
 @media (forced-colors:active){
  .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
- .site-menu a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
+ .m2-full a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
+/* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
+.sp,.sp-end{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule)}
+.site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
+.site-menu,.sp,.sp-end{--ic:28px;--g:15px;--sw:2px;--sp-gap:.8rem;--sp-rowh:48px}
+:is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
+/* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
+:is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
+/* resets against the page's own rules */
+:is(#site-menu,#site-menu-all,#share-panel) button,p.endlink .sp-end button.sp-endbtn{appearance:none;-webkit-appearance:none;flex:none;float:none;width:auto;min-width:0;max-width:none;height:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;font:inherit;letter-spacing:inherit;color:inherit;text-align:left;text-transform:none;text-indent:0;text-decoration:none;vertical-align:baseline;opacity:1;transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:is(#site-menu,#site-menu-all,#share-panel) :is(a,p,ul,li,label,cite,span,input){float:none;text-indent:0;text-transform:none;text-shadow:none;box-shadow:none;letter-spacing:inherit;}
+:is(#site-menu,#site-menu-all,#share-panel) :is(ul,li){list-style:none;margin:0;padding:0;border:0;background:none}
+:is(#site-menu,#site-menu-all,#share-panel) li::before,:is(#site-menu,#site-menu-all,#share-panel) li::marker{content:none}
+:is(#site-menu,#site-menu-all,#share-panel) a{border:0;width:auto;max-width:none;height:auto}
+/* the mark in its hairline ring (treatment B) */
+:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:50%;background:var(--m-paper);box-shadow:inset 0 0 0 1px var(--m-rule);color:var(--m-soft)}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg{display:block;flex:none;width:var(--g);height:var(--g);margin:0}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st{fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st.st-heavy{stroke-width:calc(var(--sw) * 1.5)}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .fl,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .nd{fill:currentColor}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-wa,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-bs{width:calc(var(--g) * .9);height:calc(var(--g) * .9)}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-x{width:calc(var(--g) * .84);height:calc(var(--g) * .84)}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-li-in{width:calc(var(--g) * .8);height:calc(var(--g) * .8)}
+.sp-end .sp-ic.sp-ic-ft{--ic:20px;--g:11px}
+
+/* the short menu: Previous, Read next, All articles, then four entries about the site */
+#site-menu.m2{padding-bottom:.35rem}
+#site-menu.m2 .m2-lab{margin:0;padding:.7rem 0 .15rem;line-height:1.35;color:var(--m-lab)}
+#site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.55rem}
+#site-menu.m2 .m2-sec[hidden],#site-menu.m2 li[hidden]{display:none}
+#site-menu.m2 .m2-art a{gap:.85rem;min-height:50px}
+#site-menu.m2 .m2-all{margin:0;padding:0}
+#site-menu .m2-allbtn{display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:41px;line-height:1.3;color:var(--m-labsoft)}
+#site-menu .m2-allbtn .m-img{height:0}
+#site-menu .m2-allbtn .m-t{flex:1 1 auto}
+:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint)}
+#site-menu .m2-allbtn:hover,#site-menu .m2-allbtn:focus-visible{color:var(--m-ink);outline:none}
+#site-menu .m2-allbtn:hover .m-t,#site-menu .m2-allbtn:focus-visible .m-t{text-decoration-line:underline}
+#site-menu .m2-allbtn:hover .m2-chev,#site-menu .m2-allbtn:focus-visible .m2-chev{color:var(--m-ink)}
+#site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
+#site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
+#site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
+#site-menu.m2 .m2-util .sp-ic{--ic:28px;--g:15px}
+#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .m-t{text-decoration-line:underline}
+#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-soft)}
+#site-menu.m2 .m2-util button:focus-visible{outline:none}
+/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its ring and mark are drawn in ink */
+#site-menu.m2 .m2-util .m2-here{cursor:default}
+#site-menu.m2 .m2-util .m2-here .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-ink)}
+
+/* the full list: a second panel in the menu's own place; while it is open the short menu is hidden under it */
+html:has(#site-menu-all:popover-open) #site-menu{visibility:hidden}
+/* while the share panel is open, both menus are hidden under it (this matters with the script off) */
+html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hidden}
+#site-menu-all a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
+#site-menu-all.m2-full{padding-bottom:.5rem}
+#site-menu-all.m2-full .m2-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box;min-height:44px;margin:-.25rem calc(-1 * var(--m-padx)) .25rem;padding:0 var(--m-padx);background:var(--m-paper);border-bottom:1px solid var(--m-rule)}
+#site-menu-all.m2-full .m2-back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem 0 0;line-height:1.35;color:var(--m-labsoft)}
+#site-menu-all.m2-full .m2-back .m2-chev{transform:scaleX(-1)}
+#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+#site-menu-all.m2-full .m2-htitle{line-height:1.35;color:var(--m-lab)}
+
+/* the share panel: a card over a faint veil on computers, a sheet from the bottom edge on phones */
+#share-panel.sp{--sp-padx:1.25rem;box-sizing:border-box;width:min(24rem,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:0 var(--sp-padx) .55rem;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);font-family:var(--serif);line-height:1.35;text-align:left}
+#share-panel.sp:focus{outline:none}
+#share-panel.sp::backdrop{background:color-mix(in srgb,var(--m-ink) 4%,transparent)}
+#share-panel .sp-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.4rem;margin:0;padding:0;border-bottom:1px solid var(--m-rule)}
+#share-panel .sp-title{flex:1 1 auto;margin:0;padding:0;border:0;font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.3;letter-spacing:0;color:var(--m-ink)}
+#share-panel .sp-close{flex:none;margin:0 -.5rem 0 0;padding:0 .5rem;border-radius:2px;min-height:44px;min-width:44px;text-align:center;font-family:var(--serif);font-size:1rem;line-height:1.35;color:var(--m-lab)}
+#share-panel .sp-close:hover{color:var(--m-ink)}
+#share-panel .sp-what{display:flex;align-items:center;gap:var(--sp-gap);margin:0;padding:.7rem 0;border:0}
+#share-panel .sp-brain{flex:0 0 var(--ic);width:var(--ic);height:34px;display:flex;justify-content:center;align-items:center}
+#share-panel .sp-brain img{flex:none;display:block;width:52px;height:37px;max-width:none;object-fit:contain;border:0;background:none;box-shadow:none;margin:0;padding:0}
+#share-panel .sp-what .sp-wt{display:flex;flex-direction:column;min-width:0;gap:.05rem}
+#share-panel .sp-what cite{font:inherit;letter-spacing:inherit;font-style:italic;font-size:.92rem;line-height:1.3;color:var(--m-ink)}
+#share-panel .sp-what .sp-host{font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;line-height:1.3;color:var(--m-faint)}
+#share-panel .sp-list li{position:relative;border-top:1px solid var(--m-rule)}
+#share-panel .sp-row{display:flex;align-items:center;gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;background:none;font-family:var(--serif);font-size:.92rem;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
+#share-panel .sp-row .sp-l{position:relative;top:.06em;text-decoration-line:none;text-decoration-thickness:1px;text-decoration-color:var(--m-ink);text-underline-offset:.18em}
+#share-panel .sp-row:hover{background:none;color:var(--m-ink)}
+#share-panel .sp-row:hover .sp-l{text-decoration-line:underline}
+#share-panel .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;color:var(--m-soft);white-space:nowrap;pointer-events:none}
+#share-panel .sp-status.sp-long{position:static;transform:none;display:block;white-space:normal;padding:0 0 .7rem calc(var(--ic) + var(--sp-gap))}
+#share-panel .sp-field{margin:0;padding:.35rem 0 .75rem;border-top:1px solid var(--m-rule)}
+#share-panel .sp-field label{display:block;margin:.45rem 0 .3rem;padding:0;font:inherit;font-family:var(--serif);font-size:1rem;line-height:1.35;color:var(--m-lab)}
+#share-panel .sp-field input{display:block;box-sizing:border-box;width:100%;max-width:none;height:auto;margin:0;padding:.45rem .55rem;font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;line-height:1.4;color:var(--m-soft);background:var(--m-paper);border:1px solid var(--m-rule);border-radius:2px;box-shadow:none}
+#share-panel .sp-js{display:none}
+html.sp-on #share-panel .sp-js{display:block}
+html.sp-on #share-panel .sp-js[hidden]{display:none}
+html.sp-on #share-panel .sp-field{display:none}
+html.sp-on #share-panel .sp-field.sp-show{display:block}
+#share-panel :is(.sp-close,.sp-row,.sp-field input):focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
+#share-panel .sp-row:focus-visible{outline-offset:-2px;border-radius:4px}
+
+/* the end of the article: Share this article at the right end of the back link's line. When it wraps under the
+   back link on a phone, the row gap is wider than the tap area's overhang, so the two never overlap. */
+p.endlink:has(> .sp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
+p.endlink .sp-end{flex:none;margin:0;padding:0}
+p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;text-decoration:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
+p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
+p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+
+/* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
+@media (pointer:coarse) and (min-width:420px){
+ #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:44px}
+}
+@media (pointer:coarse){
+ .menu-open:not(.menu-fallback)::after{content:"";position:absolute;left:0;right:0;top:50%;height:46px;min-height:100%;transform:translateY(-50%)}
+}
+@media (max-width:560px){
+ #share-panel.sp{--sp-padx:1rem;inset:auto 0 0 0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;border-radius:13px 13px 0 0;padding-bottom:calc(.55rem + env(safe-area-inset-bottom))}
+ .sp .sp-row{font-size:1rem}
+}
+@media (max-width:419px){
+ #share-panel.sp{--sp-padx:.9rem}
+ #site-menu.m2 .m2-art a{min-height:58px}
+ #site-menu.m2 .m2-util :is(a,button,.m2-here){min-height:46px}
+ #site-menu .m2-allbtn{min-height:46px}
+ #site-menu.m2 .m2-util .sp-ic{--ic:32px;--g:17px}
+ #site-menu-all.m2-full .m2-head{min-height:48px}
+}
+/* small phones (320 wide, or up to 419 wide and 700 tall): the short menu drops the subtitles and tightens, so it fits without scrolling */
+@media (max-width:359px),(max-width:419px) and (max-height:700px){
+ #site-menu.m2 .m-sub{display:none}
+ #site-menu.m2 .m2-lab{padding:.45rem 0 .05rem}
+ #site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.4rem}
+ #site-menu.m2 .m2-art a{min-height:50px}
+ #site-menu.m2 :is(.m2-art a,.m2-allbtn,.m2-util a,.m2-util button,.m2-util .m2-here){gap:.7rem}
+ #site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu .m2-allbtn{min-height:44px}
+ #site-menu.m2 .m2-util{margin-top:.15rem;padding-top:.15rem}
+ #site-menu.m2{padding-bottom:.2rem}
+}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel.sp{transition:opacity .16s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ #share-panel.sp::backdrop{transition:background-color .16s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+ #share-panel.sp:not(:popover-open){opacity:0}
+ #share-panel.sp:not(:popover-open)::backdrop{background-color:transparent}
+ @starting-style{#share-panel.sp:popover-open{opacity:0}#share-panel.sp:popover-open::backdrop{background-color:transparent}}
+ @media (max-width:560px){
+  #share-panel.sp{opacity:1 !important}
+  #share-panel.sp:not(:popover-open){transform:translateY(100%)}
+  @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
+ }
+}
+@supports not selector(:popover-open){
+ #share-panel.sp{display:none}
+ p.endlink.endlink.endlink .sp-end .sp-endbtn{display:none}
+ p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
+}
+@media (forced-colors:active){
+ :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;background:Canvas;color:CanvasText;box-shadow:inset 0 0 0 1px CanvasText}
+ #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
+}
+@media print{.sp,.sp-end{display:none !important}}
 /* site-menu end */
 </style>
 </head>
@@ -1861,7 +2009,7 @@ table.quad{border-collapse:separate;border-spacing:0}
 </div>
 
 </div>
-<p class="backend endlink"><a href="../index.html">&larr;&nbsp; Artificial Minds, the main site</a></p>
+<p class="backend endlink"><a href="../index.html">&larr;&nbsp; Artificial Minds, the main site</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><svg class="g g-st g-box" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11.5M7.75 7.5 12 3.25l4.25 4.25M8.75 10.25H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.75"/></svg></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=A%20Likely%20Story&amp;body=https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html">Email this article</a></span><!-- site-menu end --></p>
 </div>
 
 </div>
@@ -2169,27 +2317,223 @@ function done(id){var e=$(id);if(e)e.classList.remove('wait')}
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <!-- site-menu begin -->
-<nav id="site-menu" class="site-menu" popover aria-label="Site">
-<ul>
-<li><a class="m-home" href="../index.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">Home</span></a></li>
-<li><a href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Stillpoint Gallery</span></a></li>
-<li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
-<li><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
-<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
-<li><a href="a-likely-story.html" aria-current="page"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
-<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
-<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
-<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
-<li><a href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
-<li><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
-<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
-<li><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
+<nav id="site-menu" class="site-menu m2" popover aria-label="Site" data-here="4">
+<div class="m2-sec m2-prev" hidden><p class="m2-lab m-sc">Previous</p><ul>
+<li class="m2-art"><a><span class="m-img"></span><span class="m-t"></span></a></li>
+</ul></div>
+<div class="m2-sec"><p class="m2-lab m-sc">Read next</p><ul class="m2-next">
+<li class="m2-art" data-id="5"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li class="m2-art" data-id="6b"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li class="m2-art" data-id="2a"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li class="m2-art" data-id="6a" hidden><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
+</ul></div>
+<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+<ul class="m2-util">
+<li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-box" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11.5M7.75 7.5 12 3.25l4.25 4.25M8.75 10.25H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.75"/></svg></span></span><span class="m-t">Share this article</span></button></li>
+<li><a href="../index.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M3.25 11.25 12 3.5l8.75 7.75M5.75 9.25V20.5h12.5V9.25M10 20.5v-6h4v6"/></svg></span></span><span class="m-t">Home</span></a></li>
+<li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="12" cy="5.6" r="1.9"/><path class="st st-heavy" d="M12 10.6V20"/></svg></span></span><span class="m-t">About Artificial Minds</span></a></li>
+<li><a href="../site-map/site-map.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-map" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="8.75" y="2.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="2.25" y="15.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="15.25" y="15.75" width="6.5" height="5.5" rx="1"/><path class="st" d="M12 8.25V12M5.5 15.75V12h13v3.75"/></svg></span></span><span class="m-t">Site map</span></a></li>
 </ul>
-<ul class="m-end">
-<li><a class="m-plain" href="../about/about.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">About</span></a></li>
-<li><a class="m-plain" href="../site-map/site-map.html"><span class="m-n"></span><span class="m-img"></span><span class="m-t">Site map</span></a></li>
+</nav>
+<nav id="site-menu-all" class="site-menu m2-full" popover aria-label="All articles">
+<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
+<ul>
+<li><a data-id="1" href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Stillpoint Gallery</span></a></li>
+<li><a data-id="2a" href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li><a data-id="2b" href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
+<li><a data-id="3" href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li><a data-id="4" href="a-likely-story.html" aria-current="page"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
+<li><a data-id="5" href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
+<li><a data-id="6a" href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
+<li><a data-id="6b" href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
+<li><a data-id="7" href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
+<li><a data-id="8" href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
+<li><a data-id="9" href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li><a data-id="10" href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
 </ul>
 <i class="m-cue" aria-hidden="true"></i>
 </nav>
+<div id="share-panel" class="sp" popover role="dialog" aria-labelledby="sp-title" tabindex="-1" data-title="A Likely Story">
+<div class="sp-head"><p id="sp-title" class="sp-title">Share this article</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
+<p class="sp-what"><span class="sp-brain"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>A Likely Story</cite><span class="sp-host">artificial-minds.org</span></span></p>
+<ul class="sp-list">
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="g g-st g-link" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M10 14a4.6 4.6 0 0 0 6.5 0l3.2-3.2a4.6 4.6 0 0 0-6.5-6.5l-1.3 1.3M14 10a4.6 4.6 0 0 0-6.5 0l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l1.3-1.3"/></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li><a class="sp-row" href="mailto:?subject=A%20Likely%20Story&amp;body=https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html"><span class="sp-ic"><svg class="g g-st g-mail" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="2.75" y="5.25" width="18.5" height="13.5" rx="1.75"/><path class="st" d="M3.4 6.4 12 12.9l8.6-6.5"/></svg></span><span class="sp-l">Email</span></a></li>
+<li><a class="sp-row" href="https://wa.me/?text=A%20Likely%20Story%20https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="sp-l">WhatsApp</span></a></li>
+<li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-li g-li-in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="5.6" cy="5.4" r="2.3"/><rect class="fl" x="3.6" y="9.2" width="4" height="11.8" rx=".4"/><path class="fl" d="M10.2 9.2h3.8v1.7c.7-1.1 2-2 3.9-2 3 0 4.1 1.9 4.1 5V21h-4v-6.3c0-1.5-.4-2.5-1.8-2.5-1.5 0-2.2 1-2.2 2.5V21h-3.8z"/></svg></span><span class="sp-l">LinkedIn</span></a></li>
+<li><a class="sp-row" href="https://x.com/intent/tweet?text=A%20Likely%20Story&amp;url=https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span><span class="sp-l">X</span></a></li>
+<li><a class="sp-row" href="https://bsky.app/intent/compose?text=A%20Likely%20Story%20https%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-bs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></span><span class="sp-l">Bluesky</span></a></li>
+<li class="sp-js sp-morerow" hidden><button type="button" class="sp-row sp-more"><span class="sp-ic"><svg class="g g-st g-nodes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/><circle class="st nd" cx="18" cy="5" r="3"/><circle class="st nd" cx="6" cy="12" r="3"/><circle class="st nd" cx="18" cy="19" r="3"/></svg></span><span class="sp-l">More options</span></button></li>
+</ul>
+<p class="sp-field"><label for="sp-url"><span class="m-sc">Address of this article</span></label><input id="sp-url" type="text" readonly value="https://artificial-minds.org/did-ai-write-this/a-likely-story.html"></p>
+</div>
+<script>
+/* The site menu and the share panel (round 21). Without this script the menu shows three articles to read next,
+   and the share panel opens with its links and the address in a field.
+   Previous: the page keeps one note in this browser, under the key am-last: the article open now and the one
+   before it, by the numbers of the full list. The note is never sent anywhere. Home, About and the site map read
+   the note and leave it as it is.
+   Share: the address is the page's canonical link with any query or fragment taken off. The script adds Copy link,
+   and More options where the device has a share sheet. Opening the panel from the menu closes the menu first. */
+(function () {
+  'use strict';
+  var menu = document.getElementById('site-menu');
+  var full = document.getElementById('site-menu-all');
+  var panel = document.getElementById('share-panel');
+  var dots = document.querySelector('.menu-open:not(.menu-fallback)');
+  if (menu && full) previous();
+  if (panel && typeof panel.showPopover === 'function') share();
+
+  function previous() {
+    var allBtn = menu.querySelector('.m2-allbtn');
+    full.addEventListener('toggle', function (e) {
+      if (e.newState === 'open') { full.querySelector('.m2-back').focus({ preventScroll: true }); return; }
+      /* the full list has closed and the short menu shows again: the reader's place goes back to All articles */
+      var a = document.activeElement;
+      if (menu.matches(':popover-open') && (!a || a === document.body || full.contains(a))) allBtn.focus({ preventScroll: true });
+    });
+    var here = menu.getAttribute('data-here') || '', note = null, prev = null;
+    try { note = JSON.parse(localStorage.getItem('am-last') || 'null'); } catch (e) { note = null; }
+    if (note && typeof note === 'object') prev = here && note.cur === here ? note.prev : note.cur;
+    if (typeof prev !== 'string') prev = null;
+    if (here) {
+      try { localStorage.setItem('am-last', JSON.stringify({ cur: here, prev: prev })); } catch (e) {}
+    }
+    if (!prev || prev === here) return;
+    var src = full.querySelector('a[data-id="' + prev.replace(/[^0-9a-z]/g, '') + '"]');
+    if (!src) return;
+    var sec = menu.querySelector('.m2-prev'), a = sec.querySelector('a'), img = document.createElement('img');
+    a.href = src.getAttribute('href');
+    img.src = src.querySelector('img').getAttribute('src');
+    img.width = 56; img.height = 40; img.alt = ''; img.decoding = 'async';
+    a.querySelector('.m-img').appendChild(img);
+    a.querySelector('.m-t').innerHTML = src.querySelector('.m-t').innerHTML;
+    sec.hidden = false;
+    /* two of the articles to read next stay, leaving out the previous one */
+    var shown = 0;
+    Array.prototype.forEach.call(menu.querySelectorAll('.m2-next li'), function (li) {
+      li.hidden = li.getAttribute('data-id') === prev || shown >= 2;
+      if (!li.hidden) shown++;
+    });
+  }
+
+  function share() {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) return;
+    var url = canon.getAttribute('href').split('#')[0].split('?')[0];
+    var data = { title: panel.getAttribute('data-title') || document.title, url: url };
+    var status = panel.querySelector('.sp-status');
+    var copyBtn = panel.querySelector('.sp-copy');
+    var moreRow = panel.querySelector('.sp-morerow');
+    var moreBtn = panel.querySelector('.sp-more');
+    var field = panel.querySelector('.sp-field');
+    var input = field.querySelector('input');
+    var opener = null, timer = 0, busy = false;
+    document.documentElement.classList.add('sp-on');
+
+    function say(text, long) {
+      clearTimeout(timer);
+      status.classList.toggle('sp-long', !!long);
+      status.textContent = text;
+      if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
+    }
+    function manual() {
+      /* both ways of copying failed: show the address, selected, and say how to copy it */
+      field.classList.add('sp-show');
+      input.focus();
+      input.select();
+      say('Press Ctrl+C or Command+C to copy the link', true);
+    }
+    function fallback() {
+      /* the read-only field that holds the address, selected, then the old copy command */
+      var ok = false;
+      field.classList.add('sp-show');
+      input.focus();
+      input.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) {
+        field.classList.remove('sp-show');
+        copyBtn.focus({ preventScroll: true });
+        say('Link copied');
+      } else {
+        manual();
+      }
+    }
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    var native = false;
+    try {
+      native = typeof navigator.share === 'function' &&
+        (typeof navigator.canShare !== 'function' || navigator.canShare(data));
+    } catch (e) { native = false; }
+    if (native) {
+      moreRow.hidden = false;
+      moreBtn.addEventListener('click', function () {
+        if (busy) return;
+        busy = true;
+        /* called straight from the click, so the browser sees the reader's tap; a cancelled sheet is silent */
+        /* the flag stays up a moment after the sheet settles, so a double tap cannot open it twice */
+        var done = function () { setTimeout(function () { busy = false; }, 600); };
+        navigator.share(data).then(done, done);
+      });
+    }
+
+    function open(from) {
+      opener = from;
+      if (menu && menu.matches(':popover-open')) {
+        menu.hidePopover();
+        opener = dots; /* the menu row is gone, so focus goes back to the three dots */
+      }
+      field.classList.remove('sp-show');
+      status.textContent = '';
+      status.classList.remove('sp-long');
+      panel.showPopover();
+      copyBtn.focus({ preventScroll: true });
+    }
+    /* the script opens the panel itself, so it can close the menu first */
+    Array.prototype.forEach.call(document.querySelectorAll('[popovertarget="share-panel"]:not(.sp-close)'), function (b) {
+      b.removeAttribute('popovertarget');
+      b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { open(b); });
+    });
+    /* A tap or click outside the open panel only closes it: the click that follows is stopped, so it cannot
+       reach a link under the veil. A click from the keyboard (detail 0) is never stopped. */
+    var downOut = false;
+    window.addEventListener('pointerdown', function (e) {
+      downOut = panel.matches(':popover-open') && !panel.contains(e.target);
+    }, true);
+    window.addEventListener('pointercancel', function () { downOut = false; }, true);
+    window.addEventListener('click', function (e) {
+      var stop = downOut && e.detail !== 0;
+      downOut = false;
+      if (stop) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    /* Tab stays inside the panel while it is open, as in any dialog over a veil */
+    panel.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(panel.querySelectorAll('button, a[href], input'), function (el) {
+        return el.offsetParent !== null || el.getClientRects().length;
+      });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    panel.addEventListener('toggle', function (e) {
+      if (e.newState !== 'closed') return;
+      clearTimeout(timer);
+      var a = document.activeElement;
+      if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+  }
+})();
+</script>
 <!-- site-menu end --></body>
 </html>
