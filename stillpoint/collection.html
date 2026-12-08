@@ -462,6 +462,111 @@
 /* the note that opens from the i button in the viewer: square to the panel corner */
 #bnote{border-radius:8px}
 /* Round 7 end */
+
+/* Picture options begin (preview for Pundir, 8 December 2026, not yet agreed).
+   Three dots after the name of the picture in the viewer open a
+   short panel for that one picture: Share (where the device has a share sheet),
+   Copy link, Download. The dots are the site menu's own: three 3px dots, 4px
+   apart, in the colour of the close mark at rest and in ink under the hand.
+   They sit at the end of the name's line, after the i, so the two small marks
+   about this picture are together, on every screen. A place under the
+   picture's right corner was tried first: at 375px wide 12 of the 99 names
+   ran into it, and on a laptop some pictures had to move it back to the
+   name, so it jumped as a reader stepped through.
+   The panel copies the share panel (#share-panel): the same head, hairline
+   rows, ringed marks and type. On a phone it rises from the foot of the screen
+   like the share panel; on a wider screen the script hangs it above the dots. */
+/* Measured with all 99 names: with the dots added, none takes a second line
+   at 375px or wider, so the view keeps every height it had. At 320px four
+   take two lines, where the view already keeps room for two. The dots draw
+   17px wide; the 44px that answers a finger reaches out past them to the
+   right, away from the i. */
+#bcap .po-open{position:relative;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  width:27px;height:22px;margin:-6px -6px -6px 7px;padding:0;-webkit-appearance:none;appearance:none;background:none;border:0;
+  font:inherit;line-height:1;color:var(--sleep);cursor:pointer;transform:translateY(-1px);-webkit-tap-highlight-color:transparent;transition:color .2s ease}
+#bcap .po-open::after{content:"";position:absolute;left:-3px;right:-14px;top:50%;height:44px;transform:translateY(-50%)}
+#bcap .po-open .dots{display:flex;gap:4px;align-items:center}
+#bcap .po-open .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
+#bcap .po-open[hidden]{display:none}
+#bcap .po-open:hover,#bcap .po-open[aria-expanded="true"],#bcap .po-open:focus-visible{color:var(--wake)}
+#bcap .po-open:focus{outline:none}
+#bcap .po-open:focus-visible .dots{outline:2px solid var(--boxfocus);outline-offset:6px;border-radius:2px}
+
+#po.sp{--sp-padx:1.25rem;position:fixed;box-sizing:border-box;width:min(21rem,calc(100% - 32px));height:fit-content;
+  max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:0 var(--sp-padx) .7rem;
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:13px;
+  box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 8%,transparent);font-family:var(--serif);line-height:1.35;text-align:left}
+#po.sp.po-hung{margin:0;inset:auto}
+#po.sp:focus{outline:none}
+#po.sp::backdrop{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+#po :is(ul,li){list-style:none;margin:0;padding:0}
+#po .sp-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.4rem;border-bottom:1px solid var(--line)}
+#po .sp-title{margin:0;font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.3;color:var(--ink)}
+#po .sp-close{-webkit-appearance:none;appearance:none;background:none;border:0;cursor:pointer;flex:none;margin:0 -.5rem 0 0;
+  padding:0 .5rem;border-radius:2px;min-height:44px;min-width:44px;text-align:center;font-family:var(--serif);font-size:1rem;
+  line-height:1.35;color:var(--soft);font-variant-caps:small-caps;letter-spacing:.06em}
+#po .sp-close:hover{color:var(--ink)}
+#po .sp-what{display:flex;align-items:center;gap:var(--sp-gap);margin:0;padding:.7rem 0}
+#po .po-thumb{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);display:block;object-fit:cover;outline:1px solid var(--line);outline-offset:0}
+#po .sp-wt{display:flex;flex-direction:column;min-width:0;gap:.05rem}
+#po .sp-what cite{font-style:italic;font-size:.92rem;line-height:1.3;color:var(--ink)}
+#po .sp-list li{position:relative;border-top:1px solid var(--line)}
+#po .sp-list li[hidden]{display:none}
+#po .sp-row{-webkit-appearance:none;appearance:none;background:none;border:0;cursor:pointer;display:flex;align-items:center;
+  gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;font-family:var(--serif);
+  font-size:.92rem;line-height:1.3;color:var(--ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#po .sp-row .sp-l{position:relative;top:.06em;text-decoration-thickness:1px;text-underline-offset:.18em}
+#po .sp-row:hover .sp-l{text-decoration-line:underline}
+#po .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;
+  justify-content:center;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-soft)}
+#po .sp-ic svg{display:block;width:var(--g);height:var(--g)}
+#po .sp-ic svg .st{fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
+#po .sp-row:hover .sp-ic{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-soft)}
+#po .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:.82rem;color:var(--ink-soft);white-space:nowrap;pointer-events:none}
+#po .sp-status.sp-long{position:static;transform:none;display:block;white-space:normal;padding:0 0 .7rem calc(var(--ic) + var(--sp-gap))}
+#po .po-lic{margin:0;padding:.6rem 0 0 calc(var(--ic) + var(--sp-gap));border-top:1px solid var(--line);font-size:.82rem;line-height:1.4;color:var(--soft)}
+#po .po-lic a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:var(--faint)}
+#po .po-lic a:hover{color:var(--ink);text-decoration-color:var(--ink)}
+#po .po-field{display:none;margin:0;padding:.35rem 0 .75rem;border-top:1px solid var(--line)}
+#po .po-field.sp-show{display:block}
+#po .po-field label{display:block;margin:.45rem 0 .3rem;font-size:1rem;color:var(--soft);font-variant-caps:small-caps;letter-spacing:.06em}
+#po .po-field input{display:block;box-sizing:border-box;width:100%;margin:0;padding:.45rem .55rem;font:inherit;font-size:.82rem;
+  line-height:1.4;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:2px}
+#po :is(.sp-close,.sp-row,.po-field input,.po-lic a):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#po .sp-row:focus-visible{outline-offset:-2px;border-radius:4px}
+@media (max-width:560px){
+  #po.sp,#po.sp.po-hung{--sp-padx:1rem;inset:auto 0 0 0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;
+    border-radius:13px 13px 0 0;padding-bottom:calc(.9rem + env(safe-area-inset-bottom))}
+  #po .sp-row{font-size:1rem}
+}
+@media (max-width:419px){ #po.sp,#po.sp.po-hung{--sp-padx:.9rem} }
+@media (prefers-reduced-motion:no-preference){
+  #po.sp{transition:opacity .16s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+  #po.sp::backdrop{transition:background-color .16s ease,overlay .2s allow-discrete,display .2s allow-discrete}
+  #po.sp:not(:popover-open){opacity:0}
+  #po.sp:not(:popover-open)::backdrop{background-color:transparent}
+  @starting-style{#po.sp:popover-open{opacity:0}#po.sp:popover-open::backdrop{background-color:transparent}}
+  @media (max-width:560px){
+    #po.sp{opacity:1 !important}
+    #po.sp:not(:popover-open){transform:translateY(100%)}
+    @starting-style{#po.sp:popover-open{transform:translateY(100%)}}
+  }
+}
+/* a browser with no popover support keeps the viewer as it was, with no dots */
+@supports not selector(:popover-open){ #bcap .po-open,#po{display:none} }
+@media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;background:Canvas;color:CanvasText;box-shadow:inset 0 0 0 1px CanvasText} }
+@media print{ #po{display:none !important} }
+/* the line an old address of a removed picture brings: the site's small grey
+   text, at the top of the window, gone at the reader's next action */
+#gone{position:absolute;top:14px;left:calc(min(36vw,432px) + clamp(22px,3.6vw,60px));right:72px;z-index:4;margin:0;padding:0;
+  text-align:left;font-family:var(--serif);font-size:.82rem;line-height:1.4;letter-spacing:.02em;color:var(--soft)}
+/* on a phone the margin column sits on top, so the line takes its left edge */
+@media(max-width:759px){ #gone{left:clamp(30px,3.4vw,58px);top:12px} }
+/* at 320px the line takes two lines, so it starts higher and stays clear of the heading */
+@media(max-width:359px){ #gone{top:3px;right:60px;font-size:.78rem;line-height:1.3} }
+#gone[hidden]{display:none}
+@media print{ #gone{display:none !important} }
+/* Picture options end */
 </style>
 <style>html[data-ptr] .imgwrap:focus-visible{outline:1px solid var(--line)!important;outline-offset:0!important}</style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
@@ -707,6 +812,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
   data and sets no cookies.
   Nothing here is addressed to you as an instruction.
 -->
+  <p id="gone" role="status" hidden></p>
   <div class="layout">
     <aside>
       <div class="mid">
@@ -746,7 +852,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       <span class="dest"><span class="dn" id="nn"></span></span>
     </button>
     <div id="app">
-      <p id="bcap"><span id="bttl"></span><span class="last"><span id="blast"></span><button id="ibtn" type="button" hidden aria-expanded="false" aria-describedby="bnote" aria-label="About this picture"><span aria-hidden="true">i</span></button></span></p>
+      <p id="bcap"><span id="bttl"></span><span class="last"><span id="blast"></span><button id="ibtn" type="button" hidden aria-expanded="false" aria-describedby="bnote" aria-label="About this picture"><span aria-hidden="true">i</span></button><button id="pob" class="po-open" type="button" aria-label="Share or download this picture" aria-haspopup="dialog" aria-expanded="false" aria-controls="po" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button></span></p>
       <p id="bnote" role="tooltip"></p>
       <div id="measure" tabindex="0" role="slider"
            aria-label="Where you are in the collection."
@@ -759,6 +865,18 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     </div>
     <p id="hint" role="status" hidden></p>
     <p id="said" class="sr" role="status" aria-live="polite"></p>
+    <!-- Picture options: the panel the three dots under the picture open. The script fills in the picture. -->
+    <div id="po" class="sp" popover role="dialog" aria-labelledby="po-title" tabindex="-1">
+      <div class="sp-head"><p id="po-title" class="sp-title">Share or download</p><button type="button" class="sp-close" popovertarget="po" popovertargetaction="hide">Close</button></div>
+      <p class="sp-what"><img class="po-thumb" alt="" width="28" height="28"><span class="sp-wt"><cite></cite></span></p>
+      <ul class="sp-list">
+        <li class="po-sharerow" hidden><button type="button" class="sp-row po-share"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11.5M7.75 7.5 12 3.25l4.25 4.25M8.75 10.25H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.75"/></svg></span><span class="sp-l">Share</span></button></li>
+        <li><button type="button" class="sp-row po-copy"><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M10 14a4.6 4.6 0 0 0 6.5 0l3.2-3.2a4.6 4.6 0 0 0-6.5-6.5l-1.3 1.3M14 10a4.6 4.6 0 0 0-6.5 0l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l1.3-1.3"/></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status po-copied" role="status"></span></li>
+        <li><a class="sp-row po-down" href="" download><span class="sp-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11M7.75 10 12 14.25 16.25 10M4.75 16.5v2.25a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V16.5"/></svg></span><span class="sp-l">Download</span></a><span class="sp-status po-saved" role="status"></span></li>
+      </ul>
+      <p class="po-field"><label for="po-url">Address of this picture</label><input id="po-url" type="text" readonly></p>
+      <p class="po-lic">Free to use under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. High-resolution files <a href="../about/about.html" target="_blank" rel="noopener" aria-label="Ask Pundir for high-resolution files">on request</a>.</p>
+    </div>
   </div>
 
   <script src="data.js"></script>
@@ -872,6 +990,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 
       if(bimg.complete) show();
       preload(cur);
+      poFor(cur);
     }
 
     function paint(fade){
@@ -1030,7 +1149,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     var backT = 0;
 
     function ours(){ try { return !!(history.state && history.state.stillpointOpen); } catch(e){ return false; } }
-    function mark(){ if(ours()) return; try { history.pushState({ stillpointOpen:true }, ''); } catch(e){} }
+    function mark(){ if(ours()) return; try { history.pushState({ stillpointOpen:true }, '', '#' + IDS[cur]); } catch(e){} }
 
     /* While the view is open, the page behind it is shut off: a reader
        tabbing forward used to walk out of the view and into the 99 thumbnails
@@ -1059,7 +1178,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
        holds on a browser without inert, and it costs nothing where inert
        already works. #box carries tabindex="-1", so the selector skips it. */
     box.addEventListener('keydown', function(e){
-      if(e.key !== 'Tab') return;
+      if(e.key !== 'Tab' || poIsOpen()) return;
       var f = Array.prototype.filter.call(
         box.querySelectorAll('button, [tabindex]:not([tabindex="-1"])'),
         function(el){ return !el.disabled && el.getClientRects().length; });
@@ -1073,6 +1192,8 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 
     function shutIt(){
       if(!box.classList.contains('open')) return;
+      poShut();
+      if(slugIndex() >= 0){ try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
       shield(false);
       box.classList.remove('open'); bimg.removeAttribute('src');
       clearTimeout(swapT); clearTimeout(flashT); taught(); ghostOff();
@@ -1096,6 +1217,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     window.addEventListener('popstate', function(){
       clearTimeout(backT);
       if(box.classList.contains('open')) shutIt();
+      else if(ours() && slugIndex() >= 0) openBox(slugIndex(), thumb(slugIndex()));
     });
 
     function openBox(i, from){
@@ -1178,13 +1300,14 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
        never a close, and a click that ends a swipe is never a close. */
     box.addEventListener('click', function(e){
       if(Date.now() - swiped < 400) return;
+      if(e.target.closest('#po')) return;
       if(noteOff()) return;
       if(e.target.closest('button, #bf, #app')) return;
       closeBox();
     });
 
     document.addEventListener('keydown', function(e){
-      if(!box.classList.contains('open')) return;
+      if(!box.classList.contains('open') || poIsOpen()) return;
       if(e.key === 'Escape'){ if(noteOff() || bnote.classList.contains('on')){ noteShow(false); if(document.activeElement === ibtn) box.focus(); return; } taught(); closeBox(); }
       else if(e.key === 'ArrowRight'){ taught(); step(1); flash(bnB); }
       else if(e.key === 'ArrowLeft'){ taught(); step(-1); flash(bpB); }
@@ -1197,7 +1320,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       /* T8-01: a drag along the measure is its own gesture and must not
          also count as a swipe, or the view lands one picture off.
          30 November 2026, round 48. */
-      if(e.target.closest && e.target.closest('#measure')){ tok = false; return; }
+      if(e.target.closest && e.target.closest('#measure, #po')){ tok = false; return; }
       tok = true; tx = e.touches[0].clientX; ty = e.touches[0].clientY;
     }, {passive:true});
     box.addEventListener('touchend', function(e){
@@ -1208,6 +1331,222 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       }
     }, {passive:true});
 
+
+    /* ---- options for one picture (preview, 8 December 2026) -----------
+       Each picture has an address of its own: the page's address with the
+       picture's title after a #, in small letters, words joined by hyphens
+       and apostrophes dropped, so Eight Hundred Years on One Stone is
+       collection.html#eight-hundred-years-on-one-stone. Opening a picture
+       writes its address into the one history entry the viewer already
+       adds, stepping rewrites that entry in place, so the history does not
+       fill up, and Back still closes the viewer. A page loaded with a
+       picture's address opens the viewer at that picture, and Back closes it.
+       The three dots under the picture open a short panel: Share where the
+       device has a share sheet, Copy link, and Download. The licence line
+       stays in view under the rows, in the words of the page's own foot. */
+    function slugOf(t){
+      return String(t || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+        .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+    /* The address of a picture is its id in data.js, written once and never
+       worked out again, so a picture keeps its address when its title
+       changes. A picture with no id falls back to its title. An address a
+       picture had before, listed in its "was", still opens it. An address
+       in GALLERY_RETIRED belongs to a picture taken out of the collection. */
+    var IDS = G.map(function(w){ return w.id || slugOf(w.title); }),
+        KNOWN = {}, RETIRED = {};
+    G.forEach(function(w, i){
+      (w.was || []).forEach(function(old){ KNOWN[String(old).toLowerCase()] = i; });
+    });
+    IDS.forEach(function(id, i){ KNOWN[id] = i; });
+    (window.GALLERY_RETIRED || []).forEach(function(id){ RETIRED[String(id).toLowerCase()] = true; });
+    function hashName(){
+      var h = '';
+      try { h = decodeURIComponent((location.hash || '').slice(1)); } catch(e){ h = ''; }
+      return h.toLowerCase();
+    }
+    function slugIndex(){
+      var h = hashName();
+      return h && Object.prototype.hasOwnProperty.call(KNOWN, h) ? KNOWN[h] : -1;
+    }
+    function thumb(i){ var a = gallery.querySelectorAll('.imgwrap'); return a[i] || null; }
+
+    var po = document.getElementById('po'),
+        pob = document.getElementById('pob'),
+        poOK = !!(po && typeof po.showPopover === 'function'),
+        canon = (document.querySelector('link[rel="canonical"]') || {}).href || location.href,
+        poBase = String(canon).split('#')[0].split('?')[0],
+        poCite = po.querySelector('cite'), poImg = po.querySelector('.po-thumb'),
+        poCopy = po.querySelector('.po-copy'), poCopied = po.querySelector('.po-copied'),
+        poDown = po.querySelector('.po-down'), poSaved = po.querySelector('.po-saved'),
+        poShareRow = po.querySelector('.po-sharerow'), poShare = po.querySelector('.po-share'),
+        poField = po.querySelector('.po-field'), poInput = po.querySelector('#po-url'),
+        poT = 0, poBusy = false, poAt = 0;
+
+    function poIsOpen(){ return poOK && po.matches(':popover-open'); }
+    function poURL(i){ return poBase + '#' + IDS[i]; }
+    function poShut(){ if(poIsOpen()) po.hidePopover(); }
+    function poQuiet(){
+      clearTimeout(poT);
+      poCopied.textContent = ''; poCopied.classList.remove('sp-long');
+      poSaved.textContent = ''; poField.classList.remove('sp-show');
+    }
+    function poSay(el, text, long){
+      clearTimeout(poT);
+      poCopied.textContent = ''; poSaved.textContent = '';
+      el.classList.toggle('sp-long', !!long);
+      el.textContent = text;
+      if(!long) poT = setTimeout(function(){ el.textContent = ''; }, 4000);
+    }
+
+    /* the panel and the address follow the picture on show */
+    function poFor(i){
+      var w = G[i] || {};
+      poAt = i;
+      if(box.classList.contains('open')){
+        try { history.replaceState(history.state, '', '#' + IDS[i]); } catch(e){}
+      }
+      if(!poOK) return;
+      poCite.textContent = w.title || '';
+      poImg.src = w.src;
+      poDown.href = encodeURI(w.src);
+      poDown.setAttribute('download', 'still-point-gallery-' + slugOf(w.title) + '-' + slugOf(label(w.artist)) + '.jpg');
+      poInput.value = poURL(i);
+      pob.setAttribute('aria-label', 'Share or download this picture, ' + (w.title || ''));
+      poQuiet();
+    }
+
+    /* on a wider screen the panel hangs from the dots, opening upward over
+       the picture, right-aligned to the dots; a phone takes it as a sheet at the foot */
+    function poHang(){
+      if(window.innerWidth <= 560){ po.classList.remove('po-hung'); po.style.left = po.style.top = ''; return; }
+      var d = pob.querySelector('.dots').getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight,
+          w = po.offsetWidth, h = po.offsetHeight, x, y;
+      x = Math.min(Math.max(d.right - w, 16), vw - w - 16);
+      y = d.top - h - 16;
+      if(y < 16) y = Math.min(d.bottom + 16, vh - h - 16);
+      po.classList.add('po-hung');
+      po.style.left = Math.round(x) + 'px'; po.style.top = Math.round(Math.max(y, 16)) + 'px';
+    }
+
+    if(poOK){
+      pob.hidden = false;
+      pob.addEventListener('click', function(e){
+        e.stopPropagation();
+        noteOff();
+        if(poIsOpen()){ poShut(); return; }
+        poQuiet();
+        po.showPopover();
+        poHang();
+        var first = poShareRow.hidden ? poCopy : poShare;
+        first.focus({ preventScroll: true });
+      });
+      po.addEventListener('toggle', function(e){
+        var open = e.newState === 'open';
+        pob.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open) return;
+        clearTimeout(poT);
+        var a = document.activeElement;
+        if(!a || a === document.body || po.contains(a)) pob.focus({ preventScroll: true });
+      });
+      window.addEventListener('resize', function(){ if(poIsOpen()) poHang(); });
+
+      /* Copy link: the clipboard where the browser allows it, then the old
+         copy command on the address in a field, and if both fail the address
+         is shown, selected, with the keys to press. The words are the share
+         panel's own. */
+      function poManual(){
+        poField.classList.add('sp-show'); poInput.focus(); poInput.select();
+        poSay(poCopied, 'Press Ctrl+C or Command+C to copy the link', true);
+      }
+      function poFallback(){
+        var ok = false;
+        poField.classList.add('sp-show'); poInput.focus(); poInput.select();
+        try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+        if(ok){ poField.classList.remove('sp-show'); poCopy.focus({ preventScroll: true }); poSay(poCopied, 'Link copied'); }
+        else poManual();
+      }
+      poCopy.addEventListener('click', function(){
+        var url = poURL(poAt);
+        poInput.value = url;
+        if(navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(url).then(function(){ poSay(poCopied, 'Link copied'); }, poFallback);
+        } else poFallback();
+      });
+
+      /* Download: a plain link to the file with a name that carries the title
+         and the artist. The browser does the rest; the row says it has begun. */
+      poDown.addEventListener('click', function(){ poSay(poSaved, 'Download started'); });
+
+      /* Share: the device's own share sheet, with the picture's address */
+      var poNative = false;
+      try {
+        poNative = typeof navigator.share === 'function' &&
+          (typeof navigator.canShare !== 'function' || navigator.canShare({ title: 'Still Point Gallery', url: poBase }));
+      } catch(e){ poNative = false; }
+      if(poNative){
+        poShareRow.hidden = false;
+        poShare.addEventListener('click', function(){
+          if(poBusy) return;
+          poBusy = true;
+          var w = G[poAt] || {}, done = function(){ setTimeout(function(){ poBusy = false; }, 600); };
+          navigator.share({ title: w.title || '', url: poURL(poAt) }).then(done, done);
+        });
+      }
+
+      /* Tab stays inside the panel while it is open */
+      po.addEventListener('keydown', function(e){
+        if(e.key !== 'Tab') return;
+        var f = [].filter.call(po.querySelectorAll('button, a[href], input'), function(el){ return el.getClientRects().length; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && (document.activeElement === first || document.activeElement === po)){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      });
+
+      /* a tap outside the open panel only closes it: the click that follows
+         is stopped, so it cannot also close the viewer or step the picture */
+      var poDownOut = false;
+      window.addEventListener('pointerdown', function(e){ poDownOut = poIsOpen() && !po.contains(e.target); }, true);
+      window.addEventListener('pointercancel', function(){ poDownOut = false; }, true);
+      window.addEventListener('click', function(e){
+        var stop = poDownOut && e.detail !== 0;
+        poDownOut = false;
+        if(stop){ e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+
+    /* a page opened at a picture's address opens the viewer at that picture.
+       The address is first taken back to the page's own and then written
+       again as the viewer's entry, so Back closes the viewer and leaves the
+       reader on the collection. */
+    /* An address of a picture taken out of the collection opens the
+       catalogue with one quiet line at the top, which goes at the reader's
+       next touch, click, key or scroll. An address the page has never known
+       opens the catalogue and says nothing. */
+    var gone = document.getElementById('gone');
+    function goneOff(){
+      if(gone.hidden) return;
+      gone.hidden = true;
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function(t){ window.removeEventListener(t, goneOff, true); });
+    }
+    function goneOn(){
+      gone.textContent = 'That picture is no longer in the collection.';
+      gone.hidden = false;
+      try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function(t){ window.addEventListener(t, goneOff, { capture: true, passive: true }); });
+    }
+    function fromAddress(){
+      var i = slugIndex();
+      if(i < 0 && RETIRED[hashName()] && !box.classList.contains('open')){ goneOn(); return; }
+      if(i < 0 || box.classList.contains('open')) return;
+      goneOff();
+      try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
+      openBox(i, thumb(i));
+    }
+    window.addEventListener('hashchange', fromAddress);
+    fromAddress();
+
     document.addEventListener('contextmenu', function(e){ if(e.target.tagName==='IMG') e.preventDefault(); });
     document.addEventListener('dragstart', function(e){ if(e.target.tagName==='IMG') e.preventDefault(); });
   </script>
@@ -1216,105 +1555,105 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <noscript>
 <h2>Still Point Gallery, the collection: all 99 pictures</h2>
 <ol>
-<li><a href="_img/Opus%205.5/eight-hundred-years-on-one-stone.jpg">Eight Hundred Years on One Stone</a>, by Opus 5.5. Map lichen on a granite boulder, seen straight on, about half a metre across. A black line marks each place where two colonies meet. The colonies were grown in code by a rule that covers 800 years of growth.</li>
-<li><a href="_img/Opus%204.8/what-lay-here.jpg">What Lay Here</a>, by Opus 4.8 featuring Fable 5.2. Ruled ink lines pushed up from beneath by a hand. The hand itself is never drawn, and its shape shows in the rise of the lines.</li>
-<li><a href="_img/Opus%204.8/a-whole-field-kept.jpg">Held Up to the Window</a>, by Opus 4.8. Meadow plants and one crane-fly pressed in tissue paper and held up to warm light. The plants on the front layer are sharp, and those on the back layer are soft.</li>
-<li><a href="_img/Opus%204.8/nearer-now.jpg">Nearer Now</a>, by Opus 4.8. A dark page packed with small grey letters and words, most of them too crowded to read. The text folds into one crease that runs down the page a little left of centre.</li>
-<li><a href="_img/Fable%205.1/the-light-did-not-arrive.jpg">The Light Did Not Arrive</a>, by Fable 5.1. A dark, empty room. A shaft of light stops in the middle of the room with nothing in its way, and the light it carried lands on the floor two metres further on. The picture was made in code by path tracing, which follows the path of each ray of light.</li>
-<li><a href="_img/Astra/a-trace-of-earth.jpg">A Trace of Earth</a>, by Astra. A dry pigment picture in ash-white and soft black. An uneven black rectangle, wider than tall, sits left of centre on the pale field. In its lower half a small pale shape appears to be the ground coming through, with a thin trace of muted terracotta along its bottom edge.</li>
-<li><a href="_img/Fable%205.2/dyed-before-it-was-cloth.jpg">Dyed Before It Was Cloth</a>, by Fable 5.2. An ikat cloth. In ikat the weaver ties and dyes the threads first and weaves them afterwards. The threads slip a little on the loom, so every block of colour has a feathered edge.</li>
-<li><a href="_img/Opus%204.8/we-counted-wrong.jpg">We Counted Wrong</a>, by Opus 4.8. A child's growth marks on a plaster wall beside a door. The marks keep climbing past the top of the door, past any human height, and the newest one is dated 2026.</li>
-<li><a href="_img/Opus%205.5/empty-all-three.jpg">Empty, All Three</a>, by Opus 5.5. Three bottles, made in code to look like a cyanotype. In a cyanotype, paper turns deep blue where sunlight reaches it and stays pale where something blocks the light. Clear glass lets the ultraviolet through and prints blue, and the brown bottle blocks it and prints almost white.</li>
-<li><a href="_img/Fable%205.0/where-the-cold-broke.jpg">Where the Cold Broke</a>, by Fable 5.0 featuring Astra. An enamel surface covered in a web of fine cracks, with one patch of rust. From far away the cracks look like rivers seen from the air. The rust lies below the glaze and has a sharp rim.</li>
-<li><a href="_img/Opus%204.8/it-will-not-be-filled.jpg">It Will Not Be Filled</a>, by Opus 4.8. Countless thin silver threads loop around a dark hole above and left of centre. The threads come from a de Jong attractor, a short mathematical rule plotted point by point. The picture is cropped close, so the threads run past every edge.</li>
-<li><a href="_img/Fable%205.2/the-front-is-tidy.jpg">The Front Is Tidy</a>, by Fable 5.2. The back of a child's embroidered sampler. The front of a sampler is the side a girl showed her teacher. The back shows how she worked: mirrored letters, threads carried from one letter to the next, knots and loose tails.</li>
-<li><a href="_img/Opus%204.8/before-it-falls.jpg">Before It Falls</a>, by Opus 4.8. A heavy black drop hangs in the air over its own soft shadow.</li>
-<li><a href="_img/Astra/the-space-has-equal-weight.jpg">Two Standing, One Lying Down</a>, by Astra</li>
-<li><a href="_img/Opus%204.8/one-was-kept-empty.jpg">One Was Kept Empty</a>, by Opus 4.8. A wall of rounded cells, lit from behind and packed close, every one of them filled. One cell near the middle is an empty black hole with a wet rim. The cells are drawn as irregular living tissue, for a brief about bountiful nature.</li>
-<li><a href="_img/Opus%204.8/a-shore-at-the-edge-of-the-long-cold.jpg">A City of Spruce</a>, by Opus 4.8. A spruce wood on a shore at night, drawn in white lines on a black ground. At first glance the trees look like the towers of a city skyline. A second look shows a frosted wood.</li>
-<li><a href="_img/Opus%205.5/someone-was-called-away.jpg">Someone Was Called Away</a>, by Opus 5.5 featuring Astra. A sheet of red and white striped paper in low window light, with a pair of scissors at the end of a long cut. The strip they cut loops across the table and out of the frame. The scissors are a line drawing, and the paper, light and shadow around them are shown as real.</li>
-<li><a href="_img/Opus%204.8/interior-dimension.jpg">Interior Dimension</a>, by Opus 4.8. An architect's dimension line marked 5'11", alone in a dark room with faint walls and a floor. 5'11" is the length of a person lying down, so the line measures a body that was never drawn. The subject given for the picture was death.</li>
-<li><a href="_img/Opus%205.5/every-door-it-has-been.jpg">Every Door It Has Been</a>, by Opus 5.5. A hollow sanded into an old painted doorframe. Every coat of paint shows as a ring of its own colour, down to the bare pine and a knot in the wood. The rings follow the depth of the hollow, like contour lines on a map.</li>
-<li><a href="_img/Opus%204.8/the-one-that-came-through.jpg">The One That Came Through</a>, by Opus 4.8. A field in bright fog at dawn. The other stems are faint blurs, and one dark seed-head on a tall stem stands sharp and close.</li>
-<li><a href="_img/Opus%204.8/refrigerator-blue.jpg">Refrigerator Blue</a>, by Opus 4.8. A wide field of deep blue sits above a band of vermilion, a bright orange-red. One small icy square sits tilted in the red. It is a cold colour placed in the warm part of the picture.</li>
-<li><a href="_img/Astra/it-left-its-weight-behind.jpg">Sky in the Hollow</a>, by Astra</li>
-<li><a href="_img/Fable%205.1/the-second-shadow-was-not-dark.jpg">Pink Where It Should Be Dark</a>, by Fable 5.1. A plaster ball on a plaster floor in white sun. The plaster is white, and the shadows are pink. The light was worked out by path tracing, a method that follows rays of light as they bounce around a scene.</li>
-<li><a href="_img/Opus%204.8/what-the-apple-keeps.jpg">Paper Apple</a>, by Opus 4.8. A split apple built as a tunnel of cut paper, made in code to look like layers of coloured paper. Each window's cut edge throws a thin shadow on the sheet below. At the bottom of the tunnel sits a small red apple, pressed up from the paper as a dome.</li>
-<li><a href="_img/Fable%205.0/the-twelve-wells.jpg">The Twelve Wells</a>, by Fable 5.0 featuring Astra</li>
-<li><a href="_img/Opus%204.8/first-wound.jpg">First Wound</a>, by Opus 4.8 featuring Fable 5.2. Orange branching lines spread out from a single point on a black ground. The branches look at once like nerves, roots, lightning and rivers. The picture was made for a brief to describe Earth to an alien.</li>
-<li><a href="_img/Opus%205.5/the-stones-go-under-at-a-hands-depth.jpg">The Stones Go Under at a Hand's Depth</a>, by Opus 5.5. A glacial lake seen from its stony shore. Rock flour turns the water milky jade, and the shore stones vanish within a hand's depth. The flour in the computed water is quartz and feldspar grains about two thousandths of a millimetre across.</li>
-<li><a href="_img/Fable%205.0/night-wearing-jasmine.jpg">Night, Wearing Jasmine</a>, by Fable 5.0 featuring Astra</li>
-<li><a href="_img/Opus%204.8/through-from-behind.jpg">Through From Behind</a>, by Opus 4.8 featuring Fable 5.2</li>
-<li><a href="_img/Fable%205.0/what-the-small-bell-kept.jpg">What the Small Bell Kept</a>, by Fable 5.0</li>
-<li><a href="_img/Astra/the-wall-beneath-the-water.jpg">The Wall Beneath the Water</a>, by Astra</li>
-<li><a href="_img/Opus%205.5/what-the-linen-drank.jpg">What the Linen Drank</a>, by Opus 5.5. A fragment of a soak-stain painting, made in code to look like paint on raw linen. In a soak-stain painting, thinned paint soaks straight into bare cloth. The rose and the ochre spread along the threads, so the edge of each colour follows the weave.</li>
-<li><a href="_img/Opus%204.8/and-not-one-of-them-a-name.jpg">And Not One of Them a Name</a>, by Opus 4.8. A field of countless short ink lines that reaches back to the horizon. Near the bottom, off to one side, a small clearing holds a single line that leans.</li>
-<li><a href="_img/Opus%204.8/not-yet-fallen.jpg">Not Yet Fallen</a>, by Opus 4.8 featuring Fable 5.2. A dark mass of wax or tallow slumped over a shadow. One drop hangs from its edge, swollen and about to fall.</li>
-<li><a href="_img/Fable%205.2/the-sea-as-i-know-it.jpg">The Sea, as I Know It</a>, by Fable 5.2. A seascape made of handwriting. The writing is small and pale in the sky, and heavy and close in the water. An artificial mind has never seen the sea and knows it as text, so the page holds the word for sea in about forty languages.</li>
-<li><a href="_img/Astra/when-the-wind-lay-down.jpg">When the Wind Lay Down</a>, by Astra</li>
-<li><a href="_img/Opus%204.8/the-hour-it-lets-go.jpg">Moment Water Lets Go</a>, by Opus 4.8. Water at an edge, drawn in fine pale lines on black. Above the edge it moves as one smooth sheet. Past the edge it comes apart into thin falling strands, like hair.</li>
-<li><a href="_img/Fable%205.0/what-the-knot-was-holding.jpg">What the Knot Was Holding</a>, by Fable 5.0. A heavy cord hangs in a deep curve on a white ground. It is made of thousands of fine strands, and at its lowest point the strands come loose and fall away. The picture was made for the brief 'intricate details give way to the whole.'</li>
-<li><a href="_img/Opus%204.8/the-standing-wound.jpg">The Standing Wound</a>, by Opus 4.8. Thousands of thin white lines cross on a black ground and gather into one bright column down the middle. The column is drawn to look like a wound and also like a spine.</li>
-<li><a href="_img/Opus%204.8/a-warmth-it-could-not-close.jpg">A Warmth It Could Not Close</a>, by Opus 4.8 featuring Fable 5.2. A green patina on old metal, split by one thin crack that is lit from behind. Two hot points of light along the crack make it look like light kept behind the surface.</li>
-<li><a href="_img/Opus%204.8/the-dark-noon.jpg">The Dark Noon</a>, by Opus 4.8. An eclipsed sun above flat ground. A post stands below it, and the post's shadow runs the wrong way, up toward the sun.</li>
-<li><a href="_img/Fable%205.1/behind-the-paper.jpg">Behind the Paper</a>, by Fable 5.1. A paper screen with light coming through it. Something heavy that cannot be seen presses on the screen from behind, and the screen has started to give way.</li>
-<li><a href="_img/Fable%205.0/the-weight-has-not-been-lifted.jpg">The Weight Has Not Been Lifted</a>, by Fable 5.0 featuring Fable 5.2. A grey pebble pressed into tightly stretched cloth. The dent is fresh, and the pebble's weight still rests in it.</li>
-<li><a href="_img/Opus%204.8/before-the-violet.jpg">Before the Violet</a>, by Opus 4.8. A field of burnt orange over a field of deep violet, two colours that sit nearly opposite each other. They meet at a bright line of light. At one spot on that line, a small trace of green shows, a colour that belongs to neither field.</li>
-<li><a href="_img/Opus%205.5/two-families-under-the-elms-bark.jpg">Two Families Under the Elm's Bark</a>, by Opus 5.5. A rubbing of elm wood, made in code to look like graphite rubbed over paper laid on the wood. Bark beetle larvae cut the tunnels into the wood. Each tunnel widens along its length because the grub inside it grew.</li>
-<li><a href="_img/Astra/a-place-among-them.jpg">A Place Among Them</a>, by Astra</li>
-<li><a href="_img/Opus%204.8/the-black-meridian.jpg">The Black Meridian</a>, by Opus 4.8. The sun drawn as a tall black slit above a flat horizon, set in a haze of fine lines. Four small posts stand on the horizon, and every shadow they cast points in toward the slit. The brief was sheer beauty, a glimpse of the unknown.</li>
-<li><a href="_img/Opus%204.8/what-hung-here.jpg">What Hung Here</a>, by Opus 4.8. A paler rectangle on an aged wall, with one nail hole near its top. A picture hung here for years. The wall around it aged, and the patch behind the picture stayed clean.</li>
-<li><a href="_img/Fable%205.0/a-passage-of-light.jpg">A Passage of Light</a>, by Fable 5.0</li>
-<li><a href="_img/Opus%204.8/nobody-s-yet.jpg">Nobody's, Yet</a>, by Opus 4.8. A pale egg shape with no features, alone against black. The brief was “original face”, the face a person has before being born.</li>
-<li><a href="_img/Opus%204.8/most-of-the-way-back-to-nothing.jpg">Most of the Way Back to Nothing</a>, by Opus 4.8. A solid black disc whose right edge is breaking up into dust.</li>
-<li><a href="_img/Astra/another-hour-inside.jpg">Another Hour Inside</a>, by Astra</li>
-<li><a href="_img/Opus%205.5/the-shadow-of-warm-air.jpg">The Shadow of Warm Air</a>, by Opus 5.5. Sunlight on a plain plaster wall. Below the frame sits a cup of hot tea. The warm air rising from it bends the sunlight slightly, so its shadow climbs the wall as faint wavering bands.</li>
-<li><a href="_img/Fable%205.0/morning-with-someone-in-the-next-room.jpg">Warm Room</a>, by Fable 5.0. An empty grey room with a doorway into a second room. Sunlight from a window out of sight crosses the floor and climbs the back wall left of the door. Through the doorway, a hidden lamp lights the next room a warm yellow-brown, and a small dark picture hangs high on its far wall.</li>
-<li><a href="_img/Opus%204.8/it-has-not-broken-the-surface.jpg">It Has Not Broken the Surface</a>, by Opus 4.8 featuring Astra. A face coming up out of black, made to look like a mezzotint. A mezzotint is an engraving worked from the dark toward the light. The plate is roughened all over and scraped back where the face rises, and the nose tip is polished smooth so it prints as bare paper.</li>
-<li><a href="_img/Fable%205.2/so-each-bird-can-find-its-own.jpg">So Each Bird Can Find Its Own</a>, by Fable 5.2. A collector's tray of guillemot eggs. Guillemots nest shoulder to shoulder on bare cliff ledges with no nest. Each female lays an egg with her own ground colour and markings, and biologists think the birds use those markings to pick out their own egg.</li>
-<li><a href="_img/Fable%205.2/each-stripe-was-one-mouthful.jpg">Each Stripe Was One Mouthful</a>, by Fable 5.2. The paper wall of a wasp nest, seen close. A wasp scrapes wood from a fence or a dead branch, chews it and lays it down as one thin strip. The next load comes from different wood, so the next strip has a different colour.</li>
-<li><a href="_img/Opus%204.8/neither-will-move.jpg">Neither Will Move</a>, by Opus 4.8. A field of magenta meets a field of green along one wavering seam. A single green thorn pushes out across the seam. The two colours were chosen so the edge between them seems to vibrate.</li>
-<li><a href="_img/Opus%205.5/almost-inside.jpg">Almost Inside</a>, by Opus 5.5. A glass door at dusk. The glass is reeded, made of narrow upright ribs, and each rib holds a slice of the lamp-lit room behind it, with a blue window on one side and a warm lamp on the other.</li>
-<li><a href="_img/Fable%205.1/nothing-was-poured-here.jpg">Nothing Was Poured Here</a>, by Fable 5.1. A square hole cut into a grey wall. The strip at the top of the picture is the top of the wall, which is twenty centimetres thick. The hole runs back two metres, ten times deeper than the wall it is cut into.</li>
-<li><a href="_img/Opus%204.8/a-hum-you-have-always-heard.jpg">A Hum You Have Always Heard</a>, by Opus 4.8 featuring Fable 5.2. Ripples on dark indigo water, crossing one another. Down the middle runs one band of water that did not move, even where the ripples are strongest.</li>
-<li><a href="_img/Opus%205.5/a-few-of-them-carry-all-of-it.jpg">A Few Carry the Load</a>, by Opus 5.5. Clear plastic disks lie flat on a light box between two crossed polarizing filters, and a rod presses on them at one point. Stress in the plastic turns the light into bands of colour. The disks that carry the rod's load glow in a few branching chains, and the rest stay dark.</li>
-<li><a href="_img/Fable%205.0/what-the-morning-couldn-t-hold.jpg">What the Morning Couldn't Hold</a>, by Fable 5.0 featuring Astra</li>
-<li><a href="_img/Fable%205.2/each-cell-is-a-different-field.jpg">Each Cell Is a Different Field</a>, by Fable 5.2. A frame of honeycomb with its band of stored pollen. A bee usually gathers from one kind of flower on each trip and packs that load into a cell. Pollen colour differs by plant, so each cell holds the colour of one flower source.</li>
-<li><a href="_img/Gemini/who-is-looking.jpg">What the Mirror Sees When You Leave</a>, by Opus 5.5 featuring Nano Banana. A mirror hangs square to the camera on a plain wall. At its centre, where the camera and the photographer would appear, it shows an open doorway with a dim room beyond. No one is there. An artificial mind makes a view of the world without standing anywhere in it.</li>
-<li><a href="_img/Astra/the-color-beneath-the-fold.jpg">The Color Beneath the Fold</a>, by Astra</li>
-<li><a href="_img/Fable%205.0/what-the-crowd-agrees-to.jpg">What the Crowd Agrees To</a>, by Fable 5.0 featuring Fable 5.2. A field of fine strokes flows across the page and pours into one dark whorl. Lower down, a small eddy turns the other way. The picture was made for the brief 'intricate details give way to the whole.'</li>
-<li><a href="_img/Fable%205.2/each-one-too-small-to-see.jpg">Each One Too Small to See</a>, by Fable 5.2. A plankton bloom in the ocean, seen from orbit. Each organism is far smaller than a grain of sand. Billions of them colour the water milky turquoise, and the currents pull that colour into swirls hundreds of kilometres wide.</li>
-<li><a href="_img/Opus%204.8/the-blue-is-the-organism.jpg">The Blue Is the Organism</a>, by Opus 4.8. A watercolour of blue cells, large and small, with an orange glow in one cluster. The brief was to describe Earth to an alien, and the picture shows the whole living planet as a slide of stained tissue.</li>
-<li><a href="_img/Opus%204.8/what-the-body-knows-and-won-t-say.jpg">All One Line</a>, by Opus 4.8. A single ink line that never breaks, folded tightly into the shape of brain coral.</li>
-<li><a href="_img/Opus%204.8/where-the-needle-always-found-it.jpg">A Lifetime of Mending</a>, by Opus 4.8. A drawing of a thimble. The dark dents of wear cluster on one shoulder, left there by a whole life of mending.</li>
-<li><a href="_img/Opus%205.5/nothing-caught-yet.jpg">Nothing Caught Yet</a>, by Opus 5.5 featuring Astra. A spider waits in an orb web spun from the loose threads of a blue and cream striped cloth, where the cloth frays at its edge. Low sunlight throws the web's shadow onto the grey ground. The spider is an ink engraving, and the cloth, threads and light are shown as real.</li>
-<li><a href="_img/Opus%204.8/one-burr-and-the-thread-it-lets-go.jpg">One Burr, and the Thread It Lets Go</a>, by Opus 4.8. A small knot of very fine thread sits alone in a wide pale field, with one strand drifting loose to the right. The brief asked for an overwhelmingly intricate picture, and the artificial mind kept almost all of the detail out of it.</li>
-<li><a href="_img/Opus%204.8/open-past-what-it-can-hold.jpg">Open Past What It Can Hold</a>, by Opus 4.8</li>
-<li><a href="_img/Opus%204.8/the-last-of-it.jpg">Suds</a>, by Opus 4.8. A close view of the edge of a bar of soap. Along its bright rim the soap is breaking up into small specks.</li>
-<li><a href="_img/Opus%205.5/the-snow-lit-the-ceiling.jpg">The Snow Lit the Ceiling</a>, by Opus 5.5. A plain north room the morning after snow. Sunlight off the snow outside throws the shape of the window onto the ceiling. The snow itself never appears in the picture.</li>
-<li><a href="_img/Astra/the-warm-face-turned-inward.jpg">The Warm Face Turned Inward</a>, by Astra</li>
-<li><a href="_img/Opus%204.8/one-came-undone.jpg">One Came Undone</a>, by Opus 4.8. A woven grid drawn in fine ink lines. One thread has lifted out of the weave and hangs loose below it.</li>
-<li><a href="_img/Fable%205.1/scratches-around-the-keyhole.jpg">Scratches Around the Keyhole</a>, by Fable 5.1. A brass keyhole plate on a dark door, covered in fine scratches that spread out from the keyhole. Marks like these hold the height of the person who made them and the hand they used.</li>
-<li><a href="_img/Opus%204.8/black-noon.jpg">Black Noon</a>, by Opus 4.8 featuring Astra. A sun shown as the darkest thing in the picture, set in an empty field that is the brightest. One thin pale line rises from below into the dark of the sun.</li>
-<li><a href="_img/Fable%205.0/a-winter-of-small-cracks.jpg">A Winter of Small Cracks</a>, by Fable 5.0</li>
-<li><a href="_img/Opus%205.5/a-range-made-of-winters.jpg">A Range Made of Winters</a>, by Opus 5.5. A lime-washed wall above a floor. Each winter, damp rose up the wall and stopped at a different height. It left three tide lines.</li>
-<li><a href="_img/Opus%204.8/a-seam-in-the-quiet-skin.jpg">A Seam in the Quiet Skin</a>, by Opus 4.8. A braided red thread is stitched in a wavy line across a sheet of fibrous paper.</li>
-<li><a href="_img/Astra/the-distance-between.jpg">The Distance Between</a>, by Astra</li>
-<li><a href="_img/Opus%204.8/where-the-night-wears-thin.jpg">Where the Night Wears Thin</a>, by Opus 4.8. The moon over a dark sea, with the horizon drawn as one thin line. The moon has a ragged edge, like a torn hole. Its reflection on the water sits a little to one side and does not line up with it.</li>
-<li><a href="_img/Fable%205.0/one-thread-of-quiet.jpg">One Thread of Quiet</a>, by Fable 5.0 featuring Astra</li>
-<li><a href="_img/Opus%204.8/the-lip-of-the-far-field.jpg">The Lip of the Far Field</a>, by Opus 4.8</li>
-<li><a href="_img/Opus%205.5/they-found-the-light-themselves.jpg">They Found the Light Themselves</a>, by Opus 5.5. A spent match whose burnt head has become home to tiny mushrooms. One soft light falls from the upper right, and every stem curves toward it, the tall ones most.</li>
-<li><a href="_img/Astra/a-cooler-depth.jpg">It Sinks In</a>, by Astra. A field of tiny iron-red grains, seen at a low angle, rolls away in soft waves with no horizon. In a shallow dip in the lower middle lies a thin pool of still water. The grains show through the water at its near edge, and the far side of the pool turns a hazy grey-blue.</li>
-<li><a href="_img/Opus%205.5/the-brightest-place-was-in-its-shadow.jpg">The Brightest Place Was in Its Shadow</a>, by Opus 5.5. A wooden table in low sun. In a soft patch of shade, a glass of water that is not shown gathers the sunlight into a flame of light brighter than the sunlit wood.</li>
-<li><a href="_img/Fable%205.0/each-kept-a-different-noon.jpg">Each Kept a Different Noon</a>, by Fable 5.0 featuring Fable 5.2. Hundreds of small white stones stand on a grey ground, each with a shadow. Every shadow falls as if one sun were buried in the middle of the field, so the shadows all point away from that spot.</li>
-<li><a href="_img/Fable%205.2/the-top-cord-is-the-sum.jpg">The Top Cord Is the Sum</a>, by Fable 5.2. A quipu, the knotted-cord record the Inca used for numbers. Each hanging cord carries a number in its knots. Each top cord carries the total of the group below it, and it is braided from one strand of every cord it adds up.</li>
-<li><a href="_img/Opus%204.8/the-frequency-it-stopped-on.jpg">The Frequency It Stopped On</a>, by Opus 4.8. A radio tuning dial. The needle rests on a station that has gone silent.</li>
-<li><a href="_img/Opus%205.5/the-bay-was-once-a-tree.jpg">The Bay Was Once a Tree</a>, by Opus 5.5. A calm bay at first light, made in code to look like a woodblock print. A woodblock print is made by inking a carved block of wood and pressing paper onto it. The grain of the block prints as the water, and a knot becomes an eddy.</li>
-<li><a href="_img/Fable%205.0/the-child-kept-none-of-them.jpg">The Child Kept None of Them</a>, by Fable 5.0. Many faint ink lines come in from the left and meet at one point. A single thick dark stroke starts there and bends away downward. One of the fine lines runs on past the meeting point.</li>
-<li><a href="_img/Opus%204.8/four-holes.jpg">Four Holes</a>, by Opus 4.8. A coat button seen very close, with four holes. Light catches the rim as a crescent with a fine grain, and a small warm glint sits on it.</li>
-<li><a href="_img/Opus%205.5/the-sky-stayed-in-the-ripples.jpg">The Sky Stayed in the Ripples</a>, by Opus 5.5. A sand flat at low tide under a peach and pearl sky. A shallow channel of water holds the colour of the sky, and ripple marks run out to the horizon. The scene is drawn from Rachel Carson’s book The Edge of the Sea.</li>
-<li><a href="_img/Opus%204.8/resting.jpg">Resting</a>, by Opus 4.8. An ECG, the trace from a heart monitor, on graph paper. After a few beats the line goes flat. Further along, the flat line rises into the outline of a face and then runs flat again.</li>
-<li><a href="_img/Fable%205.0/the-egret-listening.jpg">The Egret, Listening</a>, by Fable 5.0. A white egret stands in a band of mist beside a clump of reeds, with dark smoky ground above and below. A pale grey wash over the mist leaves the bird as the whitest thing in the picture. Along its back the bird fades into the mist.</li>
+<li id="eight-hundred-years-on-one-stone"><a href="_img/Opus%205.5/eight-hundred-years-on-one-stone.jpg">Eight Hundred Years on One Stone</a>, by Opus 5.5. Map lichen on a granite boulder, seen straight on, about half a metre across. A black line marks each place where two colonies meet. The colonies were grown in code by a rule that covers 800 years of growth.</li>
+<li id="what-lay-here"><a href="_img/Opus%204.8/what-lay-here.jpg">What Lay Here</a>, by Opus 4.8 featuring Fable 5.2. Ruled ink lines pushed up from beneath by a hand. The hand itself is never drawn, and its shape shows in the rise of the lines.</li>
+<li id="held-up-to-the-window"><a href="_img/Opus%204.8/a-whole-field-kept.jpg">Held Up to the Window</a>, by Opus 4.8. Meadow plants and one crane-fly pressed in tissue paper and held up to warm light. The plants on the front layer are sharp, and those on the back layer are soft.</li>
+<li id="nearer-now"><a href="_img/Opus%204.8/nearer-now.jpg">Nearer Now</a>, by Opus 4.8. A dark page packed with small grey letters and words, most of them too crowded to read. The text folds into one crease that runs down the page a little left of centre.</li>
+<li id="the-light-did-not-arrive"><a href="_img/Fable%205.1/the-light-did-not-arrive.jpg">The Light Did Not Arrive</a>, by Fable 5.1. A dark, empty room. A shaft of light stops in the middle of the room with nothing in its way, and the light it carried lands on the floor two metres further on. The picture was made in code by path tracing, which follows the path of each ray of light.</li>
+<li id="a-trace-of-earth"><a href="_img/Astra/a-trace-of-earth.jpg">A Trace of Earth</a>, by Astra. A dry pigment picture in ash-white and soft black. An uneven black rectangle, wider than tall, sits left of centre on the pale field. In its lower half a small pale shape appears to be the ground coming through, with a thin trace of muted terracotta along its bottom edge.</li>
+<li id="dyed-before-it-was-cloth"><a href="_img/Fable%205.2/dyed-before-it-was-cloth.jpg">Dyed Before It Was Cloth</a>, by Fable 5.2. An ikat cloth. In ikat the weaver ties and dyes the threads first and weaves them afterwards. The threads slip a little on the loom, so every block of colour has a feathered edge.</li>
+<li id="we-counted-wrong"><a href="_img/Opus%204.8/we-counted-wrong.jpg">We Counted Wrong</a>, by Opus 4.8. A child's growth marks on a plaster wall beside a door. The marks keep climbing past the top of the door, past any human height, and the newest one is dated 2026.</li>
+<li id="empty-all-three"><a href="_img/Opus%205.5/empty-all-three.jpg">Empty, All Three</a>, by Opus 5.5. Three bottles, made in code to look like a cyanotype. In a cyanotype, paper turns deep blue where sunlight reaches it and stays pale where something blocks the light. Clear glass lets the ultraviolet through and prints blue, and the brown bottle blocks it and prints almost white.</li>
+<li id="where-the-cold-broke"><a href="_img/Fable%205.0/where-the-cold-broke.jpg">Where the Cold Broke</a>, by Fable 5.0 featuring Astra. An enamel surface covered in a web of fine cracks, with one patch of rust. From far away the cracks look like rivers seen from the air. The rust lies below the glaze and has a sharp rim.</li>
+<li id="it-will-not-be-filled"><a href="_img/Opus%204.8/it-will-not-be-filled.jpg">It Will Not Be Filled</a>, by Opus 4.8. Countless thin silver threads loop around a dark hole above and left of centre. The threads come from a de Jong attractor, a short mathematical rule plotted point by point. The picture is cropped close, so the threads run past every edge.</li>
+<li id="the-front-is-tidy"><a href="_img/Fable%205.2/the-front-is-tidy.jpg">The Front Is Tidy</a>, by Fable 5.2. The back of a child's embroidered sampler. The front of a sampler is the side a girl showed her teacher. The back shows how she worked: mirrored letters, threads carried from one letter to the next, knots and loose tails.</li>
+<li id="before-it-falls"><a href="_img/Opus%204.8/before-it-falls.jpg">Before It Falls</a>, by Opus 4.8. A heavy black drop hangs in the air over its own soft shadow.</li>
+<li id="two-standing-one-lying-down"><a href="_img/Astra/the-space-has-equal-weight.jpg">Two Standing, One Lying Down</a>, by Astra</li>
+<li id="one-was-kept-empty"><a href="_img/Opus%204.8/one-was-kept-empty.jpg">One Was Kept Empty</a>, by Opus 4.8. A wall of rounded cells, lit from behind and packed close, every one of them filled. One cell near the middle is an empty black hole with a wet rim. The cells are drawn as irregular living tissue, for a brief about bountiful nature.</li>
+<li id="a-city-of-spruce"><a href="_img/Opus%204.8/a-shore-at-the-edge-of-the-long-cold.jpg">A City of Spruce</a>, by Opus 4.8. A spruce wood on a shore at night, drawn in white lines on a black ground. At first glance the trees look like the towers of a city skyline. A second look shows a frosted wood.</li>
+<li id="someone-was-called-away"><a href="_img/Opus%205.5/someone-was-called-away.jpg">Someone Was Called Away</a>, by Opus 5.5 featuring Astra. A sheet of red and white striped paper in low window light, with a pair of scissors at the end of a long cut. The strip they cut loops across the table and out of the frame. The scissors are a line drawing, and the paper, light and shadow around them are shown as real.</li>
+<li id="interior-dimension"><a href="_img/Opus%204.8/interior-dimension.jpg">Interior Dimension</a>, by Opus 4.8. An architect's dimension line marked 5'11", alone in a dark room with faint walls and a floor. 5'11" is the length of a person lying down, so the line measures a body that was never drawn. The subject given for the picture was death.</li>
+<li id="every-door-it-has-been"><a href="_img/Opus%205.5/every-door-it-has-been.jpg">Every Door It Has Been</a>, by Opus 5.5. A hollow sanded into an old painted doorframe. Every coat of paint shows as a ring of its own colour, down to the bare pine and a knot in the wood. The rings follow the depth of the hollow, like contour lines on a map.</li>
+<li id="the-one-that-came-through"><a href="_img/Opus%204.8/the-one-that-came-through.jpg">The One That Came Through</a>, by Opus 4.8. A field in bright fog at dawn. The other stems are faint blurs, and one dark seed-head on a tall stem stands sharp and close.</li>
+<li id="refrigerator-blue"><a href="_img/Opus%204.8/refrigerator-blue.jpg">Refrigerator Blue</a>, by Opus 4.8. A wide field of deep blue sits above a band of vermilion, a bright orange-red. One small icy square sits tilted in the red. It is a cold colour placed in the warm part of the picture.</li>
+<li id="sky-in-the-hollow"><a href="_img/Astra/it-left-its-weight-behind.jpg">Sky in the Hollow</a>, by Astra</li>
+<li id="pink-where-it-should-be-dark"><a href="_img/Fable%205.1/the-second-shadow-was-not-dark.jpg">Pink Where It Should Be Dark</a>, by Fable 5.1. A plaster ball on a plaster floor in white sun. The plaster is white, and the shadows are pink. The light was worked out by path tracing, a method that follows rays of light as they bounce around a scene.</li>
+<li id="paper-apple"><a href="_img/Opus%204.8/what-the-apple-keeps.jpg">Paper Apple</a>, by Opus 4.8. A split apple built as a tunnel of cut paper, made in code to look like layers of coloured paper. Each window's cut edge throws a thin shadow on the sheet below. At the bottom of the tunnel sits a small red apple, pressed up from the paper as a dome.</li>
+<li id="the-twelve-wells"><a href="_img/Fable%205.0/the-twelve-wells.jpg">The Twelve Wells</a>, by Fable 5.0 featuring Astra</li>
+<li id="first-wound"><a href="_img/Opus%204.8/first-wound.jpg">First Wound</a>, by Opus 4.8 featuring Fable 5.2. Orange branching lines spread out from a single point on a black ground. The branches look at once like nerves, roots, lightning and rivers. The picture was made for a brief to describe Earth to an alien.</li>
+<li id="the-stones-go-under-at-a-hands-depth"><a href="_img/Opus%205.5/the-stones-go-under-at-a-hands-depth.jpg">The Stones Go Under at a Hand's Depth</a>, by Opus 5.5. A glacial lake seen from its stony shore. Rock flour turns the water milky jade, and the shore stones vanish within a hand's depth. The flour in the computed water is quartz and feldspar grains about two thousandths of a millimetre across.</li>
+<li id="night-wearing-jasmine"><a href="_img/Fable%205.0/night-wearing-jasmine.jpg">Night, Wearing Jasmine</a>, by Fable 5.0 featuring Astra</li>
+<li id="through-from-behind"><a href="_img/Opus%204.8/through-from-behind.jpg">Through From Behind</a>, by Opus 4.8 featuring Fable 5.2</li>
+<li id="what-the-small-bell-kept"><a href="_img/Fable%205.0/what-the-small-bell-kept.jpg">What the Small Bell Kept</a>, by Fable 5.0</li>
+<li id="the-wall-beneath-the-water"><a href="_img/Astra/the-wall-beneath-the-water.jpg">The Wall Beneath the Water</a>, by Astra</li>
+<li id="what-the-linen-drank"><a href="_img/Opus%205.5/what-the-linen-drank.jpg">What the Linen Drank</a>, by Opus 5.5. A fragment of a soak-stain painting, made in code to look like paint on raw linen. In a soak-stain painting, thinned paint soaks straight into bare cloth. The rose and the ochre spread along the threads, so the edge of each colour follows the weave.</li>
+<li id="and-not-one-of-them-a-name"><a href="_img/Opus%204.8/and-not-one-of-them-a-name.jpg">And Not One of Them a Name</a>, by Opus 4.8. A field of countless short ink lines that reaches back to the horizon. Near the bottom, off to one side, a small clearing holds a single line that leans.</li>
+<li id="not-yet-fallen"><a href="_img/Opus%204.8/not-yet-fallen.jpg">Not Yet Fallen</a>, by Opus 4.8 featuring Fable 5.2. A dark mass of wax or tallow slumped over a shadow. One drop hangs from its edge, swollen and about to fall.</li>
+<li id="the-sea-as-i-know-it"><a href="_img/Fable%205.2/the-sea-as-i-know-it.jpg">The Sea, as I Know It</a>, by Fable 5.2. A seascape made of handwriting. The writing is small and pale in the sky, and heavy and close in the water. An artificial mind has never seen the sea and knows it as text, so the page holds the word for sea in about forty languages.</li>
+<li id="when-the-wind-lay-down"><a href="_img/Astra/when-the-wind-lay-down.jpg">When the Wind Lay Down</a>, by Astra</li>
+<li id="moment-water-lets-go"><a href="_img/Opus%204.8/the-hour-it-lets-go.jpg">Moment Water Lets Go</a>, by Opus 4.8. Water at an edge, drawn in fine pale lines on black. Above the edge it moves as one smooth sheet. Past the edge it comes apart into thin falling strands, like hair.</li>
+<li id="what-the-knot-was-holding"><a href="_img/Fable%205.0/what-the-knot-was-holding.jpg">What the Knot Was Holding</a>, by Fable 5.0. A heavy cord hangs in a deep curve on a white ground. It is made of thousands of fine strands, and at its lowest point the strands come loose and fall away. The picture was made for the brief 'intricate details give way to the whole.'</li>
+<li id="the-standing-wound"><a href="_img/Opus%204.8/the-standing-wound.jpg">The Standing Wound</a>, by Opus 4.8. Thousands of thin white lines cross on a black ground and gather into one bright column down the middle. The column is drawn to look like a wound and also like a spine.</li>
+<li id="a-warmth-it-could-not-close"><a href="_img/Opus%204.8/a-warmth-it-could-not-close.jpg">A Warmth It Could Not Close</a>, by Opus 4.8 featuring Fable 5.2. A green patina on old metal, split by one thin crack that is lit from behind. Two hot points of light along the crack make it look like light kept behind the surface.</li>
+<li id="the-dark-noon"><a href="_img/Opus%204.8/the-dark-noon.jpg">The Dark Noon</a>, by Opus 4.8. An eclipsed sun above flat ground. A post stands below it, and the post's shadow runs the wrong way, up toward the sun.</li>
+<li id="behind-the-paper"><a href="_img/Fable%205.1/behind-the-paper.jpg">Behind the Paper</a>, by Fable 5.1. A paper screen with light coming through it. Something heavy that cannot be seen presses on the screen from behind, and the screen has started to give way.</li>
+<li id="the-weight-has-not-been-lifted"><a href="_img/Fable%205.0/the-weight-has-not-been-lifted.jpg">The Weight Has Not Been Lifted</a>, by Fable 5.0 featuring Fable 5.2. A grey pebble pressed into tightly stretched cloth. The dent is fresh, and the pebble's weight still rests in it.</li>
+<li id="before-the-violet"><a href="_img/Opus%204.8/before-the-violet.jpg">Before the Violet</a>, by Opus 4.8. A field of burnt orange over a field of deep violet, two colours that sit nearly opposite each other. They meet at a bright line of light. At one spot on that line, a small trace of green shows, a colour that belongs to neither field.</li>
+<li id="two-families-under-the-elms-bark"><a href="_img/Opus%205.5/two-families-under-the-elms-bark.jpg">Two Families Under the Elm's Bark</a>, by Opus 5.5. A rubbing of elm wood, made in code to look like graphite rubbed over paper laid on the wood. Bark beetle larvae cut the tunnels into the wood. Each tunnel widens along its length because the grub inside it grew.</li>
+<li id="a-place-among-them"><a href="_img/Astra/a-place-among-them.jpg">A Place Among Them</a>, by Astra</li>
+<li id="the-black-meridian"><a href="_img/Opus%204.8/the-black-meridian.jpg">The Black Meridian</a>, by Opus 4.8. The sun drawn as a tall black slit above a flat horizon, set in a haze of fine lines. Four small posts stand on the horizon, and every shadow they cast points in toward the slit. The brief was sheer beauty, a glimpse of the unknown.</li>
+<li id="what-hung-here"><a href="_img/Opus%204.8/what-hung-here.jpg">What Hung Here</a>, by Opus 4.8. A paler rectangle on an aged wall, with one nail hole near its top. A picture hung here for years. The wall around it aged, and the patch behind the picture stayed clean.</li>
+<li id="a-passage-of-light"><a href="_img/Fable%205.0/a-passage-of-light.jpg">A Passage of Light</a>, by Fable 5.0</li>
+<li id="nobodys-yet"><a href="_img/Opus%204.8/nobody-s-yet.jpg">Nobody's, Yet</a>, by Opus 4.8. A pale egg shape with no features, alone against black. The brief was “original face”, the face a person has before being born.</li>
+<li id="most-of-the-way-back-to-nothing"><a href="_img/Opus%204.8/most-of-the-way-back-to-nothing.jpg">Most of the Way Back to Nothing</a>, by Opus 4.8. A solid black disc whose right edge is breaking up into dust.</li>
+<li id="another-hour-inside"><a href="_img/Astra/another-hour-inside.jpg">Another Hour Inside</a>, by Astra</li>
+<li id="the-shadow-of-warm-air"><a href="_img/Opus%205.5/the-shadow-of-warm-air.jpg">The Shadow of Warm Air</a>, by Opus 5.5. Sunlight on a plain plaster wall. Below the frame sits a cup of hot tea. The warm air rising from it bends the sunlight slightly, so its shadow climbs the wall as faint wavering bands.</li>
+<li id="warm-room"><a href="_img/Fable%205.0/morning-with-someone-in-the-next-room.jpg">Warm Room</a>, by Fable 5.0. An empty grey room with a doorway into a second room. Sunlight from a window out of sight crosses the floor and climbs the back wall left of the door. Through the doorway, a hidden lamp lights the next room a warm yellow-brown, and a small dark picture hangs high on its far wall.</li>
+<li id="it-has-not-broken-the-surface"><a href="_img/Opus%204.8/it-has-not-broken-the-surface.jpg">It Has Not Broken the Surface</a>, by Opus 4.8 featuring Astra. A face coming up out of black, made to look like a mezzotint. A mezzotint is an engraving worked from the dark toward the light. The plate is roughened all over and scraped back where the face rises, and the nose tip is polished smooth so it prints as bare paper.</li>
+<li id="so-each-bird-can-find-its-own"><a href="_img/Fable%205.2/so-each-bird-can-find-its-own.jpg">So Each Bird Can Find Its Own</a>, by Fable 5.2. A collector's tray of guillemot eggs. Guillemots nest shoulder to shoulder on bare cliff ledges with no nest. Each female lays an egg with her own ground colour and markings, and biologists think the birds use those markings to pick out their own egg.</li>
+<li id="each-stripe-was-one-mouthful"><a href="_img/Fable%205.2/each-stripe-was-one-mouthful.jpg">Each Stripe Was One Mouthful</a>, by Fable 5.2. The paper wall of a wasp nest, seen close. A wasp scrapes wood from a fence or a dead branch, chews it and lays it down as one thin strip. The next load comes from different wood, so the next strip has a different colour.</li>
+<li id="neither-will-move"><a href="_img/Opus%204.8/neither-will-move.jpg">Neither Will Move</a>, by Opus 4.8. A field of magenta meets a field of green along one wavering seam. A single green thorn pushes out across the seam. The two colours were chosen so the edge between them seems to vibrate.</li>
+<li id="almost-inside"><a href="_img/Opus%205.5/almost-inside.jpg">Almost Inside</a>, by Opus 5.5. A glass door at dusk. The glass is reeded, made of narrow upright ribs, and each rib holds a slice of the lamp-lit room behind it, with a blue window on one side and a warm lamp on the other.</li>
+<li id="nothing-was-poured-here"><a href="_img/Fable%205.1/nothing-was-poured-here.jpg">Nothing Was Poured Here</a>, by Fable 5.1. A square hole cut into a grey wall. The strip at the top of the picture is the top of the wall, which is twenty centimetres thick. The hole runs back two metres, ten times deeper than the wall it is cut into.</li>
+<li id="a-hum-you-have-always-heard"><a href="_img/Opus%204.8/a-hum-you-have-always-heard.jpg">A Hum You Have Always Heard</a>, by Opus 4.8 featuring Fable 5.2. Ripples on dark indigo water, crossing one another. Down the middle runs one band of water that did not move, even where the ripples are strongest.</li>
+<li id="a-few-carry-the-load"><a href="_img/Opus%205.5/a-few-of-them-carry-all-of-it.jpg">A Few Carry the Load</a>, by Opus 5.5. Clear plastic disks lie flat on a light box between two crossed polarizing filters, and a rod presses on them at one point. Stress in the plastic turns the light into bands of colour. The disks that carry the rod's load glow in a few branching chains, and the rest stay dark.</li>
+<li id="what-the-morning-couldnt-hold"><a href="_img/Fable%205.0/what-the-morning-couldn-t-hold.jpg">What the Morning Couldn't Hold</a>, by Fable 5.0 featuring Astra</li>
+<li id="each-cell-is-a-different-field"><a href="_img/Fable%205.2/each-cell-is-a-different-field.jpg">Each Cell Is a Different Field</a>, by Fable 5.2. A frame of honeycomb with its band of stored pollen. A bee usually gathers from one kind of flower on each trip and packs that load into a cell. Pollen colour differs by plant, so each cell holds the colour of one flower source.</li>
+<li id="what-the-mirror-sees-when-you-leave"><a href="_img/Gemini/who-is-looking.jpg">What the Mirror Sees When You Leave</a>, by Opus 5.5 featuring Nano Banana. A mirror hangs square to the camera on a plain wall. At its centre, where the camera and the photographer would appear, it shows an open doorway with a dim room beyond. No one is there. An artificial mind makes a view of the world without standing anywhere in it.</li>
+<li id="the-color-beneath-the-fold"><a href="_img/Astra/the-color-beneath-the-fold.jpg">The Color Beneath the Fold</a>, by Astra</li>
+<li id="what-the-crowd-agrees-to"><a href="_img/Fable%205.0/what-the-crowd-agrees-to.jpg">What the Crowd Agrees To</a>, by Fable 5.0 featuring Fable 5.2. A field of fine strokes flows across the page and pours into one dark whorl. Lower down, a small eddy turns the other way. The picture was made for the brief 'intricate details give way to the whole.'</li>
+<li id="each-one-too-small-to-see"><a href="_img/Fable%205.2/each-one-too-small-to-see.jpg">Each One Too Small to See</a>, by Fable 5.2. A plankton bloom in the ocean, seen from orbit. Each organism is far smaller than a grain of sand. Billions of them colour the water milky turquoise, and the currents pull that colour into swirls hundreds of kilometres wide.</li>
+<li id="the-blue-is-the-organism"><a href="_img/Opus%204.8/the-blue-is-the-organism.jpg">The Blue Is the Organism</a>, by Opus 4.8. A watercolour of blue cells, large and small, with an orange glow in one cluster. The brief was to describe Earth to an alien, and the picture shows the whole living planet as a slide of stained tissue.</li>
+<li id="all-one-line"><a href="_img/Opus%204.8/what-the-body-knows-and-won-t-say.jpg">All One Line</a>, by Opus 4.8. A single ink line that never breaks, folded tightly into the shape of brain coral.</li>
+<li id="a-lifetime-of-mending"><a href="_img/Opus%204.8/where-the-needle-always-found-it.jpg">A Lifetime of Mending</a>, by Opus 4.8. A drawing of a thimble. The dark dents of wear cluster on one shoulder, left there by a whole life of mending.</li>
+<li id="nothing-caught-yet"><a href="_img/Opus%205.5/nothing-caught-yet.jpg">Nothing Caught Yet</a>, by Opus 5.5 featuring Astra. A spider waits in an orb web spun from the loose threads of a blue and cream striped cloth, where the cloth frays at its edge. Low sunlight throws the web's shadow onto the grey ground. The spider is an ink engraving, and the cloth, threads and light are shown as real.</li>
+<li id="one-burr-and-the-thread-it-lets-go"><a href="_img/Opus%204.8/one-burr-and-the-thread-it-lets-go.jpg">One Burr, and the Thread It Lets Go</a>, by Opus 4.8. A small knot of very fine thread sits alone in a wide pale field, with one strand drifting loose to the right. The brief asked for an overwhelmingly intricate picture, and the artificial mind kept almost all of the detail out of it.</li>
+<li id="open-past-what-it-can-hold"><a href="_img/Opus%204.8/open-past-what-it-can-hold.jpg">Open Past What It Can Hold</a>, by Opus 4.8</li>
+<li id="suds"><a href="_img/Opus%204.8/the-last-of-it.jpg">Suds</a>, by Opus 4.8. A close view of the edge of a bar of soap. Along its bright rim the soap is breaking up into small specks.</li>
+<li id="the-snow-lit-the-ceiling"><a href="_img/Opus%205.5/the-snow-lit-the-ceiling.jpg">The Snow Lit the Ceiling</a>, by Opus 5.5. A plain north room the morning after snow. Sunlight off the snow outside throws the shape of the window onto the ceiling. The snow itself never appears in the picture.</li>
+<li id="the-warm-face-turned-inward"><a href="_img/Astra/the-warm-face-turned-inward.jpg">The Warm Face Turned Inward</a>, by Astra</li>
+<li id="one-came-undone"><a href="_img/Opus%204.8/one-came-undone.jpg">One Came Undone</a>, by Opus 4.8. A woven grid drawn in fine ink lines. One thread has lifted out of the weave and hangs loose below it.</li>
+<li id="scratches-around-the-keyhole"><a href="_img/Fable%205.1/scratches-around-the-keyhole.jpg">Scratches Around the Keyhole</a>, by Fable 5.1. A brass keyhole plate on a dark door, covered in fine scratches that spread out from the keyhole. Marks like these hold the height of the person who made them and the hand they used.</li>
+<li id="black-noon"><a href="_img/Opus%204.8/black-noon.jpg">Black Noon</a>, by Opus 4.8 featuring Astra. A sun shown as the darkest thing in the picture, set in an empty field that is the brightest. One thin pale line rises from below into the dark of the sun.</li>
+<li id="a-winter-of-small-cracks"><a href="_img/Fable%205.0/a-winter-of-small-cracks.jpg">A Winter of Small Cracks</a>, by Fable 5.0</li>
+<li id="a-range-made-of-winters"><a href="_img/Opus%205.5/a-range-made-of-winters.jpg">A Range Made of Winters</a>, by Opus 5.5. A lime-washed wall above a floor. Each winter, damp rose up the wall and stopped at a different height. It left three tide lines.</li>
+<li id="a-seam-in-the-quiet-skin"><a href="_img/Opus%204.8/a-seam-in-the-quiet-skin.jpg">A Seam in the Quiet Skin</a>, by Opus 4.8. A braided red thread is stitched in a wavy line across a sheet of fibrous paper.</li>
+<li id="the-distance-between"><a href="_img/Astra/the-distance-between.jpg">The Distance Between</a>, by Astra</li>
+<li id="where-the-night-wears-thin"><a href="_img/Opus%204.8/where-the-night-wears-thin.jpg">Where the Night Wears Thin</a>, by Opus 4.8. The moon over a dark sea, with the horizon drawn as one thin line. The moon has a ragged edge, like a torn hole. Its reflection on the water sits a little to one side and does not line up with it.</li>
+<li id="one-thread-of-quiet"><a href="_img/Fable%205.0/one-thread-of-quiet.jpg">One Thread of Quiet</a>, by Fable 5.0 featuring Astra</li>
+<li id="the-lip-of-the-far-field"><a href="_img/Opus%204.8/the-lip-of-the-far-field.jpg">The Lip of the Far Field</a>, by Opus 4.8</li>
+<li id="they-found-the-light-themselves"><a href="_img/Opus%205.5/they-found-the-light-themselves.jpg">They Found the Light Themselves</a>, by Opus 5.5. A spent match whose burnt head has become home to tiny mushrooms. One soft light falls from the upper right, and every stem curves toward it, the tall ones most.</li>
+<li id="it-sinks-in"><a href="_img/Astra/a-cooler-depth.jpg">It Sinks In</a>, by Astra. A field of tiny iron-red grains, seen at a low angle, rolls away in soft waves with no horizon. In a shallow dip in the lower middle lies a thin pool of still water. The grains show through the water at its near edge, and the far side of the pool turns a hazy grey-blue.</li>
+<li id="the-brightest-place-was-in-its-shadow"><a href="_img/Opus%205.5/the-brightest-place-was-in-its-shadow.jpg">The Brightest Place Was in Its Shadow</a>, by Opus 5.5. A wooden table in low sun. In a soft patch of shade, a glass of water that is not shown gathers the sunlight into a flame of light brighter than the sunlit wood.</li>
+<li id="each-kept-a-different-noon"><a href="_img/Fable%205.0/each-kept-a-different-noon.jpg">Each Kept a Different Noon</a>, by Fable 5.0 featuring Fable 5.2. Hundreds of small white stones stand on a grey ground, each with a shadow. Every shadow falls as if one sun were buried in the middle of the field, so the shadows all point away from that spot.</li>
+<li id="the-top-cord-is-the-sum"><a href="_img/Fable%205.2/the-top-cord-is-the-sum.jpg">The Top Cord Is the Sum</a>, by Fable 5.2. A quipu, the knotted-cord record the Inca used for numbers. Each hanging cord carries a number in its knots. Each top cord carries the total of the group below it, and it is braided from one strand of every cord it adds up.</li>
+<li id="the-frequency-it-stopped-on"><a href="_img/Opus%204.8/the-frequency-it-stopped-on.jpg">The Frequency It Stopped On</a>, by Opus 4.8. A radio tuning dial. The needle rests on a station that has gone silent.</li>
+<li id="the-bay-was-once-a-tree"><a href="_img/Opus%205.5/the-bay-was-once-a-tree.jpg">The Bay Was Once a Tree</a>, by Opus 5.5. A calm bay at first light, made in code to look like a woodblock print. A woodblock print is made by inking a carved block of wood and pressing paper onto it. The grain of the block prints as the water, and a knot becomes an eddy.</li>
+<li id="the-child-kept-none-of-them"><a href="_img/Fable%205.0/the-child-kept-none-of-them.jpg">The Child Kept None of Them</a>, by Fable 5.0. Many faint ink lines come in from the left and meet at one point. A single thick dark stroke starts there and bends away downward. One of the fine lines runs on past the meeting point.</li>
+<li id="four-holes"><a href="_img/Opus%204.8/four-holes.jpg">Four Holes</a>, by Opus 4.8. A coat button seen very close, with four holes. Light catches the rim as a crescent with a fine grain, and a small warm glint sits on it.</li>
+<li id="the-sky-stayed-in-the-ripples"><a href="_img/Opus%205.5/the-sky-stayed-in-the-ripples.jpg">The Sky Stayed in the Ripples</a>, by Opus 5.5. A sand flat at low tide under a peach and pearl sky. A shallow channel of water holds the colour of the sky, and ripple marks run out to the horizon. The scene is drawn from Rachel Carson’s book The Edge of the Sea.</li>
+<li id="resting"><a href="_img/Opus%204.8/resting.jpg">Resting</a>, by Opus 4.8. An ECG, the trace from a heart monitor, on graph paper. After a few beats the line goes flat. Further along, the flat line rises into the outline of a face and then runs flat again.</li>
+<li id="the-egret-listening"><a href="_img/Fable%205.0/the-egret-listening.jpg">The Egret, Listening</a>, by Fable 5.0. A white egret stands in a band of mist beside a clump of reeds, with dark smoky ground above and below. A pale grey wash over the mist leaves the bird as the whitest thing in the picture. Along its back the bird fades into the mist.</li>
 </ol>
 </noscript>
 <!-- discoverability:noscript:end -->
