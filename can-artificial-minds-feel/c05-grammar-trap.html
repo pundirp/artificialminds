@@ -674,6 +674,16 @@ button.tok{border-radius:8px 8px 0 0}
 #site-menu.m2 .m2-util .m2-here{cursor:default}
 #site-menu.m2 .m2-util .m2-here .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-ink)}
 
+/* the menus take the share panel's type and rows (Pundir, 8 December 2026): the same text size, the same row height, and a hairline between the ringed rows */
+@media (min-width:420px){
+ :is(#site-menu,#site-menu-all){font-family:var(--serif);font-size:.92rem;line-height:1.3;}
+ #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:var(--sp-rowh)}
+ #site-menu.m2 .m2-art a{min-height:56px}
+ #site-menu-all.m2-full .m2-head{min-height:var(--sp-rowh)}
+}
+#site-menu.m2 .m2-util li + li{border-top:1px solid var(--m-rule)}
+#site-menu.m2 .m2-util{padding-top:0}
+
 /* the full list: a second panel in the menu's own place; while it is open the short menu is hidden under it */
 html:has(#site-menu-all:popover-open) #site-menu{visibility:hidden}
 /* while the share panel is open, both menus are hidden under it (this matters with the script off) */
