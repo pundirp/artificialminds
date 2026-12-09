@@ -44,6 +44,15 @@
     <summary>A bakery's flour delivery is late, and its owner emails her supplier, All You Knead. The supplier's new AI agent drafts a reply with a delivery time and a credit that it made up. The guide follows that one email through eight chapters: the context window, an ontology, a semantic layer, RAG, a knowledge graph, tools and MCP, guardrails and evaluation. Eight real cases sit beside the story, among them Air Canada's chatbot and a bereavement fare. The guide ends with the final reply, with a source for every fact in it.</summary>
   </entry>
   <entry>
+    <id>https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html</id>
+    <title>How Attention Works in a Transformer: GPT-2 Step by Step, with Real Numbers</title>
+    <link rel="alternate" type="text/html" href="https://artificial-minds.org/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"/>
+    <published>2026-10-21T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <author><name>Pundir</name></author>
+    <summary>How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model.</summary>
+  </entry>
+  <entry>
     <id>https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html</id>
     <title>Who Learns Faster, a Toddler or a Chatbot? Why AI needs so much data</title>
     <link rel="alternate" type="text/html" href="https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"/>
