@@ -211,15 +211,47 @@
     font-size:clamp(15px,1.2vw,17.5px);line-height:1.45;color:var(--quiet);
     max-width:min(72vw,560px)}
 
+  /* the name and the two small marks share one row as wide as the picture
+     (8 December 2026). The script sets the row to the picture's width each
+     time the picture changes and when the window changes size. The name is
+     centred on the picture. The i and the dots sit at the right end of the
+     name's first line, with the dots' right end on the picture's right edge.
+     The first line keeps the same room empty at both ends, so the marks
+     never pull the name off the picture's centre and the name never runs
+     into them. A name too long for that line goes on to a second line,
+     which has the row's whole width, since nothing sits beside it. Measured
+     with all 99 names: at 402px wide 25 take two lines, at 375px 41, at
+     320px 78, and on a phone turned on its side about half; none takes
+     three. A tablet or a desktop window keeps every name on one line, apart
+     from one at 1280 by 600. --mk is the empty room: 11 for the i, 12.5 between the i and
+     the dots, 17 for the dots and 8.5 of air before the name, which was the
+     air between the name and the i before. Where the picture has no note
+     only the dots need room. Balanced and "pretty" wrapping were tried: in
+     Chrome both ignore the empty room and can set a word under the marks.
+     The first line always keeps at least --nmin for the name, a little more
+     than the widest word in any title (83px at 15px). Where a picture is
+     narrower than that line needs, which happens only in a window less than
+     500px tall, the row grows wider than the picture, the same amount on
+     each side, so the name stays centred and the marks sit just past the
+     picture's edge. */
+  #bcap{position:relative;--mk:49px;--nmin:96px;min-width:calc(2 * var(--mk) + var(--nmin))}
+  #bcap:has(#ibtn[hidden]){--mk:26px}
+  #bcap::before,#bcap .nm::before{content:"";width:var(--mk);height:1.45em}
+  #bcap::before{float:left}
+  #bcap .nm::before{float:right}
+  /* the marks are set as a line of their own in the name's type, over the
+     empty room at the right, so they stand at the same height against the
+     name's first line as they did when they followed it */
+  #bcap .mk{position:absolute;top:0;right:0;white-space:nowrap}
+
   /* the note about a picture (round 39, 10 November 2026). A small i sits
-     after the name where a note exists, and nowhere else. The note floats:
-     it takes no room in the column, so the picture and its name stay where
-     they are when it opens. The script places it under the name when the
-     window has room there, beside the picture when it has room there, and
-     over the foot of the picture when neither place has room. The last
-     word of the name and the mark sit in one unbreakable run, so the mark
-     is never alone on a line. */
-  #bcap .last{white-space:nowrap}
+     at the right end of the name's row where a note exists, and nowhere
+     else. The note floats: it takes no room in the column, so the picture
+     and its name stay where they are when it opens. The script places it
+     under the name when the window has room there, beside the picture when
+     it has room there, and over the foot of the picture when neither place
+     has room. Under the name and over the foot of the picture, its right
+     edge lines up with the marks, so it opens beside the i. */
   #ibtn{position:relative;width:22px;height:22px;margin:-6px -5px -6px 3px;padding:0;border:0;background:none;
     cursor:help;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
     transform:translateY(-2px);-webkit-tap-highlight-color:transparent}
@@ -447,6 +479,29 @@
     #box{--footroom:118px;--nameroom:58px}
   }
 
+  /* a window less than 500px tall, which is mostly a phone on its side,
+     shows narrow pictures, and with the marks at the end of the name's first
+     line many names take a second line there (8 December 2026). The room for
+     the name is two lines here, so the picture never has to move up to make
+     space for it: 12 + 51 for two lines = 63 on a wide screen, 64 to be safe,
+     and 12 + 44 = 56 below 780px, 58 as at 320px. The first line keeps
+     120px for the name here, so no name takes a third line. */
+  @media (max-height:500px){
+    #box{--nameroom:64px}
+    #bcap{--nmin:120px;min-height:2.9em}
+  }
+  /* on a phone held upright a quarter or more of the names take two lines. The row
+     is kept two lines tall for every picture, so the picture does not rise
+     and fall by half a line as a reader steps from a short name to a long
+     one. A phone held upright has height to spare under the picture. The
+     same holds in the block above, where the room is already two lines. */
+  @media (max-width:779px) and (orientation:portrait){
+    #bcap{min-height:2.9em}
+  }
+  @media (max-height:500px) and (max-width:779px){
+    #box{--nameroom:58px}
+  }
+
   /* the page behind the enlargement does not scroll while it is open */
   html.hold,html.hold body{overflow:hidden}
   @media(prefers-reduced-motion:reduce){
@@ -468,23 +523,40 @@
    short panel for that one picture: Share (where the device has a share sheet),
    Copy link, Download. The dots are the site menu's own: three 3px dots, 4px
    apart, in the colour of the close mark at rest and in ink under the hand.
-   They sit at the end of the name's line, after the i, so the two small marks
-   about this picture are together, on every screen. A place under the
-   picture's right corner was tried first: at 375px wide 12 of the 99 names
-   ran into it, and on a laptop some pictures had to move it back to the
-   name, so it jumped as a reader stepped through.
+   They sit after the i, so the two small marks about this picture are
+   together, on every screen. They used to follow the name; on 8 December
+   2026 Pundir asked for both marks at the right edge of the picture, so the
+   name stands alone. Both now sit at the right end of the name's first
+   line, and that line keeps the same room empty on the left, so the name
+   stays centred and wraps before it can reach them.
    The panel copies the share panel (#share-panel): the same head, hairline
    rows, ringed marks and type. On a phone it rises from the foot of the screen
    like the share panel; on a wider screen the script hangs it above the dots. */
-/* Measured with all 99 names: with the dots added, none takes a second line
-   at 375px or wider, so the view keeps every height it had. At 320px four
-   take two lines, where the view already keeps room for two. The dots draw
-   17px wide; the 44px that answers a finger reaches out past them to the
-   right, away from the i. */
+/* A phone has height to spare under a picture, so a name's second line
+   costs nothing there (the count is in the block above #ibtn). The dots
+   draw 17px wide and their right end is the picture's edge; the 44px that answers a finger reaches out past them
+   to the right, away from the i, into the ground beside the picture. */
 #bcap .po-open{position:relative;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
-  width:27px;height:22px;margin:-6px -6px -6px 7px;padding:0;-webkit-appearance:none;appearance:none;background:none;border:0;
+  width:27px;height:22px;margin:-6px -5px -6px 7px;padding:0;-webkit-appearance:none;appearance:none;background:none;border:0;
   font:inherit;line-height:1;color:var(--sleep);cursor:pointer;transform:translateY(-1px);-webkit-tap-highlight-color:transparent;transition:color .2s ease}
 #bcap .po-open::after{content:"";position:absolute;left:-3px;right:-14px;top:50%;height:44px;transform:translateY(-50%)}
+/* on a touch screen the i answers a finger as wide as the dots do. Its 44px
+   reaches out to the left, away from the dots, and stops 1px short of where
+   theirs begins, so a finger between the two marks opens only one. */
+@media (pointer:coarse){ #ibtn::after{content:"";position:absolute;left:-23px;right:1px;top:50%;height:44px;transform:translateY(-50%)} }
+/* Below 780px the arrow to the next picture is pinned to the right edge of
+   the window and starts 6px past the picture's right edge, at the height of
+   the name when the picture is wide and short. There the 44px that answers a
+   finger on the dots stops 1px past the picture's edge, short of the arrow,
+   and reaches further left instead. To leave the i its own 44px beside it,
+   the i stands 11.5px further from the dots here, and the room kept for the
+   marks at both ends of the name's first line grows by as much. */
+@media (max-width:779px){
+  #bcap{--mk:61px}
+  #bcap .po-open{margin-left:18.5px}
+  #bcap .po-open::after{left:-16px;right:-1px}
+  #ibtn::after{left:-25px;right:3px}
+}
 #bcap .po-open .dots{display:flex;gap:4px;align-items:center}
 #bcap .po-open .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
 #bcap .po-open[hidden]{display:none}
@@ -553,7 +625,7 @@
   }
 }
 /* a browser with no popover support keeps the viewer as it was, with no dots */
-@supports not selector(:popover-open){ #bcap .po-open,#po{display:none} }
+@supports not selector(:popover-open){ #bcap .po-open,#po{display:none} #bcap{--mk:20px} #bcap:has(#ibtn[hidden]){--mk:0px} }
 @media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;background:Canvas;color:CanvasText;box-shadow:inset 0 0 0 1px CanvasText} }
 @media print{ #po{display:none !important} }
 /* the line an old address of a removed picture brings: the site's small grey
@@ -852,7 +924,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       <span class="dest"><span class="dn" id="nn"></span></span>
     </button>
     <div id="app">
-      <p id="bcap"><span id="bttl"></span><span class="last"><span id="blast"></span><button id="ibtn" type="button" hidden aria-expanded="false" aria-describedby="bnote" aria-label="About this picture"><span aria-hidden="true">i</span></button><button id="pob" class="po-open" type="button" aria-label="Share or download this picture" aria-haspopup="dialog" aria-expanded="false" aria-controls="po" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button></span></p>
+      <p id="bcap"><span class="nm"><span id="bttl"></span><span id="blast"></span></span><span class="mk"><button id="ibtn" type="button" hidden aria-expanded="false" aria-describedby="bnote" aria-label="About this picture"><span aria-hidden="true">i</span></button><button id="pob" class="po-open" type="button" aria-label="Share or download this picture" aria-haspopup="dialog" aria-expanded="false" aria-controls="po" hidden><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button></span></p>
       <p id="bnote" role="tooltip"></p>
       <div id="measure" tabindex="0" role="slider"
            aria-label="Where you are in the collection."
@@ -969,7 +1041,8 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       bf.setAttribute('data-lbl', w.lbl || 'd');
       bf.style.setProperty('--lc', w.lc || '');
 
-      /* the name is set in two parts, so its last word and the mark stay together */
+      /* the name is set in two parts, from when the mark followed its last
+         word; the marks now sit at the end of the row and the two parts read as one */
       var nm = w.title ? '\u201C' + w.title + '\u201D' : '', sp = nm.lastIndexOf(' ');
       bttl.textContent = sp < 0 ? '' : nm.slice(0, sp + 1);
       blast.textContent = sp < 0 ? nm : nm.slice(sp + 1);
@@ -991,7 +1064,27 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       if(bimg.complete) show();
       preload(cur);
       poFor(cur);
+      capFit();
     }
+
+    /* the name's row is as wide as the picture, so the marks at its right
+       end sit at the picture's right edge. The picture's width and height
+       attributes give it its shape before the file lands, so the width read
+       here is already the new picture's, and the row is set before the next
+       frame is drawn: the marks never show at the old picture's edge. A
+       window that changes size, or a phone turned on its side, resizes the
+       picture, and the watcher sets the row again. If the picture has no
+       width yet the row falls back to the width it takes by itself. */
+    function capFit(){
+      var w = bimg.getBoundingClientRect().width;
+      if(w > 0){ bcap.style.width = w + 'px'; bcap.style.maxWidth = 'none'; }
+      else { bcap.style.width = ''; bcap.style.maxWidth = ''; }
+      /* the note and the panel are placed from the marks, so they follow them */
+      if(bnote.classList.contains('on')) notePlace();
+      if(poIsOpen()) poHang();
+    }
+    if(window.ResizeObserver) new ResizeObserver(function(){ if(box.classList.contains('open')) capFit(); }).observe(bimg);
+    else window.addEventListener('resize', function(){ if(box.classList.contains('open')) capFit(); });
 
     function paint(fade){
       clearTimeout(swapT);
@@ -1250,15 +1343,22 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     var notePinned = false, noteT = null;
     function notePlace(){
       var vw = window.innerWidth, vh = window.innerHeight, gap = 9,
-          cap = bcap.getBoundingClientRect(), pic = bimg.getBoundingClientRect(), mk = ibtn.getBoundingClientRect(),
+          pic = bimg.getBoundingClientRect(), mk = ibtn.getBoundingClientRect(),
+          end = bcap.querySelector('.mk').getBoundingClientRect().right,
+          nb = bcap.querySelector('.nm').getBoundingClientRect().bottom,
           w, h, x, y, i, ws = [540, 720, 960];
+      /* nb is the foot of the name's last line: the row can be kept taller
+         than the name, and the note belongs under the words, not the row.
+         end is the right end of the two marks, at the picture's right edge.
+         Under the name and over the foot of the picture the note's right edge
+         is put there, so it opens beside the i; the window's edges still win. */
       /* under the name the card grows wider, and so shorter, until it fits above the foot of the window */
       for(i = 0; i < ws.length; i++){
         w = Math.min(ws[i], vw - 24); bnote.style.width = w + 'px'; h = bnote.offsetHeight;
-        if(cap.bottom + gap + h <= vh - 8) break;
+        if(nb + gap + h <= vh - 8) break;
       }
-      x = Math.min(Math.max(cap.left + cap.width / 2 - w / 2, 12), vw - w - 12);
-      if(cap.bottom + gap + h <= vh - 8){ y = cap.bottom + gap; }
+      x = Math.min(Math.max(end - w, 12), vw - w - 12);
+      if(nb + gap + h <= vh - 8){ y = nb + gap; }
       else if(vw - pic.right - 70 >= 190){
         w = Math.min(300, vw - pic.right - 86); bnote.style.width = w + 'px'; h = bnote.offsetHeight;
         x = pic.right + 16; y = Math.max(pic.top, pic.bottom - h);
@@ -1269,7 +1369,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       }
       else {
         w = Math.min(300, vw - 24); bnote.style.width = w + 'px'; h = bnote.offsetHeight;
-        x = Math.min(Math.max(cap.left + cap.width / 2 - w / 2, 12), vw - w - 12); y = mk.top - gap - h + 4;
+        x = Math.min(Math.max(end - w, 12), vw - w - 12); y = mk.top - gap - h + 4;
       }
       bnote.style.left = Math.round(x) + 'px'; bnote.style.top = Math.round(y) + 'px';
     }
