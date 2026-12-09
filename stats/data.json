@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-08T23:36:30Z",
+  "generated": "2026-12-09T11:36:03Z",
   "totals": {
-    "visitors_all": 346,
-    "visitors_30d": 214,
-    "views_all": 441,
-    "visits_all": 213,
-    "views_30d": 277,
-    "visits_30d": 142
+    "visitors_all": 349,
+    "visitors_30d": 216,
+    "views_all": 444,
+    "visits_all": 214,
+    "views_30d": 278,
+    "visits_30d": 141
   },
   "daily": [
-    {
-      "day": "2026-09-10",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-11",
       "views": 0,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-08",
-      "views": 5,
-      "visits": 2,
-      "visitors": 4
+      "views": 8,
+      "visits": 3,
+      "visitors": 7
+    },
+    {
+      "day": "2026-12-09",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,19 +571,19 @@
     },
     {
       "month": "2026-12",
-      "views": 70,
-      "visits": 30,
-      "visitors": 50
+      "views": 73,
+      "visits": 31,
+      "visitors": 53
     }
   ],
   "projects": [
     {
       "id": "stillpoint",
       "name": "Stillpoint",
-      "views_all": 47,
-      "visitors_all": 35,
-      "views_30d": 24,
-      "visitors_30d": 16
+      "views_all": 49,
+      "visitors_all": 37,
+      "views_30d": 26,
+      "visitors_30d": 18
     },
     {
       "id": "can-artificial-minds-feel",
@@ -614,8 +614,8 @@
       "name": "A Likely Story",
       "views_all": 25,
       "visitors_all": 21,
-      "views_30d": 11,
-      "visitors_30d": 11
+      "views_30d": 9,
+      "visitors_30d": 10
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 192,
-      "visitors_all": 145,
-      "views_30d": 135,
-      "visitors_30d": 100
+      "views_all": 193,
+      "visitors_all": 146,
+      "views_30d": 136,
+      "visitors_30d": 101
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 192,
-      "visitors_all": 145
+      "views_all": 193,
+      "visitors_all": 146
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
@@ -687,8 +687,8 @@
     },
     {
       "path": "/stillpoint/stillpoint.html",
-      "views_all": 25,
-      "visitors_all": 19
+      "views_all": 26,
+      "visitors_all": 20
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
@@ -697,8 +697,8 @@
     },
     {
       "path": "/stillpoint/collection.html",
-      "views_all": 22,
-      "visitors_all": 16
+      "views_all": 23,
+      "visitors_all": 17
     },
     {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
@@ -779,15 +779,11 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 179
+      "visitors": 178
     },
     {
       "name": "Canada",
       "visitors": 11
-    },
-    {
-      "name": "India",
-      "visitors": 6
     },
     {
       "name": "United Kingdom",
@@ -796,6 +792,10 @@
     {
       "name": "Netherlands",
       "visitors": 5
+    },
+    {
+      "name": "India",
+      "visitors": 3
     },
     {
       "name": "Switzerland",
@@ -857,7 +857,7 @@
     },
     {
       "name": "Safari",
-      "visitors": 88
+      "visitors": 84
     },
     {
       "name": "Firefox",
@@ -867,11 +867,11 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 75
+      "visitors": 74
     },
     {
       "name": "iOS",
-      "visitors": 68
+      "visitors": 65
     },
     {
       "name": "Windows",
@@ -889,11 +889,11 @@
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 78
+      "visitors": 77
     },
     {
       "name": "Phone",
-      "visitors": 77
+      "visitors": 74
     },
     {
       "name": "Large screen",
@@ -911,7 +911,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 12
+      "visitors": 11
     },
     {
       "name": "bing.com",
@@ -934,7 +934,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 12
+        "visits": 10
       },
       {
         "name": "bing.com",
@@ -953,7 +953,7 @@
         "visits": 1
       }
     ],
-    "no_source": 126,
-    "visits": 142
+    "no_source": 127,
+    "visits": 141
   }
 }
