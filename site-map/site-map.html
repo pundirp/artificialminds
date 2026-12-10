@@ -175,7 +175,7 @@ a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;text-decor
 }
 
 /* the map: a contents grid filled row by row, so the numbers read 1 2 3 across */
-.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);border-top:1px solid var(--ink)}
+.map{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gap);border-top:1px solid transparent}
 /* four rows per project, shared across each row of the grid: picture, title, blurb, contents */
 .proj{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;padding:var(--s3) 0 var(--s4);border-bottom:1px solid var(--rule);scroll-margin-top:var(--s2);min-width:0}
 @supports not (grid-template-rows:subgrid){.proj{grid-template-rows:auto auto auto 1fr}}
