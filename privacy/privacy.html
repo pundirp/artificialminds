@@ -417,7 +417,10 @@ h2.shoulder{grid-column:1;margin:.2rem 0 0;padding-top:.3rem;text-align:right;te
 .hero-text .r-standfirst{margin-top:0}
 .pp-nb{white-space:nowrap}
 /* 10 December 2026 (Pundir): the policy opens with Astra's drawing as its hero picture. */
-@media print{h2.shoulder{break-after:avoid;page-break-after:avoid}.section.leaf .col > *:first-child{break-before:avoid;page-break-before:avoid}footer.leaf{display:none}}
+/* 10 December 2026 (Pundir, "these are not chapters"): on this page the sections are short, so the space from one section's
+   text to the next heading is one line of body text (--s3, the paragraph's own margin collapsing into it), not a chapter's. */
+main > .section.leaf.ruled{margin-top:var(--s3);padding-top:0}
+@media print{h2.shoulder{break-after:avoid;page-break-after:avoid}main > .section.leaf{break-inside:avoid;page-break-inside:avoid}.section.leaf .col > *:first-child{break-before:avoid;page-break-before:avoid}footer.leaf{display:none}}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
