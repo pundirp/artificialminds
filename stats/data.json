@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-09T11:36:03Z",
+  "generated": "2026-12-10T03:14:23Z",
   "totals": {
-    "visitors_all": 349,
-    "visitors_30d": 216,
-    "views_all": 444,
-    "visits_all": 214,
-    "views_30d": 278,
-    "visits_30d": 141
+    "visitors_all": 354,
+    "visitors_30d": 218,
+    "views_all": 457,
+    "visits_all": 219,
+    "views_30d": 291,
+    "visits_30d": 146
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-09",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 13,
+      "visits": 5,
+      "visitors": 5
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 73,
-      "visits": 31,
-      "visitors": 53
+      "views": 86,
+      "visits": 36,
+      "visitors": 58
     }
   ],
   "projects": [
@@ -596,10 +596,10 @@
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 8,
-      "visitors_all": 7,
-      "views_30d": 8,
-      "visitors_30d": 7
+      "views_all": 20,
+      "visitors_all": 11,
+      "views_30d": 20,
+      "visitors_30d": 11
     },
     {
       "id": "why-so-much-data",
@@ -615,7 +615,7 @@
       "views_all": 25,
       "visitors_all": 21,
       "views_30d": 9,
-      "visitors_30d": 10
+      "visitors_30d": 9
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -628,10 +628,10 @@
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 24,
-      "visitors_all": 23,
-      "views_30d": 14,
-      "visitors_30d": 13
+      "views_all": 25,
+      "visitors_all": 24,
+      "views_30d": 15,
+      "visitors_30d": 14
     },
     {
       "id": "AI-future-canon",
@@ -671,7 +671,7 @@
       "views_all": 193,
       "visitors_all": 146,
       "views_30d": 136,
-      "visitors_30d": 101
+      "visitors_30d": 99
     }
   ],
   "pages": [
@@ -701,19 +701,24 @@
       "visitors_all": 17
     },
     {
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 20,
+      "visitors_all": 11
+    },
+    {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
       "views_all": 17,
       "visitors_all": 14
     },
     {
+      "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
+      "views_all": 13,
+      "visitors_all": 12
+    },
+    {
       "path": "/did-ai-write-this/did-ai-write-this.html",
       "views_all": 13,
       "visitors_all": 9
-    },
-    {
-      "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
-      "views_all": 12,
-      "visitors_all": 11
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
@@ -746,11 +751,6 @@
       "visitors_all": 9
     },
     {
-      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-      "views_all": 8,
-      "visitors_all": 7
-    },
-    {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
       "views_all": 7,
       "visitors_all": 3
@@ -779,19 +779,19 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 178
+      "visitors": 182
     },
     {
       "name": "Canada",
       "visitors": 11
     },
     {
-      "name": "United Kingdom",
+      "name": "Netherlands",
       "visitors": 6
     },
     {
-      "name": "Netherlands",
-      "visitors": 5
+      "name": "United Kingdom",
+      "visitors": 6
     },
     {
       "name": "India",
@@ -800,10 +800,6 @@
     {
       "name": "Switzerland",
       "visitors": 2
-    },
-    {
-      "name": "Australia",
-      "visitors": 1
     },
     {
       "name": "Brazil",
@@ -853,7 +849,7 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 131
+      "visitors": 134
     },
     {
       "name": "Safari",
@@ -861,7 +857,7 @@
     },
     {
       "name": "Firefox",
-      "visitors": 2
+      "visitors": 3
     }
   ],
   "systems": [
@@ -875,25 +871,25 @@
     },
     {
       "name": "Windows",
-      "visitors": 42
+      "visitors": 41
     },
     {
       "name": "Linux",
-      "visitors": 28
+      "visitors": 32
     },
     {
       "name": "Android",
-      "visitors": 8
+      "visitors": 9
     }
   ],
   "sizes": [
     {
       "name": "Desktop",
-      "visitors": 77
+      "visitors": 80
     },
     {
       "name": "Phone",
-      "visitors": 74
+      "visitors": 75
     },
     {
       "name": "Large screen",
@@ -911,14 +907,14 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 11
-    },
-    {
-      "name": "bing.com",
-      "visitors": 1
+      "visitors": 10
     },
     {
       "name": "chatgpt.com",
+      "visitors": 2
+    },
+    {
+      "name": "bing.com",
       "visitors": 1
     },
     {
@@ -937,11 +933,11 @@
         "visits": 10
       },
       {
-        "name": "bing.com",
-        "visits": 1
+        "name": "chatgpt.com",
+        "visits": 2
       },
       {
-        "name": "chatgpt.com",
+        "name": "bing.com",
         "visits": 1
       },
       {
@@ -953,7 +949,7 @@
         "visits": 1
       }
     ],
-    "no_source": 127,
-    "visits": 141
+    "no_source": 131,
+    "visits": 146
   }
 }
