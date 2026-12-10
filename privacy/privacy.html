@@ -420,6 +420,15 @@ h2.shoulder{grid-column:1;margin:.2rem 0 0;padding-top:.3rem;text-align:right;te
 /* 10 December 2026 (Pundir, "these are not chapters"): on this page the sections are short, so the space from one section's
    text to the next heading is one line of body text (--s3, the paragraph's own margin collapsing into it), not a chapter's. */
 main > .section.leaf.ruled{margin-top:var(--s3);padding-top:0}
+/* 10 December 2026: Astra's letter slot beside "Messages you choose to send", placed as the octopus is in Artificial Minds and
+   the Law (4.3): from 561px at the right of the text column with the paragraph running round it, 150px, 180px from 1001px;
+   on a phone a small drawing (120px) above its paragraph. The section holds the drawing, so the next one starts below it. */
+@media (min-width:561px){
+  .sheet .col > .spot.pp-letter{float:right;clear:none;width:auto;margin:.3rem 0 .4rem 1.6rem;--spw:150px}
+  .sheet .col > .spot.pp-letter img{margin:0}
+  #collect > .col::after{content:"";display:block;clear:both}
+}
+@media (min-width:1001px){.sheet .col > .spot.pp-letter{--spw:180px}}
 @media print{h2.shoulder{break-after:avoid;page-break-after:avoid}main > .section.leaf{break-inside:avoid;page-break-inside:avoid}.section.leaf .col > *:first-child{break-before:avoid;page-break-before:avoid}footer.leaf{display:none}}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
@@ -692,6 +701,11 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
   <h2 class="shoulder r-sub-heading">What we collect</h2>
   <div class="col">
     <p class="r-body"><span class="r-bold">Anonymous usage data.</span> We count page views to learn which pages are read. Each count includes the page, the referring page, browser and operating system, screen size, country or region, and the time. It is not linked to your identity.</p>
+    <div class="spot accent pp-letter"><picture>
+      <source type="image/avif" srcset="../img/privacy/letter-box-180.avif 180w, ../img/privacy/letter-box-360.avif 360w, ../img/privacy/letter-box-540.avif 540w" sizes="(min-width:1001px) 180px, (min-width:561px) 150px, 120px">
+      <source type="image/webp" srcset="../img/privacy/letter-box-180.webp 180w, ../img/privacy/letter-box-360.webp 360w, ../img/privacy/letter-box-540.webp 540w" sizes="(min-width:1001px) 180px, (min-width:561px) 150px, 120px">
+      <img src="../img/privacy/letter-box-180.webp" width="1296" height="919" decoding="async" alt="A wax-sealed envelope partway through a metal letter slot.">
+    </picture></div>
     <p class="r-body"><span class="r-bold">Messages you choose to send.</span> If you write to us through the form on the <a href="../about/about.html#write-h">About page</a>, we receive your email address, your message, your phone number if you provide one, and your approximate location (city, region and country).</p>
   </div>
 </section>
