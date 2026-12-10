@@ -239,6 +239,8 @@ footer p{margin:0}
 /* search: the field and its results take their styles from site-map/search.js. On this page a result turns red on
    hover, as the map's own links do. */
 .am-search,.ams-results{--ams-hover:var(--accent)}
+/* the Search item at the end of the count line is a control: it is left out of print (10 December 2026, layout C) */
+@media print{.mast .ams-open{display:none}}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -465,6 +467,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+#site-menu.m2 .m2-util a.m2-here{pointer-events:auto;cursor:pointer;margin-inline:0;padding-inline:0;background:none;border-radius:0}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>
@@ -482,7 +485,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     <h1 class="t-title">Everything on Artificial Minds</h1>
     <p class="count t-label"><span>10 projects</span> &nbsp;&middot;&nbsp; <span>18 pages</span> &nbsp;&middot;&nbsp; <span>72 chapters</span> &nbsp;&middot;&nbsp; <span>updated 8 December 2026</span></p>
   </div>
-  <div class="am-search" id="am-search" data-index="../search-index.json" data-results="#map" data-hide="nav[aria-label=&quot;Jump to a project&quot;], #map &gt; nav[aria-label=&quot;Site map&quot;], #map &gt; p.about" hidden></div>
+  <div class="am-search" id="am-search" data-index="../search-index.json" data-modes=".mast .count" data-results="#map" data-hide="nav[aria-label=&quot;Jump to a project&quot;], #map &gt; nav[aria-label=&quot;Site map&quot;], #map &gt; p.about" hidden></div>
   <script src="search.js"></script>
   <nav aria-label="Jump to a project"><ol class="jump">
     <li><a href="#p1" aria-label="Project 1, Still Point Gallery">1</a></li>
@@ -804,7 +807,8 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-box" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11.5M7.75 7.5 12 3.25l4.25 4.25M8.75 10.25H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.75"/></svg></span></span><span class="m-t">Share this page</span></button></li>
 <li><a href="../index.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M3.25 11.25 12 3.5l8.75 7.75M5.75 9.25V20.5h12.5V9.25M10 20.5v-6h4v6"/></svg></span></span><span class="m-t">Home</span></a></li>
 <li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="12" cy="5.6" r="1.9"/><path class="st st-heavy" d="M12 10.6V20"/></svg></span></span><span class="m-t">About Artificial Minds</span></a></li>
-<li><span class="m2-here" aria-current="page"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-map" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="8.75" y="2.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="2.25" y="15.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="15.25" y="15.75" width="6.5" height="5.5" rx="1"/><path class="st" d="M12 8.25V12M5.5 15.75V12h13v3.75"/></svg></span></span><span class="m-t">Site map</span></span></li>
+<li><a href="site-map.html#search"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st" cx="10.5" cy="10.5" r="6.25"/><path class="st" d="M15.25 15.25 20.75 20.75"/></svg></span></span><span class="m-t">Search</span></a></li>
+<li><a class="m2-here" href="site-map.html" aria-current="page"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-map" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="8.75" y="2.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="2.25" y="15.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="15.25" y="15.75" width="6.5" height="5.5" rx="1"/><path class="st" d="M12 8.25V12M5.5 15.75V12h13v3.75"/></svg></span></span><span class="m-t">Site map</span></a></li>
 </ul>
 </nav>
 <nav id="site-menu-all" class="site-menu m2-full t-body" popover aria-label="All articles">

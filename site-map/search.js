@@ -1,4 +1,5 @@
-/* search.js: the search field of Artificial Minds (December 2026; rules and drawing rewritten 10 December 2026).
+/* search.js: the search field (results laid out as variation C, the concordance, with the site map's two modes,
+   10 December 2026). The search field of Artificial Minds (December 2026; rules and drawing rewritten 10 December 2026).
 
    A page shows the field with one empty box and one script tag, right after it, with no defer:
 
@@ -16,6 +17,9 @@
                    holds it, which is the site root.
      data-results  a selector: results go at the top of that element. Without it they go under the field.
      data-hide     selectors of elements that give way while results show (the site map hides its map).
+     data-modes    the page has two modes (the site map): the map, with a Search item at the end of the element this
+                   selector names, and search, with the field, its focus and a Close-search X. #search or #q= in
+                   the address opens search mode. Without it the field always shows (the wrong-address page).
    A page may set --ams-hover (the colour of a result on hover) on .am-search and .ams-results.
 
    The index (about 670 KB, 220 KB as sent compressed) loads when the reader comes to the field: a click, a tap
@@ -38,6 +42,8 @@
     placeholder: 'Search Artificial Minds',
     placeholderShort: 'Search',
     clear: 'Clear',
+    search: 'Search',
+    close: 'Close search',
     results: 'Search results',
     none: 'Nothing on Artificial Minds has this word.',
     noneMany: 'Nothing on Artificial Minds has these words.',
@@ -147,7 +153,7 @@
       var chapterOf = [], cur = null;
       heads.forEach(function (h) { if (h.ch) cur = h; chapterOf.push(cur); });
       var page = {
-        id: p.id, title: p.t, url: p.u, kind: p.k, order: order, prose: p.k !== 'pictures' && p.u !== '404.html',
+        id: p.id, title: p.t, url: p.u, kind: p.k, order: order, num: p.n || (parent && parent.n) || '', prose: p.k !== 'pictures' && p.u !== '404.html',
         context: parent ? (p.l ? p.l + ' \u00b7 ' : '') + parent.t : '',
         ftitle: fold(p.t), lines: [], tset: Object.create(null), oset: Object.create(null)
       };
@@ -803,50 +809,87 @@
   /* The one copy of the styles. Colours and type come from the page's own variables: the site map's names first,
      then the names in design/default.css, then plain values. */
   var STYLE = [
-    '.am-search{margin:0 0 var(--s3,1.62rem);max-width:42rem}',
+    '.am-search{position:relative;margin:0;max-width:none}',
+    /* map mode (site map without #search): no field and no room kept for it; a quiet Search item ends the count line */
+    '.am-search[data-map]{display:none}',
+    '.ams-cl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.2rem;row-gap:0}',
+    '.ams-cl > .ams-ct{flex:0 0 auto;max-width:100%;white-space:normal}',
+    '.ams-open{display:inline-flex;align-items:baseline;gap:.4em;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;font-variant-caps:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}',
+    '.ams-open svg{flex:none;align-self:center;width:.9em;height:.9em}',
+    '.ams-open:disabled{color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));cursor:default}',
+    /* the tap area: 44 px tall and 8 px wider each side, drawn by an invisible layer that takes no room; only while the
+       item can be used */
+    '.ams-open{position:relative}',
+    '.ams-open:enabled::before{content:"";position:absolute;left:-8px;right:-8px;top:calc(50% - 22px);height:44px}',
+    '@media (hover:hover){.ams-open:enabled:hover span{color:var(--ink,var(--c-ink,#111111));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}}',
+    '.ams-open:focus-visible{outline:2px solid var(--ink,var(--c-ink,#111111));outline-offset:2px}',
     '.am-search[data-wait]{display:block;visibility:hidden;min-height:calc(2.75rem + 2px)}',
     '.ams-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}',
-    '.ams-form{margin:0}',
-    '.ams-row{box-sizing:border-box;display:flex;align-items:stretch;border:1px solid var(--ink-faint,var(--c-grey,#666666));background:var(--paper,var(--c-paper,#ffffff))}',
+    '.ams-form{display:flex;align-items:stretch;gap:.25rem;margin:0;max-width:42rem}',
+    /* the Close-search X stands outside the field's box, to its right; on a phone the field gives it the room */
+    '.ams-form.ams-has-x{max-width:calc(42rem + .25rem + max(2.75rem, 44px))}',
+    '.ams-x{flex:0 0 max(2.75rem, 44px);display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink-faint,var(--c-grey,#666666));cursor:pointer;-webkit-appearance:none;appearance:none}',
+    '.ams-x svg{width:.75rem;height:.75rem}',
+    '.ams-x:hover,.ams-x:focus-visible{color:var(--ink,var(--c-ink,#111111))}',
+    '.ams-x:focus-visible{outline:2px solid var(--ink,var(--c-ink,#111111));outline-offset:-2px}',
+    '.ams-row{box-sizing:border-box;flex:1 1 auto;min-width:0;display:flex;align-items:stretch;border:1px solid var(--ink-faint,var(--c-grey,#666666));background:var(--paper,var(--c-paper,#ffffff))}',
     '.ams-row:focus-within{border-color:var(--ink,var(--c-ink,#111111))}',
     'html:not([data-ptr]) .ams-row:focus-within{box-shadow:inset 0 0 0 1px var(--ink,var(--c-ink,#111111))}',
     '.ams-q{box-sizing:border-box;flex:1 1 auto;min-width:0;min-height:2.75rem;margin:0;padding:.45rem .7rem;border:0;border-radius:0;background:transparent;color:var(--ink,var(--c-ink,#111111));font:var(--w-regular,400) var(--t-body,1rem)/1.3 var(--serif);-webkit-appearance:none;appearance:none}',
     '.ams-q:focus,.ams-q:focus-visible{outline:none}',
     '.ams-q::placeholder{color:var(--ink-faint,var(--c-grey,#666666));opacity:1}',
     '.ams-q::-webkit-search-cancel-button,.ams-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none}',
+    /* the count sits in the field, between the words and Clear: one short line that never pushes anything */
+    '.ams-count{flex:0 0 auto;align-self:center;margin:0;padding:0 0 0 .6rem;white-space:nowrap;font:var(--w-regular,400) var(--t-small,.82rem)/1 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
+    '.ams-count:empty{display:none}',
     '.ams-clear{flex:0 0 auto;min-width:2.75rem;margin:0;padding:0 .85rem;border:0;border-radius:0;background:transparent;color:var(--ink-faint,var(--c-grey,#666666));font:var(--w-regular,400) var(--t-small,.82rem)/1 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));cursor:pointer}',
     '.ams-clear[hidden]{display:none}',
     '.ams-clear:hover,.ams-clear:focus-visible{color:var(--ink,var(--c-ink,#111111))}',
     '.ams-clear:focus-visible{outline:2px solid var(--ink,var(--c-ink,#111111));outline-offset:-4px}',
-    '.ams-results{margin:0 0 var(--s4,2.6rem);border-top:1px solid var(--ink,var(--c-ink,#111111))}',
+    /* the line about the results (a correction, a partial match, no match): always under the field, always the same
+       height, the height of the longest such line at this width; it is the field's own bottom margin */
+    '.ams-note{box-sizing:border-box;max-width:42rem;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:.5rem 0 .55rem;font:var(--w-regular,400) var(--t-small,.82rem)/1.45 var(--serif);color:var(--ink,var(--c-ink,#111111))}',
+    '.ams-results{margin:0 0 var(--s4,2.6rem)}',
     '.ams-results[hidden]{display:none}',
-    '.ams-status,.ams-group{max-width:42rem}',
-    '.ams-status{box-sizing:border-box;padding:.8rem 0 .9rem}',
-    '.ams-note{margin:0;font:var(--w-regular,400) var(--t-small,.82rem)/1.5 var(--serif);color:var(--ink,var(--c-ink,#111111))}',
-    '.ams-count{margin:0;font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
-    '.ams-note:empty,.ams-count:empty{display:none}',
-    '.ams-note + .ams-count{margin-top:.2rem}',
-    '.ams-group{padding:var(--s2,1rem) 0 1.15rem;border-top:1px solid var(--rule,var(--c-hairline,#d9d9d9))}',
-    '.ams-gh{margin:0;font:var(--w-regular,400) var(--t-lead,1.12rem)/1.25 var(--serif);text-wrap:balance}',
-    '.ams-gk{margin:.25rem 0 0;font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
-    '.ams-body{margin:.6rem 0 0}',
-    '.ams-ch{display:block;margin:.8rem 0 0;padding:.1rem 0;font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
-    '.ams-body > .ams-ch:first-child{margin-top:0}',
-    '.ams-list{list-style:none;margin:0;padding:0}',
-    '.ams-line{display:block;padding:.3rem 0;font:var(--w-regular,400) var(--t-small,.82rem)/1.5 var(--serif)}',
+    '.ams-groups{max-width:60rem;container:amr/inline-size}',
+    /* results under the field (the wrong-address page): the column's width, and always one column */
+    '.ams-under .ams-form,.ams-under .ams-note,.ams-under .ams-groups{max-width:none}',
+    '.ams-under .ams-groups{container:none}',
     '.ams-results a{color:inherit;text-decoration:none}',
-    '.ams-results a.ams-ch{color:var(--ink-faint,var(--c-grey,#666666))}',
-    '.ams-results a.ams-ch-hit{color:var(--ink,var(--c-ink,#111111))}',
     '.ams-results a:focus-visible{text-decoration:underline;text-decoration-color:var(--ams-hover,currentColor);text-decoration-thickness:1px;text-underline-offset:.2em}',
     '@media (hover:hover){.ams-results a:hover{color:var(--ams-hover,inherit);text-decoration:underline;text-decoration-color:var(--ams-hover,currentColor);text-decoration-thickness:1px;text-underline-offset:.2em}}',
     '.ams-hit{background:none;color:inherit;font-weight:var(--w-bold,600)}',
-    '.ams-line,.ams-gh,.ams-ch,.ams-gk,.ams-note{overflow-wrap:anywhere}',
-    /* forced colours (high contrast): the matched word takes the system's own mark colours, so it is the most visible word */
     '@media (forced-colors:active){.ams-hit{forced-color-adjust:none;background:Mark;color:MarkText}}',
-    '.ams-more{display:block;margin:.45rem 0 0;padding:.4rem 0;min-height:2.75rem;border:0;background:none;color:var(--ink,var(--c-ink,#111111));font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);text-decoration:underline;text-decoration-color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}',
-    '.ams-more:hover,.ams-more:focus-visible{text-decoration-color:currentColor}',
-    '@media (max-width:640px){.am-search,.ams-status,.ams-group{max-width:none}}',
-    '@media (pointer:coarse){.ams-line{padding:.45rem 0}.ams-ch{padding:.3rem 0 .1rem}}'
+    '.ams-line,.ams-gh,.ams-ch,.ams-gk,.ams-note{overflow-wrap:anywhere}',
+    '.ams-gh{margin:0;font:var(--w-regular,400) var(--t-lead,1.12rem)/var(--lh-head,1.25) var(--serif);text-wrap:balance;text-box:trim-start cap alphabetic}',
+    '.ams-gk{margin:.2rem 0 0;font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
+    '.ams-group{border-top:1px solid var(--rule,var(--c-hairline,#d9d9d9))}',
+    '.ams-group:first-child{border-top:0}',
+    '.ams-list{list-style:none;margin:0;padding:0}',
+    '.ams-ch{font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em))}',
+    '.ams-results a.ams-ch{color:var(--ink-faint,var(--c-grey,#666666))}',
+    '.ams-results a.ams-ch-hit{color:var(--ink,var(--c-ink,#111111))}',
+    '.ams-line{font:var(--w-regular,400) var(--t-small,.82rem)/1.5 var(--serif)}',
+    '.ams-more{display:block;margin:.2rem 0 0;padding:.3rem 0;border:0;background:none;color:var(--ink-faint,var(--c-grey,#666666));font:var(--w-regular,400) var(--t-small,.82rem)/1.35 var(--serif);text-decoration:underline;text-decoration-color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}',
+    '.ams-more:hover,.ams-more:focus-visible{color:var(--ink,var(--c-ink,#111111));text-decoration-color:currentColor}',
+    '@media (pointer:coarse){.ams-more{min-height:2.75rem}}',
+    '@media (max-width:640px){.ams-form,.ams-form.ams-has-x,.ams-note,.ams-groups{max-width:none}}',
+    /* C, the concordance: the article with its project number, as the site map draws it; each matching line a row,
+       its chapter in a narrow middle column where there is room */
+    '.ams-group{padding:1rem 0 1.05rem}',
+    '.amc-head{display:grid;grid-template-columns:minmax(var(--hang,3.4rem),max-content) minmax(0,1fr);column-gap:.75rem;align-items:start}',
+    '.amc-pn{font-size:var(--t-drop,4.3em);line-height:.8;color:var(--ink,var(--c-ink,#111111));text-align:right;white-space:nowrap;text-box:trim-both cap alphabetic}',
+    '.amc-pl{font-size:var(--t-lead,1.12rem)}',
+    '@media (min-width:641px){.amc-pl{font-size:var(--t-head,1.5rem)}}',
+    '.amc-rows{margin:.7rem 0 0 calc(var(--hang,3.4rem) + .75rem)}',
+    '.amc-row{padding:.3rem 0}',
+    '.amc-row + .amc-row{border-top:1px solid var(--hairline,var(--c-hairline,#ececec))}',
+    '.amc-row > .ams-ch{display:block;padding:0 0 .1rem}',
+    '.amc-row > .amc-nil{display:none}',
+    '.amc-row > .ams-line{display:block}',
+    '@media (pointer:coarse){.amc-row{padding:.45rem 0}}',
+    '@container amr (min-width:38rem){.ams-group{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);column-gap:1.5rem;align-items:start}.amc-rows{margin:0}.amc-row:first-child{padding-top:0}.amc-row:first-child > *{text-box:trim-start cap alphabetic}}',
+    '@container amr (min-width:54rem){.amc-row{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);column-gap:1.25rem;align-items:baseline}.amc-row > .ams-ch,.amc-row > .amc-nil{display:block;grid-column:1;padding:0}.amc-row > .ams-line{grid-column:2}.amc-only > .ams-ch{grid-column:1 / -1}.ams-more{margin-left:10.25rem}}'
   ].join('\n');
   (function () {
     Array.prototype.slice.call(document.querySelectorAll('style')).forEach(function (s) {
@@ -859,7 +902,7 @@
     (document.head || document.documentElement).appendChild(s);
   })();
 
-  var E = null, loading = null, failed = false;
+  var E = null, loading = null, failed = false, modes = box.hasAttribute('data-modes'), opener = null, closer = null, pushed = false;
   var form, input, clear, note, count, live, out, results, spacer, hideEls = [], announceT = 0, runT = 0, pauseT = 0;
   var gen = 0, SLICE = 8, lastQ = null, lastPlan = { terms: [], phrases: [] }, restore = null;
 
@@ -892,7 +935,12 @@
     clear = el('button', 'ams-clear', WORDS.clear);
     clear.type = 'button';
     clear.hidden = true;
+    count = el('span', 'ams-count');
+    count.setAttribute('aria-hidden', 'true');   /* the live line says the same words */
+    note = el('p', 'ams-note');
+    note.setAttribute('aria-hidden', 'true');
     row.appendChild(input);
+    row.appendChild(count);
     row.appendChild(clear);
     form.appendChild(label);
     form.appendChild(row);
@@ -900,21 +948,14 @@
     live.setAttribute('role', 'status');
     live.setAttribute('aria-live', 'polite');
     box.appendChild(form);
+    box.appendChild(note);
     box.appendChild(live);
     /* the results: the lines about them, then the groups; one region for screen readers */
     out = el('div', 'ams-results');
     out.hidden = true;
     out.setAttribute('role', 'region');
     out.setAttribute('aria-label', WORDS.results);
-    var head = el('div', 'ams-status');
-    note = el('p', 'ams-note');
-    note.setAttribute('aria-hidden', 'true');    /* the live line says the same words */
-    count = el('p', 'ams-count');
-    count.setAttribute('aria-hidden', 'true');
-    head.appendChild(note);
-    head.appendChild(count);
     results = el('div', 'ams-groups');
-    out.appendChild(head);
     out.appendChild(results);
     spacer = el('div', 'ams-hold');
     spacer.setAttribute('aria-hidden', 'true');
@@ -923,6 +964,44 @@
     box.appendChild(spacer);
     box.removeAttribute('data-wait');
     box.hidden = false;
+
+    /* map mode and search mode (a page whose box has data-modes: the site map) */
+    if (!box.getAttribute('data-results')) box.classList.add('ams-under');
+    if (modes) {
+      opener = el('button', 'ams-open');
+      opener.type = 'button';
+      opener.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.6" cy="6.6" r="4.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 10l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+      opener.appendChild(el('span', '', WORDS.search));
+      /* the X closes search: the map comes back, the query and the address's #search or #q= go */
+      closer = el('button', 'ams-x');
+      closer.type = 'button';
+      closer.setAttribute('aria-label', WORDS.close);
+      closer.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+      form.appendChild(closer);
+      form.classList.add('ams-has-x');
+      closer.addEventListener('click', closeSearch);
+      /* the item ends the line named by data-modes (the site map's count line), in its own type and grey */
+      var line = box.getAttribute('data-modes') && document.querySelector(box.getAttribute('data-modes'));
+      if (line) {
+        var ct = el('span', 'ams-ct');
+        while (line.firstChild) ct.appendChild(line.firstChild);
+        line.appendChild(ct);
+        line.classList.add('ams-cl');
+        line.appendChild(opener);
+      } else box.insertBefore(opener, box.firstChild);
+      setMode(wantSearch());
+      opener.addEventListener('click', openSearch);
+      /* a link to this page with no fragment (the menu's Site map): back to the map, with no load */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || box.contains(a)) return;
+        var u = new URL(a.href, location.href);
+        if (u.pathname !== location.pathname || u.search !== location.search || u.hash) return;
+        e.preventDefault();
+        closeMenus();
+        if (searching()) closeSearch();
+      });
+    }
 
     input.addEventListener('input', function () {
       need();
@@ -944,6 +1023,7 @@
       need();
       if (e.key === 'Escape' || e.key === 'Esc') {
         if (input.value) { e.preventDefault(); input.value = ''; update(true); }
+        else if (modes) { e.preventDefault(); closeSearch(); }   /* Escape on an empty field: back to the map */
       } else if (e.key === 'ArrowDown') {
         var first = out.hidden ? null : results.querySelector('a[href]');
         if (first) { e.preventDefault(); first.focus(); }
@@ -986,8 +1066,9 @@
       tapAt = 0;
       setTimeout(toTop, 350);
     });
-    addEventListener('popstate', function () { fromAddress(); });
-    addEventListener('hashchange', function () { fromAddress(); });
+    addEventListener('popstate', function () { fromAddress(); applyMode(); });
+    /* the menu's Search row on this page only changes the fragment: search mode, the focus in the field */
+    addEventListener('hashchange', function () { fromAddress(); applyMode(); if (modes && location.hash === '#search') { closeMenus(); input.focus({ preventScroll: true }); } });
     /* the place the reader saw when they chose a result wins over the place at the moment the page goes (a phone
        can still scroll a little between the two) */
     addEventListener('pagehide', function () { if (Date.now() - keptAt > 5000) keepPlace(); });
@@ -996,7 +1077,7 @@
     var w0 = innerWidth;
     addEventListener('resize', function () {
       fitPlaceholder();
-      if (!out.hidden) hold(reserve);
+      if (!out.hidden) hold(reserve); else reserve();
       if (innerWidth === w0) return;
       w0 = innerWidth;
       var focused = document.activeElement === input, was = fieldWas;
@@ -1013,8 +1094,44 @@
     fitPlaceholder();
     /* the text size can change without a resize (a reader's larger text, a late font): measure again then */
     if (window.ResizeObserver) new ResizeObserver(function () { fitPlaceholder(); }).observe(input);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPlaceholder);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitPlaceholder(); reservedFor = -1; if (out.hidden) reserve(); else hold(reserve); });
+    reserve();
     noteField();
+  }
+  /* ---- the two modes of the site map: the map with a Search button, or the field with the focus */
+  function wantSearch() { return location.hash === '#search' || /^#q=/.test(location.hash); }
+  function searching() { return !modes || !box.hasAttribute('data-map'); }
+  function setMode(on) {
+    if (!modes) return;
+    if (on) box.removeAttribute('data-map'); else box.setAttribute('data-map', '');
+    opener.disabled = on;   /* in search mode the item stays, greyed, so the line keeps its height */
+    if (on) reserve();
+  }
+  function closeMenus() {
+    try { Array.prototype.forEach.call(document.querySelectorAll('[popover]'), function (p) { if (p.matches(':popover-open')) p.hidePopover(); }); } catch (e) {}
+  }
+  /* the address decides the mode (a load, Back, Forward, the menu's Search) */
+  function applyMode(load) {
+    if (!modes) return;
+    var on = wantSearch(), was = searching(), inBox = box.contains(document.activeElement);
+    if (on && !was) pushed = !load;
+    setMode(on);
+    if (on && (load || !was)) { closeMenus(); need(); input.focus(load ? undefined : { preventScroll: true }); }
+    if (!on && was && inBox) opener.focus({ preventScroll: true });
+  }
+  function openSearch() {
+    try { history.pushState(history.state, '', location.pathname + location.search + '#search'); pushed = true; } catch (e) {}
+    setMode(true);
+    input.focus({ preventScroll: true });
+    need();
+  }
+  /* Escape on an empty field, or the menu's Site map: the field gives way to the Search button again */
+  function closeSearch() {
+    if (input.value) { input.value = ''; update(true); }
+    if (pushed && wantSearch()) { pushed = false; history.back(); return; }
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    setMode(false);
+    opener.focus({ preventScroll: true });
   }
   var lastTop = null, fieldWas = null, keptAt = 0, stickY = null, stickUntil = 0, stuckAt = 0;
   function stick() { stickY = scrollY; stickUntil = Date.now() + 500; stuckAt = Date.now(); }
@@ -1125,7 +1242,7 @@
     if (want && enter && !/\s$/.test(want)) want += ' ';
     /* the address is written when typing pauses (and on Enter, Clear and Escape), not at every key */
     if (final && fromHash() !== want) {
-      var keep = /^#q=/.test(location.hash) ? '' : location.hash;
+      var keep = /^#q=/.test(location.hash) ? (modes ? '#search' : '') : location.hash;
       try { history.replaceState(history.state, '', location.pathname + location.search + (want ? '#q=' + encodeURIComponent(want) : keep)); } catch (e) {}
     }
     if (final) try { history.scrollRestoration = want ? 'manual' : 'auto'; } catch (e) {}
@@ -1233,64 +1350,72 @@
   }
 
   var gid = 0;
+  /* C, the concordance. The article's name, with its project's number, stands in the left column; each matching line is a row on the right,
+     its chapter (small capitals) in a narrow column before it, written once for a run of lines in one chapter. */
   function group(g) {
     var sec = el('div', 'ams-group');
     sec.setAttribute('data-page', g.p.id);
-    var h = el('h2', 'ams-gh');
+    /* the project's number, large, beside the title, as on the site map (none for a page outside the projects) */
+    var art = el('div', 'amc-art'), head = el('div', 'amc-head'), tw = el('div', 'amc-tw'), h = el('h2', 'ams-gh');
+    var pn = el('span', 'amc-pn'), nm = /^([0-9]+)(.*)$/.exec(g.p.num || '');
+    pn.setAttribute('aria-hidden', 'true');
+    if (nm) { pn.appendChild(document.createTextNode(nm[1])); if (nm[2]) pn.appendChild(el('span', 'amc-pl', nm[2])); }
+    head.appendChild(pn);
+    head.appendChild(tw);
+    art.appendChild(head);
     h.id = 'ams-g' + (++gid);
     var a = el('a');
     a.href = g.p.url;
     marked(a, g.p.title, E.spans(g.p.ftitle, lastPlan), false);
     h.appendChild(a);
-    sec.appendChild(h);
+    tw.appendChild(h);
     if (g.p.context) {
       var k = el('p', 'ams-gk');
       marked(k, g.p.context, E.spans(fold(g.p.context), lastPlan), false);
-      sec.appendChild(k);
+      tw.appendChild(k);
     }
+    sec.appendChild(art);
     if (!g.hits.length) return sec;
-    var body = el('div', 'ams-body'), cap = g.hits.length <= SHOWN + 2 ? g.hits.length : SHOWN;
-    var st = { key: null, ol: null };
-    for (var i = 0; i < cap; i++) put(body, g.p, g.hits[i], st);
+    var body = el('div', 'amc-rows'), list = el('ol', 'ams-list'), cap = g.hits.length <= SHOWN + 2 ? g.hits.length : SHOWN;
+    body.appendChild(list);
+    var st = { key: null };
+    for (var i = 0; i < cap; i++) put(list, g.p, g.hits[i], st);
     sec.appendChild(body);
     var rest = g.hits.length - cap;
     if (rest > 0) {
       var more = el('button', 'ams-more', WORDS.more(rest));
       more.type = 'button';
       more.addEventListener('click', function () {
-        var before = body.querySelectorAll('a').length;
-        hold(function () { for (var i = cap; i < g.hits.length; i++) put(body, g.p, g.hits[i], st); more.remove(); });
+        var before = list.querySelectorAll('a').length;
+        hold(function () { for (var i = cap; i < g.hits.length; i++) put(list, g.p, g.hits[i], st); more.remove(); });
         sec.setAttribute('data-open', '');
-        var first = body.querySelectorAll('a')[before];
+        var first = list.querySelectorAll('a')[before];
         if (first) first.focus();
       });
-      sec.appendChild(more);
+      body.appendChild(more);
     }
     return sec;
   }
-  /* One hit goes into its group. Hits arrive chapter by chapter, so each chapter's name is drawn once, as a small
-     label that links to the chapter, and its sentences follow as a list. A hit on the chapter's own heading becomes
-     that label, in ink. A line that only repeats its chapter's name is not drawn. */
-  function put(body, p, hit, st) {
+  function chLink(p, ch, l, own) {
+    var a = el('a', own ? 'ams-ch ams-ch-hit' : 'ams-ch');
+    a.href = p.url + (ch.link ? '#' + ch.link : '');
+    marked(a, ch.t, own ? E.spans(l.f, lastPlan) : [], false);
+    return a;
+  }
+  function put(list, p, hit, st) {
     var l = hit.l, own = l.head && !l.ch, ch = own ? { t: l.t, link: l.frag, i: 'h' + l.at } : l.ch;
-    var key = ch ? (own ? 'h' + l.at : 'h' + ch.i) : 'top';
-    if (key !== st.key) {
-      st.key = key; st.ol = null;
-      if (ch) {
-        var a = el('a', own ? 'ams-ch ams-ch-hit' : 'ams-ch');
-        a.href = p.url + (ch.link ? '#' + ch.link : '');
-        marked(a, ch.t, own ? E.spans(l.f, lastPlan) : [], false);
-        body.appendChild(a);
-      }
-      if (own) return;
-    } else if (own) return;
-    if (ch && fold(l.t).trim() === fold(ch.t).trim()) return;
-    if (!st.ol) { st.ol = el('ol', 'ams-list'); body.appendChild(st.ol); }
-    var li = el('li'), a2 = el('a', 'ams-line');
+    var key = ch ? (own ? 'h' + l.at : 'h' + ch.i) : 'top', fresh = key !== st.key;
+    st.key = key;
+    var same = !own && ch && fold(l.t).trim() === fold(ch.t).trim();
+    if ((own || same) && !fresh) return;
+    var li = el('li', 'amc-row');
+    if (own || same) { li.className = 'amc-row amc-only'; li.appendChild(chLink(p, ch, l, own)); list.appendChild(li); return; }
+    li.appendChild(fresh && ch ? chLink(p, ch, l, false) : el('span', 'amc-nil'));
+    var a2 = el('a', 'ams-line');
     a2.href = p.url + (l.frag ? '#' + l.frag : '');
     marked(a2, l.t, E.spans(l.f, lastPlan), true);
     li.appendChild(a2);
-    st.ol.appendChild(li);
+    list.appendChild(li);
   }
   /* text with the matched words marked, cut around the first match when it is long */
   function marked(parent, text, sp, cut) {
@@ -1314,26 +1439,26 @@
     if (post) parent.appendChild(document.createTextNode(post));
   }
 
-  /* The lines above the list keep one height while results show, the height of the longest of them at this width
-     (a correction of three long words, then the partial-match sentence, then the count), so the first result never
-     moves when a line comes or goes. A longer line than that, which takes a correction of more words, makes room. */
+  /* The line about the results sits under the field and keeps one height from the moment the field is drawn, the
+     height of the longest usual line at this width (a correction of one long word with the partial-match sentence,
+     the failure line, the no-match line), so nothing under it ever moves when a line comes or goes. The height is
+     fixed, not a minimum: a longer line (a correction of several words) scrolls inside it and never pushes the list. The count is in
+     the field itself. */
   var reservedFor = -1;
   function reserve() {
-    var head = note.parentNode, w = head.clientWidth;
+    var w = note.clientWidth;
     if (!w || w === reservedFor) return;
     reservedFor = w;
-    var m = head.cloneNode(false);
+    var m = note.cloneNode(false), most = 0;
     m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + w + 'px';
-    var n = note.cloneNode(false), c = count.cloneNode(false), most = 0;
-    m.appendChild(n); m.appendChild(c);
-    head.parentNode.appendChild(m);
-    [WORDS.showing('mmmmmmmmmm mmmmmmmmmm mmmmmmmmmm') + ' ' + WORDS.closest, WORDS.showing('mmmmmmmmmm mmmmmmmmmm mmmmmmmmmm') + ' ' + WORDS.chapters,
-     WORDS.failed, WORDS.noneMany].forEach(function (t) {
-      n.textContent = t; c.textContent = WORDS.many(1234);
+    box.appendChild(m);
+    [WORDS.showing('consciousness') + ' ' + WORDS.closest, WORDS.showing('consciousness') + ' ' + WORDS.chapters, WORDS.closest,
+     WORDS.failed, WORDS.noneMany, WORDS.wait].forEach(function (t) {
+      m.textContent = t;
       most = Math.max(most, m.getBoundingClientRect().height);
     });
-    m.parentNode.removeChild(m);
-    head.style.minHeight = Math.ceil(most) + 'px';
+    box.removeChild(m);
+    note.style.height = Math.ceil(most) + 'px';
   }
   function show(on) {
     out.hidden = !on;
@@ -1346,6 +1471,7 @@
   /* The lines show at once. A screen reader hears them once typing pauses (at once after Enter). */
   function say(first, text, now, final) {
     note.textContent = first;
+    note.scrollTop = 0;
     count.textContent = text;
     clearTimeout(announceT);
     var all = (first ? first + ' ' : '') + text;
@@ -1413,6 +1539,7 @@
       need();
       run(q, true);
     }
+    applyMode(true);
     var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(function () { need(); }); };
     if (document.readyState === 'complete') setTimeout(idle, 1500);
     else addEventListener('load', function () { setTimeout(idle, 1500); });
