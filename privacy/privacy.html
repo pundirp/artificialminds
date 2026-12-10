@@ -429,6 +429,11 @@ main > .section.leaf.ruled{margin-top:var(--s3);padding-top:0}
   #collect > .col::after{content:"";display:block;clear:both}
 }
 @media (min-width:1001px){.sheet .col > .spot.pp-letter{--spw:180px}}
+/* 10 December 2026 (Pundir): a link back to About at the right end of the foot line, the mirror of About's "Privacy Policy"
+   link; 44px tap target; on a narrow screen it wraps under the main-site link, at the left. The foot is left out of print. */
+footer p.endlink:has(> .pp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
+footer .pp-end{position:relative}
+footer .pp-end::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 @media print{h2.shoulder{break-after:avoid;page-break-after:avoid}main > .section.leaf{break-inside:avoid;page-break-inside:avoid}.section.leaf .col > *:first-child{break-before:avoid;page-break-before:avoid}footer.leaf{display:none}}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
@@ -748,7 +753,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 </main>
 <footer class="leaf">
   <div class="col">
-    <p class="r-footer endlink"><a href="../index.html">&larr;&nbsp; Artificial Minds, the main site</a></p>
+    <p class="r-footer endlink"><a href="../index.html">&larr;&nbsp; Artificial Minds, the main site</a><a class="pp-end" href="../about/about.html">About</a></p>
   </div>
 </footer>
 
