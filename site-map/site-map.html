@@ -220,6 +220,7 @@ a:hover,a:focus-visible{color:var(--accent);text-decoration:underline;text-decor
 .subs li.no-ic .tx{grid-column:2}
 
 .about{margin:var(--s4) 0 0;color:var(--ink-soft)}
+.about + .about{margin-top:.35rem}
 footer{margin-top:var(--s4);padding-top:.95rem;border-top:1px solid var(--rule)}
 footer p{margin:0}
 
@@ -233,6 +234,11 @@ footer p{margin:0}
 .count span{white-space:nowrap}
 .ch,.appx,.subs li,.blurb{font-size:var(--t-small)}
 @media (min-width:1500px){:root{--sheet:88rem;--cols:4}}
+</style>
+<style>
+/* search: the field and its results take their styles from site-map/search.js. On this page a result turns red on
+   hover, as the map's own links do. */
+.am-search,.ams-results{--ams-hover:var(--accent)}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -459,6 +465,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>
 </head>
@@ -475,6 +482,8 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     <h1 class="t-title">Everything on Artificial Minds</h1>
     <p class="count t-label"><span>10 projects</span> &nbsp;&middot;&nbsp; <span>18 pages</span> &nbsp;&middot;&nbsp; <span>72 chapters</span> &nbsp;&middot;&nbsp; <span>updated 8 December 2026</span></p>
   </div>
+  <div class="am-search" id="am-search" data-index="../search-index.json" data-results="#map" data-hide="nav[aria-label=&quot;Jump to a project&quot;], #map &gt; nav[aria-label=&quot;Site map&quot;], #map &gt; p.about" hidden></div>
+  <script src="search.js"></script>
   <nav aria-label="Jump to a project"><ol class="jump">
     <li><a href="#p1" aria-label="Project 1, Still Point Gallery">1</a></li>
     <li><a href="#p2a" aria-label="Project 2a, Can Artificial Minds Feel? Search Me.">2a</a></li>
@@ -771,6 +780,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 </ol>
 </nav>
 <p class="t-small about"><a href="../about/about.html">About this site</a>, and how to send a correction.</p>
+<p class="t-small about"><a href="../privacy/privacy.html">Privacy Policy</a>: what the site collects and why.</p>
 </main>
 
 <footer><p class="t-small"><a href="../index.html">&larr;&nbsp; Artificial Minds, the main site</a></p></footer>
