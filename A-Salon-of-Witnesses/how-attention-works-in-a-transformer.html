@@ -697,6 +697,7 @@ html[data-ptr] .menu-open:focus-visible .dots{outline:none}
 .site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
 .site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
+p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.86rem}
 /* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
 /* resets against the page's own rules */
@@ -791,7 +792,7 @@ html.sp-on #share-panel .sp-field.sp-show{display:block}
    back link on a phone, the row gap is wider than the tap area's overhang, so the two never overlap. */
 p.endlink:has(> .sp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
 p.endlink .sp-end{flex:none;margin:0;padding:0}
-p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;text-decoration:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}

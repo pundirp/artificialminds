@@ -66,7 +66,7 @@ body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regula
 .r-side-text{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.6;color:var(--c-ink);margin:0rem 0 0.6rem}
 .r-word-note{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem}
 .r-word-term{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.12rem}
-.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem}
+.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 @media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
 
 /* Treatments that keep the size of the text around them. */

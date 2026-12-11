@@ -91,7 +91,7 @@ body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regula
 .r-side-text{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.6;color:var(--c-ink);margin:0rem 0 0.6rem}
 .r-word-note{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem}
 .r-word-term{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.12rem}
-.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem}
+.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 @media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
 
 /* Treatments that keep the size of the text around them. */
@@ -588,7 +588,7 @@ html.sp-on #share-panel .sp-field.sp-show{display:block}
    back link on a phone, the row gap is wider than the tap area's overhang, so the two never overlap. */
 p.endlink:has(> .sp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
 p.endlink .sp-end{flex:none;margin:0;padding:0}
-p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;text-decoration:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
