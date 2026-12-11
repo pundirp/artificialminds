@@ -427,6 +427,24 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+
+/* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
+   Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
+   Share panel: option B, the shared article is a short card with its drawing on a pink tile, with no lines above or below it.
+   The drawings are carved, so their insides are white on the pink tile. */
+#site-menu .m2-art{margin:0 0 .45rem}
+#site-menu .m2-art > a{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:center;column-gap:.85rem;padding:.35rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#site-menu .m2-art > a:hover{border-color:#c9bcb6}
+#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:5.2rem;height:3.9rem;border-radius:8px;background:#fdf5f3}
+#site-menu .m2-art .m-img img{width:4.4rem;height:auto}
+#site-menu .m2-art .m-t{line-height:1.25}
+#share-panel .sp-head{border-bottom:0}
+#share-panel .sp-list > li:first-child{border-top:0}
+#share-panel .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
+#share-panel .sp-what .sp-brain img{width:5.4rem;height:auto}
+#share-panel .sp-what cite{display:block}
+#share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>

@@ -475,6 +475,26 @@
   .expnav .here{color:var(--rubric)}
   .expnav .back{margin:.9rem 0 0;font-size:.86rem}
 
+/* Round 12 (Pundir, 11 December 2026): the five experiments as five small picture cards in one row, the card look of the folding essay */
+.expnav.xv ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;align-items:start;font-size:inherit}
+.expnav.xv li{margin:0;padding:0}
+.expnav.xv .xc{display:block;box-sizing:border-box;background:#fff;border:1px solid #d9d0cc;border-radius:13px;padding:.35rem .35rem .5rem;color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.expnav.xv a.xc:hover{color:var(--ink);border-color:#c9b9b4;transform:translateY(-2px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px rgba(0,0,0,.09)}
+.expnav.xv a.xc:hover .xc-t{color:var(--rubric)}
+.expnav.xv a.xc:focus-visible{outline:2px solid var(--rubric);outline-offset:3px;color:var(--ink)}
+.expnav.xv .xc-art{display:block;position:relative;aspect-ratio:4/3;width:100%;background:#fdf5f3;border-radius:8px}
+.expnav.xv .xc-art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;display:block}
+.expnav.xv .xc-no{display:block;font-family:var(--serif);font-size:1.25rem;line-height:1;color:var(--ink);margin:.45rem .2rem .15rem}
+.expnav.xv .xc-t{display:block;font-family:var(--serif);font-size:.78rem;line-height:1.2;color:var(--ink);margin:0 .2rem}
+.expnav.xv .xc-o{display:block;font-size:.72rem;line-height:1.2;color:var(--ink-faint);margin:.2rem .2rem 0}
+.expnav.xv .xc-here{border-color:#8f8380;box-shadow:inset 0 0 0 .5px #8f8380}
+.expnav.xv .xc-here .xc-t,.expnav.xv .xc-here .xc-no{color:var(--rubric)}
+@media (prefers-reduced-motion:reduce){.expnav.xv .xc{transition:none}.expnav.xv a.xc:hover{transform:none}}
+@media (max-width:520px){
+  .expnav.xv ol{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:.4rem;margin:0 -1rem;padding:.1rem 1rem .6rem;scroll-padding-left:1rem}
+  .expnav.xv li{flex:0 0 6.6rem;scroll-snap-align:start}
+}
+
   @media (max-width:760px){
     :root{font-size:17.5px}
   }
@@ -843,6 +863,24 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+
+/* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
+   Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
+   Share panel: option B, the shared article is a short card with its drawing on a pink tile, with no lines above or below it.
+   The drawings are carved, so their insides are white on the pink tile. */
+#site-menu .m2-art{margin:0 0 .45rem}
+#site-menu .m2-art > a{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:center;column-gap:.85rem;padding:.35rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#site-menu .m2-art > a:hover{border-color:#c9bcb6}
+#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:5.2rem;height:3.9rem;border-radius:8px;background:#fdf5f3}
+#site-menu .m2-art .m-img img{width:4.4rem;height:auto}
+#site-menu .m2-art .m-t{line-height:1.25}
+#share-panel .sp-head{border-bottom:0}
+#share-panel .sp-list > li:first-child{border-top:0}
+#share-panel .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
+#share-panel .sp-what .sp-brain img{width:5.4rem;height:auto}
+#share-panel .sp-what cite{display:block}
+#share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>
@@ -993,15 +1031,15 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
        article so a reader who skips the exercise still reaches it, and it is
        held back while the paced lines run so it never crowds the intro. -->
   <div class="expwrap" id="expwrap">
-    <nav class="expnav">
+    <nav class="expnav xv">
       <p class="t">The five experiments</p>
       <ol>
-        <li><span class="here">1 &middot; The Mirror Search</span></li>
-        <li><a href="c03-two-reports.html">2 &middot; Human or Machine?</a></li>
-        <li><a href="c05-grammar-trap.html">3 &middot; The Grammar Trap</a></li>
-        <li><a href="c09-stitched-movie.html">4 &middot; The Stitched Movie</a></li>
-        <li><a href="c08-where-light-begins.html">5 &middot; Where the Light Begins</a></li>
-      </ol>
+    <li><span class="xc xc-here" aria-current="page"><span class="xc-art"><img src="sketch-01-mirror-search-card.webp" alt="" loading="lazy" decoding="async"></span><span class="xc-no">1</span> <span class="xc-t">The Mirror Search</span><span class="xc-o">You are here</span></span></li>
+    <li><a class="xc" href="c03-two-reports.html"><span class="xc-art"><img src="sketch-02-human-or-machine-card.webp" alt="" loading="lazy" decoding="async"></span><span class="xc-no">2</span> <span class="xc-t">Human or Machine?</span></a></li>
+    <li><a class="xc" href="c05-grammar-trap.html"><span class="xc-art"><img src="sketch-03-grammar-trap-card.webp" alt="" loading="lazy" decoding="async"></span><span class="xc-no">3</span> <span class="xc-t">The Grammar Trap</span></a></li>
+    <li><a class="xc" href="c09-stitched-movie.html"><span class="xc-art"><img src="sketch-04-stitched-movie-r10-card.webp" alt="" loading="lazy" decoding="async"></span><span class="xc-no">4</span> <span class="xc-t">The Stitched Movie</span></a></li>
+    <li><a class="xc" href="c08-where-light-begins.html"><span class="xc-art"><img src="sketch-05-where-light-begins-card.webp" alt="" loading="lazy" decoding="async"></span><span class="xc-no">5</span> <span class="xc-t">Where the Light Begins</span></a></li>
+  </ol><script>(function(){var n=document.currentScript.parentNode,o=n.querySelector("ol"),c=n.querySelector(".xc-here");if(o&&c&&o.scrollWidth>o.clientWidth+2)o.scrollLeft=Math.max(0,c.parentNode.offsetLeft-o.offsetLeft-16)})();</script>
       <p class="back endlink"><a href="can-artificial-minds-feel.html#experiments">&larr;&nbsp; Back to the essay, at the experiments</a></p>
     </nav>
   </div>
