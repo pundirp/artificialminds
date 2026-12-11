@@ -356,8 +356,11 @@
      so it reads as "this one" and not as one more mark on a scale */
   #tick{position:absolute;left:var(--at,0%);top:17px;width:0;height:0;margin-left:-4px;
     border-left:4px solid transparent;border-right:4px solid transparent;
-    border-bottom:6px solid var(--lit);
+    border-bottom:6px solid transparent;
     transition:left .45s var(--boxease)}
+  /* 11 December 2026 (icons, batch 2): the pointer is Astra's position marker, no longer a border triangle. The span keeps its old 8 by 6
+     box and its movement; the image is centred on it, its visible triangle where the old one was: apex at the line, base 6px below. */
+  #tick img{position:absolute;left:-5px;top:-2px;display:block;width:10px;height:10px;max-width:none;margin:0;padding:0;border:0;background:none}
   #read{position:absolute;left:var(--at,0%);top:27px;transform:translateX(-50%);
     font-family:var(--serif);font-variant:small-caps;font-variant-numeric:lining-nums tabular-nums;
     font-size:13px;line-height:12px;letter-spacing:.06em;color:var(--apparatus);
@@ -675,6 +678,19 @@
 #po .sp-close:hover{color:var(--ink)}
 #po .sp-what{display:flex;align-items:center;gap:var(--sp-gap);margin:0;padding:.7rem 0}
 #po .po-thumb{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);display:block;object-fit:cover;outline:1px solid var(--line);outline-offset:0}
+/* 11 December 2026 (Pundir): the picture is shown as the article share card is (stamp_menu.py, menu-short.css, round 12, option B), with the
+   card's own values: a white card with a 1px #d9d0cc border, radius 13px, padding .4rem, a 6.4rem column for the tile and .9rem to the title;
+   the picture slot 6.4 by 5.2rem with radius 8px. The artwork fills the slot, cropped from its centre, with no border, mount or tile colour
+   (Pundir, 19:35: no pink; while the file loads the slot is the card's own white). No line above or below the card, as in the article panel.
+   Under the title, the picture's artist (the model that made it, from data.js, as drawn on the picture), set as the article card's second
+   line (artificial-minds.org there): serif .82rem, line height 1.3, the grey #666 (--soft here), .2rem under the title. Pundir's exception:
+   the model's name is printed in this card and nowhere else. Keep the two cards in step. */
+#po .sp-head{border-bottom:0}
+#po .sp-list > li:first-child,#po .sp-list > li[hidden]:first-child + li{border-top:0}
+#po .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#po .sp-what .po-thumb{display:block;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;object-fit:cover;object-position:50% 50%;outline:0;background:none}
+#po .sp-what .po-artist{display:block;margin-top:.2rem;font-family:var(--serif);font-size:.82rem;font-style:normal;line-height:1.3;letter-spacing:inherit;color:var(--soft)}
+#po .sp-what cite{display:block}
 #po .sp-wt{display:flex;flex-direction:column;min-width:0;gap:.05rem}
 #po .sp-what cite{font-style:italic;font-size:.92rem;line-height:1.3;color:var(--ink)}
 #po .sp-list li{position:relative;border-top:1px solid var(--line)}
@@ -720,7 +736,7 @@
 }
 /* a browser with no popover support keeps the viewer as it was, with no dots */
 @supports not selector(:popover-open){ #bcap .po-open,#po{display:none} #bcap{--mk:20px} #bcap:has(#ibtn[hidden]){--mk:0px} }
-@media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText} #x .gl img,#ibtn span img,#bcap .po-open .dots img,.step .gl img{forced-color-adjust:none;background:#fff;opacity:1} }
+@media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText} #x .gl img,#ibtn span img,#bcap .po-open .dots img,.step .gl img,#tick img{forced-color-adjust:none;background:#fff;opacity:1} }
 @media print{ #po{display:none !important} }
 /* the line an old address of a removed picture brings: the site's small grey
    text, at the top of the window, gone at the reader's next action */
@@ -821,10 +837,13 @@ p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.8
 #site-menu .m2-allbtn{display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:41px;line-height:1.3;color:var(--m-labsoft)}
 #site-menu .m2-allbtn .m-img{height:0}
 #site-menu .m2-allbtn .m-t{flex:1 1 auto}
-:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint)}
+:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint);display:flex;align-items:center;justify-content:center}
+/* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
+:is(#site-menu,#site-menu-all) .m2-chev img{display:block;flex:none;width:14px;height:14px;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}
 #site-menu .m2-allbtn:hover,#site-menu .m2-allbtn:focus-visible{color:var(--m-ink);outline:none}
 #site-menu .m2-allbtn:hover .m-t,#site-menu .m2-allbtn:focus-visible .m-t{text-decoration-line:underline}
 #site-menu .m2-allbtn:hover .m2-chev,#site-menu .m2-allbtn:focus-visible .m2-chev{color:var(--m-ink)}
+#site-menu .m2-allbtn:hover .m2-chev img,#site-menu .m2-allbtn:focus-visible .m2-chev img{opacity:1}
 #site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
 #site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
@@ -852,7 +871,6 @@ html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hi
 #site-menu-all.m2-full{padding-bottom:.5rem}
 #site-menu-all.m2-full .m2-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box;min-height:44px;margin:-.25rem calc(-1 * var(--m-padx)) .25rem;padding:0 var(--m-padx);background:var(--m-paper);border-bottom:1px solid var(--m-rule)}
 #site-menu-all.m2-full .m2-back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem 0 0;line-height:1.35;color:var(--m-labsoft)}
-#site-menu-all.m2-full .m2-back .m2-chev{transform:scaleX(-1)}
 #site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #site-menu-all.m2-full .m2-htitle{line-height:1.35;color:var(--m-lab)}
 
@@ -945,7 +963,24 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endbtn{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
 }
+/* batch 2 (11 December 2026, Pundir approved): the typed arrow of the back links ("← Artificial Minds", "← Back to the essay ...") is Astra's
+   short back arrow. The page writes <span class="am-ar" aria-hidden="true"><img alt=""></span> where the arrow character was. The character
+   stays only as an invisible spacer drawn here (not in the page's text, hidden from screen readers by aria-hidden), so the arrow's box, the
+   line and the label keep their places in every font; the image is centred on it across, and its middle sits .23em above the baseline, the
+   visual middle of the small capitals, where the typed arrow sat. Its grey is the link's grey at rest by opacity: .6 for the
+   #666 links (default), .77 for the #3a3a3a running heads (am-ar-soft), 1 for ink (am-ar-ink); ink under the hand or keyboard focus, except
+   where the label alone changes colour (am-ar-still: the experiment pages' red, Still Point's unchanged foot link). */
+.am-ar{position:relative;white-space:nowrap}
+.am-ar::before{content:"\2190";visibility:hidden}
+/* the inner span is an empty box of no size on the baseline: the image hangs from it (its top is the baseline; across, it is centred on the
+   arrow's box), so it sits on the baseline's own height whatever the font's line metrics */
+span.am-ar>.am-ar-b{display:inline-block;width:0;height:0;margin:0;padding:0;border:0;vertical-align:baseline}
+span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;height:.8em;max-width:none;max-height:none;margin:-.63em 0 0 -.4em;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
+span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
+a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 @media (forced-colors:active){
+ span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
@@ -1017,7 +1052,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
           <span class="lab">Curator</span><span>Pundir</span>
           <span class="lab">Pictures</span><span id="count"></span>
         </div>
-        <a class="back" href="stillpoint.html">&larr;&nbsp; The story behind it</a>
+        <a class="back" href="stillpoint.html"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; The story behind it</a>
       </div>
     </aside>
 
@@ -1026,7 +1061,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 
   <footer class="foot">Free to use under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. High-resolution files <a href="../about/about.html" aria-label="Ask Pundir for high-resolution files">on request</a>.</footer>
 
-  <p class="home endlink" data-end><a href="../index.html" data-site-chrome>&larr;&nbsp; Artificial Minds, the main site</a></p>
+  <p class="home endlink" data-end><a href="../index.html" data-site-chrome><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds, the main site</a></p>
 
   <div id="box" role="dialog" aria-modal="true" tabindex="-1" aria-label="A picture from Still Point Gallery" data-interactive>
     <button id="x" type="button" aria-label="Close the picture and go back to the full collection">
@@ -1048,7 +1083,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       <div id="measure" tabindex="0" role="slider"
            aria-label="Where you are in the collection."
            aria-valuemin="1" aria-valuemax="99" aria-valuenow="1" aria-valuetext="Picture 1 of 99">
-        <span id="tick" aria-hidden="true"></span>
+        <span id="tick" aria-hidden="true"><img src="../img/icons/24/am-position-marker.png" srcset="../img/icons/24/am-position-marker.png 24w, ../img/icons/32/am-position-marker.png 32w" sizes="10px" width="10" height="10" alt="" data-no-zoom></span>
         <span id="read" aria-hidden="true"><b id="num"></b> of <span id="tot"></span></span>
         <span id="ghost" aria-hidden="true"></span>
         <span id="gread" aria-hidden="true"><b id="gnum"></b><i id="gttl"></i></span>
@@ -1059,7 +1094,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
     <!-- Picture options: the panel the three dots under the picture open. The script fills in the picture. -->
     <div id="po" class="sp" popover role="dialog" aria-labelledby="po-title" tabindex="-1">
       <div class="sp-head"><p id="po-title" class="sp-title">Share or download</p><button type="button" class="sp-close" popovertarget="po" popovertargetaction="hide">Close</button></div>
-      <p class="sp-what"><img class="po-thumb" alt="" width="28" height="28" data-no-zoom><span class="sp-wt"><cite></cite></span></p>
+      <p class="sp-what"><img class="po-thumb" alt="" width="28" height="28" data-no-zoom><span class="sp-wt"><cite></cite><span class="sp-host po-artist"></span></span></p>
       <ul class="sp-list">
         <li class="po-sharerow" hidden><button type="button" class="sp-row po-share"><span class="sp-ic"><img src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt="" data-no-zoom></span><span class="sp-l">Share</span></button></li>
         <li><button type="button" class="sp-row po-copy"><span class="sp-ic"><img src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt="" data-no-zoom></span><span class="sp-l">Copy link</span></button><span class="sp-status po-copied" role="status"></span></li>
@@ -1926,7 +1961,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
         poOK = !!(po && typeof po.showPopover === 'function'),
         canon = (document.querySelector('link[rel="canonical"]') || {}).href || location.href,
         poBase = String(canon).split('#')[0].split('?')[0],
-        poCite = po.querySelector('cite'), poImg = po.querySelector('.po-thumb'),
+        poCite = po.querySelector('cite'), poImg = po.querySelector('.po-thumb'), poArtist = po.querySelector('.po-artist'),
         poCopy = po.querySelector('.po-copy'), poCopied = po.querySelector('.po-copied'),
         poDown = po.querySelector('.po-down'), poSaved = po.querySelector('.po-saved'),
         poShareRow = po.querySelector('.po-sharerow'), poShare = po.querySelector('.po-share'),
@@ -1958,6 +1993,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
       }
       if(!poOK) return;
       poCite.textContent = w.title || '';
+      poArtist.textContent = label(w.artist);
       poImg.onerror = (w.widths && w.widths['600']) ? function(){ poImg.onerror = null; poImg.src = w.src; } : null;
       poImg.src = (w.widths && w.widths['600']) || w.src;
       poDown.href = encodeURI(w.src);
@@ -2220,7 +2256,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <li class="m2-art" data-id="4"><a href="../did-ai-write-this/a-likely-story.html"><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
 <li class="m2-art" data-id="5" hidden><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
 </ul></div>
-<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-right.png" srcset="../img/icons/24/am-chevron-right.png 24w, ../img/icons/32/am-chevron-right.png 32w, ../img/icons/48/am-chevron-right.png 48w" sizes="14px" width="14" height="14" alt=""></span></button></p>
 <ul class="m2-util">
 <li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Share this page</span></button></li>
 <li><a href="../index.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-home.png" srcset="../img/icons/24/am-home.png 24w, ../img/icons/32/am-home.png 32w, ../img/icons/48/am-home.png 48w, ../img/icons/64/am-home.png 64w, ../img/icons/128/am-home.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></a></li>
@@ -2230,7 +2266,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 </ul>
 </nav>
 <nav id="site-menu-all" class="site-menu m2-full" popover aria-label="All articles">
-<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
+<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-left.png" srcset="../img/icons/24/am-chevron-left.png 24w, ../img/icons/32/am-chevron-left.png 32w, ../img/icons/48/am-chevron-left.png 48w" sizes="14px" width="14" height="14" alt=""></span><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
 <ul>
 <li><a data-id="1" href="stillpoint.html" aria-current="page"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Still Point Gallery</span></a></li>
 <li><a data-id="2a" href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>

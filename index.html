@@ -1358,10 +1358,13 @@ p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.8
 #site-menu .m2-allbtn{display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:41px;line-height:1.3;color:var(--m-labsoft)}
 #site-menu .m2-allbtn .m-img{height:0}
 #site-menu .m2-allbtn .m-t{flex:1 1 auto}
-:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint)}
+:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint);display:flex;align-items:center;justify-content:center}
+/* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
+:is(#site-menu,#site-menu-all) .m2-chev img{display:block;flex:none;width:14px;height:14px;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}
 #site-menu .m2-allbtn:hover,#site-menu .m2-allbtn:focus-visible{color:var(--m-ink);outline:none}
 #site-menu .m2-allbtn:hover .m-t,#site-menu .m2-allbtn:focus-visible .m-t{text-decoration-line:underline}
 #site-menu .m2-allbtn:hover .m2-chev,#site-menu .m2-allbtn:focus-visible .m2-chev{color:var(--m-ink)}
+#site-menu .m2-allbtn:hover .m2-chev img,#site-menu .m2-allbtn:focus-visible .m2-chev img{opacity:1}
 #site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
 #site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
@@ -1389,7 +1392,6 @@ html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hi
 #site-menu-all.m2-full{padding-bottom:.5rem}
 #site-menu-all.m2-full .m2-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box;min-height:44px;margin:-.25rem calc(-1 * var(--m-padx)) .25rem;padding:0 var(--m-padx);background:var(--m-paper);border-bottom:1px solid var(--m-rule)}
 #site-menu-all.m2-full .m2-back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem 0 0;line-height:1.35;color:var(--m-labsoft)}
-#site-menu-all.m2-full .m2-back .m2-chev{transform:scaleX(-1)}
 #site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #site-menu-all.m2-full .m2-htitle{line-height:1.35;color:var(--m-lab)}
 
@@ -1482,7 +1484,24 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endbtn{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
 }
+/* batch 2 (11 December 2026, Pundir approved): the typed arrow of the back links ("← Artificial Minds", "← Back to the essay ...") is Astra's
+   short back arrow. The page writes <span class="am-ar" aria-hidden="true"><img alt=""></span> where the arrow character was. The character
+   stays only as an invisible spacer drawn here (not in the page's text, hidden from screen readers by aria-hidden), so the arrow's box, the
+   line and the label keep their places in every font; the image is centred on it across, and its middle sits .23em above the baseline, the
+   visual middle of the small capitals, where the typed arrow sat. Its grey is the link's grey at rest by opacity: .6 for the
+   #666 links (default), .77 for the #3a3a3a running heads (am-ar-soft), 1 for ink (am-ar-ink); ink under the hand or keyboard focus, except
+   where the label alone changes colour (am-ar-still: the experiment pages' red, Still Point's unchanged foot link). */
+.am-ar{position:relative;white-space:nowrap}
+.am-ar::before{content:"\2190";visibility:hidden}
+/* the inner span is an empty box of no size on the baseline: the image hangs from it (its top is the baseline; across, it is centred on the
+   arrow's box), so it sits on the baseline's own height whatever the font's line metrics */
+span.am-ar>.am-ar-b{display:inline-block;width:0;height:0;margin:0;padding:0;border:0;vertical-align:baseline}
+span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;height:.8em;max-width:none;max-height:none;margin:-.63em 0 0 -.4em;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
+span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
+a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 @media (forced-colors:active){
+ span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
@@ -4702,7 +4721,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <li class="m2-art" data-id="3"><a href="why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-img"><img src="img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
 <li class="m2-art" data-id="2a" hidden><a href="can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-img"><img src="img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
 </ul></div>
-<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
+<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="img/icons/24/am-chevron-right.png" srcset="img/icons/24/am-chevron-right.png 24w, img/icons/32/am-chevron-right.png 32w, img/icons/48/am-chevron-right.png 48w" sizes="14px" width="14" height="14" alt=""></span></button></p>
 <ul class="m2-util">
 <li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="img/icons/24/am-share.png" srcset="img/icons/24/am-share.png 24w, img/icons/32/am-share.png 32w, img/icons/48/am-share.png 48w, img/icons/64/am-share.png 64w, img/icons/128/am-share.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Share this page</span></button></li>
 <li><span class="m2-here" aria-current="page"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="img/icons/24/am-home-current.png" srcset="img/icons/24/am-home-current.png 24w, img/icons/32/am-home-current.png 32w, img/icons/48/am-home-current.png 48w, img/icons/64/am-home-current.png 64w, img/icons/128/am-home-current.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></span></li>
@@ -4712,7 +4731,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 </ul>
 </nav>
 <nav id="site-menu-all" class="site-menu m2-full" popover aria-label="All articles">
-<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
+<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="img/icons/24/am-chevron-left.png" srcset="img/icons/24/am-chevron-left.png 24w, img/icons/32/am-chevron-left.png 32w, img/icons/48/am-chevron-left.png 48w" sizes="14px" width="14" height="14" alt=""></span><span class="m-sc">Menu</span></button><span class="m2-htitle m-sc">All 12 articles</span></div>
 <ul>
 <li><a data-id="1" href="stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Still Point Gallery</span></a></li>
 <li><a data-id="2a" href="can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
