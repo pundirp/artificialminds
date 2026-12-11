@@ -1,26 +1,14 @@
 {
-  "generated": "2026-12-10T03:14:23Z",
+  "generated": "2026-12-11T05:56:28Z",
   "totals": {
-    "visitors_all": 354,
-    "visitors_30d": 218,
-    "views_all": 457,
-    "visits_all": 219,
-    "views_30d": 291,
-    "visits_30d": 146
+    "visitors_all": 374,
+    "visitors_30d": 230,
+    "views_all": 479,
+    "visits_all": 238,
+    "views_30d": 300,
+    "visits_30d": 155
   },
   "daily": [
-    {
-      "day": "2026-09-11",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
-    {
-      "day": "2026-09-12",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-13",
       "views": 0,
@@ -548,6 +536,18 @@
       "views": 13,
       "visits": 5,
       "visitors": 5
+    },
+    {
+      "day": "2026-12-10",
+      "views": 19,
+      "visits": 16,
+      "visitors": 17
+    },
+    {
+      "day": "2026-12-11",
+      "views": 3,
+      "visits": 3,
+      "visitors": 3
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 86,
-      "visits": 36,
-      "visitors": 58
+      "views": 108,
+      "visits": 55,
+      "visitors": 78
     }
   ],
   "projects": [
@@ -582,8 +582,8 @@
       "name": "Stillpoint",
       "views_all": 49,
       "visitors_all": 37,
-      "views_30d": 26,
-      "visitors_30d": 18
+      "views_30d": 24,
+      "visitors_30d": 16
     },
     {
       "id": "can-artificial-minds-feel",
@@ -622,8 +622,8 @@
       "name": "A Talking Machine of Your Own",
       "views_all": 12,
       "visitors_all": 10,
-      "views_30d": 7,
-      "visitors_30d": 6
+      "views_30d": 6,
+      "visitors_30d": 5
     },
     {
       "id": "A-Salon-of-Witnesses",
@@ -654,31 +654,36 @@
       "name": "Folding a Protein, Folding a Shirt",
       "views_all": 17,
       "visitors_all": 14,
-      "views_30d": 17,
-      "visitors_30d": 14
+      "views_30d": 14,
+      "visitors_30d": 13
     },
     {
       "id": "lora-fine-tuning",
       "name": "Same Camera, New Lens",
-      "views_all": 7,
-      "visitors_all": 3,
-      "views_30d": 7,
-      "visitors_30d": 3
+      "views_all": 8,
+      "visitors_all": 4,
+      "views_30d": 8,
+      "visitors_30d": 4
     },
     {
       "id": "home",
       "name": "Home",
-      "views_all": 193,
-      "visitors_all": 146,
-      "views_30d": 136,
-      "visitors_30d": 99
+      "views_all": 194,
+      "visitors_all": 147,
+      "views_30d": 130,
+      "visitors_30d": 96
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 193,
-      "visitors_all": 146
+      "views_all": 194,
+      "visitors_all": 147
+    },
+    {
+      "path": "/about/about.html",
+      "views_all": 32,
+      "visitors_all": 26
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
@@ -726,11 +731,6 @@
       "visitors_all": 12
     },
     {
-      "path": "/about/about.html",
-      "views_all": 12,
-      "visitors_all": 8
-    },
-    {
       "path": "/did-ai-write-this/a-likely-story.html",
       "views_all": 12,
       "visitors_all": 12
@@ -752,8 +752,8 @@
     },
     {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
-      "views_all": 7,
-      "visitors_all": 3
+      "views_all": 8,
+      "visitors_all": 4
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 182
+      "visitors": 199
     },
     {
       "name": "Canada",
@@ -849,11 +849,11 @@
   "browsers": [
     {
       "name": "Chrome",
-      "visitors": 134
+      "visitors": 131
     },
     {
       "name": "Safari",
-      "visitors": 84
+      "visitors": 104
     },
     {
       "name": "Firefox",
@@ -863,15 +863,15 @@
   "systems": [
     {
       "name": "macOS",
-      "visitors": 74
+      "visitors": 80
     },
     {
       "name": "iOS",
-      "visitors": 65
+      "visitors": 79
     },
     {
       "name": "Windows",
-      "visitors": 41
+      "visitors": 38
     },
     {
       "name": "Linux",
@@ -884,12 +884,12 @@
   ],
   "sizes": [
     {
-      "name": "Desktop",
-      "visitors": 80
+      "name": "Phone",
+      "visitors": 89
     },
     {
-      "name": "Phone",
-      "visitors": 75
+      "name": "Desktop",
+      "visitors": 78
     },
     {
       "name": "Large screen",
@@ -897,7 +897,7 @@
     },
     {
       "name": "Tablet",
-      "visitors": 23
+      "visitors": 28
     },
     {
       "name": "Unknown",
@@ -949,7 +949,7 @@
         "visits": 1
       }
     ],
-    "no_source": 131,
-    "visits": 146
+    "no_source": 140,
+    "visits": 155
   }
 }
