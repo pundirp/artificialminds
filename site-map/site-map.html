@@ -491,6 +491,10 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 /* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
 #share-panel .sp-what .sp-brain:empty{display:none}
 #share-panel .sp-what:has(.sp-brain:empty){display:block;padding:.7rem .85rem}
+/* The line at the foot of every page (back links, Privacy Policy, Share this article) in the grey of the small-capitals labels,
+   like a companion page's link to its parent; ink on hover (Pundir, 11 December 2026) */
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a,p.endlink.endlink.endlink .sp-end .sp-endbtn{color:var(--ink-faint)}
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a:is(:hover,:focus-visible),p.endlink.endlink.endlink .sp-end .sp-endbtn:is(:hover,:focus-visible){color:var(--ink)}
 #site-menu.m2 .m2-util a.m2-here{pointer-events:auto;cursor:pointer;margin-inline:0;padding-inline:0;background:none;border-radius:0}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */

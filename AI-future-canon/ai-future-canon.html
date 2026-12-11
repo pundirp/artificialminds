@@ -605,7 +605,7 @@ html[data-ptr] .menu-open:focus-visible .dots{outline:none}
 .site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
 .site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
-p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.86rem}
+p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.82rem}
 /* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
 /* resets against the page's own rules */
@@ -783,6 +783,10 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 /* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
 #share-panel .sp-what .sp-brain:empty{display:none}
 #share-panel .sp-what:has(.sp-brain:empty){display:block;padding:.7rem .85rem}
+/* The line at the foot of every page (back links, Privacy Policy, Share this article) in the grey of the small-capitals labels,
+   like a companion page's link to its parent; ink on hover (Pundir, 11 December 2026) */
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a,p.endlink.endlink.endlink .sp-end .sp-endbtn{color:var(--ink-faint)}
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a:is(:hover,:focus-visible),p.endlink.endlink.endlink .sp-end .sp-endbtn:is(:hover,:focus-visible){color:var(--ink)}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>

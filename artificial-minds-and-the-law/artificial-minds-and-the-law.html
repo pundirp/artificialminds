@@ -88,7 +88,7 @@ body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regula
 .r-title{font-family:var(--serif);font-size:var(--t-title);font-weight:var(--w-regular);line-height:1.08;color:var(--c-ink);margin:0rem 0 0.7rem}
 .r-standfirst{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0.95rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-standfirst-plain{font-family:var(--serif);font-size:var(--t-lead);font-weight:var(--w-regular);line-height:1.55;color:var(--c-ink-soft);margin:0rem 0 0rem}
-.r-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0.7rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-label{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0.7rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-side-label{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.35;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 .r-heading{font-family:var(--serif);font-size:var(--t-head);font-weight:var(--w-regular);line-height:1.24;color:var(--c-ink);margin:0rem 0 1.62rem}
 .r-sub-heading{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.45;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
@@ -116,7 +116,7 @@ body{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regula
 .r-side-text{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.6;color:var(--c-ink);margin:0rem 0 0.6rem}
 .r-word-note{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.5;color:var(--c-grey);margin:0rem 0 0rem}
 .r-word-term{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular);line-height:1.4;color:var(--c-ink);margin:0rem 0 0.12rem}
-.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-ink);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
+.r-footer{font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular);line-height:1.62;color:var(--c-grey);margin:0rem 0 0rem;font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
 @media (max-width:760px){.r-title{font-size:var(--t-title-phone)}}
 
 /* Treatments that keep the size of the text around them. */
@@ -307,8 +307,8 @@ a:hover{text-decoration-color:var(--c-ink)}
 @media (max-width:1000px){.sheet{max-width:calc(var(--measure) + 32px);overflow-x:hidden;overflow-x:clip}}
 
 /* The running head: the link back to the site, and the site menu that the stamper adds beside it */
-.runhead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0;padding:1.37em 0 .55em;border-bottom:1px solid var(--c-hairline)}
-.runhead .home{color:var(--c-grey);text-decoration:none;white-space:nowrap}
+.runhead{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0;padding:1em 0 .55em;border-bottom:1px solid var(--c-hairline)}
+.runhead .home{color:var(--c-ink-soft);text-decoration:none;white-space:nowrap}
 .runhead .home:hover{color:var(--c-ink)}
 @media (max-width:560px){.runhead{flex-direction:column;align-items:flex-start;gap:.15rem}}
 /* A companion page has two back links, to its parent essay and to the site. Put both in div.backs:
@@ -1156,6 +1156,10 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 /* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
 #share-panel .sp-what .sp-brain:empty{display:none}
 #share-panel .sp-what:has(.sp-brain:empty){display:block;padding:.7rem .85rem}
+/* The line at the foot of every page (back links, Privacy Policy, Share this article) in the grey of the small-capitals labels,
+   like a companion page's link to its parent; ink on hover (Pundir, 11 December 2026) */
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a,p.endlink.endlink.endlink .sp-end .sp-endbtn{color:var(--c-grey)}
+:is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a:is(:hover,:focus-visible),p.endlink.endlink.endlink .sp-end .sp-endbtn:is(:hover,:focus-visible){color:var(--c-ink)}
 @media (pointer:coarse){.menu-open:not(.menu-fallback)::after{top:auto;bottom:0;transform:none}}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
