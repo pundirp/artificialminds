@@ -1277,6 +1277,16 @@ html.rm .sitemap-label{transition:none}
 /* ===== end of round 10 ===== */
 </style>
 <style>
+/* ===== Round 11: Pundir, 11 December 2026 ===== */
+/* Home page, wide windows: the block spans the window 52px in from each side, as it did up to a 1928px window, where it used to stop
+   at 1824px. The intro keeps the 540px it has there, and the ten columns take all the new room. Up to 1928px nothing changes. */
+@media (min-width:1929px){
+  html.js .page{width:calc(100% - 104px);--open-w:calc(100cqw - 540px - 9 * var(--sliver))}
+  html.js .masthead{flex-basis:540px}
+}
+/* ===== end of round 11 ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
