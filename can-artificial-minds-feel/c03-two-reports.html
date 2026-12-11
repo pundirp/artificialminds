@@ -352,8 +352,10 @@
   .expnav .here{color:var(--rubric)}
   .expnav .back{margin:.9rem 0 0;font-size:.86rem}
 
-/* Round 12 (Pundir, 11 December 2026): the five experiments as five small picture cards in one row, the card look of the folding essay */
-.expnav.xv ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;align-items:start;font-size:inherit}
+/* Round 12 (Pundir, 11 December 2026): the five experiments as five small picture cards in one row, the card look of the folding essay.
+   Fixes after the live test the same day: the row is capped at 40rem so the cards keep one size on every page, the sideways strip
+   starts below 680px, and the strip has room for the focus ring. */
+.expnav.xv ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.45rem;align-items:start;max-width:40rem;font-size:inherit}
 .expnav.xv li{margin:0;padding:0}
 .expnav.xv .xc{display:block;box-sizing:border-box;background:#fff;border:1px solid #d9d0cc;border-radius:13px;padding:.35rem .35rem .5rem;color:var(--ink);text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .expnav.xv a.xc:hover{color:var(--ink);border-color:#c9b9b4;transform:translateY(-2px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px rgba(0,0,0,.09)}
@@ -367,9 +369,11 @@
 .expnav.xv .xc-here{border-color:#8f8380;box-shadow:inset 0 0 0 .5px #8f8380}
 .expnav.xv .xc-here .xc-t,.expnav.xv .xc-here .xc-no{color:var(--rubric)}
 @media (prefers-reduced-motion:reduce){.expnav.xv .xc{transition:none}.expnav.xv a.xc:hover{transform:none}}
-@media (max-width:520px){
-  .expnav.xv ol{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:.4rem;margin:0 -1rem;padding:.1rem 1rem .6rem;scroll-padding-left:1rem}
-  .expnav.xv li{flex:0 0 6.6rem;scroll-snap-align:start}
+@media (max-width:680px){
+  .expnav.xv ol{display:flex;flex-wrap:nowrap;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:.5rem;margin:-.5rem -1rem 0;padding:.5rem 1rem .8rem;scroll-padding-left:1rem}
+  .expnav.xv li{flex:0 0 7rem;scroll-snap-align:start}
+  .expnav.xv a.xc:hover{transform:none;box-shadow:none}
+  .expnav.xv a.xc:focus-visible{outline-offset:1px}
 }
 
   /* ---- widths ---- */
