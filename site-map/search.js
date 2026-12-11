@@ -818,6 +818,12 @@
   }
   var indexUrl = new URL(box.getAttribute('data-index') || '/search-index.json', location.href);
   var siteRoot = new URL('./', indexUrl);
+  /* one of Astra's icons (img/icons/<size>/<name>.png at the site root), shown at px CSS pixels, with the sizes a dense screen needs */
+  function icon(name, px) {
+    var base = new URL('img/icons/', siteRoot).href, W = [24, 32, 48, 64, 128];
+    return '<img src="' + base + '24/' + name + '.png" srcset="' + W.map(function (w) { return base + w + '/' + name + '.png ' + w + 'w'; }).join(', ') +
+      '" sizes="' + px + 'px" width="' + px + '" height="' + px + '" alt="">';
+  }
 
   /* The one copy of the styles. Colours and type come from the page's own variables: the site map's names first,
      then the names in design/default.css, then plain values. */
@@ -828,7 +834,10 @@
     '.ams-cl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:1.2rem;row-gap:0}',
     '.ams-cl > .ams-ct{flex:0 0 auto;max-width:100%;white-space:normal}',
     '.ams-open{display:inline-flex;align-items:baseline;gap:.4em;margin:0;padding:0;border:0;border-radius:0;background:none;font:inherit;font-variant-caps:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}',
-    '.ams-open svg{flex:none;align-self:center;width:.9em;height:.9em}',
+    /* the magnifier and the X are Astra's ink icons (11 December 2026), in the boxes the drawn marks had; their grey at rest, and
+       the X's ink under the hand, are the old marks' colours, given by the icon's opacity */
+    '.ams-open img{flex:none;align-self:center;display:block;width:.9em;height:.9em;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}',
+    '.ams-open:disabled img{opacity:.34}',
     '.ams-open:disabled{color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));cursor:default}',
     /* the tap area: 44 px tall and 8 px wider each side, drawn by an invisible layer that takes no room; only while the
        item can be used */
@@ -842,8 +851,10 @@
     /* the Close-search X stands outside the field's box, to its right; on a phone the field gives it the room */
     '.ams-form.ams-has-x{max-width:calc(42rem + .25rem + max(2.75rem, 44px))}',
     '.ams-x{flex:0 0 max(2.75rem, 44px);display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink-faint,var(--c-grey,#666666));cursor:pointer;-webkit-appearance:none;appearance:none}',
-    '.ams-x svg{width:.75rem;height:.75rem}',
+    '.ams-x img{flex:none;display:block;width:.9rem;height:.9rem;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}',
     '.ams-x:hover,.ams-x:focus-visible{color:var(--ink,var(--c-ink,#111111))}',
+    '.ams-x:hover img,.ams-x:focus-visible img{opacity:1}',
+    '@media (forced-colors:active){.ams-open img,.ams-x img{forced-color-adjust:none;background:#fff;opacity:1}}',
     '.ams-x:focus-visible{outline:2px solid var(--ink,var(--c-ink,#111111));outline-offset:-2px}',
     '.ams-row{box-sizing:border-box;flex:1 1 auto;min-width:0;display:flex;align-items:stretch;border:1px solid var(--ink-faint,var(--c-grey,#666666));background:var(--paper,var(--c-paper,#ffffff))}',
     '.ams-row:focus-within{border-color:var(--ink,var(--c-ink,#111111))}',
@@ -983,13 +994,13 @@
     if (modes) {
       opener = el('button', 'ams-open');
       opener.type = 'button';
-      opener.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.6" cy="6.6" r="4.6" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 10l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+      opener.innerHTML = icon('am-search', 15);
       opener.appendChild(el('span', '', WORDS.search));
       /* the X closes search: the map comes back, the query and the address's #search or #q= go */
       closer = el('button', 'ams-x');
       closer.type = 'button';
       closer.setAttribute('aria-label', WORDS.close);
-      closer.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" fill="none" stroke="currentColor" stroke-width="1"/></svg>';
+      closer.innerHTML = icon('am-close', 17);
       form.appendChild(closer);
       form.classList.add('ams-has-x');
       closer.addEventListener('click', closeSearch);

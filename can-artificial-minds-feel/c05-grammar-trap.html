@@ -574,8 +574,9 @@ button.tok{border-radius:8px 8px 0 0}
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
 .menu-open{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:var(--m-faint);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:44px;height:40px;min-width:0;min-height:0;max-width:none;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
 .menu-open.menu-fallback{display:none}
-.menu-open .dots{display:flex;gap:4px;align-items:center}
-.menu-open .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
+.menu-open .dots{display:block;width:17px;height:3px}
+.menu-open .dots img{display:block;flex:none;width:29px;height:29px;max-width:none;margin:-13px -6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+.menu-open:hover .dots img,.menu-open:focus-visible .dots img{opacity:1}
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
@@ -621,14 +622,14 @@ button.tok{border-radius:8px 8px 0 0}
  .site-menu{display:none}
 }
 @media (forced-colors:active){
- .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
+ .menu-open .dots img{forced-color-adjust:none;background:#fff;opacity:1}
  .m2-full a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
 .sp,.sp-end{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule)}
 .site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
-.site-menu,.sp,.sp-end{--ic:28px;--g:15px;--sw:2px;--sp-gap:.8rem;--sp-rowh:48px}
+.site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{font-variant-caps:small-caps;letter-spacing:.06em}
 /* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
@@ -638,16 +639,10 @@ button.tok{border-radius:8px 8px 0 0}
 :is(#site-menu,#site-menu-all,#share-panel) :is(ul,li){list-style:none;margin:0;padding:0;border:0;background:none}
 :is(#site-menu,#site-menu-all,#share-panel) li::before,:is(#site-menu,#site-menu-all,#share-panel) li::marker{content:none}
 :is(#site-menu,#site-menu-all,#share-panel) a{border:0;width:auto;max-width:none;height:auto}
-/* the mark in its hairline ring (treatment B) */
-:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:50%;background:var(--m-paper);box-shadow:inset 0 0 0 1px var(--m-rule);color:var(--m-soft)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg{display:block;flex:none;width:var(--g);height:var(--g);margin:0}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st{fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st.st-heavy{stroke-width:calc(var(--sw) * 1.5)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .fl,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .nd{fill:currentColor}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-wa,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-bs{width:calc(var(--g) * .9);height:calc(var(--g) * .9)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-x{width:calc(var(--g) * .84);height:calc(var(--g) * .84)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-li-in{width:calc(var(--g) * .8);height:calc(var(--g) * .8)}
-.sp-end .sp-ic.sp-ic-ft{--ic:20px;--g:11px}
+/* the mark: Astra's ink icon (11 December 2026), centred in the box the ringed mark of round 21 had; no ring (Astra: the icons stand without the old circles) */
+:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
+.sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 #site-menu.m2{padding-bottom:.35rem}
@@ -666,13 +661,11 @@ button.tok{border-radius:8px 8px 0 0}
 #site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
 #site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
-#site-menu.m2 .m2-util .sp-ic{--ic:28px;--g:15px}
+#site-menu.m2 .m2-util .sp-ic{--ic:28px;--im:24px}
 #site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .m-t{text-decoration-line:underline}
-#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-soft)}
 #site-menu.m2 .m2-util button:focus-visible{outline:none}
-/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its ring and mark are drawn in ink */
+/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its mark is the filled variant (stamp_menu.py) */
 #site-menu.m2 .m2-util .m2-here{cursor:default}
-#site-menu.m2 .m2-util .m2-here .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-ink)}
 
 /* the menus take the share panel's type and rows (Pundir, 8 December 2026): the same text size, the same row height, and a hairline between the ringed rows */
 @media (min-width:420px){
@@ -754,7 +747,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-art a{min-height:58px}
  #site-menu.m2 .m2-util :is(a,button,.m2-here){min-height:46px}
  #site-menu .m2-allbtn{min-height:46px}
- #site-menu.m2 .m2-util .sp-ic{--ic:32px;--g:17px}
+ #site-menu.m2 .m2-util .sp-ic{--ic:32px;--im:28px}
  #site-menu-all.m2-full .m2-head{min-height:48px}
 }
 /* small phones (320 wide, or up to 419 wide and 700 tall): the short menu drops the subtitles and tightens, so it fits without scrolling */
@@ -786,7 +779,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
 }
 @media (forced-colors:active){
- :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;background:Canvas;color:CanvasText;box-shadow:inset 0 0 0 1px CanvasText}
+ :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
@@ -798,7 +791,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <body>
 <div class="wrap">
 
-  <p class="backnav"><a href="can-artificial-minds-feel.html#experiments">&larr; Can artificial minds feel? Search me.</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></a><!-- site-menu end --></p>
+  <p class="backnav"><a href="can-artificial-minds-feel.html#experiments">&larr; Can artificial minds feel? Search me.</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></a><!-- site-menu end --></p>
 
   <header class="head">
     <svg class="glyph" viewBox="24.48 0 71.03 64" aria-hidden="true"><image href="sketch-03-grammar-trap.webp" x="24.48" y="4" width="71.03" height="56" preserveAspectRatio="xMidYMid meet"/></svg>
@@ -1163,11 +1156,11 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 </ul></div>
 <p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc">All 12 articles</span><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
 <ul class="m2-util">
-<li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-box" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M12 3.25v11.5M7.75 7.5 12 3.25l4.25 4.25M8.75 10.25H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.75"/></svg></span></span><span class="m-t">Share this page</span></button></li>
-<li><a href="../index.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M3.25 11.25 12 3.5l8.75 7.75M5.75 9.25V20.5h12.5V9.25M10 20.5v-6h4v6"/></svg></span></span><span class="m-t">Home</span></a></li>
-<li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="12" cy="5.6" r="1.9"/><path class="st st-heavy" d="M12 10.6V20"/></svg></span></span><span class="m-t">About Artificial Minds</span></a></li>
-<li><a href="../site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st" cx="10.5" cy="10.5" r="6.25"/><path class="st" d="M15.25 15.25 20.75 20.75"/></svg></span></span><span class="m-t">Search</span></a></li>
-<li><a href="../site-map/site-map.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-map" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="8.75" y="2.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="2.25" y="15.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="15.25" y="15.75" width="6.5" height="5.5" rx="1"/><path class="st" d="M12 8.25V12M5.5 15.75V12h13v3.75"/></svg></span></span><span class="m-t">Site map</span></a></li>
+<li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Share this page</span></button></li>
+<li><a href="../index.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-home.png" srcset="../img/icons/24/am-home.png 24w, ../img/icons/32/am-home.png 32w, ../img/icons/48/am-home.png 48w, ../img/icons/64/am-home.png 64w, ../img/icons/128/am-home.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></a></li>
+<li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">About Artificial Minds</span></a></li>
+<li><a href="../site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Search</span></a></li>
+<li><a href="../site-map/site-map.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Site map</span></a></li>
 </ul>
 </nav>
 <nav id="site-menu-all" class="site-menu m2-full" popover aria-label="All articles">
@@ -1192,13 +1185,13 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this page</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
 <p class="sp-what"><span class="sp-brain"></span><span class="sp-wt"><cite>The Grammar Trap</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
-<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="g g-st g-link" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M10 14a4.6 4.6 0 0 0 6.5 0l3.2-3.2a4.6 4.6 0 0 0-6.5-6.5l-1.3 1.3M14 10a4.6 4.6 0 0 0-6.5 0l-3.2 3.2a4.6 4.6 0 0 0 6.5 6.5l1.3-1.3"/></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
-<li><a class="sp-row" href="mailto:?subject=The%20Grammar%20Trap&amp;body=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html"><span class="sp-ic"><svg class="g g-st g-mail" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="2.75" y="5.25" width="18.5" height="13.5" rx="1.75"/><path class="st" d="M3.4 6.4 12 12.9l8.6-6.5"/></svg></span><span class="sp-l">Email</span></a></li>
-<li><a class="sp-row" href="https://wa.me/?text=The%20Grammar%20Trap%20https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="sp-l">WhatsApp</span></a></li>
-<li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-li g-li-in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="5.6" cy="5.4" r="2.3"/><rect class="fl" x="3.6" y="9.2" width="4" height="11.8" rx=".4"/><path class="fl" d="M10.2 9.2h3.8v1.7c.7-1.1 2-2 3.9-2 3 0 4.1 1.9 4.1 5V21h-4v-6.3c0-1.5-.4-2.5-1.8-2.5-1.5 0-2.2 1-2.2 2.5V21h-3.8z"/></svg></span><span class="sp-l">LinkedIn</span></a></li>
-<li><a class="sp-row" href="https://x.com/intent/tweet?text=The%20Grammar%20Trap&amp;url=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></span><span class="sp-l">X</span></a></li>
-<li><a class="sp-row" href="https://bsky.app/intent/compose?text=The%20Grammar%20Trap%20https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><svg class="g g-br g-bs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fl" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></span><span class="sp-l">Bluesky</span></a></li>
-<li class="sp-js sp-morerow" hidden><button type="button" class="sp-row sp-more"><span class="sp-ic"><svg class="g g-st g-nodes" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/><circle class="st nd" cx="18" cy="5" r="3"/><circle class="st nd" cx="6" cy="12" r="3"/><circle class="st nd" cx="18" cy="19" r="3"/></svg></span><span class="sp-l">More options</span></button></li>
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li><a class="sp-row" href="mailto:?subject=The%20Grammar%20Trap&amp;body=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
+<li><a class="sp-row" href="https://wa.me/?text=The%20Grammar%20Trap%20https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
+<li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
+<li><a class="sp-row" href="https://x.com/intent/tweet?text=The%20Grammar%20Trap&amp;url=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-x.png" srcset="../img/icons/24/am-x.png 24w, ../img/icons/32/am-x.png 32w, ../img/icons/48/am-x.png 48w, ../img/icons/64/am-x.png 64w, ../img/icons/128/am-x.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">X</span></a></li>
+<li><a class="sp-row" href="https://bsky.app/intent/compose?text=The%20Grammar%20Trap%20https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc05-grammar-trap.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-bluesky.png" srcset="../img/icons/24/am-bluesky.png 24w, ../img/icons/32/am-bluesky.png 32w, ../img/icons/48/am-bluesky.png 48w, ../img/icons/64/am-bluesky.png 64w, ../img/icons/128/am-bluesky.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Bluesky</span></a></li>
+<li class="sp-js sp-morerow" hidden><button type="button" class="sp-row sp-more"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-more-options.png" srcset="../img/icons/24/am-more-options.png 24w, ../img/icons/32/am-more-options.png 32w, ../img/icons/48/am-more-options.png 48w, ../img/icons/64/am-more-options.png 64w, ../img/icons/128/am-more-options.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">More options</span></button></li>
 </ul>
 <p class="sp-field"><label for="sp-url"><span class="m-sc">Address of this page</span></label><input id="sp-url" type="text" readonly value="https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html"></p>
 </div>

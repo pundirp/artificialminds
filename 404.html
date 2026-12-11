@@ -437,8 +437,9 @@ footer.leaf > .col{grid-column:1 / -1}
 .site-menu,.menu-open{--m-paper:var(--c-paper);--m-ink:var(--c-ink);--m-soft:var(--c-ink-soft);--m-faint:var(--c-ink-faint);--m-rule:var(--c-hairline);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold)}
 .menu-open{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:var(--m-faint);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:44px;height:40px;min-width:0;min-height:0;max-width:none;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
 .menu-open.menu-fallback{display:none}
-.menu-open .dots{display:flex;gap:4px;align-items:center}
-.menu-open .dots i{display:block;width:3px;height:3px;border-radius:50%;background:currentColor}
+.menu-open .dots{display:block;width:17px;height:3px}
+.menu-open .dots img{display:block;flex:none;width:29px;height:29px;max-width:none;margin:-13px -6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
+.menu-open:hover .dots img,.menu-open:focus-visible .dots img{opacity:1}
 .menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
@@ -483,14 +484,14 @@ footer.leaf > .col{grid-column:1 / -1}
  .site-menu{display:none}
 }
 @media (forced-colors:active){
- .menu-open .dots i{background:CanvasText;forced-color-adjust:none}
+ .menu-open .dots img{forced-color-adjust:none;background:#fff;opacity:1}
  .m2-full a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
 }
 @media print{.menu-open,.site-menu{display:none !important}}
 /* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
 .sp,.sp-end{--m-paper:var(--c-paper);--m-ink:var(--c-ink);--m-soft:var(--c-ink-soft);--m-faint:var(--c-ink-faint);--m-rule:var(--c-hairline)}
 .site-menu,.sp{--m-lab:var(--c-grey);--m-labsoft:var(--c-ink-soft)}
-.site-menu,.sp,.sp-end{--ic:28px;--g:15px;--sw:2px;--sp-gap:.8rem;--sp-rowh:48px}
+.site-menu,.sp,.sp-end{--ic:28px;--im:24px;--sp-gap:.8rem;--sp-rowh:48px}
 
 /* a page's own rules for its small-capitals class (sc, r-drop-lead) may carry a colour; the labels take theirs from the rules below */
 :is(#site-menu,#site-menu-all,#share-panel) .m-sc{color:inherit;background:none}
@@ -500,16 +501,10 @@ footer.leaf > .col{grid-column:1 / -1}
 :is(#site-menu,#site-menu-all,#share-panel) :is(ul,li){list-style:none;margin:0;padding:0;border:0;background:none}
 :is(#site-menu,#site-menu-all,#share-panel) li::before,:is(#site-menu,#site-menu-all,#share-panel) li::marker{content:none}
 :is(#site-menu,#site-menu-all,#share-panel) a{border:0;width:auto;max-width:none;height:auto}
-/* the mark in its hairline ring (treatment B) */
-:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:50%;background:var(--m-paper);box-shadow:inset 0 0 0 1px var(--m-rule);color:var(--m-soft)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg{display:block;flex:none;width:var(--g);height:var(--g);margin:0}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st{fill:none;stroke:currentColor;stroke-width:var(--sw);stroke-linecap:round;stroke-linejoin:round}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .st.st-heavy{stroke-width:calc(var(--sw) * 1.5)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .fl,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg .nd{fill:currentColor}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-wa,:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-bs{width:calc(var(--g) * .9);height:calc(var(--g) * .9)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-x{width:calc(var(--g) * .84);height:calc(var(--g) * .84)}
-:is(#site-menu,#share-panel,.sp-end) .sp-ic svg.g-li-in{width:calc(var(--g) * .8);height:calc(var(--g) * .8)}
-.sp-end .sp-ic.sp-ic-ft{--ic:20px;--g:11px}
+/* the mark: Astra's ink icon (11 December 2026), centred in the box the ringed mark of round 21 had; no ring (Astra: the icons stand without the old circles) */
+:is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+:is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
+.sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 #site-menu.m2{padding-bottom:.35rem}
@@ -528,13 +523,11 @@ footer.leaf > .col{grid-column:1 / -1}
 #site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
 #site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
-#site-menu.m2 .m2-util .sp-ic{--ic:28px;--g:15px}
+#site-menu.m2 .m2-util .sp-ic{--ic:28px;--im:24px}
 #site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .m-t{text-decoration-line:underline}
-#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-soft)}
 #site-menu.m2 .m2-util button:focus-visible{outline:none}
-/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its ring and mark are drawn in ink */
+/* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its mark is the filled variant (stamp_menu.py) */
 #site-menu.m2 .m2-util .m2-here{cursor:default}
-#site-menu.m2 .m2-util .m2-here .sp-ic{color:var(--m-ink);box-shadow:inset 0 0 0 1px var(--m-ink)}
 
 /* the menus take the share panel's type and rows (Pundir, 8 December 2026): the same text size, the same row height, and a hairline between the ringed rows */
 @media (min-width:420px){
@@ -616,7 +609,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  #site-menu.m2 .m2-art a{min-height:58px}
  #site-menu.m2 .m2-util :is(a,button,.m2-here){min-height:46px}
  #site-menu .m2-allbtn{min-height:46px}
- #site-menu.m2 .m2-util .sp-ic{--ic:32px;--g:17px}
+ #site-menu.m2 .m2-util .sp-ic{--ic:32px;--im:28px}
  #site-menu-all.m2-full .m2-head{min-height:48px}
 }
 /* small phones (320 wide, or up to 419 wide and 700 tall): the short menu drops the subtitles and tightens, so it fits without scrolling */
@@ -648,7 +641,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
  p.endlink.endlink.endlink .sp-end .sp-endmail{display:inline}
 }
 @media (forced-colors:active){
- :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;background:Canvas;color:CanvasText;box-shadow:inset 0 0 0 1px CanvasText}
+ :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
  #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
@@ -659,7 +652,7 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 <body>
 <div class="sheet">
 <header>
-  <div class="runhead r-label"><a class="home" href="/">&larr;&nbsp; Artificial Minds</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></button><a class="menu-open menu-fallback" href="/site-map/site-map.html" aria-label="Site menu"><span class="dots"><i></i><i></i><i></i></span></a><!-- site-menu end --></div>
+  <div class="runhead r-label"><a class="home" href="/">&larr;&nbsp; Artificial Minds</a><!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><img class="am-ic" src="/img/icons/32/am-menu.png" srcset="/img/icons/24/am-menu.png 24w, /img/icons/32/am-menu.png 32w, /img/icons/48/am-menu.png 48w, /img/icons/64/am-menu.png 64w, /img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></button><a class="menu-open menu-fallback" href="/site-map/site-map.html" aria-label="Site menu"><span class="dots"><img class="am-ic" src="/img/icons/32/am-menu.png" srcset="/img/icons/24/am-menu.png 24w, /img/icons/32/am-menu.png 32w, /img/icons/48/am-menu.png 48w, /img/icons/64/am-menu.png 64w, /img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></a><!-- site-menu end --></div>
 </header>
 <main>
 <div class="nf">
@@ -711,10 +704,10 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
 </ul></div>
 <p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc r-drop-lead">All 12 articles</span><svg class="m2-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5.5 15.5 12 9 18.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
 <ul class="m2-util">
-<li><a href="/"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-home" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="st" d="M3.25 11.25 12 3.5l8.75 7.75M5.75 9.25V20.5h12.5V9.25M10 20.5v-6h4v6"/></svg></span></span><span class="m-t">Home</span></a></li>
-<li><a href="/about/about.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-info" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fl" cx="12" cy="5.6" r="1.9"/><path class="st st-heavy" d="M12 10.6V20"/></svg></span></span><span class="m-t">About Artificial Minds</span></a></li>
-<li><a href="/site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="st" cx="10.5" cy="10.5" r="6.25"/><path class="st" d="M15.25 15.25 20.75 20.75"/></svg></span></span><span class="m-t">Search</span></a></li>
-<li><a href="/site-map/site-map.html"><span class="m-img"><span class="sp-ic"><svg class="g g-st g-map" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="st" x="8.75" y="2.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="2.25" y="15.75" width="6.5" height="5.5" rx="1"/><rect class="st" x="15.25" y="15.75" width="6.5" height="5.5" rx="1"/><path class="st" d="M12 8.25V12M5.5 15.75V12h13v3.75"/></svg></span></span><span class="m-t">Site map</span></a></li>
+<li><a href="/"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="/img/icons/24/am-home.png" srcset="/img/icons/24/am-home.png 24w, /img/icons/32/am-home.png 32w, /img/icons/48/am-home.png 48w, /img/icons/64/am-home.png 64w, /img/icons/128/am-home.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></a></li>
+<li><a href="/about/about.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="/img/icons/24/am-about.png" srcset="/img/icons/24/am-about.png 24w, /img/icons/32/am-about.png 32w, /img/icons/48/am-about.png 48w, /img/icons/64/am-about.png 64w, /img/icons/128/am-about.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">About Artificial Minds</span></a></li>
+<li><a href="/site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="/img/icons/24/am-search.png" srcset="/img/icons/24/am-search.png 24w, /img/icons/32/am-search.png 32w, /img/icons/48/am-search.png 48w, /img/icons/64/am-search.png 64w, /img/icons/128/am-search.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Search</span></a></li>
+<li><a href="/site-map/site-map.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="/img/icons/24/am-site-map.png" srcset="/img/icons/24/am-site-map.png 24w, /img/icons/32/am-site-map.png 32w, /img/icons/48/am-site-map.png 48w, /img/icons/64/am-site-map.png 64w, /img/icons/128/am-site-map.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Site map</span></a></li>
 </ul>
 </nav>
 <nav id="site-menu-all" class="site-menu m2-full t-body" popover aria-label="All articles">
