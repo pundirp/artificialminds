@@ -984,6 +984,15 @@ nav.contents p.toc-more a{display:inline;font-size:inherit;line-height:inherit}
 /* Figure 12: each card keeps the height of its own text, and the researchers follow right under it. This figure leaves rule 8 (Pundir, 10 December 2026) */
 #fig8 .gaps > .gap.gap{display:flex;flex-direction:column;grid-row:auto}
 /* ===== Round 9 audit fixes end ===== */
+/* Figure 11 takes the card look of Figures 5 and 12, option B (Pundir, 11 December 2026): the harness panel is a white card with a thin line,
+   and the two context boxes and the notes file are pink tiles inside it. No word changes. */
+#fig-harness svg .fh-frame{fill:#fff;stroke:#d9d0cc;stroke-width:.8;rx:8px;ry:8px}
+#fig-harness svg .fh-card{fill:#fdf5f3;stroke:none;rx:5px;ry:5px}
+#fig-harness svg .fh-slot{stroke:#d9d0cc;rx:4px;ry:4px}
+#fig-harness svg .fh-hl{fill:#fff;stroke:#d9d0cc;rx:4px;ry:4px}
+#fig-harness svg .fh-file{fill:#fdf5f3;stroke:#d9d0cc}
+#fig-harness svg .fh-fold{fill:#fff;stroke:#d9d0cc}
+#fig-harness svg .fh-model{rx:6px;ry:6px}
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
