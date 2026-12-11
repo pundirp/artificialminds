@@ -148,7 +148,8 @@
       var parent = p.of ? byId[p.of] : null, A = p.a || [];
       var heads = p.h.map(function (h, i) {
         var near = h[3] >= 0 ? A[h[3]] : '', words = h[1].indexOf(':~:') === 0;
-        return { t: h[0], a: h[1], ch: h[2] === 1, i: i, link: words ? near + h[1] : (h[1] || near) };
+        /* xh (index of 11 December 2026): the heading's link as the index tool worked it out; older indexes: as before */
+        return { t: h[0], a: h[1], ch: h[2] === 1, i: i, link: p.xh ? landing(p.xh[i], h[0]) : words ? near + h[1] : (h[1] || near) };
       });
       var chapterOf = [], cur = null;
       heads.forEach(function (h) { if (h.ch) cur = h; chapterOf.push(cur); });
@@ -173,7 +174,10 @@
         var h = s[1] >= 0 ? heads[s[1]] : null, frag = '';
         var headId = h && h.a && h.a.indexOf(':~:') !== 0 ? h.a : '';
         var idAnchor = s[3] >= 0 ? A[s[3]] : headId;
-        if (page.kind === 'pictures' && h) frag = h.a;
+        /* x (index of 11 December 2026): the link as the index tool worked it out, the heading's id and a range text
+           link that marks the whole sentence and nothing else, or the id alone; older indexes: as before */
+        if (p.x) frag = landing(p.x[i], s[0]);
+        else if (page.kind === 'pictures' && h) frag = h.a;
         else if (s[2] !== 0) {
           frag = idAnchor + directive(s[0], s[2], s[4] || '');
           if (!idAnchor && h && h.a.indexOf(':~:text=') === 0) frag += '&' + h.a.slice(3);
@@ -771,6 +775,15 @@
     return { plan: plan, needs: needs, score: score, spans: spans, fold: fold, pages: PAGES, written: written, common: common, vocab: VOCAB };
   }
 
+  /* the result link the index tool worked out (x and xh, 11 December 2026): a string is an id alone (no mark);
+     [id, prefix, k, m] is the range text link that marks the whole line: its first k words to its last m words */
+  function landing(x, words) {
+    if (typeof x === 'string') return x;
+    if (!x || !x.length) return '';
+    var enc = function (s) { return encodeURIComponent(s).replace(/-/g, '%2D'); }, w = words.split(' ');
+    return x[0] + ':~:text=' + (x[1] ? enc(x[1]) + '-,' : '') + enc(w.slice(0, x[2]).join(' ')) +
+           (x[3] ? ',' + enc(w.slice(w.length - x[3]).join(' ')) : '');
+  }
   /* rule 11: a text link to a sentence: its first k words, with the words before it when it needs them */
   function directive(words, k, pre) {
     var enc = function (s) { return encodeURIComponent(s).replace(/-/g, '%2D'); };
@@ -877,11 +890,11 @@
     /* C, the concordance: the article with its project number, as the site map draws it; each matching line a row,
        its chapter in a narrow middle column where there is room */
     '.ams-group{padding:1rem 0 1.05rem}',
-    '.amc-head{display:grid;grid-template-columns:minmax(var(--hang,3.4rem),max-content) minmax(0,1fr);column-gap:.75rem;align-items:start}',
-    '.amc-pn{font-size:var(--t-drop,4.3em);line-height:.8;color:var(--ink,var(--c-ink,#111111));text-align:right;white-space:nowrap;text-box:trim-both cap alphabetic}',
-    '.amc-pl{font-size:var(--t-lead,1.12rem)}',
-    '@media (min-width:641px){.amc-pl{font-size:var(--t-head,1.5rem)}}',
-    '.amc-rows{margin:.7rem 0 0 calc(var(--hang,3.4rem) + .75rem)}',
+    /* the project's number: the title's own size, in grey, on the title's first line, in a narrow fixed column so
+       every title starts at the same place (11 December 2026) */
+    '.amc-head{display:grid;grid-template-columns:1.9rem minmax(0,1fr);column-gap:.55rem;align-items:start}',
+    '.amc-pn{font:var(--w-regular,400) var(--t-lead,1.12rem)/var(--lh-head,1.25) var(--serif);color:var(--ink-faint,var(--c-grey,#666666));text-align:right;white-space:nowrap;text-box:trim-start cap alphabetic}',
+    '.amc-rows{margin:.7rem 0 0 2.45rem}',
     '.amc-row{padding:.3rem 0}',
     '.amc-row + .amc-row{border-top:1px solid var(--hairline,var(--c-hairline,#ececec))}',
     '.amc-row > .ams-ch{display:block;padding:0 0 .1rem}',
