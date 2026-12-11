@@ -1663,6 +1663,7 @@ figure.mfig > .figbox{border-radius:13px}
 .menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
 .menu-open:focus-visible{color:var(--m-ink);outline:none}
 .menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
+html[data-ptr] .menu-open:focus-visible .dots{outline:none}
 .site-menu{font-family:var(--serif);font-size:.82rem;line-height:1.35;position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
 .site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
 @supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
@@ -1871,7 +1872,11 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
    The drawings are carved, so their insides are white on the pink tile. */
 #site-menu .m2-art{margin:0 0 .45rem}
 #site-menu .m2-art > a{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:center;column-gap:.85rem;padding:.35rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
-#site-menu .m2-art > a:hover{border-color:#c9bcb6}
+#site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);transform:translateY(-3px)}
+#site-menu .m2-art > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
+#site-menu .m2-art > a:focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
+@media (prefers-reduced-motion:reduce){#site-menu .m2-art > a:is(:hover,:focus-visible){transform:none}}
 #site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:5.2rem;height:3.9rem;border-radius:8px;background:#fdf5f3}
 #site-menu .m2-art .m-img img{width:4.4rem;height:auto}
 #site-menu .m2-art .m-t{line-height:1.25}
