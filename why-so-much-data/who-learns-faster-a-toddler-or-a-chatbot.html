@@ -981,10 +981,8 @@ nav.contents p.toc-more a{display:inline;font-size:inherit;line-height:inherit}
 #fig-memory .mem-t{font-weight:400;line-height:1.22}
 /* Figure 10: the line under each title breaks evenly, so no line holds one word alone */
 #fig-memory .mem-card .mem-d{text-wrap:balance}
-/* Figure 12: each column is a two-row subgrid, card and researchers, so every card in a row has the row's height (rule 8) */
-#fig8 .gaps > .gap.gap{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
-#fig8 .gap-card{align-self:stretch}
-#fig8 .gap ul.says{align-self:start}
+/* Figure 12: each card keeps the height of its own text, and the researchers follow right under it. This figure leaves rule 8 (Pundir, 10 December 2026) */
+#fig8 .gaps > .gap.gap{display:flex;flex-direction:column;grid-row:auto}
 /* ===== Round 9 audit fixes end ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
