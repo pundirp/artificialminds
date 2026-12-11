@@ -762,23 +762,26 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
    Share panel: option B, the shared article is a short card with its drawing on a pink tile, with no lines above or below it.
    The drawings are carved, so their insides are white on the pink tile. */
-#site-menu .m2-art{margin:0 0 .45rem}
-#site-menu .m2-art > a{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:center;column-gap:.85rem;padding:.35rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
+#site-menu .m2-art{margin:0 0 .35rem}
+#site-menu .m2-art > a{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;column-gap:.8rem;padding:.3rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
 #site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);transform:translateY(-3px)}
 #site-menu .m2-art > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
 #site-menu .m2-art > a:focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
 @media (prefers-reduced-motion:reduce){#site-menu .m2-art > a:is(:hover,:focus-visible){transform:none}}
-#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:5.2rem;height:3.9rem;border-radius:8px;background:#fdf5f3}
-#site-menu .m2-art .m-img img{width:4.4rem;height:auto}
+#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:4.4rem;height:3rem;border-radius:8px;background:#fdf5f3}
+#site-menu .m2-art .m-img img{width:3.7rem;height:auto}
 #site-menu .m2-art .m-t{line-height:1.25}
 #share-panel .sp-head{border-bottom:0}
 #share-panel .sp-list > li:first-child{border-top:0}
 #share-panel .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
 #share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
-#share-panel .sp-what .sp-brain img{width:5.4rem;height:auto}
+#share-panel .sp-what .sp-brain img{width:auto;height:auto;max-width:5.4rem;max-height:4.4rem}
 #share-panel .sp-what cite{display:block}
 #share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
+/* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
+#share-panel .sp-what .sp-brain:empty{display:none}
+#share-panel .sp-what:has(.sp-brain:empty){display:block;padding:.7rem .85rem}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>
