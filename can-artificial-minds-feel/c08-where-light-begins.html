@@ -1215,11 +1215,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
    The drawings are carved, so their insides are white on the pink tile. */
 #site-menu .m2-art{margin:0 0 .35rem}
 #site-menu .m2-art > a{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;column-gap:.8rem;padding:.3rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
-#site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);transform:translateY(-3px)}
+#site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11)}
 #site-menu .m2-art > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
 #site-menu .m2-art > a:focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}}
-@media (prefers-reduced-motion:reduce){#site-menu .m2-art > a:is(:hover,:focus-visible){transform:none}}
+@media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:box-shadow .16s ease,border-color .16s ease}}
 #site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:4.4rem;height:3rem;border-radius:8px;background:#fdf5f3}
 #site-menu .m2-art .m-img img{width:3.7rem;height:auto}
 #site-menu .m2-art .m-t{line-height:1.25}
