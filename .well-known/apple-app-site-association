@@ -1,0 +1,96 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "R4UBQGZ5K9.org.artificial-minds.app"
+        ],
+        "components": [
+          {
+            "/": "/site-map/site-map.html",
+            "#": "q=*",
+            "comment": "A search address opens the app's search."
+          },
+          {
+            "/": "/",
+            "comment": "Home."
+          },
+          {
+            "/": "/index.html"
+          },
+          {
+            "/": "/stillpoint/stillpoint.html"
+          },
+          {
+            "/": "/stillpoint/collection.html",
+            "comment": "The collection; #<id> opens one picture."
+          },
+          {
+            "/": "/can-artificial-minds-feel/can-artificial-minds-feel.html"
+          },
+          {
+            "/": "/can-artificial-minds-feel/c01-mirror-search.html"
+          },
+          {
+            "/": "/can-artificial-minds-feel/c03-two-reports.html"
+          },
+          {
+            "/": "/can-artificial-minds-feel/c05-grammar-trap.html"
+          },
+          {
+            "/": "/can-artificial-minds-feel/c09-stitched-movie.html"
+          },
+          {
+            "/": "/can-artificial-minds-feel/c08-where-light-begins.html"
+          },
+          {
+            "/": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html"
+          },
+          {
+            "/": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"
+          },
+          {
+            "/": "/why-so-much-data/why-so-much-data.html",
+            "comment": "An earlier address."
+          },
+          {
+            "/": "/did-ai-write-this/a-likely-story.html"
+          },
+          {
+            "/": "/did-ai-write-this/did-ai-write-this.html",
+            "comment": "An earlier address."
+          },
+          {
+            "/": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html"
+          },
+          {
+            "/": "/artificial-mind-of-your-own/an-artificial-mind-of-your-own.html",
+            "comment": "An earlier address."
+          },
+          {
+            "/": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html"
+          },
+          {
+            "/": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"
+          },
+          {
+            "/": "/AI-future-canon/ai-future-canon.html"
+          },
+          {
+            "/": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"
+          },
+          {
+            "/": "/feeding-an-ai-agent-the-facts/feeding-an-ai-agent-the-facts.html",
+            "comment": "An earlier address."
+          },
+          {
+            "/": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"
+          },
+          {
+            "/": "/lora-fine-tuning/same-camera-new-lens.html"
+          }
+        ]
+      }
+    ]
+  }
+}
