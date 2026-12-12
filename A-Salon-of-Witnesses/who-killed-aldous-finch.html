@@ -832,6 +832,18 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
    like a companion page's link to its parent; ink on hover (Pundir, 11 December 2026) */
 :is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a,p.endlink.endlink.endlink .sp-end .sp-endbtn{color:var(--ink-faint)}
 :is(p.endlink.endlink.endlink,footer p:has(> .pp-end)) > a:is(:hover,:focus-visible),p.endlink.endlink.endlink .sp-end .sp-endbtn:is(:hover,:focus-visible){color:var(--ink)}
+/* All 12 articles, one level down from the menu (Pundir, 11 December 2026, option H with the grey band kept for the current article):
+   no line under the head, Menu in the label grey with no underline, each drawing on a pink tile, and the row under the pointer
+   takes the white card and shadow of the menu's Previous and Read next cards, without moving. Rows keep their height, so the list keeps its size. */
+#site-menu-all.m2-full .m2-head{border-bottom:0}
+#site-menu-all.m2-full .m2-back{color:var(--m-lab)}
+#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);text-decoration:none}
+#site-menu-all .m-img{background:#fdf5f3;border-radius:8px}
+#site-menu-all .m-img img{transform:scale(.86)}
+#site-menu-all li > a:not([aria-current]){margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);border-radius:10px}
+#site-menu-all li > a:not([aria-current]):is(:hover,:focus-visible){background:#fff;box-shadow:0 0 0 1px #d9d0cc,0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);position:relative;z-index:1}
+#site-menu-all li > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
+@media (prefers-reduced-motion:no-preference){#site-menu-all li > a{transition:box-shadow .16s ease,background-color .16s ease}}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-menu end */
 </style>
