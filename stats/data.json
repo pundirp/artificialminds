@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-13T04:35:47Z",
+  "generated": "2026-12-14T03:49:32Z",
   "totals": {
-    "visitors_all": 481,
-    "visitors_30d": 311,
-    "views_all": 596,
-    "visits_all": 322,
-    "views_30d": 411,
-    "visits_30d": 237
+    "visitors_all": 482,
+    "visitors_30d": 302,
+    "views_all": 597,
+    "visits_all": 323,
+    "views_30d": 376,
+    "visits_30d": 231
   },
   "daily": [
-    {
-      "day": "2026-09-14",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-15",
       "views": 0,
@@ -548,6 +542,12 @@
       "views": 30,
       "visits": 18,
       "visitors": 27
+    },
+    {
+      "day": "2026-12-13",
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 225,
-      "visits": 139,
-      "visitors": 185
+      "views": 226,
+      "visits": 140,
+      "visitors": 186
     }
   ],
   "projects": [
@@ -582,7 +582,7 @@
       "name": "Stillpoint",
       "views_all": 57,
       "visitors_all": 43,
-      "views_30d": 27,
+      "views_30d": 18,
       "visitors_30d": 14
     },
     {
@@ -590,7 +590,7 @@
       "name": "Can Artificial Minds Feel? Search Me.",
       "views_all": 42,
       "visitors_all": 31,
-      "views_30d": 17,
+      "views_30d": 15,
       "visitors_30d": 10
     },
     {
@@ -614,7 +614,7 @@
       "name": "A Likely Story",
       "views_all": 28,
       "visitors_all": 24,
-      "views_30d": 12,
+      "views_30d": 11,
       "visitors_30d": 11
     },
     {
@@ -622,7 +622,7 @@
       "name": "A Talking Machine of Your Own",
       "views_all": 14,
       "visitors_all": 12,
-      "views_30d": 8,
+      "views_30d": 7,
       "visitors_30d": 6
     },
     {
@@ -630,8 +630,8 @@
       "name": "A Salon of Witnesses",
       "views_all": 27,
       "visitors_all": 26,
-      "views_30d": 17,
-      "visitors_30d": 13
+      "views_30d": 14,
+      "visitors_30d": 12
     },
     {
       "id": "AI-future-canon",
@@ -646,7 +646,7 @@
       "name": "Your Order Is on the Truck",
       "views_all": 13,
       "visitors_all": 13,
-      "views_30d": 6,
+      "views_30d": 5,
       "visitors_30d": 5
     },
     {
@@ -654,7 +654,7 @@
       "name": "Folding a Protein, Folding a Shirt",
       "views_all": 18,
       "visitors_all": 15,
-      "views_30d": 15,
+      "views_30d": 13,
       "visitors_30d": 11
     },
     {
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 201,
-      "visitors_all": 153,
-      "views_30d": 137,
-      "visitors_30d": 96
+      "views_all": 202,
+      "visitors_all": 154,
+      "views_30d": 121,
+      "visitors_30d": 88
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 201,
-      "visitors_all": 153
+      "views_all": 202,
+      "visitors_all": 154
     },
     {
       "path": "/about/about.html",
@@ -779,11 +779,11 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 291
+      "visitors": 277
     },
     {
       "name": "Canada",
-      "visitors": 11
+      "visitors": 10
     },
     {
       "name": "Netherlands",
@@ -798,19 +798,11 @@
       "visitors": 2
     },
     {
-      "name": "Switzerland",
-      "visitors": 2
-    },
-    {
       "name": "Brazil",
       "visitors": 1
     },
     {
       "name": "Finland",
-      "visitors": 1
-    },
-    {
-      "name": "Germany",
       "visitors": 1
     },
     {
@@ -838,6 +830,10 @@
       "visitors": 1
     },
     {
+      "name": "Switzerland",
+      "visitors": 1
+    },
+    {
       "name": "Taiwan",
       "visitors": 1
     },
@@ -849,25 +845,25 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 199
+      "visitors": 194
     },
     {
       "name": "Chrome",
-      "visitors": 127
+      "visitors": 116
     },
     {
       "name": "Firefox",
-      "visitors": 3
+      "visitors": 2
     }
   ],
   "systems": [
     {
       "name": "iOS",
-      "visitors": 149
+      "visitors": 150
     },
     {
       "name": "macOS",
-      "visitors": 106
+      "visitors": 89
     },
     {
       "name": "Windows",
@@ -875,7 +871,7 @@
     },
     {
       "name": "Linux",
-      "visitors": 32
+      "visitors": 31
     },
     {
       "name": "Android",
@@ -885,11 +881,11 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 159
+      "visitors": 160
     },
     {
       "name": "Desktop",
-      "visitors": 81
+      "visitors": 73
     },
     {
       "name": "Tablet",
@@ -897,7 +893,7 @@
     },
     {
       "name": "Large screen",
-      "visitors": 44
+      "visitors": 34
     },
     {
       "name": "Unknown",
@@ -930,7 +926,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 11
+        "visits": 10
       },
       {
         "name": "chatgpt.com",
@@ -949,7 +945,7 @@
         "visits": 1
       }
     ],
-    "no_source": 221,
-    "visits": 237
+    "no_source": 216,
+    "visits": 231
   }
 }
