@@ -203,6 +203,14 @@ form#msg{padding:.4rem .4rem calc(1rem - 1px)}
 form#msg .check{padding:.7rem .85rem .8rem}
 form#msg .send{margin:1rem 0 0 .85rem;border-radius:8px}
 /* Round 9 end */
+/* Round 29: Pundir, 15 December 2026 begin. The page fits above the fold in a window about 905px tall. The message box starts
+   at 10rem, down from 15rem, and still grows as a reader types. The gap under the running head is --s3, down from --s4.
+   The LinkedIn icon sits on the line of the signature. */
+main{margin-top:var(--s3)}
+.field textarea{min-height:10rem}
+.sig>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:.6rem}
+.sig .in{margin-top:var(--s2)} /* the same top margin as the name, so the two centre on one line */
+/* Round 29 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
    On a narrow screen it wraps under the main-site link, at the left. */
@@ -518,7 +526,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
       <div class="sig">
         <div>
-          <p class="sig-text t-body"><span class="sc">Pundir</span></p>
+          <p class="sig-text t-body"><span class="sc">Prabhakar Pundir</span></p>
           <a class="in" href="https://www.linkedin.com/in/pundir-ny/" target="_blank" rel="noopener me" aria-label="Pundir on LinkedIn">
             <img src="../img/icons/32/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="26px" width="26" height="26" alt="">
           </a>
