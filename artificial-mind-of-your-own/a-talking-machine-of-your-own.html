@@ -1627,10 +1627,9 @@ figure.mfig > .figbox{border-radius:13px}
   /* every name takes one line here, so no room is kept for a second */
   #fig-family .nm{min-height:0}
 }
-/* Figure 13: the space from the frame to the outer box is the same on all four sides (rule 8) */
-#fig-family > .figbox{padding:1rem}
-@media (max-width:1000px){#fig-family > .figbox{padding:.85rem}}
-@media (max-width:560px){#fig-family > .figbox{padding:.7rem}}
+/* Figure 13: no grey frame around the figure; the artificial intelligence box is the outermost box, as Figure 10
+   has no frame. Pundir, 15 December 2026. */
+#fig-family > .figbox{border:none;padding:0}
 @container (max-width: 519px){
   /* Figure 13 on a phone: the number and the name start level, and the two sit in the middle of the card's height */
   #fig-family .kind{grid-template-rows:1fr auto 1fr;grid-template-areas:"tile . ." "tile num txt" "tile . .";column-gap:.6rem}
