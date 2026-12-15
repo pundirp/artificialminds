@@ -244,6 +244,16 @@ h1{font-weight:400;font-size:2.35rem;line-height:1.1;color:var(--ink);margin:0;t
   position:absolute;left:0;right:0;top:0;bottom:calc(var(--shot-h) * .5);z-index:3;
   display:flex;align-items:center;justify-content:center;padding:0 1rem;text-align:center;
 }
+/* The title band, 15 December 2026: the band sits in the frame's flow and holds the frame's height as
+   its least height, so a frame too short for the title grows to fit it. At 320px the title lost 1px at
+   its top, and more at a larger text size. On a phone the frame keeps the width its height gave it,
+   rounded as the browser rounds it. Where the title fits, the frame keeps its height and nothing moves. */
+@supports (height:1cqw){
+  .hero{--frame-h:min(var(--shot-h), max(calc(100svh - var(--reserve)), calc(var(--shot-h) * .8)))}
+  .hero-frame{height:auto;aspect-ratio:auto}
+  .hero-text{position:relative;bottom:auto;min-height:var(--frame-h);padding-bottom:calc(var(--shot-h) * .5)}
+  @media (max-width:600px){ .hero-frame{width:calc(round(down, var(--frame-h), .015625px) * 1400 / 1000)} }
+}
 .hero-plate span{background:var(--paper);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:.05em .35em .1em}
 .subtitle{margin:.3rem 0 0;font-variant:small-caps;letter-spacing:.06em;font-size:1rem;line-height:1.4;color:var(--ink-faint)}
 

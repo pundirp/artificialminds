@@ -1477,6 +1477,16 @@
   @media (max-width:620px){
     figure.clip-paper{border-width:31px 28px 34px 28px;padding:.8rem .15rem 1rem}
   }
+  /* The sheet at a larger text size, 15 December 2026: from 1001px the sheet reaches past the text column
+     only as far as the screen has room, and its two columns of words stack when the sheet is narrower
+     than 46rem. Before, a larger text ran the sheet off the screen and squeezed the right column. At the
+     page's own text size nothing changes. */
+  .clip-sheetwrap{container:clipsheet / inline-size}
+  @media (min-width:1001px){
+    .section .col > .clip-sheetwrap{--clip-side:clamp(0px, (100vw - var(--sheet)) / 2 - 6px, 2.2rem);
+      margin-left:calc(-1 * (var(--margin-col) + var(--gutter) + var(--clip-side)));margin-right:calc(-1 * var(--clip-side))}
+  }
+  @container clipsheet (max-width:46rem){ .clip-paper .clip-panel{display:block;margin-top:1.1rem;padding-top:.95rem} }
 
   /* the whole page at full size, scrolled to the Navy column; the script opens it, and Escape, Close or a tap outside shuts it */
   .clip-box{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:3.6rem 16px 1.6rem;background:var(--clip-scrim)}
@@ -1644,6 +1654,23 @@ figure.mfig > .figbox{border-radius:13px}
   #fig-family .pic{padding:.25rem .3rem}
 }
 /* ===== Round 9 audit fixes end ===== */
+
+/* ===== Round 25: figure frames, Pundir, 15 December 2026 =====
+   Nine figures lose the thin grey frame and its padding, as Figures 10 and 13 did: 1, 2, 3, 4, 5, 9, 11, 12 and 14.
+   Each drawing has its own boxes or lines, so its edges are plain, and it takes the frame's padding as width.
+   The train question keeps its frame, since it has no number and no caption.
+   On wide screens every figure caption is centred under its figure, at the width of the text. Pundir chose this on
+   15 December 2026, over a caption under the text column, which sat off centre.
+   Figure 14: the two top headings sit just above their own drawings, and the empty band above them goes.
+   Figure 11: the three single boxes take the full width of the figure, so their edges line up with the engines box. */
+#fig-tokens > .figbox, #fig-brain-model > .figbox, #fig-loop-door > .figbox, #fig-pretrain-loop > .figbox,
+#fig-loss-curve > .figbox, #fig-pipeline > .figbox, #fig-engines > .figbox, #fig-paths > .figbox,
+#fig-alphafold > .figbox{border:none;padding:0}
+@media (min-width:1001px){
+  .section .col > figure.mfig > figcaption{margin-left:auto;margin-right:auto;max-width:var(--measure)}
+}
+.fig-engines .main{width:100%}
+/* ===== end of round 25 ===== */
 </style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
@@ -2885,10 +2912,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           <figure class="fig mfig fig-alphafold" id="fig-alphafold">
       <div class="figbox">
       <div class="fig-body">
-            <svg class="wide" viewBox="0 0 660 256" role="img" aria-label="AlphaFold: a chain of beads in shades of grey, the amino acids, goes into the AlphaFold model. It predicts the folded shape, a ribbon of helices and a sheet, and each bead sits at the matching spot on it. The answer key, 170,000 shapes solved in labs, feeds back into AlphaFold so its guess can be compared with a known answer.">
+            <svg class="wide" viewBox="0 16 660 240" role="img" aria-label="AlphaFold: a chain of beads in shades of grey, the amino acids, goes into the AlphaFold model. It predicts the folded shape, a ribbon of helices and a sheet, and each bead sits at the matching spot on it. The answer key, 170,000 shapes solved in labs, feeds back into AlphaFold so its guess can be compared with a known answer.">
           <defs><marker id="fig-alphafold-arrowhead-wide" viewBox="0 0 7 6" refX="5" refY="3" markerWidth="7" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah" d="M0 0L7 3L0 6L2 3Z"/></marker></defs>
-          <text class="gt" x="98" y="16" text-anchor="middle">a chain of beads</text>
-          <text class="gt" x="552" y="16" text-anchor="middle">the folded shape</text>
+          <text class="gt" x="98" y="91" text-anchor="middle">a chain of beads</text>
+          <text class="gt" x="552" y="32" text-anchor="middle">the folded shape</text>
           <use href="#own-chain" x="3.50" y="100.00" width="185.01" height="24.00"/>
           <line class="flow" x1="196" y1="112" x2="238" y2="112" marker-end="url(#fig-alphafold-arrowhead-wide)"/><circle class="joint" cx="196" cy="112" r="2.5"/>
           <rect class="afbox" x="240.5" y="82.5" width="149" height="59" rx="6"/><path class="afhi" d="M246 83.5H384"/><text class="boxlab af" x="315" y="116.5" text-anchor="middle">AlphaFold</text>
