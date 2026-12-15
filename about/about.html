@@ -210,6 +210,18 @@ main{margin-top:var(--s3)}
 .field textarea{min-height:10rem}
 .sig>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:.6rem}
 .sig .in{margin-top:var(--s2)} /* the same top margin as the name, so the two centre on one line */
+/* Later on 15 December 2026 (Pundir): the name is in the label role, the size of "Send a message". Less space above the
+   footer's line and below the back links. */
+footer{margin-top:var(--s2)}
+.sheet{padding-bottom:var(--s3)}
+/* Later on 15 December 2026 (Pundir): the gap between the two columns is --s4, down from --s5, and the globe is 7rem, down from 8rem. */
+main{column-gap:var(--s4)}
+.globe{width:7rem}
+/* Later on 15 December 2026 (Pundir): no extra space between the last paragraph and the name; the name keeps a paragraph's gap. */
+.sig{margin-top:0}
+/* Later on 15 December 2026 (Pundir asked for about 20px): the space above "About" and under the back links is --s2 (19px). */
+main{margin-top:var(--s2)}
+.sheet{padding-bottom:var(--s2)}
 /* Round 29 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
@@ -526,7 +538,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
       <div class="sig">
         <div>
-          <p class="sig-text t-body"><span class="sc">Prabhakar Pundir</span></p>
+          <p class="sig-text t-label"><span class="sc">Prabhakar Pundir</span></p>
           <a class="in" href="https://www.linkedin.com/in/pundir-ny/" target="_blank" rel="noopener me" aria-label="Pundir on LinkedIn">
             <img src="../img/icons/32/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="26px" width="26" height="26" alt="">
           </a>
@@ -806,7 +818,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           <p class="err t-small" id="e-message" aria-live="polite" hidden></p>
         </div>
         <div class="check">
-          <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> My message may be published anonymously.</label>
+          <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> You may publish this anonymously.</label>
         </div>
         <div class="trap" aria-hidden="true">
           <label class="t-small" for="f-website">Leave this field empty</label>
