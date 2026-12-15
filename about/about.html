@@ -222,6 +222,11 @@ main{column-gap:var(--s4)}
 /* Later on 15 December 2026 (Pundir asked for about 20px): the space above "About" and under the back links is --s2 (19px). */
 main{margin-top:var(--s2)}
 .sheet{padding-bottom:var(--s2)}
+/* Later on 15 December 2026 (Pundir): when the window has room, the footer's line sits at the foot of the window. When it has
+   no room, the line keeps --s2 under the content. */
+.sheet{min-height:100vh;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column}
+main{margin-bottom:var(--s2)}
+footer{margin-top:auto}
 /* Round 29 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
