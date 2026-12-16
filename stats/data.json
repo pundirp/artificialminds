@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-16T05:59:04Z",
+  "generated": "2026-12-16T21:10:17Z",
   "totals": {
-    "visitors_all": 535,
-    "visitors_30d": 330,
-    "views_all": 664,
-    "visits_all": 365,
-    "views_30d": 387,
-    "visits_30d": 233
+    "visitors_all": 539,
+    "visitors_30d": 334,
+    "views_all": 668,
+    "visits_all": 368,
+    "views_30d": 391,
+    "visits_30d": 236
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-16",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 4,
+      "visits": 3,
+      "visitors": 4
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 293,
-      "visits": 182,
-      "visitors": 239
+      "views": 297,
+      "visits": 185,
+      "visitors": 243
     }
   ],
   "projects": [
@@ -652,10 +652,10 @@
     {
       "id": "folding-a-protein-folding-a-shirt",
       "name": "Folding a Protein, Folding a Shirt",
-      "views_all": 18,
-      "visitors_all": 15,
-      "views_30d": 12,
-      "visitors_30d": 11
+      "views_all": 19,
+      "visitors_all": 16,
+      "views_30d": 13,
+      "visitors_30d": 12
     },
     {
       "id": "lora-fine-tuning",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 213,
-      "visitors_all": 161,
-      "views_30d": 90,
-      "visitors_30d": 75
+      "views_all": 216,
+      "visitors_all": 164,
+      "views_30d": 93,
+      "visitors_30d": 78
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 213,
-      "visitors_all": 161
+      "views_all": 216,
+      "visitors_all": 164
     },
     {
       "path": "/about/about.html",
@@ -712,8 +712,8 @@
     },
     {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
-      "views_all": 18,
-      "visitors_all": 15
+      "views_all": 19,
+      "visitors_all": 16
     },
     {
       "path": "/site-map/site-map.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 309
+      "visitors": 313
     },
     {
       "name": "Canada",
@@ -845,11 +845,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 234
+      "visitors": 236
     },
     {
       "name": "Chrome",
-      "visitors": 104
+      "visitors": 106
     },
     {
       "name": "Firefox",
@@ -859,19 +859,19 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 164
+      "visitors": 166
     },
     {
       "name": "macOS",
       "visitors": 113
     },
     {
-      "name": "Linux",
-      "visitors": 27
+      "name": "Windows",
+      "visitors": 28
     },
     {
-      "name": "Windows",
-      "visitors": 26
+      "name": "Linux",
+      "visitors": 27
     },
     {
       "name": "Android",
@@ -881,15 +881,15 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 173
+      "visitors": 175
     },
     {
       "name": "Desktop",
-      "visitors": 93
+      "visitors": 94
     },
     {
       "name": "Tablet",
-      "visitors": 39
+      "visitors": 40
     },
     {
       "name": "Large screen",
@@ -937,7 +937,7 @@
         "visits": 1
       }
     ],
-    "no_source": 221,
-    "visits": 233
+    "no_source": 224,
+    "visits": 236
   }
 }
