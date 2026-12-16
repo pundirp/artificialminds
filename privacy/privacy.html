@@ -429,10 +429,10 @@ main > .section.leaf.ruled{margin-top:var(--s3);padding-top:0}
   #collect > .col::after{content:"";display:block;clear:both}
 }
 @media (min-width:1001px){.sheet .col > .spot.pp-letter{--spw:180px}}
-/* 15 December 2026 (Pundir): Astra's sleeve with an iPhone and an iPad beside the opening of "The app for iPhone and iPad",
-   placed and sized as the letter slot above it, with the same rules. */
+/* 15 December 2026 (Pundir): Astra's sleeve with an iPhone and an iPad beside the second paragraph of "The app for iPhone
+   and iPad", at the left of the text column so it does not repeat the letter slot; sizes as the letter slot. */
 @media (min-width:561px){
-  .sheet .col > .spot.pp-pocket{float:right;clear:none;width:auto;margin:.3rem 0 .4rem 1.6rem;--spw:150px}
+  .sheet .col > .spot.pp-pocket{float:left;clear:none;width:auto;margin:.3rem 1.6rem .4rem 0;--spw:150px}
   .sheet .col > .spot.pp-pocket img{margin:0}
   #app > .col::after{content:"";display:block;clear:both}
 }
@@ -778,12 +778,12 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 <section class="section leaf ruled" id="app">
   <h2 class="shoulder r-sub-heading">The app for iPhone and iPad</h2>
   <div class="col">
+    <p class="r-body">The Artificial Minds app collects no data. It needs no account, shows no ads and has no purchases or subscriptions. It does not count your visits or send us any information about how you use it. Your text size, your place in each essay and the pictures you keep stay on your device.</p>
     <div class="spot accent pp-pocket"><picture>
       <source type="image/avif" srcset="../img/privacy/pocket-sleeve-180.avif 180w, ../img/privacy/pocket-sleeve-360.avif 360w, ../img/privacy/pocket-sleeve-428.avif 428w" sizes="(min-width:1001px) 180px, (min-width:561px) 150px, 120px">
       <source type="image/webp" srcset="../img/privacy/pocket-sleeve-180.webp 180w, ../img/privacy/pocket-sleeve-360.webp 360w, ../img/privacy/pocket-sleeve-428.webp 428w" sizes="(min-width:1001px) 180px, (min-width:561px) 150px, 120px">
       <img src="../img/privacy/pocket-sleeve-180.webp" width="428" height="424" decoding="async" alt="An iPhone and iPad tucked into a stitched leather sleeve.">
     </picture></div>
-    <p class="r-body">The Artificial Minds app collects no data. It needs no account, shows no ads and has no purchases or subscriptions. It does not count your visits or send us any information about how you use it. Your text size, your place in each essay and the pictures you keep stay on your device.</p>
     <p class="r-body">The app downloads new essays and the gallery’s full-size pictures from <span class="pp-nb">artificial-minds.org</span>. Our hosting provider sees your IP address when you download them, just as it does when you visit a page on this site.</p>
     <p class="r-body">The first time you save a picture, the app asks for permission to add pictures to Photos. That permission does not let it see your other photos.</p>
     <p class="r-body">“Send a message” in Settings opens the form on our <a href="../about/about.html#write-h">About page</a> in Safari. We handle messages sent this way as described in this policy.</p>
