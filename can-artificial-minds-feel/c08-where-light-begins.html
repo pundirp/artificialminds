@@ -1076,6 +1076,13 @@ html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--pape
 .line.held{transition:opacity .3s ease}
 .amark.held{transition:color .4s ease}
 .spectrum{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---- fix 2, 17 December 2026, after Pundir's test at desktop width ("there is something off") ----
+   The words "Drag up to place" sat outside the marker's band, so a press on them moved the red line to the
+   stone. They now belong to the marker: a press or drag on them picks up the waiting marker. Once the marker
+   is placed they fade and let presses through, as before. */
+.lanehint{pointer-events:auto;cursor:grab;touch-action:none;z-index:6}
+.lanehint.gone{pointer-events:none}
 /* ===== end of marker proposal ===== */
 </style>
 <style>
@@ -1869,6 +1876,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     amark.style.top = (dragging === "mark" && freeY !== null ? freeY : (markPlaced ? positions[markAt] : parkY)) + "px";   // fix, 17 December 2026: a held marker follows the finger
     amark.classList.toggle("set", markPlaced);
     lanehint.classList.toggle("gone", markPlaced);
+    // fix 2, 17 December 2026: a placed marker cannot go back below the column, so its dashed rail then stops
+    // at the stone's row, level with the spine, and no longer trails into the empty foot of the plate
+    var railEnd = (markPlaced && dragging !== "mark") ? positions[0] : parkY + 10;
+    lanerail.style.height = Math.max(0, railEnd - (positions[positions.length-1] - 10)) + "px";
     // marker proposal, 17 December 2026: the waiting marker nudges only once the line is down, so one thing moves at a time
     amark.classList.toggle("nudge", placed && !markPlaced);
 
@@ -1962,7 +1973,9 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
   var pendingTap = null;
 
   function startDrag(e, pt){
-    var which = targetFor(pt);
+    // fix 2, 17 December 2026: a press on the words beside the waiting marker picks up the marker
+    var onHint = !markPlaced && e.target && e.target.closest && e.target.closest(".lanehint");
+    var which = onHint ? "mark" : targetFor(pt);
     var el = which === "mark" ? amark : line;
     try{ spectrum.setPointerCapture(e.pointerId); }catch(err){}
     var at = heldY(which);
@@ -1989,7 +2002,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
   spectrum.addEventListener("pointerdown", function(e){
     var pt = localPoint(e);
-    var inBand = e.target && e.target.closest && e.target.closest(".dragzone");
+    var inBand = e.target && e.target.closest && e.target.closest(".dragzone, .lanehint");   // fix 2, 17 December 2026: the hint is part of the marker's band
     if(e.pointerType === "touch" && !inBand){
       pendingTap = {id:e.pointerId, x:e.clientX, y:e.clientY};
       return;
