@@ -242,7 +242,7 @@ footer{margin-top:auto}
 .here-row .globe{flex:none;width:4.5rem;max-width:none;margin:.35rem 0 0}
 .here-row p{margin:0}
 .here-row{display:flex;align-items:flex-start;column-gap:var(--s2);margin-top:var(--s2)}
-/* Round 30, Pundir, 17 December 2026: one column. The intro, then the form, then About me. The form runs across the page and is compact from 900px up. The phone is one box, Send sits at the right edge, and the page stops waiting for the Worker after 25 seconds. */
+/* Round 30, Pundir, 17 December 2026: one column. The intro, then the form, then About me. The form runs across the page and is compact from 900px up. The phone is one box, the checkbox and Send share one pink row, and the page stops waiting for the Worker after 25 seconds. */
 main{display:block}
 .write{margin-top:0}
 .about{max-width:30rem;margin-top:var(--s4)}
@@ -252,18 +252,21 @@ main{display:block}
   form#msg>*{grid-column:1/-1}
   form#msg>.field:nth-child(1){grid-column:1;margin-top:0}
   form#msg>.field:nth-child(2){grid-column:2;margin-top:0}
-  form#msg>.check{grid-column:1;align-self:center}
-  form#msg>.send{grid-column:2;justify-self:end;align-self:center;margin:.4rem .45rem 0 0}
   .field textarea{min-height:6rem}
 }
 /* Send sits at the right edge of the form at every width. */
-@media (max-width:899px){form#msg>.send{display:block;margin-left:auto;margin-right:.45rem}}
 /* The phone: one box. The country menu sits invisibly over the +1, so a tap on +1 opens the full list of countries. */
 .num{margin-top:.2rem}
 .num .cc{position:relative;flex:none;display:flex}
 .num .cc .code{padding-right:1.7rem;background-image:linear-gradient(45deg,transparent 50%,var(--ink-faint) 50%),linear-gradient(135deg,var(--ink-faint) 50%,transparent 50%);background-position:calc(100% - .95rem) 55%,calc(100% - .6rem) 55%;background-size:.35rem .35rem;background-repeat:no-repeat}
 .num .cc select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;border:0}
 .num .cc:focus-within .code{outline:2px solid var(--ink);outline-offset:1px}
+/* The checkbox and Send share one pink row. */
+form#msg>.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-top:.4rem;padding:.6rem .6rem .6rem .85rem;border-radius:8px;background:var(--card-pink)}
+form#msg>.actions .check{margin:0;padding:0;background:none;flex:1 1 16rem}
+form#msg>.actions .send{margin:0 0 0 auto;display:block}
+/* Space above the intro. */
+.intro{margin-top:var(--s3)}
 /* Round 30 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
@@ -848,14 +851,16 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           <textarea class="t-body" id="f-message" name="message" maxlength="4000" required aria-describedby="e-message"></textarea>
           <p class="err t-small" id="e-message" aria-live="polite" hidden></p>
         </div>
-        <div class="check">
-          <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> My message may be published anonymously.</label>
-        </div>
         <div class="trap" aria-hidden="true">
           <label class="t-small" for="f-website">Leave this field empty</label>
           <input class="t-small" id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <button class="send t-body" type="submit" id="f-send">Send</button>
+        <div class="actions">
+          <div class="check">
+            <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> My message may be published anonymously.</label>
+          </div>
+          <button class="send t-body" type="submit" id="f-send">Send</button>
+        </div>
         <p class="err t-small" id="e-form" aria-live="polite" hidden></p>
       </form>
       <p class="done t-body" id="done" role="status" hidden>Thank you. Your message is on its way to Pundir.</p>
