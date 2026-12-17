@@ -242,7 +242,7 @@ footer{margin-top:auto}
 .here-row .globe{flex:none;width:4.5rem;max-width:none;margin:.35rem 0 0}
 .here-row p{margin:0}
 .here-row{display:flex;align-items:flex-start;column-gap:var(--s2);margin-top:var(--s2)}
-/* Round 30, Pundir, 17 December 2026: one column. The intro, then the form, then About me. The form runs across the page and is compact from 900px up. */
+/* Round 30, Pundir, 17 December 2026: one column. The intro, then the form, then About me. The form runs across the page and is compact from 900px up. The phone is one box, Send sits at the right edge, and the page stops waiting for the Worker after 25 seconds. */
 main{display:block}
 .write{margin-top:0}
 .about{max-width:30rem;margin-top:var(--s4)}
@@ -252,13 +252,18 @@ main{display:block}
   form#msg>*{grid-column:1/-1}
   form#msg>.field:nth-child(1){grid-column:1;margin-top:0}
   form#msg>.field:nth-child(2){grid-column:2;margin-top:0}
-  form#msg>.field:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.4rem;align-content:start}
-  form#msg>.field:nth-child(2)>label,form#msg>.field:nth-child(2)>.err{grid-column:1/-1}
-  form#msg>.field:nth-child(2)>select,form#msg>.field:nth-child(2)>.num{margin-top:.2rem}
   form#msg>.check{grid-column:1;align-self:center}
-  form#msg>.send{grid-column:2;justify-self:start;align-self:center;margin:.4rem 0 0 .45rem}
+  form#msg>.send{grid-column:2;justify-self:end;align-self:center;margin:.4rem .45rem 0 0}
   .field textarea{min-height:6rem}
 }
+/* Send sits at the right edge of the form at every width. */
+@media (max-width:899px){form#msg>.send{display:block;margin-left:auto;margin-right:.45rem}}
+/* The phone: one box. The country menu sits invisibly over the +1, so a tap on +1 opens the full list of countries. */
+.num{margin-top:.2rem}
+.num .cc{position:relative;flex:none;display:flex}
+.num .cc .code{padding-right:1.7rem;background-image:linear-gradient(45deg,transparent 50%,var(--ink-faint) 50%),linear-gradient(135deg,var(--ink-faint) 50%,transparent 50%);background-position:calc(100% - .95rem) 55%,calc(100% - .6rem) 55%;background-size:.35rem .35rem;background-repeat:no-repeat}
+.num .cc select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;border:0}
+.num .cc:focus-within .code{outline:2px solid var(--ink);outline-offset:1px}
 /* Round 30 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
@@ -580,258 +585,260 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
         </div>
         <div class="field">
           <label class="t-label" for="f-country">Phone <span class="opt">optional</span></label>
-          <select class="t-body" id="f-country" name="country_code" autocomplete="tel-country-code" aria-label="Country of the phone number">
-            <option value="1" data-cc="US" selected>United States (+1)</option>
-            <option value="93" data-cc="AF">Afghanistan (+93)</option>
-            <option value="355" data-cc="AL">Albania (+355)</option>
-            <option value="213" data-cc="DZ">Algeria (+213)</option>
-            <option value="1" data-cc="AS">American Samoa (+1)</option>
-            <option value="376" data-cc="AD">Andorra (+376)</option>
-            <option value="244" data-cc="AO">Angola (+244)</option>
-            <option value="1" data-cc="AI">Anguilla (+1)</option>
-            <option value="1" data-cc="AG">Antigua and Barbuda (+1)</option>
-            <option value="54" data-cc="AR">Argentina (+54)</option>
-            <option value="374" data-cc="AM">Armenia (+374)</option>
-            <option value="297" data-cc="AW">Aruba (+297)</option>
-            <option value="61" data-cc="AU">Australia (+61)</option>
-            <option value="43" data-cc="AT">Austria (+43)</option>
-            <option value="994" data-cc="AZ">Azerbaijan (+994)</option>
-            <option value="1" data-cc="BS">Bahamas (+1)</option>
-            <option value="973" data-cc="BH">Bahrain (+973)</option>
-            <option value="880" data-cc="BD">Bangladesh (+880)</option>
-            <option value="1" data-cc="BB">Barbados (+1)</option>
-            <option value="375" data-cc="BY">Belarus (+375)</option>
-            <option value="32" data-cc="BE">Belgium (+32)</option>
-            <option value="501" data-cc="BZ">Belize (+501)</option>
-            <option value="229" data-cc="BJ">Benin (+229)</option>
-            <option value="1" data-cc="BM">Bermuda (+1)</option>
-            <option value="975" data-cc="BT">Bhutan (+975)</option>
-            <option value="591" data-cc="BO">Bolivia (+591)</option>
-            <option value="387" data-cc="BA">Bosnia and Herzegovina (+387)</option>
-            <option value="267" data-cc="BW">Botswana (+267)</option>
-            <option value="47" data-cc="BV">Bouvet Island (+47)</option>
-            <option value="55" data-cc="BR">Brazil (+55)</option>
-            <option value="246" data-cc="IO">British Indian Ocean Territory (+246)</option>
-            <option value="1" data-cc="VG">British Virgin Islands (+1)</option>
-            <option value="673" data-cc="BN">Brunei (+673)</option>
-            <option value="359" data-cc="BG">Bulgaria (+359)</option>
-            <option value="226" data-cc="BF">Burkina Faso (+226)</option>
-            <option value="257" data-cc="BI">Burundi (+257)</option>
-            <option value="855" data-cc="KH">Cambodia (+855)</option>
-            <option value="237" data-cc="CM">Cameroon (+237)</option>
-            <option value="1" data-cc="CA">Canada (+1)</option>
-            <option value="238" data-cc="CV">Cape Verde (+238)</option>
-            <option value="599" data-cc="BQ">Caribbean Netherlands (+599)</option>
-            <option value="1" data-cc="KY">Cayman Islands (+1)</option>
-            <option value="236" data-cc="CF">Central African Republic (+236)</option>
-            <option value="235" data-cc="TD">Chad (+235)</option>
-            <option value="56" data-cc="CL">Chile (+56)</option>
-            <option value="86" data-cc="CN">China (+86)</option>
-            <option value="61" data-cc="CX">Christmas Island (+61)</option>
-            <option value="61" data-cc="CC">Cocos (Keeling) Islands (+61)</option>
-            <option value="57" data-cc="CO">Colombia (+57)</option>
-            <option value="269" data-cc="KM">Comoros (+269)</option>
-            <option value="242" data-cc="CG">Congo (+242)</option>
-            <option value="682" data-cc="CK">Cook Islands (+682)</option>
-            <option value="506" data-cc="CR">Costa Rica (+506)</option>
-            <option value="385" data-cc="HR">Croatia (+385)</option>
-            <option value="53" data-cc="CU">Cuba (+53)</option>
-            <option value="599" data-cc="CW">Curaçao (+599)</option>
-            <option value="357" data-cc="CY">Cyprus (+357)</option>
-            <option value="420" data-cc="CZ">Czechia (+420)</option>
-            <option value="243" data-cc="CD">DR Congo (+243)</option>
-            <option value="45" data-cc="DK">Denmark (+45)</option>
-            <option value="253" data-cc="DJ">Djibouti (+253)</option>
-            <option value="1" data-cc="DM">Dominica (+1)</option>
-            <option value="1" data-cc="DO">Dominican Republic (+1)</option>
-            <option value="593" data-cc="EC">Ecuador (+593)</option>
-            <option value="20" data-cc="EG">Egypt (+20)</option>
-            <option value="503" data-cc="SV">El Salvador (+503)</option>
-            <option value="240" data-cc="GQ">Equatorial Guinea (+240)</option>
-            <option value="291" data-cc="ER">Eritrea (+291)</option>
-            <option value="372" data-cc="EE">Estonia (+372)</option>
-            <option value="268" data-cc="SZ">Eswatini (+268)</option>
-            <option value="251" data-cc="ET">Ethiopia (+251)</option>
-            <option value="500" data-cc="FK">Falkland Islands (+500)</option>
-            <option value="298" data-cc="FO">Faroe Islands (+298)</option>
-            <option value="679" data-cc="FJ">Fiji (+679)</option>
-            <option value="358" data-cc="FI">Finland (+358)</option>
-            <option value="33" data-cc="FR">France (+33)</option>
-            <option value="594" data-cc="GF">French Guiana (+594)</option>
-            <option value="689" data-cc="PF">French Polynesia (+689)</option>
-            <option value="262" data-cc="TF">French Southern and Antarctic Lands (+262)</option>
-            <option value="241" data-cc="GA">Gabon (+241)</option>
-            <option value="220" data-cc="GM">Gambia (+220)</option>
-            <option value="995" data-cc="GE">Georgia (+995)</option>
-            <option value="49" data-cc="DE">Germany (+49)</option>
-            <option value="233" data-cc="GH">Ghana (+233)</option>
-            <option value="350" data-cc="GI">Gibraltar (+350)</option>
-            <option value="30" data-cc="GR">Greece (+30)</option>
-            <option value="299" data-cc="GL">Greenland (+299)</option>
-            <option value="1" data-cc="GD">Grenada (+1)</option>
-            <option value="590" data-cc="GP">Guadeloupe (+590)</option>
-            <option value="1" data-cc="GU">Guam (+1)</option>
-            <option value="502" data-cc="GT">Guatemala (+502)</option>
-            <option value="44" data-cc="GG">Guernsey (+44)</option>
-            <option value="224" data-cc="GN">Guinea (+224)</option>
-            <option value="245" data-cc="GW">Guinea-Bissau (+245)</option>
-            <option value="592" data-cc="GY">Guyana (+592)</option>
-            <option value="509" data-cc="HT">Haiti (+509)</option>
-            <option value="504" data-cc="HN">Honduras (+504)</option>
-            <option value="852" data-cc="HK">Hong Kong (+852)</option>
-            <option value="36" data-cc="HU">Hungary (+36)</option>
-            <option value="354" data-cc="IS">Iceland (+354)</option>
-            <option value="91" data-cc="IN">India (+91)</option>
-            <option value="62" data-cc="ID">Indonesia (+62)</option>
-            <option value="98" data-cc="IR">Iran (+98)</option>
-            <option value="964" data-cc="IQ">Iraq (+964)</option>
-            <option value="353" data-cc="IE">Ireland (+353)</option>
-            <option value="44" data-cc="IM">Isle of Man (+44)</option>
-            <option value="972" data-cc="IL">Israel (+972)</option>
-            <option value="39" data-cc="IT">Italy (+39)</option>
-            <option value="225" data-cc="CI">Ivory Coast (+225)</option>
-            <option value="1" data-cc="JM">Jamaica (+1)</option>
-            <option value="81" data-cc="JP">Japan (+81)</option>
-            <option value="44" data-cc="JE">Jersey (+44)</option>
-            <option value="962" data-cc="JO">Jordan (+962)</option>
-            <option value="7" data-cc="KZ">Kazakhstan (+7)</option>
-            <option value="254" data-cc="KE">Kenya (+254)</option>
-            <option value="686" data-cc="KI">Kiribati (+686)</option>
-            <option value="383" data-cc="XK">Kosovo (+383)</option>
-            <option value="965" data-cc="KW">Kuwait (+965)</option>
-            <option value="996" data-cc="KG">Kyrgyzstan (+996)</option>
-            <option value="856" data-cc="LA">Laos (+856)</option>
-            <option value="371" data-cc="LV">Latvia (+371)</option>
-            <option value="961" data-cc="LB">Lebanon (+961)</option>
-            <option value="266" data-cc="LS">Lesotho (+266)</option>
-            <option value="231" data-cc="LR">Liberia (+231)</option>
-            <option value="218" data-cc="LY">Libya (+218)</option>
-            <option value="423" data-cc="LI">Liechtenstein (+423)</option>
-            <option value="370" data-cc="LT">Lithuania (+370)</option>
-            <option value="352" data-cc="LU">Luxembourg (+352)</option>
-            <option value="853" data-cc="MO">Macau (+853)</option>
-            <option value="261" data-cc="MG">Madagascar (+261)</option>
-            <option value="265" data-cc="MW">Malawi (+265)</option>
-            <option value="60" data-cc="MY">Malaysia (+60)</option>
-            <option value="960" data-cc="MV">Maldives (+960)</option>
-            <option value="223" data-cc="ML">Mali (+223)</option>
-            <option value="356" data-cc="MT">Malta (+356)</option>
-            <option value="692" data-cc="MH">Marshall Islands (+692)</option>
-            <option value="596" data-cc="MQ">Martinique (+596)</option>
-            <option value="222" data-cc="MR">Mauritania (+222)</option>
-            <option value="230" data-cc="MU">Mauritius (+230)</option>
-            <option value="262" data-cc="YT">Mayotte (+262)</option>
-            <option value="52" data-cc="MX">Mexico (+52)</option>
-            <option value="691" data-cc="FM">Micronesia (+691)</option>
-            <option value="373" data-cc="MD">Moldova (+373)</option>
-            <option value="377" data-cc="MC">Monaco (+377)</option>
-            <option value="976" data-cc="MN">Mongolia (+976)</option>
-            <option value="382" data-cc="ME">Montenegro (+382)</option>
-            <option value="1" data-cc="MS">Montserrat (+1)</option>
-            <option value="212" data-cc="MA">Morocco (+212)</option>
-            <option value="258" data-cc="MZ">Mozambique (+258)</option>
-            <option value="95" data-cc="MM">Myanmar (+95)</option>
-            <option value="264" data-cc="NA">Namibia (+264)</option>
-            <option value="674" data-cc="NR">Nauru (+674)</option>
-            <option value="977" data-cc="NP">Nepal (+977)</option>
-            <option value="31" data-cc="NL">Netherlands (+31)</option>
-            <option value="687" data-cc="NC">New Caledonia (+687)</option>
-            <option value="64" data-cc="NZ">New Zealand (+64)</option>
-            <option value="505" data-cc="NI">Nicaragua (+505)</option>
-            <option value="227" data-cc="NE">Niger (+227)</option>
-            <option value="234" data-cc="NG">Nigeria (+234)</option>
-            <option value="683" data-cc="NU">Niue (+683)</option>
-            <option value="672" data-cc="NF">Norfolk Island (+672)</option>
-            <option value="850" data-cc="KP">North Korea (+850)</option>
-            <option value="389" data-cc="MK">North Macedonia (+389)</option>
-            <option value="1" data-cc="MP">Northern Mariana Islands (+1)</option>
-            <option value="47" data-cc="NO">Norway (+47)</option>
-            <option value="968" data-cc="OM">Oman (+968)</option>
-            <option value="92" data-cc="PK">Pakistan (+92)</option>
-            <option value="680" data-cc="PW">Palau (+680)</option>
-            <option value="970" data-cc="PS">Palestine (+970)</option>
-            <option value="507" data-cc="PA">Panama (+507)</option>
-            <option value="675" data-cc="PG">Papua New Guinea (+675)</option>
-            <option value="595" data-cc="PY">Paraguay (+595)</option>
-            <option value="51" data-cc="PE">Peru (+51)</option>
-            <option value="63" data-cc="PH">Philippines (+63)</option>
-            <option value="64" data-cc="PN">Pitcairn Islands (+64)</option>
-            <option value="48" data-cc="PL">Poland (+48)</option>
-            <option value="351" data-cc="PT">Portugal (+351)</option>
-            <option value="1" data-cc="PR">Puerto Rico (+1)</option>
-            <option value="974" data-cc="QA">Qatar (+974)</option>
-            <option value="40" data-cc="RO">Romania (+40)</option>
-            <option value="7" data-cc="RU">Russia (+7)</option>
-            <option value="250" data-cc="RW">Rwanda (+250)</option>
-            <option value="262" data-cc="RE">Réunion (+262)</option>
-            <option value="590" data-cc="BL">Saint Barthélemy (+590)</option>
-            <option value="290" data-cc="SH">Saint Helena, Ascension and Tristan da Cunha (+290)</option>
-            <option value="1" data-cc="KN">Saint Kitts and Nevis (+1)</option>
-            <option value="1" data-cc="LC">Saint Lucia (+1)</option>
-            <option value="590" data-cc="MF">Saint Martin (+590)</option>
-            <option value="508" data-cc="PM">Saint Pierre and Miquelon (+508)</option>
-            <option value="1" data-cc="VC">Saint Vincent and the Grenadines (+1)</option>
-            <option value="685" data-cc="WS">Samoa (+685)</option>
-            <option value="378" data-cc="SM">San Marino (+378)</option>
-            <option value="966" data-cc="SA">Saudi Arabia (+966)</option>
-            <option value="221" data-cc="SN">Senegal (+221)</option>
-            <option value="381" data-cc="RS">Serbia (+381)</option>
-            <option value="248" data-cc="SC">Seychelles (+248)</option>
-            <option value="232" data-cc="SL">Sierra Leone (+232)</option>
-            <option value="65" data-cc="SG">Singapore (+65)</option>
-            <option value="1" data-cc="SX">Sint Maarten (+1)</option>
-            <option value="421" data-cc="SK">Slovakia (+421)</option>
-            <option value="386" data-cc="SI">Slovenia (+386)</option>
-            <option value="677" data-cc="SB">Solomon Islands (+677)</option>
-            <option value="252" data-cc="SO">Somalia (+252)</option>
-            <option value="27" data-cc="ZA">South Africa (+27)</option>
-            <option value="500" data-cc="GS">South Georgia (+500)</option>
-            <option value="82" data-cc="KR">South Korea (+82)</option>
-            <option value="211" data-cc="SS">South Sudan (+211)</option>
-            <option value="34" data-cc="ES">Spain (+34)</option>
-            <option value="94" data-cc="LK">Sri Lanka (+94)</option>
-            <option value="249" data-cc="SD">Sudan (+249)</option>
-            <option value="597" data-cc="SR">Suriname (+597)</option>
-            <option value="47" data-cc="SJ">Svalbard and Jan Mayen (+47)</option>
-            <option value="46" data-cc="SE">Sweden (+46)</option>
-            <option value="41" data-cc="CH">Switzerland (+41)</option>
-            <option value="963" data-cc="SY">Syria (+963)</option>
-            <option value="239" data-cc="ST">São Tomé and Príncipe (+239)</option>
-            <option value="886" data-cc="TW">Taiwan (+886)</option>
-            <option value="992" data-cc="TJ">Tajikistan (+992)</option>
-            <option value="255" data-cc="TZ">Tanzania (+255)</option>
-            <option value="66" data-cc="TH">Thailand (+66)</option>
-            <option value="670" data-cc="TL">Timor-Leste (+670)</option>
-            <option value="228" data-cc="TG">Togo (+228)</option>
-            <option value="690" data-cc="TK">Tokelau (+690)</option>
-            <option value="676" data-cc="TO">Tonga (+676)</option>
-            <option value="1" data-cc="TT">Trinidad and Tobago (+1)</option>
-            <option value="216" data-cc="TN">Tunisia (+216)</option>
-            <option value="993" data-cc="TM">Turkmenistan (+993)</option>
-            <option value="1" data-cc="TC">Turks and Caicos Islands (+1)</option>
-            <option value="688" data-cc="TV">Tuvalu (+688)</option>
-            <option value="90" data-cc="TR">Türkiye (+90)</option>
-            <option value="256" data-cc="UG">Uganda (+256)</option>
-            <option value="380" data-cc="UA">Ukraine (+380)</option>
-            <option value="971" data-cc="AE">United Arab Emirates (+971)</option>
-            <option value="44" data-cc="GB">United Kingdom (+44)</option>
-            <option value="268" data-cc="UM">United States Minor Outlying Islands (+268)</option>
-            <option value="1" data-cc="VI">United States Virgin Islands (+1)</option>
-            <option value="598" data-cc="UY">Uruguay (+598)</option>
-            <option value="998" data-cc="UZ">Uzbekistan (+998)</option>
-            <option value="678" data-cc="VU">Vanuatu (+678)</option>
-            <option value="39" data-cc="VA">Vatican City (+39)</option>
-            <option value="58" data-cc="VE">Venezuela (+58)</option>
-            <option value="84" data-cc="VN">Vietnam (+84)</option>
-            <option value="681" data-cc="WF">Wallis and Futuna (+681)</option>
-            <option value="212" data-cc="EH">Western Sahara (+212)</option>
-            <option value="967" data-cc="YE">Yemen (+967)</option>
-            <option value="260" data-cc="ZM">Zambia (+260)</option>
-            <option value="263" data-cc="ZW">Zimbabwe (+263)</option>
-            <option value="358" data-cc="AX">Åland Islands (+358)</option>
-          </select>
           <div class="num">
-            <span class="code t-body" id="f-code" aria-hidden="true">+1</span>
+            <span class="cc">
+              <select class="t-body" id="f-country" name="country_code" autocomplete="tel-country-code" aria-label="Country of the phone number">
+                <option value="1" data-cc="US" selected>United States (+1)</option>
+                <option value="93" data-cc="AF">Afghanistan (+93)</option>
+                <option value="355" data-cc="AL">Albania (+355)</option>
+                <option value="213" data-cc="DZ">Algeria (+213)</option>
+                <option value="1" data-cc="AS">American Samoa (+1)</option>
+                <option value="376" data-cc="AD">Andorra (+376)</option>
+                <option value="244" data-cc="AO">Angola (+244)</option>
+                <option value="1" data-cc="AI">Anguilla (+1)</option>
+                <option value="1" data-cc="AG">Antigua and Barbuda (+1)</option>
+                <option value="54" data-cc="AR">Argentina (+54)</option>
+                <option value="374" data-cc="AM">Armenia (+374)</option>
+                <option value="297" data-cc="AW">Aruba (+297)</option>
+                <option value="61" data-cc="AU">Australia (+61)</option>
+                <option value="43" data-cc="AT">Austria (+43)</option>
+                <option value="994" data-cc="AZ">Azerbaijan (+994)</option>
+                <option value="1" data-cc="BS">Bahamas (+1)</option>
+                <option value="973" data-cc="BH">Bahrain (+973)</option>
+                <option value="880" data-cc="BD">Bangladesh (+880)</option>
+                <option value="1" data-cc="BB">Barbados (+1)</option>
+                <option value="375" data-cc="BY">Belarus (+375)</option>
+                <option value="32" data-cc="BE">Belgium (+32)</option>
+                <option value="501" data-cc="BZ">Belize (+501)</option>
+                <option value="229" data-cc="BJ">Benin (+229)</option>
+                <option value="1" data-cc="BM">Bermuda (+1)</option>
+                <option value="975" data-cc="BT">Bhutan (+975)</option>
+                <option value="591" data-cc="BO">Bolivia (+591)</option>
+                <option value="387" data-cc="BA">Bosnia and Herzegovina (+387)</option>
+                <option value="267" data-cc="BW">Botswana (+267)</option>
+                <option value="47" data-cc="BV">Bouvet Island (+47)</option>
+                <option value="55" data-cc="BR">Brazil (+55)</option>
+                <option value="246" data-cc="IO">British Indian Ocean Territory (+246)</option>
+                <option value="1" data-cc="VG">British Virgin Islands (+1)</option>
+                <option value="673" data-cc="BN">Brunei (+673)</option>
+                <option value="359" data-cc="BG">Bulgaria (+359)</option>
+                <option value="226" data-cc="BF">Burkina Faso (+226)</option>
+                <option value="257" data-cc="BI">Burundi (+257)</option>
+                <option value="855" data-cc="KH">Cambodia (+855)</option>
+                <option value="237" data-cc="CM">Cameroon (+237)</option>
+                <option value="1" data-cc="CA">Canada (+1)</option>
+                <option value="238" data-cc="CV">Cape Verde (+238)</option>
+                <option value="599" data-cc="BQ">Caribbean Netherlands (+599)</option>
+                <option value="1" data-cc="KY">Cayman Islands (+1)</option>
+                <option value="236" data-cc="CF">Central African Republic (+236)</option>
+                <option value="235" data-cc="TD">Chad (+235)</option>
+                <option value="56" data-cc="CL">Chile (+56)</option>
+                <option value="86" data-cc="CN">China (+86)</option>
+                <option value="61" data-cc="CX">Christmas Island (+61)</option>
+                <option value="61" data-cc="CC">Cocos (Keeling) Islands (+61)</option>
+                <option value="57" data-cc="CO">Colombia (+57)</option>
+                <option value="269" data-cc="KM">Comoros (+269)</option>
+                <option value="242" data-cc="CG">Congo (+242)</option>
+                <option value="682" data-cc="CK">Cook Islands (+682)</option>
+                <option value="506" data-cc="CR">Costa Rica (+506)</option>
+                <option value="385" data-cc="HR">Croatia (+385)</option>
+                <option value="53" data-cc="CU">Cuba (+53)</option>
+                <option value="599" data-cc="CW">Curaçao (+599)</option>
+                <option value="357" data-cc="CY">Cyprus (+357)</option>
+                <option value="420" data-cc="CZ">Czechia (+420)</option>
+                <option value="243" data-cc="CD">DR Congo (+243)</option>
+                <option value="45" data-cc="DK">Denmark (+45)</option>
+                <option value="253" data-cc="DJ">Djibouti (+253)</option>
+                <option value="1" data-cc="DM">Dominica (+1)</option>
+                <option value="1" data-cc="DO">Dominican Republic (+1)</option>
+                <option value="593" data-cc="EC">Ecuador (+593)</option>
+                <option value="20" data-cc="EG">Egypt (+20)</option>
+                <option value="503" data-cc="SV">El Salvador (+503)</option>
+                <option value="240" data-cc="GQ">Equatorial Guinea (+240)</option>
+                <option value="291" data-cc="ER">Eritrea (+291)</option>
+                <option value="372" data-cc="EE">Estonia (+372)</option>
+                <option value="268" data-cc="SZ">Eswatini (+268)</option>
+                <option value="251" data-cc="ET">Ethiopia (+251)</option>
+                <option value="500" data-cc="FK">Falkland Islands (+500)</option>
+                <option value="298" data-cc="FO">Faroe Islands (+298)</option>
+                <option value="679" data-cc="FJ">Fiji (+679)</option>
+                <option value="358" data-cc="FI">Finland (+358)</option>
+                <option value="33" data-cc="FR">France (+33)</option>
+                <option value="594" data-cc="GF">French Guiana (+594)</option>
+                <option value="689" data-cc="PF">French Polynesia (+689)</option>
+                <option value="262" data-cc="TF">French Southern and Antarctic Lands (+262)</option>
+                <option value="241" data-cc="GA">Gabon (+241)</option>
+                <option value="220" data-cc="GM">Gambia (+220)</option>
+                <option value="995" data-cc="GE">Georgia (+995)</option>
+                <option value="49" data-cc="DE">Germany (+49)</option>
+                <option value="233" data-cc="GH">Ghana (+233)</option>
+                <option value="350" data-cc="GI">Gibraltar (+350)</option>
+                <option value="30" data-cc="GR">Greece (+30)</option>
+                <option value="299" data-cc="GL">Greenland (+299)</option>
+                <option value="1" data-cc="GD">Grenada (+1)</option>
+                <option value="590" data-cc="GP">Guadeloupe (+590)</option>
+                <option value="1" data-cc="GU">Guam (+1)</option>
+                <option value="502" data-cc="GT">Guatemala (+502)</option>
+                <option value="44" data-cc="GG">Guernsey (+44)</option>
+                <option value="224" data-cc="GN">Guinea (+224)</option>
+                <option value="245" data-cc="GW">Guinea-Bissau (+245)</option>
+                <option value="592" data-cc="GY">Guyana (+592)</option>
+                <option value="509" data-cc="HT">Haiti (+509)</option>
+                <option value="504" data-cc="HN">Honduras (+504)</option>
+                <option value="852" data-cc="HK">Hong Kong (+852)</option>
+                <option value="36" data-cc="HU">Hungary (+36)</option>
+                <option value="354" data-cc="IS">Iceland (+354)</option>
+                <option value="91" data-cc="IN">India (+91)</option>
+                <option value="62" data-cc="ID">Indonesia (+62)</option>
+                <option value="98" data-cc="IR">Iran (+98)</option>
+                <option value="964" data-cc="IQ">Iraq (+964)</option>
+                <option value="353" data-cc="IE">Ireland (+353)</option>
+                <option value="44" data-cc="IM">Isle of Man (+44)</option>
+                <option value="972" data-cc="IL">Israel (+972)</option>
+                <option value="39" data-cc="IT">Italy (+39)</option>
+                <option value="225" data-cc="CI">Ivory Coast (+225)</option>
+                <option value="1" data-cc="JM">Jamaica (+1)</option>
+                <option value="81" data-cc="JP">Japan (+81)</option>
+                <option value="44" data-cc="JE">Jersey (+44)</option>
+                <option value="962" data-cc="JO">Jordan (+962)</option>
+                <option value="7" data-cc="KZ">Kazakhstan (+7)</option>
+                <option value="254" data-cc="KE">Kenya (+254)</option>
+                <option value="686" data-cc="KI">Kiribati (+686)</option>
+                <option value="383" data-cc="XK">Kosovo (+383)</option>
+                <option value="965" data-cc="KW">Kuwait (+965)</option>
+                <option value="996" data-cc="KG">Kyrgyzstan (+996)</option>
+                <option value="856" data-cc="LA">Laos (+856)</option>
+                <option value="371" data-cc="LV">Latvia (+371)</option>
+                <option value="961" data-cc="LB">Lebanon (+961)</option>
+                <option value="266" data-cc="LS">Lesotho (+266)</option>
+                <option value="231" data-cc="LR">Liberia (+231)</option>
+                <option value="218" data-cc="LY">Libya (+218)</option>
+                <option value="423" data-cc="LI">Liechtenstein (+423)</option>
+                <option value="370" data-cc="LT">Lithuania (+370)</option>
+                <option value="352" data-cc="LU">Luxembourg (+352)</option>
+                <option value="853" data-cc="MO">Macau (+853)</option>
+                <option value="261" data-cc="MG">Madagascar (+261)</option>
+                <option value="265" data-cc="MW">Malawi (+265)</option>
+                <option value="60" data-cc="MY">Malaysia (+60)</option>
+                <option value="960" data-cc="MV">Maldives (+960)</option>
+                <option value="223" data-cc="ML">Mali (+223)</option>
+                <option value="356" data-cc="MT">Malta (+356)</option>
+                <option value="692" data-cc="MH">Marshall Islands (+692)</option>
+                <option value="596" data-cc="MQ">Martinique (+596)</option>
+                <option value="222" data-cc="MR">Mauritania (+222)</option>
+                <option value="230" data-cc="MU">Mauritius (+230)</option>
+                <option value="262" data-cc="YT">Mayotte (+262)</option>
+                <option value="52" data-cc="MX">Mexico (+52)</option>
+                <option value="691" data-cc="FM">Micronesia (+691)</option>
+                <option value="373" data-cc="MD">Moldova (+373)</option>
+                <option value="377" data-cc="MC">Monaco (+377)</option>
+                <option value="976" data-cc="MN">Mongolia (+976)</option>
+                <option value="382" data-cc="ME">Montenegro (+382)</option>
+                <option value="1" data-cc="MS">Montserrat (+1)</option>
+                <option value="212" data-cc="MA">Morocco (+212)</option>
+                <option value="258" data-cc="MZ">Mozambique (+258)</option>
+                <option value="95" data-cc="MM">Myanmar (+95)</option>
+                <option value="264" data-cc="NA">Namibia (+264)</option>
+                <option value="674" data-cc="NR">Nauru (+674)</option>
+                <option value="977" data-cc="NP">Nepal (+977)</option>
+                <option value="31" data-cc="NL">Netherlands (+31)</option>
+                <option value="687" data-cc="NC">New Caledonia (+687)</option>
+                <option value="64" data-cc="NZ">New Zealand (+64)</option>
+                <option value="505" data-cc="NI">Nicaragua (+505)</option>
+                <option value="227" data-cc="NE">Niger (+227)</option>
+                <option value="234" data-cc="NG">Nigeria (+234)</option>
+                <option value="683" data-cc="NU">Niue (+683)</option>
+                <option value="672" data-cc="NF">Norfolk Island (+672)</option>
+                <option value="850" data-cc="KP">North Korea (+850)</option>
+                <option value="389" data-cc="MK">North Macedonia (+389)</option>
+                <option value="1" data-cc="MP">Northern Mariana Islands (+1)</option>
+                <option value="47" data-cc="NO">Norway (+47)</option>
+                <option value="968" data-cc="OM">Oman (+968)</option>
+                <option value="92" data-cc="PK">Pakistan (+92)</option>
+                <option value="680" data-cc="PW">Palau (+680)</option>
+                <option value="970" data-cc="PS">Palestine (+970)</option>
+                <option value="507" data-cc="PA">Panama (+507)</option>
+                <option value="675" data-cc="PG">Papua New Guinea (+675)</option>
+                <option value="595" data-cc="PY">Paraguay (+595)</option>
+                <option value="51" data-cc="PE">Peru (+51)</option>
+                <option value="63" data-cc="PH">Philippines (+63)</option>
+                <option value="64" data-cc="PN">Pitcairn Islands (+64)</option>
+                <option value="48" data-cc="PL">Poland (+48)</option>
+                <option value="351" data-cc="PT">Portugal (+351)</option>
+                <option value="1" data-cc="PR">Puerto Rico (+1)</option>
+                <option value="974" data-cc="QA">Qatar (+974)</option>
+                <option value="40" data-cc="RO">Romania (+40)</option>
+                <option value="7" data-cc="RU">Russia (+7)</option>
+                <option value="250" data-cc="RW">Rwanda (+250)</option>
+                <option value="262" data-cc="RE">Réunion (+262)</option>
+                <option value="590" data-cc="BL">Saint Barthélemy (+590)</option>
+                <option value="290" data-cc="SH">Saint Helena, Ascension and Tristan da Cunha (+290)</option>
+                <option value="1" data-cc="KN">Saint Kitts and Nevis (+1)</option>
+                <option value="1" data-cc="LC">Saint Lucia (+1)</option>
+                <option value="590" data-cc="MF">Saint Martin (+590)</option>
+                <option value="508" data-cc="PM">Saint Pierre and Miquelon (+508)</option>
+                <option value="1" data-cc="VC">Saint Vincent and the Grenadines (+1)</option>
+                <option value="685" data-cc="WS">Samoa (+685)</option>
+                <option value="378" data-cc="SM">San Marino (+378)</option>
+                <option value="966" data-cc="SA">Saudi Arabia (+966)</option>
+                <option value="221" data-cc="SN">Senegal (+221)</option>
+                <option value="381" data-cc="RS">Serbia (+381)</option>
+                <option value="248" data-cc="SC">Seychelles (+248)</option>
+                <option value="232" data-cc="SL">Sierra Leone (+232)</option>
+                <option value="65" data-cc="SG">Singapore (+65)</option>
+                <option value="1" data-cc="SX">Sint Maarten (+1)</option>
+                <option value="421" data-cc="SK">Slovakia (+421)</option>
+                <option value="386" data-cc="SI">Slovenia (+386)</option>
+                <option value="677" data-cc="SB">Solomon Islands (+677)</option>
+                <option value="252" data-cc="SO">Somalia (+252)</option>
+                <option value="27" data-cc="ZA">South Africa (+27)</option>
+                <option value="500" data-cc="GS">South Georgia (+500)</option>
+                <option value="82" data-cc="KR">South Korea (+82)</option>
+                <option value="211" data-cc="SS">South Sudan (+211)</option>
+                <option value="34" data-cc="ES">Spain (+34)</option>
+                <option value="94" data-cc="LK">Sri Lanka (+94)</option>
+                <option value="249" data-cc="SD">Sudan (+249)</option>
+                <option value="597" data-cc="SR">Suriname (+597)</option>
+                <option value="47" data-cc="SJ">Svalbard and Jan Mayen (+47)</option>
+                <option value="46" data-cc="SE">Sweden (+46)</option>
+                <option value="41" data-cc="CH">Switzerland (+41)</option>
+                <option value="963" data-cc="SY">Syria (+963)</option>
+                <option value="239" data-cc="ST">São Tomé and Príncipe (+239)</option>
+                <option value="886" data-cc="TW">Taiwan (+886)</option>
+                <option value="992" data-cc="TJ">Tajikistan (+992)</option>
+                <option value="255" data-cc="TZ">Tanzania (+255)</option>
+                <option value="66" data-cc="TH">Thailand (+66)</option>
+                <option value="670" data-cc="TL">Timor-Leste (+670)</option>
+                <option value="228" data-cc="TG">Togo (+228)</option>
+                <option value="690" data-cc="TK">Tokelau (+690)</option>
+                <option value="676" data-cc="TO">Tonga (+676)</option>
+                <option value="1" data-cc="TT">Trinidad and Tobago (+1)</option>
+                <option value="216" data-cc="TN">Tunisia (+216)</option>
+                <option value="993" data-cc="TM">Turkmenistan (+993)</option>
+                <option value="1" data-cc="TC">Turks and Caicos Islands (+1)</option>
+                <option value="688" data-cc="TV">Tuvalu (+688)</option>
+                <option value="90" data-cc="TR">Türkiye (+90)</option>
+                <option value="256" data-cc="UG">Uganda (+256)</option>
+                <option value="380" data-cc="UA">Ukraine (+380)</option>
+                <option value="971" data-cc="AE">United Arab Emirates (+971)</option>
+                <option value="44" data-cc="GB">United Kingdom (+44)</option>
+                <option value="268" data-cc="UM">United States Minor Outlying Islands (+268)</option>
+                <option value="1" data-cc="VI">United States Virgin Islands (+1)</option>
+                <option value="598" data-cc="UY">Uruguay (+598)</option>
+                <option value="998" data-cc="UZ">Uzbekistan (+998)</option>
+                <option value="678" data-cc="VU">Vanuatu (+678)</option>
+                <option value="39" data-cc="VA">Vatican City (+39)</option>
+                <option value="58" data-cc="VE">Venezuela (+58)</option>
+                <option value="84" data-cc="VN">Vietnam (+84)</option>
+                <option value="681" data-cc="WF">Wallis and Futuna (+681)</option>
+                <option value="212" data-cc="EH">Western Sahara (+212)</option>
+                <option value="967" data-cc="YE">Yemen (+967)</option>
+                <option value="260" data-cc="ZM">Zambia (+260)</option>
+                <option value="263" data-cc="ZW">Zimbabwe (+263)</option>
+                <option value="358" data-cc="AX">Åland Islands (+358)</option>
+              </select>
+              <span class="code t-body" id="f-code" aria-hidden="true">+1</span>
+            </span>
             <input class="t-body" id="f-phone" name="phone_national" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-label="Phone number without the country code" aria-describedby="e-phone">
           </div>
           <p class="err t-small" id="e-phone" aria-live="polite" hidden></p>
@@ -969,8 +976,12 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     }
     send.disabled = true;
     send.textContent = 'Sending';
+    /* The Worker answers in a few seconds. After 25 seconds the page stops waiting and says so. */
+    var ctl = window.AbortController ? new AbortController() : null;
+    var wait = ctl ? setTimeout(function(){ ctl.abort(); }, 25000) : 0;
     fetch(form.action, {
       method: 'POST',
+      signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: email.value,
@@ -985,6 +996,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     }).then(function(r){
       return r.json().then(function(j){ return { ok: r.ok && j.ok, j: j }; });
     }).then(function(res){
+      clearTimeout(wait);
       if (res.ok){
         form.hidden = true;
         done.hidden = false;
@@ -998,6 +1010,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       send.disabled = false;
       send.textContent = 'Send';
     }).catch(function(){
+      clearTimeout(wait);
       fail('The message could not be sent. Please check your connection and try again.');
       send.disabled = false;
       send.textContent = 'Send';
