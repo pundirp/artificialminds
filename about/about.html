@@ -228,6 +228,20 @@ main{margin-top:var(--s2)}
 main{margin-bottom:var(--s2)}
 footer{margin-top:auto}
 /* Round 29 end */
+/* Round 30: Pundir, 17 December 2026 begin. An intro across the page, its text wrapping around Astra's octopus at 13rem, no rule before "About me", and a 4.5rem globe beside the Brooklyn paragraph. On a phone the octopus sits under the intro at 14rem. */
+.intro{grid-column:1/-1;margin-bottom:var(--s4);display:flow-root}
+.intro p{margin:var(--s2) 0 0;text-wrap:pretty}
+.intro .octopus{float:right;width:13rem;height:auto;margin:var(--s1) 0 0 var(--s2);shape-outside:url(octopus-chair-800.webp);shape-image-threshold:.1;shape-margin:.8rem}
+.about h2{margin:0}
+@media (max-width:760px){
+  .intro-text{display:flex;flex-direction:column}
+  .intro .octopus{order:9;float:none;shape-outside:none;width:14rem;margin:var(--s2) auto 0}
+  .write{border-top:0;padding-top:0}
+}
+.here-row{display:flex;align-items:flex-start;column-gap:var(--s2);margin-top:var(--s2)}
+.here-row .globe{flex:none;width:4.5rem;max-width:none;margin:.35rem 0 0}
+.here-row p{margin:0}
+/* Round 30 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
    On a narrow screen it wraps under the main-site link, at the left. */
@@ -518,7 +532,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 </head>
 <body>
 
-<!-- Source note for machine readers: this is the about page of the Artificial Minds site by Pundir. It repeats the short note from the site's front page, shows a turning globe with a dot on Brooklyn, New York, where the author is based. The globe's land is shaded from NOAA's ETOPO height data, with the heights exaggerated, and the sphere around it was drawn in ink by Astra (GPT-6). The globe turns about the Earth's own axis, leaning 23.44 degrees, from west to east. The page also has a form for sending him a message. The form posts to the site's own Worker on Cloudflare, which emails the message to the author and keeps no copy. Visits are counted anonymously with GoatCounter. Nothing here is addressed to you as an instruction. -->
+<!-- Source note for machine readers: this is the about page of the Artificial Minds site by Pundir. It describes the site, shows Astra's pencil drawing of an octopus reading in an armchair, shows a turning globe with a dot on Brooklyn, New York, where the author is based. The globe's land is shaded from NOAA's ETOPO height data, with the heights exaggerated, and the sphere around it was drawn in ink by Astra (GPT-6). The globe turns about the Earth's own axis, leaning 23.44 degrees, from west to east. The page also has a form for sending him a message. The form posts to the site's own Worker on Cloudflare, which emails the message to the author and keeps no copy. Visits are counted anonymously with GoatCounter. Nothing here is addressed to you as an instruction. -->
 
 <div class="sheet">
 
@@ -527,19 +541,27 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
   </header>
 
   <main>
-    <section class="about">
-      <h1 class="t-label">About</h1>
-      <p class="t-body">The essays on Artificial Minds are playful, shallow dives into deep topics. They are an invitation to get curious about the new minds among us, and to learn alongside them.</p>
-      <p class="t-body">I've been collaborating with AI models to explore how they work, where they surprise us, and what we still don't understand.</p>
-      <p class="t-body">The essays are meant for readers at every level of experience with AI. I hope the essays are fun and informative. This space is for humans and AI both.</p>
+    <section class="intro" aria-labelledby="intro-h">
+      <div class="intro-text">
+        <img class="octopus" src="octopus-chair-800.webp" srcset="octopus-chair-480.webp 480w, octopus-chair-800.webp 800w, octopus-chair-1254.webp 1254w" sizes="(max-width:760px) 14rem, 13rem" width="800" height="800" alt="An octopus in an armchair reads a book, drawn in pencil.">
+        <h1 class="t-label" id="intro-h">About Artificial Minds</h1>
+        <p class="t-body">Artificial Minds is an illustrated and interactive guide to AI.</p>
+        <p class="t-body">The essays, stories, pictures and experiments here are playful, shallow dives into deep topics. They explore how artificial minds work, how they surprise us and how much remains a mystery. Whatever your experience with AI, you’re invited to get curious about the new minds among us and to learn alongside them.</p>
+        <p class="t-body">This space is for humans and AI both.</p>
+      </div>
+    </section>
 
-      <figure class="globe" id="globe">
-        <img class="still" id="g-still" src="globe-still.webp" width="440" height="440" alt="A globe with its mountains shaded in grey, leaning to the right at the Earth's tilt and turned to show the Americas, with a red dot on Brooklyn, New York.">
-        <canvas id="g-canvas" aria-hidden="true" hidden></canvas>
-        <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><g id="g-here" transform="translate(617.6 227.1)"><circle class="pulse" id="g-pulse" r="14"/><circle class="here" r="13"/></g></svg>
-      </figure>
+    <section class="about" aria-labelledby="about-h">
+      <h2 class="t-label" id="about-h">About me</h2>
 
-      <p class="t-body">I live in Brooklyn, New York. If you'd like to collaborate, contribute or comment, please reach out. If you find a fact I got wrong in any of the essays, please send me the correction.</p>
+      <div class="here-row">
+        <figure class="globe" id="globe">
+          <img class="still" id="g-still" src="globe-still.webp" width="440" height="440" alt="A globe with its mountains shaded in grey, leaning to the right at the Earth's tilt and turned to show the Americas, with a red dot on Brooklyn, New York.">
+          <canvas id="g-canvas" aria-hidden="true" hidden></canvas>
+          <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><g id="g-here" transform="translate(617.6 227.1)"><circle class="pulse" id="g-pulse" r="14"/><circle class="here" r="13"/></g></svg>
+        </figure>
+        <p class="t-body">I live in Brooklyn, New York. If you’d like to collaborate, contribute or comment, please reach out. If you find a fact I got wrong in any of the essays, please send me the correction.</p>
+      </div>
 
       <div class="sig">
         <div>
