@@ -241,6 +241,24 @@ footer{margin-top:auto}
 .here-row{display:flex;align-items:flex-start;column-gap:var(--s2);margin-top:var(--s2)}
 .here-row .globe{flex:none;width:4.5rem;max-width:none;margin:.35rem 0 0}
 .here-row p{margin:0}
+.here-row{display:flex;align-items:flex-start;column-gap:var(--s2);margin-top:var(--s2)}
+/* Round 30, Pundir, 17 December 2026: one column. The intro, then the form, then About me. The form runs across the page and is compact from 900px up. */
+main{display:block}
+.write{margin-top:0}
+.about{max-width:30rem;margin-top:var(--s4)}
+@media (max-width:760px){.write{border-top:0;padding-top:0;margin-top:0}}
+@media (min-width:900px){
+  form#msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.4rem;align-items:stretch}
+  form#msg>*{grid-column:1/-1}
+  form#msg>.field:nth-child(1){grid-column:1;margin-top:0}
+  form#msg>.field:nth-child(2){grid-column:2;margin-top:0}
+  form#msg>.field:nth-child(2){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:.4rem;align-content:start}
+  form#msg>.field:nth-child(2)>label,form#msg>.field:nth-child(2)>.err{grid-column:1/-1}
+  form#msg>.field:nth-child(2)>select,form#msg>.field:nth-child(2)>.num{margin-top:.2rem}
+  form#msg>.check{grid-column:1;align-self:center}
+  form#msg>.send{grid-column:2;justify-self:start;align-self:center;margin:.4rem 0 0 .45rem}
+  .field textarea{min-height:6rem}
+}
 /* Round 30 end */
 /* The Privacy Policy link (Pundir asked for it, 9 December 2026; moved to the foot on 10 December 2026): on the foot line, at
    the right end, as the essays' "Share this article" sits on theirs. Its tap target is 44px tall; it does not change the line.
@@ -551,27 +569,6 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       </div>
     </section>
 
-    <section class="about" aria-labelledby="about-h">
-      <h2 class="t-label" id="about-h">About me</h2>
-
-      <div class="here-row">
-        <figure class="globe" id="globe">
-          <img class="still" id="g-still" src="globe-still.webp" width="440" height="440" alt="A globe with its mountains shaded in grey, leaning to the right at the Earth's tilt and turned to show the Americas, with a red dot on Brooklyn, New York.">
-          <canvas id="g-canvas" aria-hidden="true" hidden></canvas>
-          <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><g id="g-here" transform="translate(617.6 227.1)"><circle class="pulse" id="g-pulse" r="14"/><circle class="here" r="13"/></g></svg>
-        </figure>
-        <p class="t-body">I live in Brooklyn, New York. If you’d like to collaborate, contribute or comment, please reach out. If you find a fact I got wrong in any of the essays, please send me the correction.</p>
-      </div>
-
-      <div class="sig">
-        <div>
-          <p class="sig-text t-label"><span class="sc">Prabhakar Pundir</span></p>
-          <a class="in" href="https://www.linkedin.com/in/pundir-ny/" target="_blank" rel="noopener me" aria-label="Pundir on LinkedIn">
-            <img src="../img/icons/32/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="26px" width="26" height="26" alt="">
-          </a>
-        </div>
-      </div>
-    </section>
 
     <section class="write" aria-labelledby="write-h">
       <h2 class="t-label" id="write-h">Send a message</h2>
@@ -845,7 +842,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
           <p class="err t-small" id="e-message" aria-live="polite" hidden></p>
         </div>
         <div class="check">
-          <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> You may publish this anonymously.</label>
+          <label class="t-body" for="f-public"><input type="checkbox" id="f-public" name="public" value="yes" checked> My message may be published anonymously.</label>
         </div>
         <div class="trap" aria-hidden="true">
           <label class="t-small" for="f-website">Leave this field empty</label>
@@ -855,6 +852,28 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
         <p class="err t-small" id="e-form" aria-live="polite" hidden></p>
       </form>
       <p class="done t-body" id="done" role="status" hidden>Thank you. Your message is on its way to Pundir.</p>
+    </section>
+
+    <section class="about" aria-labelledby="about-h">
+      <h2 class="t-label" id="about-h">About me</h2>
+
+      <div class="here-row">
+        <figure class="globe" id="globe">
+          <img class="still" id="g-still" src="globe-still.webp" width="440" height="440" alt="A globe with its mountains shaded in grey, leaning to the right at the Earth's tilt and turned to show the Americas, with a red dot on Brooklyn, New York.">
+          <canvas id="g-canvas" aria-hidden="true" hidden></canvas>
+          <svg class="mark" viewBox="0 0 1000 1000" aria-hidden="true"><g id="g-here" transform="translate(617.6 227.1)"><circle class="pulse" id="g-pulse" r="14"/><circle class="here" r="13"/></g></svg>
+        </figure>
+        <p class="t-body">I live in Brooklyn, New York. If you’d like to collaborate, contribute or comment, please reach out. If you find a fact I got wrong in any of the essays, please send me the correction.</p>
+      </div>
+
+      <div class="sig">
+        <div>
+          <p class="sig-text t-label"><span class="sc">Prabhakar Pundir</span></p>
+          <a class="in" href="https://www.linkedin.com/in/pundir-ny/" target="_blank" rel="noopener me" aria-label="Pundir on LinkedIn">
+            <img src="../img/icons/32/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="26px" width="26" height="26" alt="">
+          </a>
+        </div>
+      </div>
     </section>
   </main>
 
