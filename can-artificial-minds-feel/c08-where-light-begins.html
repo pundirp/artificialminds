@@ -971,6 +971,99 @@ html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--pape
 /* ===== end of round 10 ===== */
 </style>
 <style>
+/* ===== Marker proposal, 17 December 2026 (for Pundir's review) =====
+   The marker for artificial minds and the red line's handle become two controls of one family: a white or red
+   body with rounded ends, a grip of six dots, a soft shadow that lifts it off the plate, and small chevrons that
+   show the way it moves. The marker is a card that slides on its dashed rail. While it waits below the column it
+   asks "Where do artificial minds go?"; once placed it reads "Artificial minds go here" and points at the column.
+   States: resting, hover, pressed (.held), keyboard focus, and a slow nudge while each control waits for its
+   first move (the line first, then the marker). Words, order, results and the counter tag are unchanged. */
+:root{--mk-w:8.4rem;--mk-shadow:0 1px 2px rgba(17,17,17,.10),0 4px 10px rgba(17,17,17,.10);--mk-shadow-up:0 2px 4px rgba(17,17,17,.12),0 10px 22px rgba(17,17,17,.16)}
+
+/* the plate is a little wider above 1000px, so the names keep their room beside the wider marker */
+@media (min-width:1001px){.panel{grid-template-columns:minmax(0,20rem) minmax(0,1fr)}}
+@media (max-width:660px){:root{--mk-w:min(9.2rem,150px)}}   /* capped, so the app's larger text sizes keep the names in view */
+/* room on the right for the marker, room at the foot for it to wait */
+.row.row{margin-right:calc(var(--mk-w) + .7rem)}
+.spectrum{padding-bottom:4.1rem}
+.dragzone.formark{width:calc(var(--mk-w) + 1rem)}
+.dragzone.formark,.dragzone.forline{cursor:grab}
+.spectrum.grabbing,.spectrum.grabbing .dragzone{cursor:grabbing}
+
+/* the grip: six dots in two columns, the same on both controls */
+.grip{display:block;flex:none;width:8px;height:14px;color:inherit;
+  background:radial-gradient(circle at center,currentColor 1.2px,transparent 1.7px) 0 0/4px 4.667px}
+
+/* ---- the marker ---- */
+.amark{color:var(--ink);gap:0}
+.amark .chip{
+  position:relative;display:flex;align-items:center;gap:.5rem;
+  width:var(--mk-w);min-width:0;max-width:none;min-height:44px;
+  padding:.34rem .6rem .34rem .55rem;
+  background:#fff;color:var(--ink);
+  border:1px solid var(--card-line);border-radius:12px;
+  box-shadow:var(--mk-shadow);
+  font-family:var(--sans);font-size:min(.72rem,13px);line-height:1.25;letter-spacing:0;text-transform:none;text-align:left;
+  transition:box-shadow .18s ease,transform .18s ease,border-color .25s ease;
+}
+.amark .chip .grip{color:#8a8a8a}
+.amark .mname{display:block;min-width:0;text-wrap:pretty}
+.amark .m-put{display:none}
+.amark.set .m-ask{display:none}
+.amark.set .m-put{display:inline}
+.amark:not(.set) .chip{color:var(--ink-soft)}
+.amark.set .chip{border-color:#6b6b6b}
+.amark.set .stem{opacity:1}
+.amark .stem{width:14px;background:#6b6b6b}
+/* chevrons above and below: the way the card moves */
+.amark .chip::before,.amark .chip::after,
+.handle::before,.handle::after{
+  content:"";position:absolute;left:50%;width:6px;height:6px;margin-left:-3px;
+  border:solid currentColor;border-width:1.5px 0 0 1.5px;opacity:0;transition:opacity .2s ease;pointer-events:none;
+}
+.amark .chip::before{top:-14px;transform:rotate(45deg);color:#6b6b6b}
+.amark .chip::after{bottom:-14px;transform:rotate(225deg);color:#6b6b6b}
+.amark:not(.set) .chip::before{opacity:1}
+.spectrum:has(.formark:hover) .amark .chip::before,.spectrum:has(.formark:hover) .amark.set .chip::after,
+.amark.held .chip::before,.amark.held .chip::after{opacity:1}
+html:not([data-ptr]) .amark:focus-visible .chip::before,html:not([data-ptr]) .amark:focus-visible .chip::after{opacity:1}
+/* hover lifts it a little, pressing lifts it more */
+.spectrum:has(.formark:hover) .amark .chip{box-shadow:var(--mk-shadow-up)}
+.spectrum:hover .amark:not(.set){color:var(--ink)}
+.amark.held .chip{transform:scale(1.04);box-shadow:var(--mk-shadow-up);border-color:var(--ink)}
+.amark.held{transition:color .4s ease}
+html:not([data-ptr]) .amark:focus-visible .chip{outline:2px solid var(--rubric);outline-offset:2px}
+/* the hint beside the waiting marker, gone after the first move */
+.lanehint{right:calc(var(--mk-w) + 4px + .75rem);transform:translateY(-50%);font-size:.72rem;color:#6b6b6b}
+
+/* ---- the red line's handle ---- */
+.line.ghost{opacity:1;background:repeating-linear-gradient(to right,rgba(140,42,26,.55) 0 4px,transparent 4px 9px)}
+.spectrum:hover .line.ghost{opacity:1}
+.handle{
+  width:22px;height:34px;margin:-17px 0 0 -11px;transform:none;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--rubric);color:#fff;border:0;
+  box-shadow:0 1px 2px rgba(17,17,17,.14),0 4px 10px rgba(140,42,26,.22);
+  transition:box-shadow .18s ease,transform .18s ease;
+}
+.line.ghost .handle{background:#fff;border:1.5px solid var(--rubric);color:var(--rubric)}
+.handle::before{top:-14px;transform:rotate(45deg);color:var(--rubric)}
+.handle::after{bottom:-14px;transform:rotate(225deg);color:var(--rubric)}
+.line.ghost .handle::before,.line.ghost .handle::after,
+.spectrum:has(.forline:hover) .handle::before,.spectrum:has(.forline:hover) .handle::after,
+.line.held .handle::before,.line.held .handle::after{opacity:1}
+html:not([data-ptr]) .line:focus-visible .handle::before,html:not([data-ptr]) .line:focus-visible .handle::after{opacity:1}
+.line.held .handle{transform:scale(1.08)}
+html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rubric)}
+
+/* ---- the slow nudge while a control waits: the line first, then the marker ---- */
+@keyframes am-nudge{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-5px)}78%{transform:translateY(0)}84%{transform:translateY(-3px)}90%{transform:translateY(0)}}
+.line.ghost:not(:focus) .handle{animation:am-nudge 3.2s ease-in-out .8s infinite}
+.amark.nudge:not(:focus) .chip{animation:am-nudge 3.2s ease-in-out .4s infinite}
+@media (prefers-reduced-motion:reduce){.line .handle,.amark .chip{animation:none!important}}
+/* ===== end of marker proposal ===== */
+</style>
+<style>
 /* site-menu begin */
 
 .site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold, 600)}
@@ -1322,16 +1415,19 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
         <div class="line ghost" id="line" role="slider" tabindex="0" aria-orientation="vertical"
              aria-label="The line where experience begins. Use the up and down arrow keys to move it along the column."
              aria-valuemin="0" aria-valuemax="10" aria-valuenow="6"
-             aria-valuetext="The line is not placed yet."><span class="handle" id="handle"></span></div>
+             aria-valuetext="The line is not placed yet."><span class="handle" id="handle"><span class="grip" aria-hidden="true"></span></span></div><!-- marker proposal, 17 December 2026: the handle holds the same grip as the marker -->
 
+        <!-- Marker proposal, 17 December 2026: the marker becomes a card that slides on its rail. It has a grip of
+             six dots, a question while it waits below the column and an answer once it is placed. The hint beside it
+             fades after the first move. -->
         <div class="amark" id="amark" role="slider" tabindex="0" aria-orientation="vertical"
-             aria-label="The marker for artificial minds. Use the up and down arrow keys to move it along the column."
+             aria-label="Marker for artificial minds. Use the up and down arrow keys to move it along the column."
              aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"
-             aria-valuetext="The marker is not placed yet.">
-          <span class="chip">Artificial minds</span>
-          <span class="stem"></span>
+             aria-valuetext="Not placed yet. The marker sits below Stone.">
+          <span class="chip"><span class="grip" aria-hidden="true"></span><span class="mname" aria-hidden="true"><span class="m-ask">Where do artificial minds go?</span><span class="m-put">Artificial minds go here</span></span></span>
+          <span class="stem" aria-hidden="true"></span>
         </div>
-        <span class="lanehint" id="lanehint">not placed yet</span>
+        <span class="lanehint" id="lanehint" aria-hidden="true">Drag up to place</span>
 
         <div class="dragzone forline" aria-hidden="true"></div>
         <div class="dragzone formark" id="markzone" aria-hidden="true"></div>
@@ -1591,7 +1687,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     lanerail.style.left = railX + "px";
     lanerail.style.top = (positions[n] - 10) + "px";
     lanerail.style.height = Math.max(0, (parkY + 10) - (positions[n] - 10)) + "px";
-    lanehint.style.top = (parkY - 8) + "px";
+    lanehint.style.top = parkY + "px";   // marker proposal, 17 December 2026: the hint is centred on the waiting marker by its own CSS
 
     render(false);
     renderScarTicks();
@@ -1758,9 +1854,11 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     amark.style.top = (markPlaced ? positions[markAt] : parkY) + "px";
     amark.classList.toggle("set", markPlaced);
     lanehint.classList.toggle("gone", markPlaced);
+    // marker proposal, 17 December 2026: the waiting marker nudges only once the line is down, so one thing moves at a time
+    amark.classList.toggle("nudge", placed && !markPlaced);
 
     if(!markPlaced){
-      amark.setAttribute("aria-valuetext", "The marker is not placed yet.");
+      amark.setAttribute("aria-valuetext", "Not placed yet. The marker sits below Stone.");
       lastStanding = null;
       return;
     }
@@ -1773,7 +1871,8 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       ? "The line: " + lineWords() + ". The marker: " + markWords(markAt) + "."
       : "The marker: " + markWords(markAt) + ".";
     amark.setAttribute("aria-valuenow", markAt);
-    amark.setAttribute("aria-valuetext", m.title + " It sits " + markWords(markAt) + ".");
+    // marker proposal, 17 December 2026: the value text names the place first, then the observation
+    amark.setAttribute("aria-valuetext", "Artificial minds go " + markWords(markAt) + ". " + m.title);
 
     if(animate || key !== lastStanding){ flash(presponse); }
     lastStanding = key;
@@ -1820,6 +1919,9 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     try{ spectrum.setPointerCapture(e.pointerId); }catch(err){}
     apply(dragging, pt.y);
     var el = dragging === "mark" ? amark : line;
+    // marker proposal, 17 December 2026: the pressed state, held until the finger or button comes up
+    el.classList.add("held");
+    spectrum.classList.add("grabbing");
     try{ el.focus({preventScroll:true}); }catch(err){ el.focus(); }
   }
 
@@ -1858,6 +1960,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     if(!dragging) return;
     var which = dragging;
     dragging = null;
+    line.classList.remove("held"); amark.classList.remove("held"); spectrum.classList.remove("grabbing");   // marker proposal, 17 December 2026
     try{ spectrum.releasePointerCapture(e.pointerId); }catch(err){}
     if(which === "mark" && markPlaced){ renderMark(true); }   // the observation lands on the drop
   }
