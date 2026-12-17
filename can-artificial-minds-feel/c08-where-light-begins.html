@@ -1024,12 +1024,14 @@ html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--pape
 .amark .chip::before{top:-14px;transform:rotate(45deg);color:#6b6b6b}
 .amark .chip::after{bottom:-14px;transform:rotate(225deg);color:#6b6b6b}
 .amark:not(.set) .chip::before{opacity:1}
-.spectrum:has(.formark:hover) .amark .chip::before,.spectrum:has(.formark:hover) .amark.set .chip::after,
 .amark.held .chip::before,.amark.held .chip::after{opacity:1}
+@media (hover:hover){.spectrum:has(.formark:hover) .amark .chip::before,.spectrum:has(.formark:hover) .amark.set .chip::after{opacity:1}}
 html:not([data-ptr]) .amark:focus-visible .chip::before,html:not([data-ptr]) .amark:focus-visible .chip::after{opacity:1}
 /* hover lifts it a little, pressing lifts it more */
-.spectrum:has(.formark:hover) .amark .chip{box-shadow:var(--mk-shadow-up)}
-.spectrum:hover .amark:not(.set){color:var(--ink)}
+@media (hover:hover){
+  .spectrum:has(.formark:hover) .amark .chip{box-shadow:var(--mk-shadow-up)}
+  .spectrum:hover .amark:not(.set){color:var(--ink)}
+}
 .amark.held .chip{transform:scale(1.04);box-shadow:var(--mk-shadow-up);border-color:var(--ink)}
 .amark.held{transition:color .4s ease}
 html:not([data-ptr]) .amark:focus-visible .chip{outline:2px solid var(--rubric);outline-offset:2px}
@@ -1046,14 +1048,16 @@ html:not([data-ptr]) .amark:focus-visible .chip{outline:2px solid var(--rubric);
   box-shadow:0 1px 2px rgba(17,17,17,.14),0 4px 10px rgba(140,42,26,.22);
   transition:box-shadow .18s ease,transform .18s ease;
 }
-.line.ghost .handle{background:#fff;border:1.5px solid var(--rubric);color:var(--rubric)}
+/* fix, 17 December 2026: the handle stays red with white dots while it waits, too. The white pill read as a
+   different object from the one being dragged. The dashed line alone shows that the line is not placed yet. */
+.line.ghost .handle{background:var(--rubric);border:0;color:#fff}
 .handle::before{top:-14px;transform:rotate(45deg);color:var(--rubric)}
 .handle::after{bottom:-14px;transform:rotate(225deg);color:var(--rubric)}
 .line.ghost .handle::before,.line.ghost .handle::after,
-.spectrum:has(.forline:hover) .handle::before,.spectrum:has(.forline:hover) .handle::after,
 .line.held .handle::before,.line.held .handle::after{opacity:1}
+@media (hover:hover){.spectrum:has(.forline:hover) .handle::before,.spectrum:has(.forline:hover) .handle::after{opacity:1}}
 html:not([data-ptr]) .line:focus-visible .handle::before,html:not([data-ptr]) .line:focus-visible .handle::after{opacity:1}
-.line.held .handle{transform:scale(1.08)}
+.line.held .handle{transform:scale(1.08);background:#74210f;box-shadow:0 2px 4px rgba(17,17,17,.16),0 8px 18px rgba(140,42,26,.30)}
 html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rubric)}
 
 /* ---- the slow nudge while a control waits: the line first, then the marker ---- */
@@ -1061,6 +1065,17 @@ html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--pape
 .line.ghost:not(:focus) .handle{animation:am-nudge 3.2s ease-in-out .8s infinite}
 .amark.nudge:not(:focus) .chip{animation:am-nudge 3.2s ease-in-out .4s infinite}
 @media (prefers-reduced-motion:reduce){.line .handle,.amark .chip{animation:none!important}}
+
+/* ---- fixes, 17 December 2026, after Pundir tried it on his phone ("a line on top", "jumps strangely") ----
+   1. The grey scar ticks were drawn above the red line, so the tick at the line's row cut into the handle.
+      They now sit under the line and its handle, at the spine's level.
+   2. While a control is held it follows the finger smoothly, with no transition on its position. On release
+      it settles on the nearest row with the usual short glide.
+   3. Phones: no grey tap flash over the drag bands, no text selection or callout on a long press. */
+.scarrail{z-index:1}
+.line.held{transition:opacity .3s ease}
+.amark.held{transition:color .4s ease}
+.spectrum{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* ===== end of marker proposal ===== */
 </style>
 <style>
@@ -1782,7 +1797,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
   function render(animate){
     if(!positions.length) return;
-    line.style.top = positions[current] + "px";
+    line.style.top = (dragging === "line" && freeY !== null ? freeY : positions[current]) + "px";   // fix, 17 December 2026: a held line follows the finger
     line.classList.toggle("ghost", !placed);
     line.classList.toggle("placed", placed);
 
@@ -1851,7 +1866,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
   function renderMark(animate){
     if(!positions.length) return;
 
-    amark.style.top = (markPlaced ? positions[markAt] : parkY) + "px";
+    amark.style.top = (dragging === "mark" && freeY !== null ? freeY : (markPlaced ? positions[markAt] : parkY)) + "px";   // fix, 17 December 2026: a held marker follows the finger
     amark.classList.toggle("set", markPlaced);
     lanehint.classList.toggle("gone", markPlaced);
     // marker proposal, 17 December 2026: the waiting marker nudges only once the line is down, so one thing moves at a time
@@ -1892,6 +1907,16 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
   var dragging = null;   // "line" or "mark", locked in on pointerdown
 
+  // Fix, 17 December 2026 ("jumps strangely"). A held control used to snap from row to row, about 37 px a step
+  // on a phone, and each step glided for 0.28 s, so it lagged behind the finger and then leapt. A press on the
+  // waiting marker also threw it 34 px up to the stone's row at once. Now a held control follows the finger
+  // freely at the distance it was grabbed, the rows and answers change as it passes them, and on release it
+  // settles on the nearest row. A press away from the control still brings it to that row, as before.
+  var freeY = null;      // where the held control is drawn, in px from the top of the plate
+  var grabOffset = 0;    // the control's centre minus the finger, kept for the whole drag
+  var fromPark = false;  // the marker was waiting below the column when it was picked up
+  var downY = 0, moved = false;
+
   function localPoint(e){
     var box = spectrum.getBoundingClientRect();
     return {x:e.clientX - box.left, y:e.clientY - box.top};
@@ -1907,6 +1932,28 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     else { place(g); }
   }
 
+  function heldY(which){
+    if(which === "mark") return markPlaced ? positions[markAt] : parkY;
+    return positions[current];
+  }
+
+  // the held control, drawn at y and judged by the row nearest to it
+  function follow(which, y){
+    var n = positions.length - 1;
+    var low = (which === "mark" && fromPark) ? parkY : positions[0];
+    y = Math.max(positions[n], Math.min(low, y));
+    freeY = y;
+    if(which === "mark"){
+      // the waiting marker counts as placed once it is lifted halfway towards the stone's row
+      if(!markPlaced && y > (positions[0] + parkY) / 2){ renderMark(false); return; }
+      var d = nearest(y);
+      if(!markPlaced || d !== markAt){ placeMark(d); } else { renderMark(false); }
+    } else {
+      var g = nearest(y);
+      if(!placed || g !== current){ place(g); } else { render(false); }
+    }
+  }
+
   // A touch that lands outside the two drag bands may be a scroll, so it waits:
   // it places the line or marker only as a tap (up, having moved under about 10 px).
   // A move past that, or a pointercancel from the browser's scroll, drops it.
@@ -1915,12 +1962,27 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
   var pendingTap = null;
 
   function startDrag(e, pt){
-    dragging = targetFor(pt);
+    var which = targetFor(pt);
+    var el = which === "mark" ? amark : line;
     try{ spectrum.setPointerCapture(e.pointerId); }catch(err){}
-    apply(dragging, pt.y);
-    var el = dragging === "mark" ? amark : line;
-    // marker proposal, 17 December 2026: the pressed state, held until the finger or button comes up
-    el.classList.add("held");
+    var at = heldY(which);
+    // a press on the control itself (the card, or the handle and a little round it) keeps the grab distance
+    var reach = which === "mark" ? Math.max(30, chip.getBoundingClientRect().height / 2 + 8) : 26;
+    var onIt = Math.abs(pt.y - at) <= reach;
+    fromPark = which === "mark" && !markPlaced;
+    downY = pt.y; moved = false;
+    if(onIt){
+      grabOffset = at - pt.y;
+      if(which === "line" && !placed){ place(current); }   // pressing the waiting handle places the line where it sits
+    } else {
+      grabOffset = 0;
+      apply(which, pt.y);   // a press beside the control brings it to that row, with the usual glide
+    }
+    dragging = which;
+    freeY = null;
+    // marker proposal, 17 December 2026: the pressed state, held until the finger or button comes up.
+    // After a press beside the control it starts with the first move, so the glide to the row can play.
+    if(onIt){ el.classList.add("held"); }
     spectrum.classList.add("grabbing");
     try{ el.focus({preventScroll:true}); }catch(err){ el.focus(); }
   }
@@ -1943,7 +2005,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       pendingTap = null;
     }
     if(!dragging) return;
-    apply(dragging, localPoint(e).y);
+    var y = localPoint(e).y;
+    if(!moved && Math.abs(y - downY) < 3){ e.preventDefault(); return; }   // a still finger does not nudge the control
+    if(!moved){ moved = true; (dragging === "mark" ? amark : line).classList.add("held"); }
+    follow(dragging, y + grabOffset);
     e.preventDefault();
   });
 
@@ -1962,6 +2027,11 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
     dragging = null;
     line.classList.remove("held"); amark.classList.remove("held"); spectrum.classList.remove("grabbing");   // marker proposal, 17 December 2026
     try{ spectrum.releasePointerCapture(e.pointerId); }catch(err){}
+    // fix, 17 December 2026: a tap on the waiting marker places it below the stone, as before
+    if(which === "mark" && !markPlaced && !moved){ placeMark(0); }
+    freeY = null;
+    // with the held class gone the glide is back, so the control settles on its row (or back below the column)
+    render(false);
     if(which === "mark" && markPlaced){ renderMark(true); }   // the observation lands on the drop
   }
   spectrum.addEventListener("pointerup", endDrag);
