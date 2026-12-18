@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-17T06:01:19Z",
+  "generated": "2026-12-18T05:31:11Z",
   "totals": {
-    "visitors_all": 546,
-    "visitors_30d": 315,
-    "views_all": 675,
-    "visits_all": 370,
-    "views_30d": 353,
-    "visits_30d": 226
+    "visitors_all": 547,
+    "visitors_30d": 288,
+    "views_all": 676,
+    "visits_all": 371,
+    "views_30d": 334,
+    "visits_30d": 213
   },
   "daily": [
-    {
-      "day": "2026-09-19",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
-    },
     {
       "day": "2026-09-20",
       "views": 6,
@@ -545,6 +539,12 @@
     },
     {
       "day": "2026-12-17",
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
+    },
+    {
+      "day": "2026-12-18",
       "views": 0,
       "visits": 0,
       "visitors": 0
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 304,
-      "visits": 187,
-      "visitors": 250
+      "views": 305,
+      "visits": 188,
+      "visitors": 251
     }
   ],
   "projects": [
@@ -583,15 +583,15 @@
       "views_all": 64,
       "visitors_all": 48,
       "views_30d": 21,
-      "visitors_30d": 18
+      "visitors_30d": 16
     },
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
       "views_all": 43,
       "visitors_all": 32,
-      "views_30d": 10,
-      "visitors_30d": 9
+      "views_30d": 9,
+      "visitors_30d": 7
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -614,16 +614,16 @@
       "name": "A Likely Story",
       "views_all": 29,
       "visitors_all": 25,
-      "views_30d": 9,
-      "visitors_30d": 9
+      "views_30d": 8,
+      "visitors_30d": 8
     },
     {
       "id": "artificial-mind-of-your-own",
       "name": "A Talking Machine of Your Own",
       "views_all": 14,
       "visitors_all": 12,
-      "views_30d": 4,
-      "visitors_30d": 5
+      "views_30d": 2,
+      "visitors_30d": 2
     },
     {
       "id": "A-Salon-of-Witnesses",
@@ -631,7 +631,7 @@
       "views_all": 30,
       "visitors_all": 29,
       "views_30d": 8,
-      "visitors_30d": 11
+      "visitors_30d": 8
     },
     {
       "id": "AI-future-canon",
@@ -639,7 +639,7 @@
       "views_all": 25,
       "visitors_all": 21,
       "views_30d": 3,
-      "visitors_30d": 5
+      "visitors_30d": 3
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
@@ -647,15 +647,15 @@
       "views_all": 14,
       "visitors_all": 14,
       "views_30d": 4,
-      "visitors_30d": 5
+      "visitors_30d": 4
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
       "name": "Folding a Protein, Folding a Shirt",
       "views_all": 21,
       "visitors_all": 18,
-      "views_30d": 9,
-      "visitors_30d": 12
+      "views_30d": 6,
+      "visitors_30d": 6
     },
     {
       "id": "lora-fine-tuning",
@@ -670,8 +670,8 @@
       "name": "Home",
       "views_all": 217,
       "visitors_all": 165,
-      "views_30d": 83,
-      "visitors_30d": 70
+      "views_30d": 70,
+      "visitors_30d": 63
     }
   ],
   "pages": [
@@ -779,11 +779,11 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 311
+      "visitors": 289
     },
     {
       "name": "Canada",
-      "visitors": 7
+      "visitors": 6
     },
     {
       "name": "United Kingdom",
@@ -792,10 +792,6 @@
     {
       "name": "Netherlands",
       "visitors": 4
-    },
-    {
-      "name": "India",
-      "visitors": 2
     },
     {
       "name": "Israel",
@@ -818,6 +814,10 @@
       "visitors": 1
     },
     {
+      "name": "India",
+      "visitors": 1
+    },
+    {
       "name": "Italy",
       "visitors": 1
     },
@@ -827,10 +827,6 @@
     },
     {
       "name": "Russia",
-      "visitors": 1
-    },
-    {
-      "name": "Switzerland",
       "visitors": 1
     },
     {
@@ -845,11 +841,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 239
+      "visitors": 231
     },
     {
       "name": "Chrome",
-      "visitors": 100
+      "visitors": 83
     },
     {
       "name": "Firefox",
@@ -859,19 +855,19 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 169
+      "visitors": 162
     },
     {
       "name": "macOS",
-      "visitors": 113
-    },
-    {
-      "name": "Windows",
-      "visitors": 26
+      "visitors": 100
     },
     {
       "name": "Linux",
       "visitors": 24
+    },
+    {
+      "name": "Windows",
+      "visitors": 21
     },
     {
       "name": "Android",
@@ -881,19 +877,19 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 177
+      "visitors": 170
     },
     {
       "name": "Desktop",
-      "visitors": 91
+      "visitors": 86
     },
     {
       "name": "Tablet",
-      "visitors": 38
+      "visitors": 36
     },
     {
       "name": "Large screen",
-      "visitors": 35
+      "visitors": 24
     },
     {
       "name": "Unknown",
@@ -903,11 +899,11 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 6
+      "visitors": 5
     },
     {
       "name": "chatgpt.com",
-      "visitors": 2
+      "visitors": 1
     },
     {
       "name": "l.meta.ai",
@@ -926,7 +922,7 @@
       },
       {
         "name": "chatgpt.com",
-        "visits": 2
+        "visits": 1
       },
       {
         "name": "l.meta.ai",
@@ -937,7 +933,7 @@
         "visits": 1
       }
     ],
-    "no_source": 217,
-    "visits": 226
+    "no_source": 205,
+    "visits": 213
   }
 }
