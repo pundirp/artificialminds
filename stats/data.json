@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-18T05:31:11Z",
+  "generated": "2026-12-18T17:44:28Z",
   "totals": {
-    "visitors_all": 547,
-    "visitors_30d": 288,
-    "views_all": 676,
-    "visits_all": 371,
-    "views_30d": 334,
-    "visits_30d": 213
+    "visitors_all": 550,
+    "visitors_30d": 291,
+    "views_all": 679,
+    "visits_all": 373,
+    "views_30d": 337,
+    "visits_30d": 215
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-18",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 3,
+      "visits": 2,
+      "visitors": 3
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 305,
-      "visits": 188,
-      "visitors": 251
+      "views": 308,
+      "visits": 190,
+      "visitors": 254
     }
   ],
   "projects": [
@@ -588,10 +588,10 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 43,
-      "visitors_all": 32,
-      "views_30d": 9,
-      "visitors_30d": 7
+      "views_all": 44,
+      "visitors_all": 33,
+      "views_30d": 10,
+      "visitors_30d": 8
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -668,22 +668,22 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 217,
-      "visitors_all": 165,
-      "views_30d": 70,
-      "visitors_30d": 63
+      "views_all": 218,
+      "visitors_all": 166,
+      "views_30d": 71,
+      "visitors_30d": 64
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 217,
-      "visitors_all": 165
+      "views_all": 218,
+      "visitors_all": 166
     },
     {
       "path": "/about/about.html",
-      "views_all": 153,
-      "visitors_all": 137
+      "views_all": 154,
+      "visitors_all": 138
     },
     {
       "path": "/stillpoint/collection.html",
@@ -691,14 +691,14 @@
       "visitors_all": 23
     },
     {
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
+      "views_all": 31,
+      "visitors_all": 22
+    },
+    {
       "path": "/stillpoint/stillpoint.html",
       "views_all": 31,
       "visitors_all": 25
-    },
-    {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 30,
-      "visitors_all": 21
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 289
+      "visitors": 292
     },
     {
       "name": "Canada",
@@ -841,7 +841,7 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 231
+      "visitors": 234
     },
     {
       "name": "Chrome",
@@ -855,7 +855,7 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 162
+      "visitors": 165
     },
     {
       "name": "macOS",
@@ -877,7 +877,7 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 170
+      "visitors": 173
     },
     {
       "name": "Desktop",
@@ -933,7 +933,7 @@
         "visits": 1
       }
     ],
-    "no_source": 205,
-    "visits": 213
+    "no_source": 207,
+    "visits": 215
   }
 }
