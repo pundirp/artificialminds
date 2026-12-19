@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-18T17:44:28Z",
+  "generated": "2026-12-19T05:23:21Z",
   "totals": {
-    "visitors_all": 550,
-    "visitors_30d": 291,
-    "views_all": 679,
-    "visits_all": 373,
-    "views_30d": 337,
-    "visits_30d": 215
+    "visitors_all": 552,
+    "visitors_30d": 282,
+    "views_all": 681,
+    "visits_all": 375,
+    "views_30d": 336,
+    "visits_30d": 214
   },
   "daily": [
-    {
-      "day": "2026-09-20",
-      "views": 6,
-      "visits": 1,
-      "visitors": 4
-    },
     {
       "day": "2026-09-21",
       "views": 1,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-18",
-      "views": 3,
-      "visits": 2,
-      "visitors": 3
+      "views": 5,
+      "visits": 4,
+      "visitors": 5
+    },
+    {
+      "day": "2026-12-19",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 308,
-      "visits": 190,
-      "visitors": 254
+      "views": 310,
+      "visits": 192,
+      "visitors": 256
     }
   ],
   "projects": [
@@ -614,8 +614,8 @@
       "name": "A Likely Story",
       "views_all": 29,
       "visitors_all": 25,
-      "views_30d": 8,
-      "visitors_30d": 8
+      "views_30d": 7,
+      "visitors_30d": 7
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 218,
-      "visitors_all": 166,
+      "views_all": 220,
+      "visitors_all": 168,
       "views_30d": 71,
-      "visitors_30d": 64
+      "visitors_30d": 56
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 218,
-      "visitors_all": 166
+      "views_all": 220,
+      "visitors_all": 168
     },
     {
       "path": "/about/about.html",
@@ -779,18 +779,18 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 292
+      "visitors": 267
     },
     {
       "name": "Canada",
       "visitors": 6
     },
     {
-      "name": "United Kingdom",
-      "visitors": 5
+      "name": "Netherlands",
+      "visitors": 4
     },
     {
-      "name": "Netherlands",
+      "name": "United Kingdom",
       "visitors": 4
     },
     {
@@ -841,11 +841,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 234
+      "visitors": 214
     },
     {
       "name": "Chrome",
-      "visitors": 83
+      "visitors": 77
     },
     {
       "name": "Firefox",
@@ -855,11 +855,11 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 165
+      "visitors": 145
     },
     {
       "name": "macOS",
-      "visitors": 100
+      "visitors": 96
     },
     {
       "name": "Linux",
@@ -867,7 +867,7 @@
     },
     {
       "name": "Windows",
-      "visitors": 21
+      "visitors": 19
     },
     {
       "name": "Android",
@@ -877,15 +877,15 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 173
+      "visitors": 153
     },
     {
       "name": "Desktop",
-      "visitors": 86
+      "visitors": 81
     },
     {
       "name": "Tablet",
-      "visitors": 36
+      "visitors": 35
     },
     {
       "name": "Large screen",
@@ -899,7 +899,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 5
+      "visitors": 4
     },
     {
       "name": "chatgpt.com",
@@ -918,7 +918,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 5
+        "visits": 4
       },
       {
         "name": "chatgpt.com",
@@ -934,6 +934,6 @@
       }
     ],
     "no_source": 207,
-    "visits": 215
+    "visits": 214
   }
 }
