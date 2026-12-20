@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-19T21:26:05Z",
+  "generated": "2026-12-20T05:12:51Z",
   "totals": {
     "visitors_all": 566,
-    "visitors_30d": 296,
-    "views_all": 713,
+    "visitors_30d": 291,
+    "views_all": 716,
     "visits_all": 376,
-    "views_30d": 368,
-    "visits_30d": 215
+    "views_30d": 365,
+    "visits_30d": 209
   },
   "daily": [
-    {
-      "day": "2026-09-21",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
-    },
     {
       "day": "2026-09-22",
       "views": 1,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-19",
-      "views": 32,
+      "views": 35,
       "visits": 1,
       "visitors": 14
+    },
+    {
+      "day": "2026-12-20",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,7 +571,7 @@
     },
     {
       "month": "2026-12",
-      "views": 342,
+      "views": 345,
       "visits": 193,
       "visitors": 270
     }
@@ -588,10 +588,10 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 58,
+      "views_all": 59,
       "visitors_all": 39,
       "views_30d": 24,
-      "visitors_30d": 14
+      "visitors_30d": 13
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -668,16 +668,16 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 222,
+      "views_all": 223,
       "visitors_all": 169,
-      "views_30d": 73,
-      "visitors_30d": 57
+      "views_30d": 70,
+      "visitors_30d": 54
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 222,
+      "views_all": 223,
       "visitors_all": 169
     },
     {
@@ -687,7 +687,7 @@
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 35,
+      "views_all": 36,
       "visitors_all": 23
     },
     {
@@ -711,14 +711,14 @@
       "visitors_all": 13
     },
     {
+      "path": "/site-map/site-map.html",
+      "views_all": 22,
+      "visitors_all": 15
+    },
+    {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
       "views_all": 21,
       "visitors_all": 18
-    },
-    {
-      "path": "/site-map/site-map.html",
-      "views_all": 21,
-      "visitors_all": 15
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
@@ -779,14 +779,10 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 281
+      "visitors": 277
     },
     {
       "name": "Canada",
-      "visitors": 6
-    },
-    {
-      "name": "Netherlands",
       "visitors": 4
     },
     {
@@ -794,7 +790,7 @@
       "visitors": 4
     },
     {
-      "name": "Israel",
+      "name": "Netherlands",
       "visitors": 2
     },
     {
@@ -810,15 +806,11 @@
       "visitors": 1
     },
     {
-      "name": "Finland",
-      "visitors": 1
-    },
-    {
       "name": "India",
       "visitors": 1
     },
     {
-      "name": "Italy",
+      "name": "Israel",
       "visitors": 1
     },
     {
@@ -841,11 +833,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 214
+      "visitors": 213
     },
     {
       "name": "Chrome",
-      "visitors": 91
+      "visitors": 81
     },
     {
       "name": "Firefox",
@@ -855,19 +847,19 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 145
+      "visitors": 144
     },
     {
       "name": "macOS",
-      "visitors": 110
+      "visitors": 109
     },
     {
       "name": "Linux",
-      "visitors": 24
+      "visitors": 21
     },
     {
       "name": "Windows",
-      "visitors": 19
+      "visitors": 13
     },
     {
       "name": "Android",
@@ -877,11 +869,11 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 153
+      "visitors": 152
     },
     {
       "name": "Desktop",
-      "visitors": 81
+      "visitors": 73
     },
     {
       "name": "Large screen",
@@ -889,7 +881,7 @@
     },
     {
       "name": "Tablet",
-      "visitors": 35
+      "visitors": 33
     },
     {
       "name": "Unknown",
@@ -899,7 +891,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 4
+      "visitors": 3
     },
     {
       "name": "chatgpt.com",
@@ -918,7 +910,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 4
+        "visits": 3
       },
       {
         "name": "chatgpt.com",
@@ -933,7 +925,7 @@
         "visits": 1
       }
     ],
-    "no_source": 208,
-    "visits": 215
+    "no_source": 203,
+    "visits": 209
   }
 }
