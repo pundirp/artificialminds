@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-20T05:12:51Z",
+  "generated": "2026-12-20T17:22:23Z",
   "totals": {
-    "visitors_all": 566,
-    "visitors_30d": 291,
-    "views_all": 716,
-    "visits_all": 376,
-    "views_30d": 365,
-    "visits_30d": 209
+    "visitors_all": 567,
+    "visitors_30d": 292,
+    "views_all": 717,
+    "visits_all": 377,
+    "views_30d": 366,
+    "visits_30d": 210
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-20",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 345,
-      "visits": 193,
-      "visitors": 270
+      "views": 346,
+      "visits": 194,
+      "visitors": 271
     }
   ],
   "projects": [
@@ -612,10 +612,10 @@
     {
       "id": "did-ai-write-this",
       "name": "A Likely Story",
-      "views_all": 32,
-      "visitors_all": 26,
-      "views_30d": 10,
-      "visitors_30d": 8
+      "views_all": 33,
+      "visitors_all": 27,
+      "views_30d": 11,
+      "visitors_30d": 9
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -727,8 +727,8 @@
     },
     {
       "path": "/did-ai-write-this/a-likely-story.html",
-      "views_all": 19,
-      "visitors_all": 17
+      "views_all": 20,
+      "visitors_all": 18
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 277
+      "visitors": 278
     },
     {
       "name": "Canada",
@@ -837,7 +837,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 81
+      "visitors": 82
     },
     {
       "name": "Firefox",
@@ -855,7 +855,7 @@
     },
     {
       "name": "Linux",
-      "visitors": 21
+      "visitors": 22
     },
     {
       "name": "Windows",
@@ -873,7 +873,7 @@
     },
     {
       "name": "Desktop",
-      "visitors": 73
+      "visitors": 74
     },
     {
       "name": "Large screen",
@@ -891,7 +891,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 3
+      "visitors": 4
     },
     {
       "name": "chatgpt.com",
@@ -910,7 +910,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 3
+        "visits": 4
       },
       {
         "name": "chatgpt.com",
@@ -926,6 +926,6 @@
       }
     ],
     "no_source": 203,
-    "visits": 209
+    "visits": 210
   }
 }
