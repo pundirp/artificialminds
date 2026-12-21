@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-20T21:43:12Z",
+  "generated": "2026-12-21T05:49:35Z",
   "totals": {
-    "visitors_all": 583,
-    "visitors_30d": 308,
-    "views_all": 740,
-    "visits_all": 380,
-    "views_30d": 389,
-    "visits_30d": 213
+    "visitors_all": 584,
+    "visitors_30d": 300,
+    "views_all": 741,
+    "visits_all": 381,
+    "views_30d": 382,
+    "visits_30d": 208
   },
   "daily": [
-    {
-      "day": "2026-09-22",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
-    },
     {
       "day": "2026-09-23",
       "views": 0,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-20",
-      "views": 24,
-      "visits": 4,
-      "visitors": 17
+      "views": 25,
+      "visits": 5,
+      "visitors": 18
+    },
+    {
+      "day": "2026-12-21",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 369,
-      "visits": 197,
-      "visitors": 287
+      "views": 370,
+      "visits": 198,
+      "visitors": 288
     }
   ],
   "projects": [
@@ -646,16 +646,16 @@
       "name": "Your Order Is on the Truck",
       "views_all": 15,
       "visitors_all": 15,
-      "views_30d": 5,
-      "visitors_30d": 5
+      "views_30d": 4,
+      "visitors_30d": 4
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
       "name": "Folding a Protein, Folding a Shirt",
       "views_all": 21,
       "visitors_all": 18,
-      "views_30d": 6,
-      "visitors_30d": 6
+      "views_30d": 5,
+      "visitors_30d": 5
     },
     {
       "id": "lora-fine-tuning",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 231,
-      "visitors_all": 172,
-      "views_30d": 78,
-      "visitors_30d": 57
+      "views_all": 232,
+      "visitors_all": 173,
+      "views_30d": 74,
+      "visitors_30d": 52
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 231,
-      "visitors_all": 172
+      "views_all": 232,
+      "visitors_all": 173
     },
     {
       "path": "/about/about.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 294
+      "visitors": 292
     },
     {
       "name": "Canada",
@@ -788,10 +788,6 @@
     {
       "name": "United Kingdom",
       "visitors": 4
-    },
-    {
-      "name": "Netherlands",
-      "visitors": 2
     },
     {
       "name": "Bangladesh",
@@ -818,11 +814,11 @@
       "visitors": 1
     },
     {
-      "name": "Russia",
+      "name": "Netherlands",
       "visitors": 1
     },
     {
-      "name": "Taiwan",
+      "name": "Russia",
       "visitors": 1
     },
     {
@@ -837,7 +833,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 82
+      "visitors": 78
     },
     {
       "name": "Firefox",
@@ -851,15 +847,15 @@
     },
     {
       "name": "macOS",
-      "visitors": 112
+      "visitors": 111
     },
     {
       "name": "Linux",
-      "visitors": 22
+      "visitors": 20
     },
     {
       "name": "Windows",
-      "visitors": 13
+      "visitors": 12
     },
     {
       "name": "Android",
@@ -873,15 +869,15 @@
     },
     {
       "name": "Desktop",
-      "visitors": 77
+      "visitors": 75
     },
     {
       "name": "Large screen",
-      "visitors": 38
+      "visitors": 37
     },
     {
       "name": "Tablet",
-      "visitors": 33
+      "visitors": 32
     },
     {
       "name": "Unknown",
@@ -925,7 +921,7 @@
         "visits": 1
       }
     ],
-    "no_source": 206,
-    "visits": 213
+    "no_source": 201,
+    "visits": 208
   }
 }
