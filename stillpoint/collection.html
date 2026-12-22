@@ -756,12 +756,115 @@
 #gone[hidden]{display:none}
 @media print{ #gone{display:none !important} }
 /* Picture options end */
+/* A picture opens from its own thumbnail. Agreed by Pundir, 22 December 2026. The script moves the picture itself (transform on #bf). These rules fade
+   the rest of the view in and out around it. .pv-in is on #box while it opens and .pv-out while it closes. */
+/* while the picture is on its way, the white ground is a layer of its own, so it can fade under the picture */
+#box:is(.pv-in,.pv-out){background:none}
+#box:is(.pv-in,.pv-out)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ground)}
+/* closing: the page underneath is live again at once, so the fading view takes no clicks */
+#box.pv-out{display:flex;pointer-events:none}
+/* the thumbnail's hairline goes with the picture */
+#box:is(.pv-in,.pv-out) #bf{outline:1px solid var(--line);outline-offset:0;will-change:transform;z-index:1}
+/* the frame holds the thumbnail's file, under the larger one, until the reader steps on or the view is gone */
+#bf.pv-under{background-size:100% 100%;background-repeat:no-repeat}
+/* the thumbnail's place is empty while its picture is away */
+.imgwrap.pv-away{opacity:0}
+/* the page's own rule stops the body from scrolling while a picture is open, and that also unsticks the band and the
+   margin column. They stay in place until the white ground has covered them. */
+html.hold:has(#box.pv-in) body{overflow:visible}
+/* where scrollbars take up room (--pv-sb wide), the page keeps that room empty while a picture is open, so its columns stay
+   still. It is padding, because scrollbar-gutter also changes what vw means, and the columns use vw. On the way out the
+   scrollbar is back, and the view stays as wide as it was, with its controls in their places, until it is gone. */
+html.hold.pv-gutter body{padding-right:var(--pv-sb)}
+html.pv-gutter #box.pv-out{right:calc(-1 * var(--pv-sb));contain:layout}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes pv-show{from{opacity:0}}
+  @keyframes pv-hide{to{opacity:0}}
+  #box.pv-in::before{animation:pv-show .3s ease-out both}
+  /* the name, the line at the foot and the controls follow once the picture is most of the way there */
+  #box.pv-in :is(#x,#app,.step){animation:pv-show .18s ease-out .12s backwards}
+  #box.pv-out::before{animation:pv-hide .26s ease-out both}
+  #box.pv-out :is(#x,#app,.step,#hint){animation:pv-hide .15s ease-out both}
+  /* no thumbnail to go back to: the whole view fades */
+  #box.pv-out.pv-fade{animation:pv-hide .2s ease-out both}
+  /* the band at the top fades with the ground */
+  html.hold:has(#box.pv-in) .am-band{visibility:visible;animation:pv-hide .2s ease-out both}
+  html:has(#box.pv-out) .am-band{animation:pv-show .26s ease-out both}
+}
+/* A picture opens from its own thumbnail, end */
 </style>
 <style>html[data-ptr] .imgwrap:focus-visible{outline:1px solid var(--line)!important;outline-offset:0!important}</style>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
+<!-- article-end css begin -->
+<style>
+/* the end of the article: stamped by stamp_end.py, never edited here */
+/* Continue reading: All sizes come from --u, the page's base size (19, 17.5 and 17px),
+   so the section is the same on the pages whose root is 16px. Sizes and colours are those of default.css. */
+.cr.cr.cr{--u:19px;--ink:#111;--soft:#3a3a3a;--grey:#666;--paper:#fff;
+ --serif-cr:var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+ position:relative;box-sizing:border-box;width:min(calc(var(--u)*46.25),100%);margin:calc(var(--u)*4.6) auto calc(var(--u)*4);padding:0;
+ font-family:var(--serif-cr);font-size:var(--u);font-weight:400;font-style:normal;line-height:1.4;font-variant:normal;letter-spacing:normal;color:var(--ink);text-align:left;overflow-anchor:none;clear:both}
+.cr.cr.cr *,.cr.cr.cr *::before,.cr.cr.cr *::after{box-sizing:border-box}
+.cr.cr.cr :is(h2,ol,li,p,a,button,span,img){margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-variant:inherit;letter-spacing:inherit;text-indent:0;text-transform:none;max-width:none;float:none;text-shadow:none;box-shadow:none}
+.cr.cr.cr :is(ol,li){list-style:none}
+.cr.cr.cr h2::before,.cr.cr.cr h2::after,.cr.cr.cr li::before,.cr.cr.cr li::after,.cr.cr.cr li::marker,.cr.cr.cr a::after,.cr.cr.cr a::before{content:none}
+.cr.cr.cr :is(a,a:hover,a:visited){text-decoration:none;color:var(--ink)}
+.cr.cr.cr [hidden]{display:none}
+.cr.cr.cr .cr-h{font-size:calc(var(--u)*1.5);line-height:1.24;color:var(--ink)}
+.cr.cr.cr .cr-when{font-size:calc(var(--u)*.82);line-height:1.35;color:var(--grey);font-variant-caps:small-caps;letter-spacing:.06em;white-space:nowrap}
+.cr.cr.cr .cr-t{text-wrap:pretty}
+.cr.cr.cr .cr-nw{white-space:nowrap}
+.cr.cr.cr a:is(:hover,:focus-visible) .cr-tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+.cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cr.cr.cr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
+/* Load more: plain text under the cards. A press puts the other articles into the same list and takes the words away */
+.cr.cr.cr .cr-later{display:none}
+.cr.cr.cr.is-open .cr-later{display:flex}
+.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:block;margin:calc(var(--u)*.9) auto 0;padding:calc(var(--u)*.6) calc(var(--u)*1);cursor:pointer;font-size:var(--u);line-height:1.3;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
+.cr.cr.cr .cr-load:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr.is-open .cr-load{display:none}
+@media (scripting:none){.cr.cr.cr .cr-later{display:flex}.cr.cr.cr .cr-load{display:none}}
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr.is-open:not(.cr-now) .cr-later{animation:cr-in .3s ease both}}
+@keyframes cr-in{from{opacity:0}}
+@media (max-width:760px){.cr.cr.cr{--u:17.5px}}
+@media (max-width:430px){.cr.cr.cr{--u:17px}}
+@media (max-width:1000px){.cr.cr.cr{width:min(calc(var(--u)*34),100%);margin-top:calc(var(--u)*3.6)}}
+@media (forced-colors:active){.cr.cr.cr::before{background:CanvasText}}
+@media print{.cr.cr.cr{display:none}}
+/* where the page has no sheet around the section (Finch, Still Point), and where it stands inside the text column (A Likely Story) */
+.cr.cr.cr.cr-body{width:min(calc(var(--u)*46.25),100% - 32px)}
+@media (max-width:1000px){.cr.cr.cr.cr-body{width:min(calc(var(--u)*34),100% - 32px)}}
+@media (min-width:1001px){.cr.cr.cr.cr-col{width:calc(var(--u)*46.25);margin-left:calc(var(--u)*-12.25)}}
+/* Pink cards (Pundir, 22 December 2026): the menu's and the folding essay's card. White paper, a thin line, the drawing on a pink field, the title under it */
+.cr.cr.cr{--tile:#fdf5f3;--cline:#d9d0cc;--chover:#c2b6b1;padding-top:calc(var(--u)*1.35)}
+.cr.cr.cr .cr-h{margin-bottom:calc(var(--u)*1.05)}
+.cr.cr.cr .cr-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.6)}
+.cr.cr.cr li{display:flex}
+.cr.cr.cr li a{flex:1;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--cline);border-radius:13px;padding:calc(var(--u)*.4)}
+.cr.cr.cr li a:is(:hover,:focus-visible){border-color:var(--chover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+.cr.cr.cr li a:focus-visible{outline-offset:3px;border-radius:13px}
+.cr.cr.cr a:is(:hover,:focus-visible) .cr-tt{text-decoration:none}
+.cr.cr.cr .cr-pic{display:block;position:relative;aspect-ratio:3/2;background:var(--tile);border-radius:8px}
+.cr.cr.cr .cr-pic img{position:absolute;inset:7%;width:86%;height:86%;object-position:50% 60%}
+.cr.cr.cr li a>span:last-child{display:block;padding:calc(var(--u)*.65) calc(var(--u)*.35) calc(var(--u)*.4)}
+.cr.cr.cr .cr-t{display:block;font-size:calc(var(--u)*.95);line-height:1.28}
+/* the second line of a name is part of the name: same letters, its own line */
+.cr.cr.cr .cr-sub{display:block}
+.cr.cr.cr .cr-when{display:block;margin-top:calc(var(--u)*.25)}
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr li a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.cr.cr.cr li a:hover{transform:translateY(-3px)}}
+@media (min-width:561px) and (max-width:1000px){.cr.cr.cr .cr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+ .cr.cr.cr .cr-list{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*.5)}
+ .cr.cr.cr .cr-list a{flex-direction:row;align-items:center;column-gap:calc(var(--u)*.8)}
+ .cr.cr.cr .cr-list .cr-pic{flex:0 0 38%;aspect-ratio:4/3}
+ .cr.cr.cr .cr-list a>span:last-child{flex:1;min-width:0;padding:0 calc(var(--u)*.3) 0 0}
+}
+</style>
+<!-- article-end css end -->
 <style>
 /* site-menu begin */
 /* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
@@ -889,6 +992,13 @@ span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;heig
 span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
 span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
 a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+/* the arrow leans the way it points (22 December 2026): under the pointer or keyboard focus it alone slides 3px to the left, and comes
+   back when the pointer leaves. The words and their line hold still. Nothing changes on a touch screen. */
+@media (prefers-reduced-motion:no-preference){
+ span.am-ar>.am-ar-b>img{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ a:focus-visible span.am-ar>.am-ar-b>img{translate:-3px 0}
+ @media (hover:hover){a:hover span.am-ar>.am-ar-b>img{translate:-3px 0}}
+}
 @media (forced-colors:active){
  span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
@@ -943,11 +1053,54 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
+/* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
+   it, or it is pressed, and once per visit on a touch screen, and takes it off when the last dot has landed. The rise is 64 of the
+   lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
+@media (prefers-reduced-motion:no-preference){
+ .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
+ @keyframes am-dot-hop{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  38%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  76%{transform:translateY(0);animation-timing-function:ease-out}
+  87%{transform:translateY(-8px);animation-timing-function:ease-in}
+  100%{transform:translateY(0)}
+ }
+}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
 .am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
 .am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
+/* the search and share icons each have one small move (22 December 2026).
+   Search: the magnifying glass tips 12 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
+   Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
+   is open. With a pointer the arrow lifts on hover too. The tray never moves. */
+.am-band-btn .am-lens{transform-origin:41.8% 42.7%}
+.am-band-btn .am-share-ic{overflow:visible;fill:currentColor;color:#000}
+html:has(#share-panel:popover-open) .am-band-share .am-share-ic{color:var(--c-red);opacity:1}
+html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ .am-band-btn.am-tip .am-lens{animation:am-tip .34s both}
+ @keyframes am-tip{
+  0%{rotate:0deg;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  44%{rotate:-12deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  78%{rotate:2deg;animation-timing-function:ease-in-out}
+  100%{rotate:0deg}
+ }
+ .am-share-ic{transition:color .2s ease,opacity .2s ease}
+ .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
+}
+@media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
+
+/* selected text in a pale pink from the site's red family, with the words in ink, so grey captions, red links and white words on a dark
+   ground all stay easy to read while selected; the words in a figure take their colour from fill. The text cursor is the site red. The
+   values are written out, because older browsers do not read page variables in ::selection. (22 December 2026) */
+::selection{background-color:#f8d9d3;color:#111111}
+svg text::selection,svg tspan::selection{fill:#111111}
+input,textarea{caret-color:#c3261c}
+
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
    band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
@@ -1146,7 +1299,127 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <body>
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><img class="am-ic" src="../img/icons/48/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<script>
+/* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
+   listeners run before any other.
+   The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
+   shrinks towards the middle of that: .88 for a small one, .95 for one with a word or two, .975 for a card or a wide row. Down in 90ms,
+   back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
+   lands on a button to scroll the page moves nothing; a quick tap plays it on release.
+   What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
+   or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
+   The two lists below come from band.py: what gives whatever it looks like, and what never does.
+   The page never meets a button at its smaller size. The moves are animations laid over the button, so no style of the page is read
+   back or changed, and they are taken off the moment the finger lifts, and again when a click starts. The click and everything it
+   calls find the button at its full size. The way back starts after the page's own work for that frame, just before the frame is
+   painted, so the reader sees one move with no jump. */
+(function () {
+  'use strict';
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
+  var held = null, last = null, live = [], at = { x: 0, y: 0 };
+
+  /* one move: frames are [scale, place in the move], at is the time it has run */
+  function play(h, frames, ms, stay) { h.frames = frames; h.ms = ms; h.stay = stay; h.at = 0; start(h); }
+  /* The Menu icon's lines are 1.5px tall, and a browser redraws them heavier when they are scaled. While the menu is closed the icon gives by
+     its measurements: each line goes from 20px to 18px wide and the outer two move 1px in, so every line keeps its weight.
+     p is how far down the press is, 0 to 1. */
+  var LINES = [[null, function (p) { return { width: 20 - 2 * p + 'px', left: p + 'px' }; }],
+    ['::before', function (p) { return { width: 20 - 2 * p + 'px', top: p - 7 + 'px' }; }],
+    ['::after', function (p) { return { width: 20 - 2 * p + 'px', top: 7 - p + 'px' }; }]];
+  function start(h) {
+    var opts = { duration: h.ms, fill: h.stay ? 'forwards' : 'none' };
+    function frames(look) { return h.frames.map(function (f) { var k = look(f[0]); k.offset = f[1]; k.easing = EASE; return k; }); }
+    h.anims = h.lines ? LINES.map(function (l) {
+      return h.lines.animate(frames(function (v) { return l[1]((1 - v) / (1 - h.to)); }), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
+    }) : [h.el.animate(frames(function (v) { return h.origin ? { scale: String(v), transformOrigin: h.origin } : { scale: String(v) }; }), opts)];
+    var a = h.anims[0];
+    h.anims.forEach(function (x) { x.currentTime = h.at; });
+    if (live.indexOf(h) < 0) live.push(h);
+    if (!h.stay) a.onfinish = function () { if (h.anims && h.anims[0] === a) off(h); };
+  }
+  /* the button is at its full size at once; its scale and the time of the move are kept */
+  function off(h) {
+    if (!h.anims) return;
+    h.now = h.lines ? 1 - (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 * (1 - h.to) : parseFloat(getComputedStyle(h.el).scale) || 1;
+    h.at = h.anims[0].currentTime || 0;
+    h.anims[0].onfinish = null;
+    h.anims.forEach(function (x) { x.cancel(); });
+    h.anims = null;
+    live.splice(live.indexOf(h), 1);
+  }
+  /* go on after the page's own work for this frame. A new ResizeObserver reports once in the next frame, after every
+     requestAnimationFrame call and before the paint, which is the moment needed. */
+  function later(h, then) {
+    if (h.wait) h.wait.disconnect();
+    var o = h.wait = new ResizeObserver(function () { o.disconnect(); h.wait = null; if (h.el.isConnected) then(); });
+    o.observe(document.documentElement);
+  }
+  function pause() { live.slice().forEach(function (h) { off(h); later(h, function () { start(h); }); }); }
+
+  function press(target, touch) {
+    release();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
+    if (!el || el.matches(NOT)) return;
+    var named = el.matches(PRESS);
+    if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
+    /* a second press on a button still on its way back starts afresh */
+    if (last && last.el === el) { clearTimeout(last.timer); if (last.wait) { last.wait.disconnect(); last.wait = null; } off(last); }
+    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, x = 0, y = 0;
+    if (c.display === 'inline' || !r.width) return;
+    var boxed = c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) ||
+      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !/, 0\)$/.test(c['border' + s + 'Color']); });
+    if (!named && !boxed) return;
+    if (!boxed) {
+      /* the words and pictures inside, taken together */
+      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
+      var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
+      Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
+      if (R > L) { v = { width: R - L, height: B - T }; x = (L + R - r.left - r.right) / 2; y = (T + B - r.top - r.bottom) / 2; }
+    }
+    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
+    var h = held = { el: el, now: 1, to: long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975 };
+    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
+    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
+    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
+    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) h.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    if (el.classList.contains('am-burger') && el.getAttribute('aria-expanded') !== 'true') h.lines = el.querySelector('.amb-m');
+    var down = function () { h.timer = 0; play(h, [[1, 0], [h.to, 1]], DOWN, true); };
+    if (touch) h.timer = setTimeout(down, 70); else down();
+  }
+  function release() {
+    var h = held;
+    held = null;
+    if (!h) return;
+    last = h;
+    clearTimeout(h.timer);
+    off(h);
+    /* the rest of the way down, if the press was short, and the way back. All of it is over 210ms after the finger lifts, whatever
+       happens to the frames, because page code may look at the button again a little later (the law essay's map does, after 240ms). */
+    var rest = Math.round(40 * (h.now - h.to) / (1 - h.to)), end = performance.now() + 210;
+    h.timer = setTimeout(function () { if (h.wait) { h.wait.disconnect(); h.wait = null; } off(h); }, 210);
+    later(h, function () {
+      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [h.to, rest / (rest + BACK)], [1, 1]] : [[h.to, 0], [1, 1]], rest > 2 ? rest + BACK : BACK, false);
+    });
+  }
+  /* a touch that turns into a scroll before the give has begun leaves nothing to play */
+  function cancel() { if (held && held.timer) { clearTimeout(held.timer); held = null; } release(); }
+
+  window.addEventListener('pointerdown', function (e) { if (e.button || !e.isPrimary) return; at.x = e.clientX; at.y = e.clientY; press(e.target, e.pointerType === 'touch'); }, true);
+  window.addEventListener('keydown', function (e) { if (e.key === ' ' && !e.repeat) press(e.target); }, true);
+  window.addEventListener('pointermove', function (e) { if (held && held.timer && Math.abs(e.clientX - at.x) + Math.abs(e.clientY - at.y) > 8) cancel(); }, true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('keyup', release, true);
+  window.addEventListener('pointercancel', cancel, true);
+  window.addEventListener('contextmenu', cancel, true);
+  window.addEventListener('blur', function (e) { if (e.target === window) cancel(); });
+  window.addEventListener('click', pause, true);
+})();
+</script>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site"><div class="am-mini-in">
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
 <section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
@@ -1167,7 +1440,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
-<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></symbol></svg>
+<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><g id="am-logo-w"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></g><path transform="translate(509 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(943 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1626 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></symbol></svg>
 <!-- site-menu end -->
 <!--
   Source note for machine readers: this page is the full catalogue of Still
@@ -1206,6 +1479,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <div class="gallery" id="gallery"></div>
   </div>
 
+<!-- continue-reading begin -->
+<nav class="cr cr-body" aria-labelledby="cr-h">
+<h2 class="cr-h" id="cr-h">Continue reading</h2>
+<ol class="cr-list">
+<li class="cr-row"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="cr-pic"><img src="../img/home/10-feel-search-me-g20-700.webp" width="700" height="467" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Can Artificial Minds Feel? Search Me.</span></span><span class="cr-when">September 2026</span></span></a></li>
+<li class="cr-row"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/home/17-canon-reader-trimmed-700.webp" width="700" height="396" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
+<li class="cr-row"><a href="../did-ai-write-this/a-likely-story.html"><span class="cr-pic"><img src="../img/home/11-writing-ink-hands-700.webp" width="700" height="394" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Likely Story</span></span><span class="cr-when">September 2026</span></span></a></li>
+<li class="cr-row"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="cr-pic"><img src="../img/home/14-mind-brain-ink-700.webp" width="700" height="700" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Talking Machine of Your Own</span></span><span class="cr-when">June 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="cr-pic"><img src="../img/home/28-law-cookie-cutter-700.webp" width="700" height="489" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Artificial Minds and the Law</span></span><span class="cr-when">December 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="cr-pic"><img src="../img/home/24-toddler-boy-and-robot-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Learns Faster, a Toddler or a Chatbot?</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="cr-pic"><img src="../img/home/16-aldous-finch-manor-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Killed Aldous Finch?</span> <span class="cr-sub">A Transformer Explainer</span></span><span class="cr-when">July 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="cr-pic"><img src="../img/home/29-attention-angler-700.webp" width="700" height="457" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">How Attention Works in a Transformer</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="cr-pic"><img src="../img/home/25-truck-drawing-700.webp" width="700" height="521" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Your Order Is on the Truck</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="cr-pic"><img src="../img/home/26-folding-arm-shirt-700.webp" width="700" height="651" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Folding a Protein, Folding a Shirt</span></span><span class="cr-when">November 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="cr-pic"><img src="../img/home/27-lora-camera-700.webp" width="700" height="402" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Same Camera, New Lens</span> <span class="cr-sub">LoRA Fine‑Tuning</span></span><span class="cr-when">November 2026</span></span></a></li>
+</ol>
+<button class="cr-load" type="button">Load more</button>
+</nav>
+<!-- continue-reading end -->
   <footer class="foot">Free to use under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. High-resolution files <a href="../about/about.html" aria-label="Ask Pundir for high-resolution files">on request</a>.</footer>
 
   <p class="home endlink" data-end><a href="../index.html" data-site-chrome class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a></p>
@@ -1302,9 +1594,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         '<a class="imgwrap" role="button" tabindex="0" aria-label="'+esc(w.title)+', '+esc(label(w.artist))+'" data-artist="'+esc(label(w.artist))+'" data-lbl="'+(w.lbl||'d')+'" style="--lc:'+(w.lc||'#ddd8cf')+'"><img loading="'+load+'" decoding="async"'+pri+dim+sz+' src="'+w.src+'" alt="" data-no-zoom></a>'
       + '<figcaption><span class="no">'+n2(idx)+'</span><span>&ldquo;'+esc(w.title)+'&rdquo;</span></figcaption>';
       var a = d.querySelector('.imgwrap');
-      a.onclick = function(){ openBox(idx, a); };
+      a.onclick = function(){ openBox(idx, a, true); };
       a.onkeydown = function(e){
-        if(e.key==='Enter' || e.key===' ' || e.key==='Spacebar'){ e.preventDefault(); openBox(idx, a); }
+        if(e.key==='Enter' || e.key===' ' || e.key==='Spacebar'){ e.preventDefault(); openBox(idx, a, true); }
       };
       /* a picture already in the cache is shown at once, everything else fades in on arrival */
       var im = d.querySelector('img');
@@ -1467,6 +1759,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       return { left: r.left + 1, top: r.top + 1, right: r.right - 1, bottom: r.bottom - 1, width: r.width - 2, height: r.height - 2 };
     }
     function capFit(){
+      if(pvOn) return;
       var w = frame().width;
       if(w > 0){ bcap.style.width = w + 'px'; bcap.style.maxWidth = 'none'; }
       else { bcap.style.width = ''; bcap.style.maxWidth = ''; }
@@ -1479,6 +1772,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     else window.addEventListener('resize', function(){ if(box.classList.contains('open')) capFit(); });
 
     function paint(fade){
+      pvArrive(); pvUnder('');
       clearTimeout(swapT);
       noteOff();
       if(calm){ show(); apply(); return; }
@@ -1675,20 +1969,170 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       f[n].focus();
     });
 
-    function shutIt(){
+    /* now is true when the view should go at once, with no move */
+    function shutIt(now){
       if(!box.classList.contains('open')) return;
       poShut();
+      var last = pvBefore(now === true);
       if(slugIndex() >= 0){ try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
       shield(false);
-      box.classList.remove('open'); bimg.removeAttribute('src');
+      if(!last) pvArrive();
+      box.classList.remove('open');
+      if(!last){ bimg.removeAttribute('src'); pvUnder(''); pvRoom(false); }
       clearTimeout(swapT); clearTimeout(flashT); taught(); ghostOff();
-      zReset();
+      if(!last) zReset();
       bpB.classList.remove('awake', 'flash'); bnB.classList.remove('awake', 'flash'); xb.classList.remove('awake');
       document.documentElement.classList.remove('hold');
-      window.scrollTo(0, sy);
-      if(opener && opener.focus) opener.focus();
+      land();
+      if(last) pvLeave(last);
       opener = null;
     }
+
+    /* 22 December 2026: the page behind shows the picture the reader was just looking at, with the focus on it. When
+       that picture is on the screen where the reader left the page, the page stays there. When it is not (a shared
+       link, or a walk to another picture), the picture comes to the middle of the window, or to its top under the
+       band when it is taller than the window. The browser's Back puts its own old place back a moment later, so the
+       place is set again on the next frames, unless the reader has moved by then. */
+    function land(){
+      var t = thumb(cur), y = sy, h = window.innerHeight, over = false, n = 0,
+          marks = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+      if(t){
+        var r = t.getBoundingClientRect(), top = r.top + window.pageYOffset, mid = top + r.height / 2 - sy;
+        if(t === opener ? (top + r.height < sy + 48 || top > sy + h - 48) : (mid < 48 || mid > h))
+          y = Math.max(0, top - Math.max(64, (h - r.height) / 2));
+      }
+      function stop(){ over = true; marks.forEach(function(m){ window.removeEventListener(m, stop, true); }); }
+      function put(){ try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch(e){ window.scrollTo(0, y); } }
+      function again(){
+        if(over || box.classList.contains('open')){ stop(); return; }
+        if(Math.abs(window.pageYOffset - y) > 1) put();
+        if(++n < 12) requestAnimationFrame(again); else stop();
+      }
+      put();
+      if(t) t.focus({ preventScroll: true });
+      marks.forEach(function(m){ window.addEventListener(m, stop, { capture: true, passive: true }); });
+      requestAnimationFrame(again);
+    }
+
+    /* ---- a picture opens from its own thumbnail ---------------------
+       Agreed by Pundir, 22 December 2026.
+       Pressing a thumbnail moves its picture from the grid to its place in
+       the view in .3s, and closing sends it back in .26s. The view is laid
+       out at its final size first. The script measures where the picture is
+       and where it started, and moves #bf between the two with transform,
+       so the larger file is sharp when it lands. The rest of the view fades
+       (.pv-in, .pv-out). Reduced motion, a browser without element.animate,
+       and a picture opened by its address all open at once, as before.
+       ---------------------------------------------------------------- */
+    var pvOn = '', pvMoves = [], pvAway = null, pvT = 0, pvY = 0,
+        PV_IN = 300, PV_OUT = 260, PV_FADE = 200, PV_EASE = 'cubic-bezier(.2,.6,.3,1)';
+
+    /* asked at each opening and closing, because a reader can turn reduced motion on while the page is open */
+    function pvCan(){ return !!bf.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    /* the picture in a thumbnail, if it has loaded */
+    function pvPic(a){ var im = a && a.querySelector('img'); return im && im.complete && im.naturalWidth ? im : null; }
+    function pvSeen(r){
+      var w = document.documentElement.clientWidth, h = window.innerHeight;
+      return Math.min(r.right, w) - Math.max(r.left, 0) > 24 && Math.min(r.bottom, h) - Math.max(r.top, 0) > 24;
+    }
+    /* a still picture is drawn on whole pixels of the screen and a moving one is not, so its place on the grid is
+       rounded the same way, and nothing twitches at either end */
+    function pvPlace(im){
+      var r = im.getBoundingClientRect(), d = window.devicePixelRatio || 1, q = function(v){ return Math.round(v * d) / d; },
+          l = q(r.left), t = q(r.top), e = q(r.right), f = q(r.bottom);
+      return { left: l, top: t, right: e, bottom: f, width: e - l, height: f - t };
+    }
+    function pvUnder(src){
+      bf.classList.toggle('pv-under', !!src);
+      bf.style.backgroundImage = src ? 'url("' + src + '")' : '';
+    }
+    function pvHide(a){
+      if(pvAway) pvAway.classList.remove('pv-away');
+      pvAway = a || null;
+      if(pvAway) pvAway.classList.add('pv-away');
+    }
+    function pvStop(){ pvMoves.forEach(function(m){ m.onfinish = null; m.cancel(); }); pvMoves = []; clearTimeout(pvT); }
+    /* the transform that lays the frame at home over the place r, and the one
+       that gives the artist mark the size and corner it has on a thumbnail */
+    function pvAt(r, home){
+      return 'translate(' + (r.left - home.left) + 'px,' + (r.top - home.top) + 'px) scale(' + (r.width / home.width) + ',' + (r.height / home.height) + ')';
+    }
+    function pvMark(s){ return 'translate(' + (12 - 10 / s) + 'px,' + (10 - 9 / s) + 'px) scale(' + (8.5 / 10.5 / s) + ')'; }
+    var PV_HOME = 'translate(0px,0px) scale(1,1)', PV_MARK = 'translate(0px,0px) scale(1)';
+    function pvMove(a, b, ma, mb, ms, end){
+      var o = { duration: ms, easing: PV_EASE, fill: 'both' }, m = bf.animate([{ transform: a }, { transform: b }], o);
+      pvMoves = [m];
+      try { pvMoves.push(bf.animate([{ transform: ma, transformOrigin: '100% 100%' }, { transform: mb, transformOrigin: '100% 100%' }],
+        { duration: o.duration, easing: PV_EASE, fill: 'both', pseudoElement: '::after' })); } catch(e){}
+      m.onfinish = end;
+    }
+
+    /* opening: r is the thumbnail's place, read before the view covered it */
+    function pvEnter(r, a){
+      var home = bf.getBoundingClientRect();
+      if(!home.width || !home.height) return;
+      pvOn = 'in';
+      /* The thumbnail's file lies under the larger one, which fades in over it. It stays there until the reader steps
+         on or the view is gone: a slow device can be late with the fade, so no timer may take it away. */
+      pvUnder(pvPic(a).currentSrc);
+      pvHide(a);
+      box.classList.add('pv-in');
+      pvMove(pvAt(r, home), PV_HOME, pvMark(r.width / home.width), PV_MARK, PV_IN, pvArrive);
+    }
+    /* the end of the opening, reached early if the reader presses anything */
+    function pvArrive(){
+      if(pvOn !== 'in') return;
+      pvOn = ''; pvStop(); pvHide(null);
+      box.classList.remove('pv-in');
+      capFit();
+    }
+    box.addEventListener('pointerdown', pvArrive, true);
+    document.addEventListener('keydown', function(e){ if(e.key !== 'Escape') pvArrive(); }, true);
+    /* the room a scrollbar takes, kept while a picture is open; 0 where scrollbars lie over the page */
+    function pvRoom(on){
+      var d = document.documentElement, sb = on ? window.innerWidth - d.clientWidth : 0;
+      d.classList.toggle('pv-gutter', sb > 0);
+      if(sb > 0) d.style.setProperty('--pv-sb', sb + 'px'); else d.style.removeProperty('--pv-sb');
+    }
+
+    /* closing: called before the view is taken down. It gives the picture's
+       place now, or null when the view should simply go. */
+    function pvBefore(now){
+      if(now || !pvCan()) return null;
+      var r = bf.getBoundingClientRect();
+      /* a zoomed picture, or one half way through a step, fades where it is */
+      r = { left: r.left, top: r.top, width: r.width, height: r.height,
+            fade: zs > 1 || (bimg.classList.contains('swap') && !bf.classList.contains('pv-under')) || bimg.classList.contains('failed') };
+      return r;
+    }
+    function pvLeave(r){
+      var a = thumb(cur), im = pvPic(a), to = im && pvPlace(im), home;
+      pvOn = 'out'; pvStop(); pvY = window.pageYOffset;
+      box.classList.remove('pv-in'); box.classList.add('pv-out');
+      if(r.fade || !to || !pvSeen(to)){
+        pvHide(null);
+        box.classList.add('pv-fade');
+        pvT = setTimeout(pvGone, PV_FADE);
+        return;
+      }
+      /* a frame that still clips after a zoom, or a drag on its way back, would cut the picture off as it leaves */
+      zReset();
+      home = bf.getBoundingClientRect();
+      pvHide(a);
+      pvMove(pvAt(r, home), pvAt(to, home), PV_MARK, pvMark(to.width / home.width), PV_OUT, pvGone);
+    }
+    function pvGone(){
+      if(pvOn !== 'out') return;
+      pvOn = ''; pvHide(null);
+      box.classList.remove('pv-out', 'pv-fade');
+      pvStop(); pvUnder(''); pvRoom(false);
+      bimg.removeAttribute('src'); zReset();
+    }
+    /* a reader who scrolls before the picture has landed gets the page at once. The browser's Back can move the page
+       too, and land() puts it back in the same frame, so the place is read after that. */
+    window.addEventListener('scroll', function(){
+      if(pvOn === 'out') requestAnimationFrame(function(){ if(pvOn === 'out' && Math.abs(window.pageYOffset - pvY) > 2) pvGone(); });
+    }, { passive: true });
 
     /* openBox and closeBox, not open and close: a plain function of either
        name at the top level of a classic script replaces window.open and
@@ -1708,19 +2152,23 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        or Back and Forward between two such addresses) shows that picture
        instead of closing the view. The entry is marked as the view's own,
        so the close control still leaves by Back. */
-    window.addEventListener('popstate', function(){
+    window.addEventListener('popstate', function(e){
       clearTimeout(backT);
       if(closing){ closing = false; shutIt(); return; }
       var i = slugIndex();
       if(box.classList.contains('open')){
-        if(i < 0){ shutIt(); return; }
+        if(i < 0){ shutIt(!!e.hasUAVisualTransition); return; }
         try { history.replaceState({ stillpointOpen:true }, '', '#' + IDS[i]); } catch(e){}
         goTo(i + 1);
       }
       else if(ours() && i >= 0) openBox(i, thumb(i));
     });
 
-    function openBox(i, from){
+    /* grow is true for a press on a thumbnail: the picture then opens from there */
+    function openBox(i, from, grow){
+      pvGone();
+      var im = grow && pvCan() ? pvPic(from) : null, start = im ? pvPlace(im) : null;
+      pvRoom(true);
       opener = from || null; cur = i;
       sy = window.pageYOffset || document.documentElement.scrollTop || 0;
       document.documentElement.classList.add('hold');
@@ -1728,6 +2176,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       shield(true);
       mark();
       paint(false);
+      if(start) pvEnter(start, from);
       /* focus the view, not the close control: focusing a button by script
          leaves its ring drawn, which looked like a stray box on the screen */
       box.focus();
@@ -2403,6 +2852,41 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 </noscript>
 <!-- discoverability:noscript:end -->
 
+<!-- article-end js begin -->
+<script>
+/* Continue reading: "Load more" shows the other articles as cards in the same list. Without this script every card shows. */
+(function (root) {
+  'use strict';
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '');
+  var btn = root.querySelector('.cr-load'), first = root.querySelector('.cr-later a'), open = false;
+  if (!btn || !first) return;
+  function show() { open = true; root.classList.add('is-open'); }
+  btn.addEventListener('click', function () { show(); first.focus({ preventScroll: true }); });
+  /* An article opens in the same window (Pundir, 22 December 2026). The Back button brings the reader to the same place, with the
+     list as long as it was: the click leaves a note in this page's own history entry, and the page reads it on the way back. */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { history.replaceState(Object.assign({}, history.state, { cr: { open: open, top: Math.round(root.getBoundingClientRect().top) } }), ''); } catch (x) {}
+  });
+  var note = null, nav = null;
+  try { note = history.state && history.state.cr; nav = performance.getEntriesByType('navigation')[0]; } catch (x) {}
+  if (!note || !nav || nav.type !== 'back_forward' || !root.offsetParent) return;
+  var moved = false, was = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  root.classList.add('cr-now');
+  if (note.open) show();
+  function put() { var d = moved ? 0 : root.getBoundingClientRect().top - note.top; if (d) window.scrollBy({ top: d, left: 0, behavior: 'instant' }); }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+  put(); requestAnimationFrame(put);
+  /* a page can still change height after it loads (the Canon draws its books late), so hold the place for three seconds or until the reader moves */
+  var watch = window.ResizeObserver && new ResizeObserver(put);
+  if (watch) watch.observe(document.body);
+  window.addEventListener('load', function () { put(); setTimeout(function () { put(); if (watch) watch.disconnect(); history.scrollRestoration = was; root.classList.remove('cr-now'); }, 3000); });
+})(document.querySelector('.cr'));
+</script>
+<!-- article-end js end -->
 <!-- site-menu begin -->
 <div id="share-panel" class="sp" popover role="dialog" aria-labelledby="sp-title" tabindex="-1" data-title="Still Point Gallery: The Collection">
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this page</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
@@ -2555,7 +3039,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        rests at the foot of the window, to the left of the link where the window is wide enough, so it does not cover the link. On a phone band.css keeps the sheet at the bottom edge. */
     function place() {
       if (!panel.classList.contains('sp-atend') || !opener || !panel.matches(':popover-open')) return;
-      var st = panel.style, r = opener.getBoundingClientRect(), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
+      var st = panel.style, r = fullRect(opener), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
       var head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0) + 8;
       var h = panel.scrollHeight + 2, below = r.top - head < h && H - 16 - r.bottom >= h;
       st.setProperty('--sp-t', below ? r.bottom + 'px' : 'auto');
@@ -2563,6 +3047,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var beside = !below && r.top - head < h && r.left - 12 - panel.offsetWidth >= 16;
       st.setProperty('--sp-r', Math.max(16, W - (beside ? r.left - 12 : r.right)) + 'px');
       st.setProperty('--sp-mh', (below ? H - 16 - r.bottom : H - 16 - head) + 'px');
+    }
+    /* the link's place at its full size, also when it is read while a press has it a little smaller */
+    function fullRect(el) {
+      var r = el.getBoundingClientRect(), c = getComputedStyle(el), s = parseFloat(c.scale) || 1;
+      if (s === 1) return r;
+      var o = c.transformOrigin.split(' '), l = r.left - parseFloat(o[0]) * (1 - s), t = r.top - parseFloat(o[1]) * (1 - s);
+      return { left: l, top: t, right: l + r.width / s, bottom: t + r.height / s };
     }
     window.addEventListener('resize', place);
     /* the script opens the panel itself, so it can close the menu first */
@@ -2638,6 +3129,49 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   function mark() { root.style.setProperty('--am-band', band.classList.contains('am-hide') ? '0px' : band.offsetHeight + 'px'); }
   function show() { if (band.classList.contains('am-hide')) { band.classList.remove('am-hide'); mark(); } }
   function hide() { if (!band.classList.contains('am-hide')) { band.classList.add('am-hide'); mark(); } }
+  function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* a press: the moment a mouse button goes down, and for a finger, a pen or the keyboard the click */
+  function onPress(el, f) {
+    var mouse = false;
+    el.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; if (mouse && !e.button) f(); });
+    el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
+  }
+
+  /* the dots on the i's hop: when a mouse arrives, on a press, and when the keyboard arrives. On a touch screen a press is a tap (the
+     click), so a finger that lands on the lettering to scroll the page moves nothing. A hop that has started always finishes.
+     The link is followed at once; nothing waits for the dots. */
+  var home = band.querySelector('.am-band-home'), logo = home && home.querySelector('.am-band-mark');
+  var lastDot = logo && Array.prototype.pop.call(Array.prototype.slice.call(logo.querySelectorAll('.am-dot')));
+  function hop() { if (lastDot && !still()) logo.classList.add('am-hop'); }
+  if (lastDot) {
+    ['animationend', 'animationcancel'].forEach(function (t) { lastDot.addEventListener(t, function () { logo.classList.remove('am-hop'); }); });
+    home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
+    onPress(home, hop);
+    home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
+    /* a touch screen has no hover, so there the dots hop once by themselves, on the first page of a visit, when it has loaded and the
+       band is in view. The note that they have is kept for the visit alone. */
+    var greet = function () {
+      try {
+        if (still() || !window.matchMedia('(hover: none)').matches || sessionStorage.getItem('am-hop')) return;
+        if (band.classList.contains('am-hide') || document.visibilityState === 'hidden') return;   /* the next page tries again */
+        sessionStorage.setItem('am-hop', '1');
+        hop();
+      } catch (e) {}
+    };
+    var greetSoon = function () { setTimeout(greet, 600); };
+    if (document.readyState === 'complete') greetSoon(); else window.addEventListener('load', greetSoon);
+  }
+
+  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
+  if (search) {
+    var tip = function () { if (!still()) search.classList.add('am-tip'); };
+    ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
+    search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
+    onPress(search, tip);
+  }
+
   var lastY = window.scrollY, acc = 0, queued = false;
   function update() {
     queued = false;
@@ -2709,9 +3243,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
     if (document.body) document.body.click();
     if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
-    var still = false;
-    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
-    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: still() ? 'auto' : 'smooth' });
   });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 

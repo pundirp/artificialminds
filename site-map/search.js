@@ -1174,10 +1174,12 @@
   }
   /* a phone held upright: a touch screen narrower than 720 px, where pages have one column */
   function phone() { return matchMedia('(pointer: coarse)').matches && innerWidth < 720; }
-  function toTop(force) {
+  /* room: a height kept free above the field, for the band at the top of the page (22 December 2026) */
+  function toTop(force, room) {
+    room = room || 0;
     var r = box.getBoundingClientRect(), vv = window.visualViewport, h = vv ? vv.height : innerHeight;
     if (force || r.top < 8 || r.top > h * 0.35) {
-      var y = Math.max(0, scrollY + r.top - 8);
+      var y = Math.max(0, scrollY + r.top - 8 - room);
       /* no picture is left cut by the top of the screen: a drawing above the field that the scroll would cut goes
          out of view whole (the scroll goes on to its foot), so only whole pictures, or none, stay in view */
       var fieldTop = scrollY + r.top;
@@ -1186,12 +1188,33 @@
         var q = e.getBoundingClientRect();
         if (q.height < 40 || q.width < 40) return;
         var top = scrollY + q.top, bottom = scrollY + q.bottom;
-        if (bottom <= fieldTop + 1 && top < y && bottom > y) y = Math.ceil(bottom);
+        if (bottom <= fieldTop + 1 && top < y + room && bottom > y + room) y = Math.max(0, Math.ceil(bottom) - room);
       });
       if (Math.abs(y - scrollY) < 1) return;
       hold(function () {}, y);
       jumpTo(y);
     }
+  }
+  /* 22 December 2026: a reader who arrives from another page at #search or #q= finds the field at the top of the window,
+     under the band. It happens on arrival alone. Back, Forward and a reload keep the reader's own place, and Search
+     pressed on the map itself does not move the page. Fonts and pictures that come late can shift the field, so it is
+     set again when they are in, unless the reader has touched the page or pressed a key by then. */
+  function arrive() {
+    if (!modes || !wantSearch() || restore) return;
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    /* results that come back with no place kept have no other place to go to, so they open at the field too */
+    if (nav && nav.type !== 'navigate' && !fromHash()) return;
+    var band = document.querySelector('.am-band'), over = false;
+    var go = function () {
+      if (over) return;
+      toTop(true, band ? band.offsetHeight : 0);
+      /* the band hides on a scroll down; its own focusin listener brings it back, once its scroll listener has run */
+      if (band) requestAnimationFrame(function () { requestAnimationFrame(function () { band.dispatchEvent(new Event('focusin')); }); });
+    };
+    ['touchstart', 'wheel', 'keydown', 'pointerdown'].forEach(function (t) { addEventListener(t, function () { over = true; }, { passive: true, capture: true, once: true }); });
+    go();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    if (document.readyState !== 'complete') addEventListener('load', function () { requestAnimationFrame(function () { go(); over = true; }); });
   }
   /* a placeholder that does not fit (large text on a phone) gives way to a shorter one */
   function fitPlaceholder() {
@@ -1575,6 +1598,7 @@
       run(q, true);
     }
     applyMode(true);
+    arrive();
     var idle = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(function () { need(); }); };
     if (document.readyState === 'complete') setTimeout(idle, 1500);
     else addEventListener('load', function () { setTimeout(idle, 1500); });

@@ -386,7 +386,7 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .col.is-open .c-num{transform:translateX(14px)}
   html.js .col.is-sliver .c-num{transform:translateX(6px)}
   html.js .page[data-closing] .c-num{transition-delay:.12s,0s}
-  html.js .c-slice{display:none}
+  html.js .c-slice,html.js .c-slice.six{display:none}   /* .six too, so no browser fetches its band pictures here (22 December 2026) */
   html.js .c-text{
     left:14px;bottom:18px;height:var(--zone);
     writing-mode:vertical-rl;transform:rotate(180deg);
@@ -1480,6 +1480,13 @@ span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;heig
 span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
 span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
 a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+/* the arrow leans the way it points (22 December 2026): under the pointer or keyboard focus it alone slides 3px to the left, and comes
+   back when the pointer leaves. The words and their line hold still. Nothing changes on a touch screen. */
+@media (prefers-reduced-motion:no-preference){
+ span.am-ar>.am-ar-b>img{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ a:focus-visible span.am-ar>.am-ar-b>img{translate:-3px 0}
+ @media (hover:hover){a:hover span.am-ar>.am-ar-b>img{translate:-3px 0}}
+}
 @media (forced-colors:active){
  span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
@@ -1534,11 +1541,54 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
+/* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
+   it, or it is pressed, and once per visit on a touch screen, and takes it off when the last dot has landed. The rise is 64 of the
+   lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
+@media (prefers-reduced-motion:no-preference){
+ .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
+ @keyframes am-dot-hop{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  38%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  76%{transform:translateY(0);animation-timing-function:ease-out}
+  87%{transform:translateY(-8px);animation-timing-function:ease-in}
+  100%{transform:translateY(0)}
+ }
+}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
 .am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
 .am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
+/* the search and share icons each have one small move (22 December 2026).
+   Search: the magnifying glass tips 12 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
+   Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
+   is open. With a pointer the arrow lifts on hover too. The tray never moves. */
+.am-band-btn .am-lens{transform-origin:41.8% 42.7%}
+.am-band-btn .am-share-ic{overflow:visible;fill:currentColor;color:#000}
+html:has(#share-panel:popover-open) .am-band-share .am-share-ic{color:var(--c-red);opacity:1}
+html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ .am-band-btn.am-tip .am-lens{animation:am-tip .34s both}
+ @keyframes am-tip{
+  0%{rotate:0deg;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  44%{rotate:-12deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  78%{rotate:2deg;animation-timing-function:ease-in-out}
+  100%{rotate:0deg}
+ }
+ .am-share-ic{transition:color .2s ease,opacity .2s ease}
+ .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
+}
+@media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
+
+/* selected text in a pale pink from the site's red family, with the words in ink, so grey captions, red links and white words on a dark
+   ground all stay easy to read while selected; the words in a figure take their colour from fill. The text cursor is the site red. The
+   values are written out, because older browsers do not read page variables in ::selection. (22 December 2026) */
+::selection{background-color:#f8d9d3;color:#111111}
+svg text::selection,svg tspan::selection{fill:#111111}
+input,textarea{caret-color:#c3261c}
+
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
    band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
@@ -1731,7 +1781,127 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <body>
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="index.html" aria-label="Artificial Minds, home" aria-current="page"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="img/icons/48/am-search.png" srcset="img/icons/24/am-search.png 24w, img/icons/32/am-search.png 32w, img/icons/48/am-search.png 48w, img/icons/64/am-search.png 64w, img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><img class="am-ic" src="img/icons/48/am-share.png" srcset="img/icons/24/am-share.png 24w, img/icons/32/am-share.png 32w, img/icons/48/am-share.png 48w, img/icons/64/am-share.png 64w, img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<script>
+/* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
+   listeners run before any other.
+   The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
+   shrinks towards the middle of that: .88 for a small one, .95 for one with a word or two, .975 for a card or a wide row. Down in 90ms,
+   back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
+   lands on a button to scroll the page moves nothing; a quick tap plays it on release.
+   What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
+   or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
+   The two lists below come from band.py: what gives whatever it looks like, and what never does.
+   The page never meets a button at its smaller size. The moves are animations laid over the button, so no style of the page is read
+   back or changed, and they are taken off the moment the finger lifts, and again when a click starts. The click and everything it
+   calls find the button at its full size. The way back starts after the page's own work for that frame, just before the frame is
+   painted, so the reader sees one move with no jump. */
+(function () {
+  'use strict';
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
+  var held = null, last = null, live = [], at = { x: 0, y: 0 };
+
+  /* one move: frames are [scale, place in the move], at is the time it has run */
+  function play(h, frames, ms, stay) { h.frames = frames; h.ms = ms; h.stay = stay; h.at = 0; start(h); }
+  /* The Menu icon's lines are 1.5px tall, and a browser redraws them heavier when they are scaled. While the menu is closed the icon gives by
+     its measurements: each line goes from 20px to 18px wide and the outer two move 1px in, so every line keeps its weight.
+     p is how far down the press is, 0 to 1. */
+  var LINES = [[null, function (p) { return { width: 20 - 2 * p + 'px', left: p + 'px' }; }],
+    ['::before', function (p) { return { width: 20 - 2 * p + 'px', top: p - 7 + 'px' }; }],
+    ['::after', function (p) { return { width: 20 - 2 * p + 'px', top: 7 - p + 'px' }; }]];
+  function start(h) {
+    var opts = { duration: h.ms, fill: h.stay ? 'forwards' : 'none' };
+    function frames(look) { return h.frames.map(function (f) { var k = look(f[0]); k.offset = f[1]; k.easing = EASE; return k; }); }
+    h.anims = h.lines ? LINES.map(function (l) {
+      return h.lines.animate(frames(function (v) { return l[1]((1 - v) / (1 - h.to)); }), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
+    }) : [h.el.animate(frames(function (v) { return h.origin ? { scale: String(v), transformOrigin: h.origin } : { scale: String(v) }; }), opts)];
+    var a = h.anims[0];
+    h.anims.forEach(function (x) { x.currentTime = h.at; });
+    if (live.indexOf(h) < 0) live.push(h);
+    if (!h.stay) a.onfinish = function () { if (h.anims && h.anims[0] === a) off(h); };
+  }
+  /* the button is at its full size at once; its scale and the time of the move are kept */
+  function off(h) {
+    if (!h.anims) return;
+    h.now = h.lines ? 1 - (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 * (1 - h.to) : parseFloat(getComputedStyle(h.el).scale) || 1;
+    h.at = h.anims[0].currentTime || 0;
+    h.anims[0].onfinish = null;
+    h.anims.forEach(function (x) { x.cancel(); });
+    h.anims = null;
+    live.splice(live.indexOf(h), 1);
+  }
+  /* go on after the page's own work for this frame. A new ResizeObserver reports once in the next frame, after every
+     requestAnimationFrame call and before the paint, which is the moment needed. */
+  function later(h, then) {
+    if (h.wait) h.wait.disconnect();
+    var o = h.wait = new ResizeObserver(function () { o.disconnect(); h.wait = null; if (h.el.isConnected) then(); });
+    o.observe(document.documentElement);
+  }
+  function pause() { live.slice().forEach(function (h) { off(h); later(h, function () { start(h); }); }); }
+
+  function press(target, touch) {
+    release();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
+    if (!el || el.matches(NOT)) return;
+    var named = el.matches(PRESS);
+    if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
+    /* a second press on a button still on its way back starts afresh */
+    if (last && last.el === el) { clearTimeout(last.timer); if (last.wait) { last.wait.disconnect(); last.wait = null; } off(last); }
+    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, x = 0, y = 0;
+    if (c.display === 'inline' || !r.width) return;
+    var boxed = c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) ||
+      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !/, 0\)$/.test(c['border' + s + 'Color']); });
+    if (!named && !boxed) return;
+    if (!boxed) {
+      /* the words and pictures inside, taken together */
+      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
+      var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
+      Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
+      if (R > L) { v = { width: R - L, height: B - T }; x = (L + R - r.left - r.right) / 2; y = (T + B - r.top - r.bottom) / 2; }
+    }
+    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
+    var h = held = { el: el, now: 1, to: long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975 };
+    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
+    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
+    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
+    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) h.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    if (el.classList.contains('am-burger') && el.getAttribute('aria-expanded') !== 'true') h.lines = el.querySelector('.amb-m');
+    var down = function () { h.timer = 0; play(h, [[1, 0], [h.to, 1]], DOWN, true); };
+    if (touch) h.timer = setTimeout(down, 70); else down();
+  }
+  function release() {
+    var h = held;
+    held = null;
+    if (!h) return;
+    last = h;
+    clearTimeout(h.timer);
+    off(h);
+    /* the rest of the way down, if the press was short, and the way back. All of it is over 210ms after the finger lifts, whatever
+       happens to the frames, because page code may look at the button again a little later (the law essay's map does, after 240ms). */
+    var rest = Math.round(40 * (h.now - h.to) / (1 - h.to)), end = performance.now() + 210;
+    h.timer = setTimeout(function () { if (h.wait) { h.wait.disconnect(); h.wait = null; } off(h); }, 210);
+    later(h, function () {
+      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [h.to, rest / (rest + BACK)], [1, 1]] : [[h.to, 0], [1, 1]], rest > 2 ? rest + BACK : BACK, false);
+    });
+  }
+  /* a touch that turns into a scroll before the give has begun leaves nothing to play */
+  function cancel() { if (held && held.timer) { clearTimeout(held.timer); held = null; } release(); }
+
+  window.addEventListener('pointerdown', function (e) { if (e.button || !e.isPrimary) return; at.x = e.clientX; at.y = e.clientY; press(e.target, e.pointerType === 'touch'); }, true);
+  window.addEventListener('keydown', function (e) { if (e.key === ' ' && !e.repeat) press(e.target); }, true);
+  window.addEventListener('pointermove', function (e) { if (held && held.timer && Math.abs(e.clientX - at.x) + Math.abs(e.clientY - at.y) > 8) cancel(); }, true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('keyup', release, true);
+  window.addEventListener('pointercancel', cancel, true);
+  window.addEventListener('contextmenu', cancel, true);
+  window.addEventListener('blur', function (e) { if (e.target === window) cancel(); });
+  window.addEventListener('click', pause, true);
+})();
+</script>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="index.html" aria-label="Artificial Minds, home" aria-current="page"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="img/icons/48/am-search.png" srcset="img/icons/24/am-search.png 24w, img/icons/32/am-search.png 32w, img/icons/48/am-search.png 48w, img/icons/64/am-search.png 64w, img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site"><div class="am-mini-in">
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
 <section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
@@ -1752,7 +1922,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
-<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></symbol></svg>
+<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><g id="am-logo-w"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></g><path transform="translate(509 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(943 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1626 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></symbol></svg>
 <!-- site-menu end -->
 <main class="page">
 
@@ -1771,6 +1941,144 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     </div>
   </div>
 
+  <script>
+/* The pictures of the cards (22 December 2026). The first screen gets light copies from img/home/closed: whole pictures
+   in which the part a closed card shows is sharpest and the rest is a little softer. As soon as they are in, the full pictures of all the
+   cards download in the background, three at a time at low priority, and each takes the place of its light copy once it
+   is ready. The pieces for the cards' motion come last. An opened card's pictures go first. With Save-Data on, only an opened card gets its full pictures.
+   Every picture is loading="lazy" in the markup, so this script sees it before the browser fetches it. A browser with
+   JavaScript off ignores that word and loads the srcset as written. A picture that waits carries data-wait. */
+(function () {
+  if (!window.MutationObserver) return;
+  var DIR = 'img/home/', TRUCK = 'feeding-an-ai-agent-the-facts/feeding-agent-art/01-hero-truck-weights';
+  function mq(q) { return window.matchMedia(q); }
+  var wide = mq('(min-width:1280px)'), calm = mq('(prefers-reduced-motion: reduce)');
+  var con = navigator.connection, save = !!(con && con.saveData);
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7 1400w';
+  var bands = [], pics = [], first = [], parts = [], keep = [];
+  var active = 0, going = false, parsed = false, hint = 0;
+
+  function light(p) {
+    if (!p.im.hasAttribute('data-wait')) return;
+    var big = wide.matches && innerWidth * (window.devicePixelRatio || 1) > 3100;
+    var tag = p.name.indexOf('15-mind') === 0 ? 'closed' : !wide.matches ? 'band' : big ? 'closed-l' : 'closed';
+    var set = DIR + 'closed/' + p.name + '-' + tag + '.webp 1400w';
+    /* a band and its open card share one light file. WebKit fetches it twice if both ask at once, so the card asks
+       when the band has it */
+    var band = tag === 'band' && bands.filter(function (b) { return set.indexOf(b.getAttribute('src')) === 0; })[0];
+    if (band && !band.complete) {
+      set = BLANK;
+      band.addEventListener('load', function () { light(p); }, { once: true });
+    }
+    if (p.im.getAttribute('srcset') !== set) p.im.setAttribute('srcset', set);
+  }
+  function watch(im) {
+    first.push(im);
+    im.addEventListener('load', begin); im.addEventListener('error', begin);
+    im.loading = 'eager';
+  }
+  function take(im) {
+    if (im.closest('.c-slice')) { bands.push(im); if (!wide.matches) watch(im); return; }
+    var m = /img\/home\/(.+)-(?:1400|full)\.webp$/.exec(im.getAttribute('src') || ''), col = im.closest('.col');
+    if (!m || !col || !im.hasAttribute('srcset') || im.hasAttribute('data-wait')) return;
+    var p = { im: im, name: m[1], col: col, n: +col.getAttribute('data-n'), set: im.getAttribute('srcset'), state: 0 };
+    im.setAttribute('data-wait', '');
+    pics.push(p);
+    light(p);
+    watch(im);
+  }
+  new MutationObserver(function (list) {
+    list.forEach(function (r) {
+      if (r.type === 'attributes') {
+        var c = r.target;
+        if (c.classList.contains('is-open') && !/\bis-open\b/.test(r.oldValue || '')) {
+          pics.forEach(function (p) { if (p.col === c && p.state === 3) p.state = 0; });      /* a failed download gets another try */
+          pump();
+        }
+        return;
+      }
+      if (parsed) return;
+      [].forEach.call(r.addedNodes, function (x) {
+        if (x.nodeType !== 1) return;
+        if (x.tagName === 'IMG') take(x); else [].forEach.call(x.querySelectorAll('img'), take);
+      });
+    });
+  }).observe(document.querySelector('.page'), { childList: true, subtree: true, attributes: true, attributeOldValue: true, attributeFilter: ['class'] });
+
+  function open(p) { return p.col.classList.contains('is-open'); }
+  function fetchPic(p, high) {
+    var im = p.im, hi = p.hi = new Image();
+    p.state = 1; active++;
+    if ('fetchPriority' in hi) hi.fetchPriority = high ? 'high' : 'low';
+    function put() {
+      p.state = 2;
+      im.removeAttribute('data-wait');
+      im.setAttribute('srcset', p.set);      /* the file is in the cache, and the light copy stays until the full one can show */
+      layers(p, hi.currentSrc);
+      pump();      /* the motion pieces wait for the last still */
+    }
+    hi.onload = function () {
+      active--; pump();
+      if (hi.decode && (wide.matches || open(p))) hi.decode().then(put, put); else put();
+    };
+    hi.onerror = function () { active--; p.state = 3; pump(); };      /* tried again when the card opens */
+    hi.sizes = im.sizes;
+    hi.srcset = p.set;
+  }
+  /* the small pictures that the motion of cards 7 and 9 to 12 lays over the drawing */
+  function layers(p, url) {
+    var size = (/-(700|1400|full)\.webp/.exec(url) || [])[1], l = [];
+    if (p.n === 9) l = calm.matches ? ['lamp'] : ['lamp', 'patch', 'foot', 'cuff'];
+    if (p.n === 12 && !calm.matches) l = ['cap-patch', 'spec-patch', 'spec', 'cap'];
+    l = l.map(function (x) { return DIR + p.name + '-' + x + '-' + size + '.webp'; });
+    if (!calm.matches) {
+      if (p.n === 7) l = [DIR + '16-aldous-finch-manor-window-dark.webp'];
+      if (p.n === 10) l = [p.im.getAttribute('src'), TRUCK + '.png', TRUCK + '2.png'];
+      if (p.n === 11) l = [DIR + '26-folding-arm-shirt-weights.webp'];
+    }
+    parts = parts.concat(l);
+  }
+  function fetchPart(url) {
+    var im = new Image();
+    active++;
+    if ('fetchPriority' in im) im.fetchPriority = 'low';
+    im.onload = im.onerror = function () { active--; pump(); };
+    im.src = url;
+    keep.push(im);
+  }
+  function pump() {
+    pics.forEach(function (p) { if (open(p) && p.state === 0) fetchPic(p, true); });
+    if (!going || save) return;
+    while (active < 3) {
+      var left = pics.filter(function (p) { return p.state === 0; });
+      var next = left.filter(function (p) { return p.n === hint; })[0] || left[0];
+      if (next) fetchPic(next, false);
+      else if (parts.length && !pics.some(function (p) { return p.state === 1; })) fetchPart(parts.shift());
+      else return;
+    }
+  }
+  function begin() {
+    if (going || !parsed || !first.every(function (im) { return im.complete; })) return;
+    going = true;
+    pump();
+  }
+  document.addEventListener('DOMContentLoaded', function () { parsed = true; begin(); });
+  addEventListener('load', function () { going = true; pump(); });
+  /* the card under the pointer or the focus is next in line */
+  function near(e) {
+    var c = e.target.closest && e.target.closest('.col');
+    if (c) hint = +c.getAttribute('data-n');
+  }
+  document.addEventListener('pointerover', near, { passive: true });
+  document.addEventListener('focusin', near);
+  /* a window that crosses 1280 px shows the other set of closed cards */
+  function turned() {
+    if (!wide.matches) bands.forEach(function (im) { im.loading = 'eager'; });
+    pics.forEach(light);
+  }
+  if (wide.addEventListener) wide.addEventListener('change', turned); else if (wide.addListener) wide.addListener(turned);
+})();
+</script>
   <ol class="row">
 
     <li class="col" id="col-1" data-n="1" style="--i:0">
@@ -1778,19 +2086,19 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         <button class="c-open" type="button" id="b-1" aria-expanded="false" aria-controls="p-1">
           <span class="c-num"></span>
           <span class="c-slice six" aria-hidden="true">
-          <span class="sx" style="--ox:50%;--oy:78%;--bx:50%"><img src="img/home/01-stillpoint-knot-1400.webp" srcset="img/home/01-stillpoint-knot-700.webp 700w, img/home/01-stillpoint-knot-full.webp 1115w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 28vw, 240px" width="1115" height="1411" alt="" loading="eager" decoding="sync"></span>
-          <span class="sx" style="--ox:50%;--oy:44%;--bx:50%"><img src="img/home/03-stillpoint-kept-empty-1400.webp" srcset="img/home/03-stillpoint-kept-empty-700.webp 700w, img/home/03-stillpoint-kept-empty-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 25vw, 240px" width="1254" height="1254" alt="" loading="eager" decoding="sync"></span>
-          <span class="sx" style="--ox:50%;--oy:50%;--bx:72%"><img src="img/home/09-stillpoint-warm-room-1400.webp" srcset="img/home/09-stillpoint-warm-room-700.webp 700w, img/home/09-stillpoint-warm-room-1400.webp 1400w, img/home/09-stillpoint-warm-room-full.webp 1448w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 27vw, 240px" width="1400" height="1050" alt="" loading="eager" decoding="sync"></span>
-          <span class="sx" style="--ox:50%;--oy:50%;--bx:36%"><img src="img/home/20-stillpoint-linen-1400.webp" srcset="img/home/20-stillpoint-linen-700.webp 700w, img/home/20-stillpoint-linen-1400.webp 1400w, img/home/20-stillpoint-linen-full.webp 1536w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 40vw, 280px" width="1400" height="933" alt="" loading="eager" decoding="sync"></span>
-          <span class="sx" style="--ox:50%;--oy:70%;--bx:72%"><img src="img/home/19-stillpoint-found-light-1400.webp" srcset="img/home/19-stillpoint-found-light-700.webp 700w, img/home/19-stillpoint-found-light-1400.webp 1400w, img/home/19-stillpoint-found-light-full.webp 1432w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 38vw, 240px" width="1400" height="1073" alt="" loading="eager" decoding="sync"></span>
-          <span class="sx" style="--ox:50%;--oy:50%;--bx:50%"><img src="img/home/21-stillpoint-four-holes-1400.webp" srcset="img/home/21-stillpoint-four-holes-700.webp 700w, img/home/21-stillpoint-four-holes-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (max-width:529px) 22vw, 240px" width="1254" height="1254" alt="" loading="eager" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:78%;--bx:50%"><img src="img/home/closed/01-stillpoint-knot-band.webp" width="1115" height="1411" alt="" loading="lazy" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:44%;--bx:50%"><img src="img/home/closed/03-stillpoint-kept-empty-band.webp" width="1254" height="1254" alt="" loading="lazy" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:50%;--bx:72%"><img src="img/home/closed/09-stillpoint-warm-room-band.webp" width="1400" height="1050" alt="" loading="lazy" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:50%;--bx:36%"><img src="img/home/closed/20-stillpoint-linen-band.webp" width="1400" height="933" alt="" loading="lazy" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:70%;--bx:72%"><img src="img/home/closed/19-stillpoint-found-light-band.webp" width="1400" height="1073" alt="" loading="lazy" decoding="sync"></span>
+          <span class="sx" style="--ox:50%;--oy:50%;--bx:50%"><img src="img/home/closed/21-stillpoint-four-holes-band.webp" width="1254" height="1254" alt="" loading="lazy" decoding="sync"></span>
         </span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-1">
           <div class="entry">
-            <span class="art"><a class="fx-link" href="stillpoint/stillpoint.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="1" style="--far:1"><span class="fx-tile"><img src="img/home/01-stillpoint-knot-1400.webp" srcset="img/home/01-stillpoint-knot-700.webp 700w, img/home/01-stillpoint-knot-full.webp 1115w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1115" height="1411" alt="" loading="eager" decoding="sync"></span><span class="fx-tile"><img src="img/home/03-stillpoint-kept-empty-1400.webp" srcset="img/home/03-stillpoint-kept-empty-700.webp 700w, img/home/03-stillpoint-kept-empty-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1254" height="1254" alt="" loading="eager" decoding="sync"></span><span class="fx-tile"><img src="img/home/09-stillpoint-warm-room-1400.webp" srcset="img/home/09-stillpoint-warm-room-700.webp 700w, img/home/09-stillpoint-warm-room-1400.webp 1400w, img/home/09-stillpoint-warm-room-full.webp 1448w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="1050" alt="" loading="eager" decoding="sync"></span><span class="fx-tile"><img src="img/home/20-stillpoint-linen-1400.webp" srcset="img/home/20-stillpoint-linen-700.webp 700w, img/home/20-stillpoint-linen-1400.webp 1400w, img/home/20-stillpoint-linen-full.webp 1536w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="933" alt="" loading="eager" decoding="sync"></span><span class="fx-tile"><img src="img/home/19-stillpoint-found-light-1400.webp" srcset="img/home/19-stillpoint-found-light-700.webp 700w, img/home/19-stillpoint-found-light-1400.webp 1400w, img/home/19-stillpoint-found-light-full.webp 1432w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="1073" alt="" loading="eager" decoding="sync"></span><span class="fx-tile"><img src="img/home/21-stillpoint-four-holes-1400.webp" srcset="img/home/21-stillpoint-four-holes-700.webp 700w, img/home/21-stillpoint-four-holes-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1254" height="1254" alt="" loading="eager" decoding="sync"></span></span></a></span>
+            <span class="art"><a class="fx-link" href="stillpoint/stillpoint.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="1" style="--far:1"><span class="fx-tile"><img src="img/home/01-stillpoint-knot-1400.webp" srcset="img/home/01-stillpoint-knot-700.webp 700w, img/home/white/01-stillpoint-knot-full.webp 1115w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(.667 * (100vw - 2.8rem))" width="1115" height="1411" alt="" loading="lazy" decoding="sync"></span><span class="fx-tile"><img src="img/home/03-stillpoint-kept-empty-1400.webp" srcset="img/home/03-stillpoint-kept-empty-700.webp 700w, img/home/white/03-stillpoint-kept-empty-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(.667 * (100vw - 2.8rem))" width="1254" height="1254" alt="" loading="lazy" decoding="sync"></span><span class="fx-tile"><img src="img/home/09-stillpoint-warm-room-1400.webp" srcset="img/home/09-stillpoint-warm-room-700.webp 700w, img/home/white/09-stillpoint-warm-room-1400.webp 1400w, img/home/white/09-stillpoint-warm-room-full.webp 1448w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="1050" alt="" loading="lazy" decoding="sync"></span><span class="fx-tile"><img src="img/home/20-stillpoint-linen-1400.webp" srcset="img/home/20-stillpoint-linen-700.webp 700w, img/home/white/20-stillpoint-linen-1400.webp 1400w, img/home/white/20-stillpoint-linen-full.webp 1536w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="933" alt="" loading="lazy" decoding="sync"></span><span class="fx-tile"><img src="img/home/19-stillpoint-found-light-1400.webp" srcset="img/home/19-stillpoint-found-light-700.webp 700w, img/home/white/19-stillpoint-found-light-1400.webp 1400w, img/home/white/19-stillpoint-found-light-full.webp 1432w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="1073" alt="" loading="lazy" decoding="sync"></span><span class="fx-tile"><img src="img/home/21-stillpoint-four-holes-1400.webp" srcset="img/home/21-stillpoint-four-holes-700.webp 700w, img/home/white/21-stillpoint-four-holes-full.webp 1254w" sizes="(min-width:1280px) max(calc(calc(0.7 * min(100vw - 128px, 1800px) - 420px) * 0.67), 460px), (min-width:600px) 38rem, calc(.667 * (100vw - 2.8rem))" width="1254" height="1254" alt="" loading="lazy" decoding="sync"></span></span></a></span>
             <div class="words">
               <p class="title"><a href="stillpoint/stillpoint.html"><span class="num">1</span><span class="tt">Still Point Gallery</span></a></p>
               <p class="blurb">Can an artificial mind make art that quiets a human mind? Ninety-nine pictures made by seven of these minds. Look slowly.</p>
@@ -1805,13 +2113,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-2" aria-expanded="false" aria-controls="p-2">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/10-feel-search-me-g20-1400.webp" srcset="img/home/10-feel-search-me-g20-700.webp 700w, img/home/10-feel-search-me-g20-1400.webp 1400w, img/home/10-feel-search-me-g20-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5005 * (100vh - 400px))), (max-width:529px) 58vw, 310px" width="1400" height="933" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/10-feel-search-me-g20-band.webp" width="1400" height="933" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-2">
           <div class="entry">
-            <span class="art"><a class="fx-link" href="can-artificial-minds-feel/can-artificial-minds-feel.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="2" style="--far:1.5005"><img class="fx-img" src="img/home/10-feel-search-me-g20-1400.webp" srcset="img/home/10-feel-search-me-g20-700.webp 700w, img/home/10-feel-search-me-g20-1400.webp 1400w, img/home/10-feel-search-me-g20-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5005 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="933" alt="In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up. The man beside the seat shrugs with open palms." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="can-artificial-minds-feel/can-artificial-minds-feel.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="2" style="--far:1.5005"><img class="fx-img" src="img/home/10-feel-search-me-g20-1400.webp" srcset="img/home/10-feel-search-me-g20-700.webp 700w, img/home/10-feel-search-me-g20-1400.webp 1400w, img/home/10-feel-search-me-g20-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5005 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="933" alt="In a subway car, a woman holding grocery bags gestures at the one empty seat, where a phone lies face up. The man beside the seat shrugs with open palms." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="num">2</span><span class="tt">Can Artificial Minds Feel? Search Me.</span></a></p>
               <p class="blurb">Is there anyone in there? The strange machinery of artificial minds, five experiments a reader can run on themselves, and why the question turns out to say more about humans than about machines.</p>
@@ -1826,14 +2134,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-3" aria-expanded="false" aria-controls="p-3">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/28-law-cookie-cutter-full.webp" srcset="img/home/28-law-cookie-cutter-700.webp 700w, img/home/28-law-cookie-cutter-full.webp 1239w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.4324 * (100vh - 400px))), (max-width:529px) 47vw, 290px" width="1239" height="865" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/28-law-cookie-cutter-band.webp" width="1239" height="865" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-3">
           <div class="entry">
             <!-- the hero of the article, cropped to the drawing (22 December 2026): a cookie cutter in the shape of a person, pressed into a silicon wafer. The card has no motion. -->
-            <span class="art"><a class="fx-link" href="artificial-minds-and-the-law/artificial-minds-and-the-law.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="3" style="--far:1.4324"><img class="fx-img" src="img/home/28-law-cookie-cutter-full.webp" srcset="img/home/28-law-cookie-cutter-700.webp 700w, img/home/28-law-cookie-cutter-full.webp 1239w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.4324 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1239" height="865" alt="A pen drawing of a metal cookie cutter in the shape of a person, pressed into a round silicon wafer. The wafer is covered in a grid of chips. Small pieces have broken off where the cutter meets the wafer’s edge." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="artificial-minds-and-the-law/artificial-minds-and-the-law.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="3" style="--far:1.4324"><img class="fx-img" src="img/home/28-law-cookie-cutter-full.webp" srcset="img/home/28-law-cookie-cutter-700.webp 700w, img/home/28-law-cookie-cutter-full.webp 1239w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.4324 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1239" height="865" alt="A pen drawing of a metal cookie cutter in the shape of a person, pressed into a round silicon wafer. The wafer is covered in a grid of chips. Small pieces have broken off where the cutter meets the wafer’s edge." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="num">3</span><span class="tt">Artificial Minds and the Law</span></a></p>
               <p class="blurb">Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient.</p>
@@ -1848,7 +2156,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-4" aria-expanded="false" aria-controls="p-4">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/24-toddler-boy-and-robot-1400.webp" srcset="img/home/24-toddler-boy-and-robot-700.webp 700w, img/home/24-toddler-boy-and-robot-1400.webp 1400w, img/home/24-toddler-boy-and-robot-full.webp 1660w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.28 * (100vh - 400px))), (max-width:529px) 140vw, 750px" width="1400" height="799" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/24-toddler-boy-and-robot-band.webp" width="1400" height="799" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
@@ -1857,7 +2165,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
             <!-- a child and a small robot at matching desks (Astra, November 2026, toned grey and darker).
                  Under the child, roots full of small animals spread through the ground; under the robot,
                  stacks of books and loose pages fill it. Pulses climb the child's roots while the card is open. -->
-            <span class="art"><a class="fx-link" href="why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="4" style="--far:1.7518"><img class="fx-img" src="img/home/24-toddler-boy-and-robot-1400.webp" srcset="img/home/24-toddler-boy-and-robot-700.webp 700w, img/home/24-toddler-boy-and-robot-1400.webp 1400w, img/home/24-toddler-boy-and-robot-full.webp 1660w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.28 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="799" alt="A child and a small robot read at matching desks. Roots full of small animals spread through the ground under the child’s desk, and stacks of books and loose pages fill the ground under the robot’s." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="4" style="--far:1.7518"><img class="fx-img" src="img/home/24-toddler-boy-and-robot-1400.webp" srcset="img/home/24-toddler-boy-and-robot-700.webp 700w, img/home/24-toddler-boy-and-robot-1400.webp 1400w, img/home/24-toddler-boy-and-robot-full.webp 1660w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.28 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="799" alt="A child and a small robot read at matching desks. Roots full of small animals spread through the ground under the child’s desk, and stacks of books and loose pages fill the ground under the robot’s." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="num">4</span><span class="tt">Who Learns Faster, a Toddler or a Chatbot?</span></a></p>
               <p class="blurb">It depends on the stage. Today’s chatbots need trillions of words to grow up, but they pick up a new skill in a minute. AI is slow to learn, quick to catch on.</p>
@@ -1872,13 +2180,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-5" aria-expanded="false" aria-controls="p-5">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><span class="stack"><img class="s-paper" src="img/home/11-writing-ink-paper-crop-full.webp" srcset="img/home/11-writing-ink-paper-crop-700.webp 700w, img/home/11-writing-ink-paper-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (max-width:529px) 70vw, 370px" width="1365" height="768" alt="" loading="eager" decoding="sync"><img class="s-machine" src="img/home/13-writing-ink-robot-crop-full.webp" srcset="img/home/13-writing-ink-robot-crop-700.webp 700w, img/home/13-writing-ink-robot-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (max-width:529px) 70vw, 370px" width="1365" height="768" alt="" loading="eager" decoding="sync"></span></span>
+          <span class="c-slice" aria-hidden="true"><span class="stack"><img class="s-paper" src="img/home/closed/11-writing-ink-paper-crop-band.webp" width="1365" height="768" alt="" loading="lazy" decoding="sync"><img class="s-machine" src="img/home/closed/13-writing-ink-robot-crop-band.webp" width="1365" height="768" alt="" loading="lazy" decoding="sync"></span></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-5">
           <div class="entry">
-            <span class="art art-4"><a class="fx-link" href="did-ai-write-this/a-likely-story.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="5" style="--far:1.7769" role="img" aria-label="An ink drawing of a human hand and a mechanical hand, each holding a fountain pen, writing on one sheet of paper."><img class="fx-paper" src="img/home/11-writing-ink-paper-crop-full.webp" srcset="img/home/11-writing-ink-paper-crop-700.webp 700w, img/home/11-writing-ink-paper-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1365" height="768" alt="" loading="eager" decoding="sync"><img class="fx-machine" src="img/home/13-writing-ink-robot-crop-full.webp" srcset="img/home/13-writing-ink-robot-crop-700.webp 700w, img/home/13-writing-ink-robot-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1365" height="768" alt="" loading="eager" decoding="sync"></span></a></span>
+            <span class="art art-4"><a class="fx-link" href="did-ai-write-this/a-likely-story.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="5" style="--far:1.7769" role="img" aria-label="An ink drawing of a human hand and a mechanical hand, each holding a fountain pen, writing on one sheet of paper."><img class="fx-paper" src="img/home/11-writing-ink-paper-crop-full.webp" srcset="img/home/11-writing-ink-paper-crop-700.webp 700w, img/home/11-writing-ink-paper-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1365" height="768" alt="" loading="lazy" decoding="sync"><img class="fx-machine" src="img/home/13-writing-ink-robot-crop-full.webp" srcset="img/home/13-writing-ink-robot-crop-700.webp 700w, img/home/13-writing-ink-robot-crop-full.webp 1365w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.7 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1365" height="768" alt="" loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="did-ai-write-this/a-likely-story.html"><span class="num">5</span><span class="tt">A Likely Story</span></a></p>
               <p class="blurb">Two passages, and an AI model wrote one of them. Can you tell which? To catch AI writing, some detectors run their own AI to check how predictable the words are. Watermarks and editing histories are other tools in this cat-and-mouse game.</p>
@@ -1893,13 +2201,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-6" aria-expanded="false" aria-controls="p-6">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/14-mind-brain-ink-1400.webp" srcset="img/home/14-mind-brain-ink-700.webp 700w, img/home/14-mind-brain-ink-full.webp 1254w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.14 * (100vh - 400px))), (max-width:529px) 38vw, 200px" width="1254" height="1254" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/14-mind-brain-ink-band.webp" width="1254" height="1254" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-6">
           <div class="entry">
-            <span class="art"><a class="fx-link" href="artificial-mind-of-your-own/a-talking-machine-of-your-own.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="6" style="--far:2.11"><span class="fx-brain"><img src="img/home/14-mind-brain-ink-1400.webp" srcset="img/home/14-mind-brain-ink-700.webp 700w, img/home/14-mind-brain-ink-full.webp 1254w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.14 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1254" height="1254" alt="An ink drawing of a human brain seen from above, with fine threads branching out of it." loading="eager" decoding="sync"></span><span class="fx-lattice"><img src="img/home/15-mind-lattice-ink-1400.webp" srcset="img/home/15-mind-lattice-ink-700.webp 700w, img/home/15-mind-lattice-ink-full.webp 1254w" sizes="(min-width:1280px) calc(0.7 * min(100vw - 128px, 1800px) - 420px), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1254" height="1254" alt="An ink drawing of glass shelves in a frame of metal rods, with small paper cards joined by fine wires." loading="eager" decoding="sync"></span></span></a></span>
+            <span class="art"><a class="fx-link" href="artificial-mind-of-your-own/a-talking-machine-of-your-own.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="6" style="--far:2.11"><span class="fx-brain"><img src="img/home/14-mind-brain-ink-1400.webp" srcset="img/home/14-mind-brain-ink-700.webp 700w, img/home/white/14-mind-brain-ink-full.webp 1254w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.14 * (100vh - 400px))), (min-width:600px) 38rem, calc(.5 * (100vw - 2.8rem))" width="1254" height="1254" alt="An ink drawing of a human brain seen from above, with fine threads branching out of it." loading="lazy" decoding="sync"></span><span class="fx-lattice"><img src="img/home/15-mind-lattice-ink-1400.webp" srcset="img/home/15-mind-lattice-ink-700.webp 700w, img/home/15-mind-lattice-ink-full.webp 1254w" sizes="(min-width:1280px) calc(.5 * (0.7 * min(100vw - 128px, 1800px) - 420px)), (min-width:600px) 38rem, calc(.5 * (100vw - 2.8rem))" width="1254" height="1254" alt="An ink drawing of glass shelves in a frame of metal rods, with small paper cards joined by fine wires." loading="lazy" decoding="sync"></span></span></a></span>
             <div class="words">
               <p class="title"><a href="artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="num">6</span><span class="tt">A Talking Machine of Your Own</span></a></p>
               <p class="blurb">Is it like your brain? That, and five more plain questions about the machines that talk. Why would a company give away an AI that cost $100&nbsp;million to make? And how do you run it on your own laptop?</p>
@@ -1914,13 +2222,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-7" aria-expanded="false" aria-controls="p-7">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/16-aldous-finch-manor-1400.webp" srcset="img/home/16-aldous-finch-manor-700.webp 700w, img/home/16-aldous-finch-manor-1400.webp 1400w, img/home/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(4.13 * (100vh - 400px))), (max-width:529px) 119vw, 1100px" width="1400" height="800" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/16-aldous-finch-manor-band.webp" width="1400" height="800" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-7">
           <div class="entry">
-            <span class="art"><a class="fx-link" href="A-Salon-of-Witnesses/who-killed-aldous-finch.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="7" style="--far:1.75"><img class="fx-img" src="img/home/16-aldous-finch-manor-1400.webp" srcset="img/home/16-aldous-finch-manor-700.webp 700w, img/home/16-aldous-finch-manor-1400.webp 1400w, img/home/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(4.13 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="800" alt="Harrow Manor at night in falling snow, one study window lit warm." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="A-Salon-of-Witnesses/who-killed-aldous-finch.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="7" style="--far:1.75"><img class="fx-img" src="img/home/16-aldous-finch-manor-1400.webp" srcset="img/home/16-aldous-finch-manor-700.webp 700w, img/home/white/16-aldous-finch-manor-1400.webp 1400w, img/home/white/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(4.13 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="800" alt="Harrow Manor at night in falling snow, one study window lit warm." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="num">7</span><span class="tt" data-closed="Who Killed Aldous Finch?&#10;A&nbsp;Transformer Explainer">Who Killed Aldous Finch? A&nbsp;Transformer Explainer</span></a></p>
               <p class="blurb">Solve the murder and you will know how artificial minds learned to think and understand our world. A plain-language guide to the transformer, the architecture they are built on.</p>
@@ -1935,14 +2243,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-8" aria-expanded="false" aria-controls="p-8">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/29-attention-angler-1400.webp" srcset="img/home/29-attention-angler-700.webp 700w, img/home/29-attention-angler-1400.webp 1400w, img/home/29-attention-angler-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5329 * (100vh - 400px))), (max-width:529px) 60vw, 380px" width="1400" height="913" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/29-attention-angler-band.webp" width="1400" height="913" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-8">
           <div class="entry">
             <!-- the hero of the article, cropped to the drawing and its paper set to white (22 December 2026): a gentleman fishes the word Golden out of an open book. The card has no motion. -->
-            <span class="art"><a class="fx-link" href="A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="8" style="--far:1.5329"><img class="fx-img" src="img/home/29-attention-angler-1400.webp" srcset="img/home/29-attention-angler-700.webp 700w, img/home/29-attention-angler-1400.webp 1400w, img/home/29-attention-angler-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5329 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="913" alt="An engraving of a small gentleman in a top hat and frock coat, seated on the edge of a huge open book with a fishing rod. His line drops to the right-hand page, where the hook has lifted the word “Golden” out of a line of print. A torn gap sits between “the” and “Gate.” where the word was." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="8" style="--far:1.5329"><img class="fx-img" src="img/home/29-attention-angler-1400.webp" srcset="img/home/29-attention-angler-700.webp 700w, img/home/29-attention-angler-1400.webp 1400w, img/home/29-attention-angler-full.webp 1536w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.5329 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="913" alt="An engraving of a small gentleman in a top hat and frock coat, seated on the edge of a huge open book with a fishing rod. His line drops to the right-hand page, where the hook has lifted the word “Golden” out of a line of print. A torn gap sits between “the” and “Gate.” where the word was." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="num">8</span><span class="tt">How Attention Works in a Transformer</span></a></p>
               <p class="blurb">How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model.</p>
@@ -1957,13 +2265,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-9" aria-expanded="false" aria-controls="p-9">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/17-canon-reader-1400.webp" srcset="img/home/17-canon-reader-700.webp 700w, img/home/17-canon-reader-1400.webp 1400w, img/home/17-canon-reader-full.webp 1580w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.585 * (100vh - 400px))), (max-width:529px) 47vw, 290px" width="1400" height="883" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/17-canon-reader-band.webp" width="1400" height="883" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-9">
           <div class="entry">
-            <span class="art"><a class="fx-link" href="AI-future-canon/ai-future-canon.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="9" style="--far:1.5855"><img class="fx-img" src="img/home/17-canon-reader-1400.webp" srcset="img/home/17-canon-reader-700.webp 700w, img/home/17-canon-reader-1400.webp 1400w, img/home/17-canon-reader-full.webp 1580w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.585 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="883" alt="A woman reads in an armchair beside a floor lamp. The armchair facing her is empty, with an open book and a pencil resting on its arm." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="AI-future-canon/ai-future-canon.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="9" style="--far:1.5855"><img class="fx-img" src="img/home/17-canon-reader-1400.webp" srcset="img/home/17-canon-reader-700.webp 700w, img/home/17-canon-reader-1400.webp 1400w, img/home/17-canon-reader-full.webp 1580w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.585 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1400" height="883" alt="A woman reads in an armchair beside a floor lamp. The armchair facing her is empty, with an open book and a pencil resting on its arm." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="AI-future-canon/ai-future-canon.html"><span class="num">9</span><span class="tt">The AI-Future Canon</span></a></p>
               <p class="blurb">In a few years, people and AI will live and work side by side everywhere. These 70 books, some stories and some serious forecasts, will prepare you for it.</p>
@@ -1978,7 +2286,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-10" aria-expanded="false" aria-controls="p-10">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/25-truck-drawing-full.webp" srcset="img/home/25-truck-drawing-700.webp 700w, img/home/25-truck-drawing-full.webp 1371w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.1 * (100vh - 400px))), (max-width:529px) 102vw, 560px" width="1371" height="1021" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/25-truck-drawing-band.webp" width="1371" height="1021" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
@@ -1987,7 +2295,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
             <!-- the hero of the article, mirrored so that the baker faces the other cards (round 37, as round 26 did for the
                  order office): a baker smiles from her bakery's doorway at a delivery van at the curb, and the van is a flat
                  wooden cutout propped up with braces. Since round 37 the card had no motion; since 4 December 2026 it plays the essay's gust (CardFX, card 10). -->
-            <span class="art"><a class="fx-link" href="feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="10" style="--far:1.3428"><img class="fx-img" src="img/home/25-truck-drawing-full.webp" srcset="img/home/25-truck-drawing-700.webp 700w, img/home/25-truck-drawing-full.webp 1371w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.1 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1371" height="1021" alt="A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="10" style="--far:1.3428"><img class="fx-img" src="img/home/25-truck-drawing-full.webp" srcset="img/home/25-truck-drawing-700.webp 700w, img/home/25-truck-drawing-full.webp 1371w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(2.1 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1371" height="1021" alt="A baker in an apron stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="num">10</span><span class="tt">Your Order Is on the Truck</span></a></p>
               <p class="blurb"><span class="part">A bakery’s flour is late again! Its supplier, <span class="biz">All You Knead</span>, has a new AI agent answering customers.</span> <span class="part">The agent says the flour is on a truck. There is no truck. What does it take to give an agent the right facts for a real job?</span></p>
@@ -2002,14 +2310,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-11" aria-expanded="false" aria-controls="p-11">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/26-folding-arm-shirt-full.webp" srcset="img/home/26-folding-arm-shirt-700.webp 700w, img/home/26-folding-arm-shirt-full.webp 1290w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.3 * (100vh - 400px))), (max-width:529px) 47vw, 290px" width="1290" height="1200" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/26-folding-arm-shirt-band.webp" width="1290" height="1200" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-11">
           <div class="entry">
             <!-- the hero of the essay: a robot arm that has tied itself up in the shirt it was folding. The arm shakes every few seconds while the card is open (script at the end of the page). -->
-            <span class="art"><a class="fx-link" href="folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="11" style="--far:1.075"><img class="fx-img" src="img/home/26-folding-arm-shirt-full.webp" srcset="img/home/26-folding-arm-shirt-700.webp 700w, img/home/26-folding-arm-shirt-full.webp 1290w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.3 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1290" height="1200" alt="A pencil drawing of a robot arm and a white shirt. The arm holds one cuff in its gripper. The rest of the shirt is wrapped around the arm and tied in a knot at its elbow." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="11" style="--far:1.075"><img class="fx-img" src="img/home/26-folding-arm-shirt-full.webp" srcset="img/home/26-folding-arm-shirt-700.webp 700w, img/home/26-folding-arm-shirt-full.webp 1290w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.3 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1290" height="1200" alt="A pencil drawing of a robot arm and a white shirt. The arm holds one cuff in its gripper. The rest of the shirt is wrapped around the arm and tied in a knot at its elbow." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="num">11</span><span class="tt">Folding a Protein, Folding a Shirt</span></a></p>
               <p class="blurb"><span class="part">Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt.</span> <span class="part">Look inside a dozen real deep learning networks and see how each one is built.</span></p>
@@ -2024,14 +2332,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div class="col-in">
         <button class="c-open" type="button" id="b-12" aria-expanded="false" aria-controls="p-12">
           <span class="c-num"></span>
-          <span class="c-slice" aria-hidden="true"><img src="img/home/27-lora-camera-full.webp" srcset="img/home/27-lora-camera-700.webp 700w, img/home/27-lora-camera-full.webp 1348w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.7416 * (100vh - 400px))), (max-width:529px) 47vw, 290px" width="1348" height="774" alt="" loading="eager" decoding="sync"></span>
+          <span class="c-slice" aria-hidden="true"><img src="img/home/closed/27-lora-camera-band.webp" width="1348" height="774" alt="" loading="lazy" decoding="sync"></span>
           <span class="c-text"></span>
           <span class="f-win" aria-hidden="true"></span>
         </button>
         <div class="panel" id="p-12">
           <div class="entry">
             <!-- the hero of the article: a camera with no lens and two lenses in front of it, one in spectacles and one in a flat cap (1 December 2026). While the card is open, the spectacles nod, the cap tips and light crosses both lenses every few seconds (CardFX, card 12). -->
-            <span class="art"><a class="fx-link" href="lora-fine-tuning/same-camera-new-lens.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="12" style="--far:1.7416"><img class="fx-img" src="img/home/27-lora-camera-full.webp" srcset="img/home/27-lora-camera-700.webp 700w, img/home/27-lora-camera-full.webp 1348w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.7416 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1348" height="774" alt="An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap." loading="eager" decoding="sync"></span></a></span>
+            <span class="art"><a class="fx-link" href="lora-fine-tuning/same-camera-new-lens.html" tabindex="-1" aria-hidden="true"><span class="fx" data-card="12" style="--far:1.7416"><img class="fx-img" src="img/home/27-lora-camera-full.webp" srcset="img/home/27-lora-camera-700.webp 700w, img/home/27-lora-camera-full.webp 1348w" sizes="(min-width:1280px) max(calc(0.7 * min(100vw - 128px, 1800px) - 420px), calc(1.7416 * (100vh - 400px))), (min-width:600px) 38rem, calc(100vw - 2.8rem)" width="1348" height="774" alt="An ink drawing of a camera with no lens. In front of it sit two lenses with thin red rings. One lens wears round spectacles, and the other wears a flat cap." loading="lazy" decoding="sync"></span></a></span>
             <div class="words">
               <p class="title"><a href="lora-fine-tuning/same-camera-new-lens.html"><span class="num">12</span><span class="tt" data-closed="Same Camera, New Lens&#10;LoRA Fine&#8209;Tuning">Same Camera, New Lens <br><span class="tt-sub">LoRA&nbsp;Fine&#8209;Tuning</span></span></a></p>
               <p class="blurb"><span class="part">LoRA uses a small adapter to change how an AI model answers.</span> <span class="part">Every AI response shown here comes from fine-tuning runs done specifically for this article.</span></p>
@@ -3139,23 +3447,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     }
     c.card.tick = function (dt) { if (step) step(dt); };
 
-    function usable(im) { return im && im.complete && im.naturalWidth > 0; }
+    /* a picture with data-wait is still the light copy; its load event comes with the full one (22 December 2026) */
+    function usable(im) { return im && im.complete && im.naturalWidth > 0 && !im.hasAttribute('data-wait'); }
     function fromImg() {
       if (usable(img)) build(img, img.naturalWidth, img.naturalHeight);
       else img.addEventListener('load', function () { build(img, img.naturalWidth, img.naturalHeight); }, { once: true });
     }
 
-    /* the page may hold the small file; use the large one when it exists */
-    var url = img.currentSrc || img.src || '';
-    var big = url.replace(/-700\.webp/, '-1400.webp');
-    if (big !== url) {
-      var hi = new Image();
-      hi.onload = function () { build(hi, hi.naturalWidth, hi.naturalHeight); };
-      hi.onerror = fromImg;
-      hi.src = big;
-    } else {
-      fromImg();
-    }
+    fromImg();      // the red cards come from the file that the drawing under them uses (22 December 2026)
     c.card.closes = true;
   }
 
@@ -4893,7 +5192,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     // Called when the card opens or closes, the drawing scrolls into or out of view, or the tab is hidden or shown.
     function update() {
       if (dead) { return; }
-      if (go && !started && isOpen() && !mq.matches) { started = true; setup(); }
+      if (go && !started && isOpen() && !mq.matches && !hero.hasAttribute("data-wait")) { started = true; setup(); }
       if (!enabled()) { stop(); }
       else if (!raf && !timer) { schedule(FIRST); }
     }
@@ -4951,6 +5250,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     function start() {
       try {
         go = true;
+        hero.addEventListener("load", update);      // the shake waits for the full drawing (22 December 2026)
         if ("IntersectionObserver" in window) {
           new IntersectionObserver(function (entries) {
             onScreen = entries[entries.length - 1].isIntersecting; update();
@@ -5127,7 +5427,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        rests at the foot of the window, to the left of the link where the window is wide enough, so it does not cover the link. On a phone band.css keeps the sheet at the bottom edge. */
     function place() {
       if (!panel.classList.contains('sp-atend') || !opener || !panel.matches(':popover-open')) return;
-      var st = panel.style, r = opener.getBoundingClientRect(), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
+      var st = panel.style, r = fullRect(opener), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
       var head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0) + 8;
       var h = panel.scrollHeight + 2, below = r.top - head < h && H - 16 - r.bottom >= h;
       st.setProperty('--sp-t', below ? r.bottom + 'px' : 'auto');
@@ -5135,6 +5435,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var beside = !below && r.top - head < h && r.left - 12 - panel.offsetWidth >= 16;
       st.setProperty('--sp-r', Math.max(16, W - (beside ? r.left - 12 : r.right)) + 'px');
       st.setProperty('--sp-mh', (below ? H - 16 - r.bottom : H - 16 - head) + 'px');
+    }
+    /* the link's place at its full size, also when it is read while a press has it a little smaller */
+    function fullRect(el) {
+      var r = el.getBoundingClientRect(), c = getComputedStyle(el), s = parseFloat(c.scale) || 1;
+      if (s === 1) return r;
+      var o = c.transformOrigin.split(' '), l = r.left - parseFloat(o[0]) * (1 - s), t = r.top - parseFloat(o[1]) * (1 - s);
+      return { left: l, top: t, right: l + r.width / s, bottom: t + r.height / s };
     }
     window.addEventListener('resize', place);
     /* the script opens the panel itself, so it can close the menu first */
@@ -5210,6 +5517,49 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   function mark() { root.style.setProperty('--am-band', band.classList.contains('am-hide') ? '0px' : band.offsetHeight + 'px'); }
   function show() { if (band.classList.contains('am-hide')) { band.classList.remove('am-hide'); mark(); } }
   function hide() { if (!band.classList.contains('am-hide')) { band.classList.add('am-hide'); mark(); } }
+  function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* a press: the moment a mouse button goes down, and for a finger, a pen or the keyboard the click */
+  function onPress(el, f) {
+    var mouse = false;
+    el.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; if (mouse && !e.button) f(); });
+    el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
+  }
+
+  /* the dots on the i's hop: when a mouse arrives, on a press, and when the keyboard arrives. On a touch screen a press is a tap (the
+     click), so a finger that lands on the lettering to scroll the page moves nothing. A hop that has started always finishes.
+     The link is followed at once; nothing waits for the dots. */
+  var home = band.querySelector('.am-band-home'), logo = home && home.querySelector('.am-band-mark');
+  var lastDot = logo && Array.prototype.pop.call(Array.prototype.slice.call(logo.querySelectorAll('.am-dot')));
+  function hop() { if (lastDot && !still()) logo.classList.add('am-hop'); }
+  if (lastDot) {
+    ['animationend', 'animationcancel'].forEach(function (t) { lastDot.addEventListener(t, function () { logo.classList.remove('am-hop'); }); });
+    home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
+    onPress(home, hop);
+    home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
+    /* a touch screen has no hover, so there the dots hop once by themselves, on the first page of a visit, when it has loaded and the
+       band is in view. The note that they have is kept for the visit alone. */
+    var greet = function () {
+      try {
+        if (still() || !window.matchMedia('(hover: none)').matches || sessionStorage.getItem('am-hop')) return;
+        if (band.classList.contains('am-hide') || document.visibilityState === 'hidden') return;   /* the next page tries again */
+        sessionStorage.setItem('am-hop', '1');
+        hop();
+      } catch (e) {}
+    };
+    var greetSoon = function () { setTimeout(greet, 600); };
+    if (document.readyState === 'complete') greetSoon(); else window.addEventListener('load', greetSoon);
+  }
+
+  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
+  if (search) {
+    var tip = function () { if (!still()) search.classList.add('am-tip'); };
+    ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
+    search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
+    onPress(search, tip);
+  }
+
   var lastY = window.scrollY, acc = 0, queued = false;
   function update() {
     queued = false;
@@ -5281,9 +5631,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
     if (document.body) document.body.click();
     if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
-    var still = false;
-    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
-    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: still() ? 'auto' : 'smooth' });
   });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 

@@ -557,6 +557,13 @@ span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;heig
 span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
 span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
 a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+/* the arrow leans the way it points (22 December 2026): under the pointer or keyboard focus it alone slides 3px to the left, and comes
+   back when the pointer leaves. The words and their line hold still. Nothing changes on a touch screen. */
+@media (prefers-reduced-motion:no-preference){
+ span.am-ar>.am-ar-b>img{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ a:focus-visible span.am-ar>.am-ar-b>img{translate:-3px 0}
+ @media (hover:hover){a:hover span.am-ar>.am-ar-b>img{translate:-3px 0}}
+}
 @media (forced-colors:active){
  span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
@@ -611,11 +618,54 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
+/* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
+   it, or it is pressed, and once per visit on a touch screen, and takes it off when the last dot has landed. The rise is 64 of the
+   lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
+@media (prefers-reduced-motion:no-preference){
+ .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
+ @keyframes am-dot-hop{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  38%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  76%{transform:translateY(0);animation-timing-function:ease-out}
+  87%{transform:translateY(-8px);animation-timing-function:ease-in}
+  100%{transform:translateY(0)}
+ }
+}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
 .am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
 .am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
+/* the search and share icons each have one small move (22 December 2026).
+   Search: the magnifying glass tips 12 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
+   Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
+   is open. With a pointer the arrow lifts on hover too. The tray never moves. */
+.am-band-btn .am-lens{transform-origin:41.8% 42.7%}
+.am-band-btn .am-share-ic{overflow:visible;fill:currentColor;color:#000}
+html:has(#share-panel:popover-open) .am-band-share .am-share-ic{color:var(--c-red);opacity:1}
+html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ .am-band-btn.am-tip .am-lens{animation:am-tip .34s both}
+ @keyframes am-tip{
+  0%{rotate:0deg;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  44%{rotate:-12deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  78%{rotate:2deg;animation-timing-function:ease-in-out}
+  100%{rotate:0deg}
+ }
+ .am-share-ic{transition:color .2s ease,opacity .2s ease}
+ .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
+}
+@media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
+
+/* selected text in a pale pink from the site's red family, with the words in ink, so grey captions, red links and white words on a dark
+   ground all stay easy to read while selected; the words in a figure take their colour from fill. The text cursor is the site red. The
+   values are written out, because older browsers do not read page variables in ::selection. (22 December 2026) */
+::selection{background-color:#f8d9d3;color:#111111}
+svg text::selection,svg tspan::selection{fill:#111111}
+input,textarea{caret-color:#c3261c}
+
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
    band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
@@ -801,7 +851,127 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <body>
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="/" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="/site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="/img/icons/48/am-search.png" srcset="/img/icons/24/am-search.png 24w, /img/icons/32/am-search.png 32w, /img/icons/48/am-search.png 48w, /img/icons/64/am-search.png 64w, /img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="/site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<script>
+/* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
+   listeners run before any other.
+   The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
+   shrinks towards the middle of that: .88 for a small one, .95 for one with a word or two, .975 for a card or a wide row. Down in 90ms,
+   back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
+   lands on a button to scroll the page moves nothing; a quick tap plays it on release.
+   What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
+   or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
+   The two lists below come from band.py: what gives whatever it looks like, and what never does.
+   The page never meets a button at its smaller size. The moves are animations laid over the button, so no style of the page is read
+   back or changed, and they are taken off the moment the finger lifts, and again when a click starts. The click and everything it
+   calls find the button at its full size. The way back starts after the page's own work for that frame, just before the frame is
+   painted, so the reader sees one move with no jump. */
+(function () {
+  'use strict';
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
+  var held = null, last = null, live = [], at = { x: 0, y: 0 };
+
+  /* one move: frames are [scale, place in the move], at is the time it has run */
+  function play(h, frames, ms, stay) { h.frames = frames; h.ms = ms; h.stay = stay; h.at = 0; start(h); }
+  /* The Menu icon's lines are 1.5px tall, and a browser redraws them heavier when they are scaled. While the menu is closed the icon gives by
+     its measurements: each line goes from 20px to 18px wide and the outer two move 1px in, so every line keeps its weight.
+     p is how far down the press is, 0 to 1. */
+  var LINES = [[null, function (p) { return { width: 20 - 2 * p + 'px', left: p + 'px' }; }],
+    ['::before', function (p) { return { width: 20 - 2 * p + 'px', top: p - 7 + 'px' }; }],
+    ['::after', function (p) { return { width: 20 - 2 * p + 'px', top: 7 - p + 'px' }; }]];
+  function start(h) {
+    var opts = { duration: h.ms, fill: h.stay ? 'forwards' : 'none' };
+    function frames(look) { return h.frames.map(function (f) { var k = look(f[0]); k.offset = f[1]; k.easing = EASE; return k; }); }
+    h.anims = h.lines ? LINES.map(function (l) {
+      return h.lines.animate(frames(function (v) { return l[1]((1 - v) / (1 - h.to)); }), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
+    }) : [h.el.animate(frames(function (v) { return h.origin ? { scale: String(v), transformOrigin: h.origin } : { scale: String(v) }; }), opts)];
+    var a = h.anims[0];
+    h.anims.forEach(function (x) { x.currentTime = h.at; });
+    if (live.indexOf(h) < 0) live.push(h);
+    if (!h.stay) a.onfinish = function () { if (h.anims && h.anims[0] === a) off(h); };
+  }
+  /* the button is at its full size at once; its scale and the time of the move are kept */
+  function off(h) {
+    if (!h.anims) return;
+    h.now = h.lines ? 1 - (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 * (1 - h.to) : parseFloat(getComputedStyle(h.el).scale) || 1;
+    h.at = h.anims[0].currentTime || 0;
+    h.anims[0].onfinish = null;
+    h.anims.forEach(function (x) { x.cancel(); });
+    h.anims = null;
+    live.splice(live.indexOf(h), 1);
+  }
+  /* go on after the page's own work for this frame. A new ResizeObserver reports once in the next frame, after every
+     requestAnimationFrame call and before the paint, which is the moment needed. */
+  function later(h, then) {
+    if (h.wait) h.wait.disconnect();
+    var o = h.wait = new ResizeObserver(function () { o.disconnect(); h.wait = null; if (h.el.isConnected) then(); });
+    o.observe(document.documentElement);
+  }
+  function pause() { live.slice().forEach(function (h) { off(h); later(h, function () { start(h); }); }); }
+
+  function press(target, touch) {
+    release();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
+    if (!el || el.matches(NOT)) return;
+    var named = el.matches(PRESS);
+    if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
+    /* a second press on a button still on its way back starts afresh */
+    if (last && last.el === el) { clearTimeout(last.timer); if (last.wait) { last.wait.disconnect(); last.wait = null; } off(last); }
+    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, x = 0, y = 0;
+    if (c.display === 'inline' || !r.width) return;
+    var boxed = c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) ||
+      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !/, 0\)$/.test(c['border' + s + 'Color']); });
+    if (!named && !boxed) return;
+    if (!boxed) {
+      /* the words and pictures inside, taken together */
+      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
+      var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
+      Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
+      if (R > L) { v = { width: R - L, height: B - T }; x = (L + R - r.left - r.right) / 2; y = (T + B - r.top - r.bottom) / 2; }
+    }
+    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
+    var h = held = { el: el, now: 1, to: long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975 };
+    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
+    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
+    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
+    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) h.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    if (el.classList.contains('am-burger') && el.getAttribute('aria-expanded') !== 'true') h.lines = el.querySelector('.amb-m');
+    var down = function () { h.timer = 0; play(h, [[1, 0], [h.to, 1]], DOWN, true); };
+    if (touch) h.timer = setTimeout(down, 70); else down();
+  }
+  function release() {
+    var h = held;
+    held = null;
+    if (!h) return;
+    last = h;
+    clearTimeout(h.timer);
+    off(h);
+    /* the rest of the way down, if the press was short, and the way back. All of it is over 210ms after the finger lifts, whatever
+       happens to the frames, because page code may look at the button again a little later (the law essay's map does, after 240ms). */
+    var rest = Math.round(40 * (h.now - h.to) / (1 - h.to)), end = performance.now() + 210;
+    h.timer = setTimeout(function () { if (h.wait) { h.wait.disconnect(); h.wait = null; } off(h); }, 210);
+    later(h, function () {
+      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [h.to, rest / (rest + BACK)], [1, 1]] : [[h.to, 0], [1, 1]], rest > 2 ? rest + BACK : BACK, false);
+    });
+  }
+  /* a touch that turns into a scroll before the give has begun leaves nothing to play */
+  function cancel() { if (held && held.timer) { clearTimeout(held.timer); held = null; } release(); }
+
+  window.addEventListener('pointerdown', function (e) { if (e.button || !e.isPrimary) return; at.x = e.clientX; at.y = e.clientY; press(e.target, e.pointerType === 'touch'); }, true);
+  window.addEventListener('keydown', function (e) { if (e.key === ' ' && !e.repeat) press(e.target); }, true);
+  window.addEventListener('pointermove', function (e) { if (held && held.timer && Math.abs(e.clientX - at.x) + Math.abs(e.clientY - at.y) > 8) cancel(); }, true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('keyup', release, true);
+  window.addEventListener('pointercancel', cancel, true);
+  window.addEventListener('contextmenu', cancel, true);
+  window.addEventListener('blur', function (e) { if (e.target === window) cancel(); });
+  window.addEventListener('click', pause, true);
+})();
+</script>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="/" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="/site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="/img/icons/48/am-search.png" srcset="/img/icons/24/am-search.png 24w, /img/icons/32/am-search.png 32w, /img/icons/48/am-search.png 48w, /img/icons/64/am-search.png 64w, /img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="/site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site"><div class="am-mini-in">
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
 <section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
@@ -822,7 +992,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
-<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></symbol></svg>
+<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><g id="am-logo-w"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></g><path transform="translate(509 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(943 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1626 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></symbol></svg>
 <!-- site-menu end -->
 <div class="sheet">
 <main>
@@ -1001,7 +1171,7 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
        rests at the foot of the window, to the left of the link where the window is wide enough, so it does not cover the link. On a phone band.css keeps the sheet at the bottom edge. */
     function place() {
       if (!panel.classList.contains('sp-atend') || !opener || !panel.matches(':popover-open')) return;
-      var st = panel.style, r = opener.getBoundingClientRect(), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
+      var st = panel.style, r = fullRect(opener), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
       var head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0) + 8;
       var h = panel.scrollHeight + 2, below = r.top - head < h && H - 16 - r.bottom >= h;
       st.setProperty('--sp-t', below ? r.bottom + 'px' : 'auto');
@@ -1009,6 +1179,13 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
       var beside = !below && r.top - head < h && r.left - 12 - panel.offsetWidth >= 16;
       st.setProperty('--sp-r', Math.max(16, W - (beside ? r.left - 12 : r.right)) + 'px');
       st.setProperty('--sp-mh', (below ? H - 16 - r.bottom : H - 16 - head) + 'px');
+    }
+    /* the link's place at its full size, also when it is read while a press has it a little smaller */
+    function fullRect(el) {
+      var r = el.getBoundingClientRect(), c = getComputedStyle(el), s = parseFloat(c.scale) || 1;
+      if (s === 1) return r;
+      var o = c.transformOrigin.split(' '), l = r.left - parseFloat(o[0]) * (1 - s), t = r.top - parseFloat(o[1]) * (1 - s);
+      return { left: l, top: t, right: l + r.width / s, bottom: t + r.height / s };
     }
     window.addEventListener('resize', place);
     /* the script opens the panel itself, so it can close the menu first */
@@ -1084,6 +1261,49 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
   function mark() { root.style.setProperty('--am-band', band.classList.contains('am-hide') ? '0px' : band.offsetHeight + 'px'); }
   function show() { if (band.classList.contains('am-hide')) { band.classList.remove('am-hide'); mark(); } }
   function hide() { if (!band.classList.contains('am-hide')) { band.classList.add('am-hide'); mark(); } }
+  function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* a press: the moment a mouse button goes down, and for a finger, a pen or the keyboard the click */
+  function onPress(el, f) {
+    var mouse = false;
+    el.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; if (mouse && !e.button) f(); });
+    el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
+  }
+
+  /* the dots on the i's hop: when a mouse arrives, on a press, and when the keyboard arrives. On a touch screen a press is a tap (the
+     click), so a finger that lands on the lettering to scroll the page moves nothing. A hop that has started always finishes.
+     The link is followed at once; nothing waits for the dots. */
+  var home = band.querySelector('.am-band-home'), logo = home && home.querySelector('.am-band-mark');
+  var lastDot = logo && Array.prototype.pop.call(Array.prototype.slice.call(logo.querySelectorAll('.am-dot')));
+  function hop() { if (lastDot && !still()) logo.classList.add('am-hop'); }
+  if (lastDot) {
+    ['animationend', 'animationcancel'].forEach(function (t) { lastDot.addEventListener(t, function () { logo.classList.remove('am-hop'); }); });
+    home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
+    onPress(home, hop);
+    home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
+    /* a touch screen has no hover, so there the dots hop once by themselves, on the first page of a visit, when it has loaded and the
+       band is in view. The note that they have is kept for the visit alone. */
+    var greet = function () {
+      try {
+        if (still() || !window.matchMedia('(hover: none)').matches || sessionStorage.getItem('am-hop')) return;
+        if (band.classList.contains('am-hide') || document.visibilityState === 'hidden') return;   /* the next page tries again */
+        sessionStorage.setItem('am-hop', '1');
+        hop();
+      } catch (e) {}
+    };
+    var greetSoon = function () { setTimeout(greet, 600); };
+    if (document.readyState === 'complete') greetSoon(); else window.addEventListener('load', greetSoon);
+  }
+
+  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
+  if (search) {
+    var tip = function () { if (!still()) search.classList.add('am-tip'); };
+    ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
+    search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
+    onPress(search, tip);
+  }
+
   var lastY = window.scrollY, acc = 0, queued = false;
   function update() {
     queued = false;
@@ -1155,9 +1375,7 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
     [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
     if (document.body) document.body.click();
     if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
-    var still = false;
-    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
-    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: still() ? 'auto' : 'smooth' });
   });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 

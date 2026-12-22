@@ -142,7 +142,7 @@ artificial intelligence, AI reading list.
 The underlying data and the rules behind it are published beside the page:
 
 - Data: https://artificial-minds.org/AI-future-canon/canon-data.json
-- Methodology: https://artificial-minds.org/AI-future-canon/AI-Future-Canon-Methodology.md
+- How the books were scored: https://artificial-minds.org/AI-future-canon/AI-Future-Canon-Methodology.md
 
 ### 8. Your Order Is on the Truck
 

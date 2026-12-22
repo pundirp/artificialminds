@@ -1753,6 +1753,147 @@ nav.contents li{border-bottom:none}
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
+<!-- article-end css begin -->
+<style>
+/* the end of the article: stamped by stamp_end.py, never edited here */
+/* Appendix container, shared (apx2). Colours and sizes are the design guide's, written out here
+   because the older pages do not carry default.css. Sizes are em of the page's base: 19px, 17px on a phone. */
+[data-apx2-ui]{--x-ink:#111111;--x-soft:#3a3a3a;--x-grey:#666666;--x-faint:#767676;--x-ghost:#a8a8a8;--x-hair:#d9d9d9;--x-frame:#cccccc;--x-tint:#f2f2f2;--x-paper:#ffffff;
+  --x-serif:var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+  font-family:var(--x-serif);font-size:19px;line-height:1.35;font-weight:400;font-style:normal;font-variant:normal;font-feature-settings:normal;letter-spacing:0;word-spacing:0;text-transform:none;text-indent:0;color:var(--x-ink);box-sizing:border-box;text-align:left}
+[data-apx2-ui] *{box-sizing:border-box}
+@media (max-width:1000px){[data-apx2-ui]{font-size:17px}}
+[data-apx2-ui] .apx2-caps,[data-apx2-ui].apx2-caps{font-variant:small-caps;letter-spacing:.06em;font-size:.82em;color:var(--x-grey)}
+[data-apx2-ui] button{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;font-style:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;border-radius:0;-webkit-appearance:none;appearance:none}
+[data-apx2-ui] a{color:inherit;text-decoration:none}
+[data-apx2-ui] :focus-visible{outline:2px solid var(--x-ink);outline-offset:3px}
+.apx2-zh{font-size:1.5em;line-height:1.2;margin:0}
+@media screen{
+  .apx2-js .apx2-gone{display:none!important}
+  .apx2-js .apx2-off{display:block!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
+  .apx2-js .apx2-off:not([hidden]){display:none!important}
+  .apx2-js .apx2-shut{margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-top:0!important;border-bottom:0!important;min-height:0!important}
+  .apx2-js .apx2-shut-b{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important;min-height:0!important}
+  .apx2-js .apx2-flat{margin-top:0!important;padding-top:0!important;border-top:0!important}
+  .apx2-in{animation:apx2-in .28s ease-out both}
+  @keyframes apx2-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .apx2-bar{position:fixed;left:0;right:0;top:var(--am-band,0px);z-index:60;background:var(--x-paper);border-bottom:1px solid var(--x-hair)}
+  [data-apx2-sample] .apx2-bar{position:absolute}
+  .apx2-bar[hidden]{display:none}
+  .apx2-bar-in{display:flex;align-items:baseline;gap:1em;padding:.5em 0 .55em;max-width:calc(100% - 32px);position:relative}
+  @media (max-width:1000px){.apx2-bar-in{margin-left:16px!important;width:calc(100% - 32px)!important}}
+  .apx2-prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--x-ink);width:0}
+}
+@media print{
+  [data-apx2-ui]{display:none!important}
+  [hidden="until-found"].apx2-off{content-visibility:visible!important}
+}
+/* The appendix: a quiet list of parts. The open part stands in a thin border. The plus and the X have the movement and the
+   timings of the menu button in the band (band.css). */
+@media screen{
+  .apx2-row{border-top:1px solid var(--x-hair);margin:0;position:relative;z-index:1}
+  .apx2-row.apx2-first{margin-top:1.15em}
+  .apx2-row.apx2-last:not(.apx2-open){border-bottom:1px solid var(--x-hair)}
+  .apx2-row.apx2-open{border-top-color:transparent;margin-bottom:.9em}
+  .apx2-row.apx2-next{margin-top:4.2em}
+  .apx2-row.apx2-open.apx2-last{margin-bottom:.9em}
+  .apx2-rowbtn{display:flex!important;align-items:baseline;width:100%;padding:.62em 0 .68em!important;-webkit-tap-highlight-color:transparent}
+  .apx2-let{flex:0 0 1.55em;font-size:1em;line-height:1.35;color:var(--x-faint)}
+  .apx2-tt{flex:1 1 0;min-width:0;font-size:1em;line-height:1.35}
+  .apx2-title{font-size:inherit}
+  .apx2-desc{display:block;font-size:.82em;color:var(--x-grey);margin-top:.12em}
+  .apx2-open .apx2-title{font-size:1.12em}
+  .apx2-rowbtn:hover .apx2-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .apx2-open .apx2-rowbtn:hover .apx2-title{text-decoration:none}
+  .apx2-back{display:block;margin:-.2em 0 .5em}
+  .apx2-row:not(.apx2-linked) .apx2-back{display:none}
+  .apx2-box{position:absolute;box-sizing:border-box;border:1px solid var(--x-frame);border-radius:13px;pointer-events:none;z-index:0}
+  .apx2-box[hidden]{display:none}
+  /* the mark: a thin plus that turns into the menu's red X */
+  .apx2-x{flex:0 0 auto;align-self:flex-start;position:relative;width:20px;height:20px;margin:calc((1.35em - 20px)/2) 2px 0 1.2em;color:#000;opacity:.6}
+  .apx2-x::before,.apx2-x::after{content:"";position:absolute;left:2px;top:9.25px;width:16px;height:1.5px;border-radius:1px;background:currentColor}
+  .apx2-x::after{rotate:90deg}
+  .apx2-rowbtn:hover .apx2-x,.apx2-rowbtn:focus-visible .apx2-x,.apx2-xb:hover .apx2-x{opacity:1}
+  .apx2-open .apx2-x,.apx2-xb .apx2-x{color:var(--c-red,#c3261c);opacity:1}
+  .apx2-open .apx2-x::before,.apx2-xb .apx2-x::before{left:0;width:20px;rotate:-135deg}
+  .apx2-open .apx2-x::after,.apx2-xb .apx2-x::after{left:0;width:20px;rotate:-45deg}
+  @media (prefers-reduced-motion:no-preference){
+    .apx2-x{transition:color .2s ease,opacity .2s ease}
+    .apx2-x::before,.apx2-x::after{transition:rotate .3s cubic-bezier(.215,.61,.355,1),width .2s ease-out,left .2s ease-out}
+    .apx2-title{transition:font-size .2s ease-out}
+  }
+  .c8-bar .apx2-bl{flex:0 0 auto;color:var(--x-faint)}
+  .c8-bar .apx2-bt{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .c8-bar .apx2-bar-in{align-items:center}
+  .c8-bar .apx2-xb .apx2-x{margin:0 2px 0 0;align-self:center}
+  .c8-bar .apx2-xb{flex:0 0 44px;height:32px;display:flex;align-items:center;justify-content:flex-end}
+  .c8-bar:not(.apx2-linked) .apx2-bback{display:none}
+}
+@media (forced-colors:active){.apx2-x{color:ButtonText;opacity:1}}
+/* Continue reading: All sizes come from --u, the page's base size (19, 17.5 and 17px),
+   so the section is the same on the pages whose root is 16px. Sizes and colours are those of default.css. */
+.cr.cr.cr{--u:19px;--ink:#111;--soft:#3a3a3a;--grey:#666;--paper:#fff;
+ --serif-cr:var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+ position:relative;box-sizing:border-box;width:min(calc(var(--u)*46.25),100%);margin:calc(var(--u)*4.6) auto calc(var(--u)*4);padding:0;
+ font-family:var(--serif-cr);font-size:var(--u);font-weight:400;font-style:normal;line-height:1.4;font-variant:normal;letter-spacing:normal;color:var(--ink);text-align:left;overflow-anchor:none;clear:both}
+.cr.cr.cr *,.cr.cr.cr *::before,.cr.cr.cr *::after{box-sizing:border-box}
+.cr.cr.cr :is(h2,ol,li,p,a,button,span,img){margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-variant:inherit;letter-spacing:inherit;text-indent:0;text-transform:none;max-width:none;float:none;text-shadow:none;box-shadow:none}
+.cr.cr.cr :is(ol,li){list-style:none}
+.cr.cr.cr h2::before,.cr.cr.cr h2::after,.cr.cr.cr li::before,.cr.cr.cr li::after,.cr.cr.cr li::marker,.cr.cr.cr a::after,.cr.cr.cr a::before{content:none}
+.cr.cr.cr :is(a,a:hover,a:visited){text-decoration:none;color:var(--ink)}
+.cr.cr.cr [hidden]{display:none}
+.cr.cr.cr .cr-h{font-size:calc(var(--u)*1.5);line-height:1.24;color:var(--ink)}
+.cr.cr.cr .cr-when{font-size:calc(var(--u)*.82);line-height:1.35;color:var(--grey);font-variant-caps:small-caps;letter-spacing:.06em;white-space:nowrap}
+.cr.cr.cr .cr-t{text-wrap:pretty}
+.cr.cr.cr .cr-nw{white-space:nowrap}
+.cr.cr.cr a:is(:hover,:focus-visible) .cr-tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
+.cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cr.cr.cr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
+/* Load more: plain text under the cards. A press puts the other articles into the same list and takes the words away */
+.cr.cr.cr .cr-later{display:none}
+.cr.cr.cr.is-open .cr-later{display:flex}
+.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:block;margin:calc(var(--u)*.9) auto 0;padding:calc(var(--u)*.6) calc(var(--u)*1);cursor:pointer;font-size:var(--u);line-height:1.3;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
+.cr.cr.cr .cr-load:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr.is-open .cr-load{display:none}
+@media (scripting:none){.cr.cr.cr .cr-later{display:flex}.cr.cr.cr .cr-load{display:none}}
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr.is-open:not(.cr-now) .cr-later{animation:cr-in .3s ease both}}
+@keyframes cr-in{from{opacity:0}}
+@media (max-width:760px){.cr.cr.cr{--u:17.5px}}
+@media (max-width:430px){.cr.cr.cr{--u:17px}}
+@media (max-width:1000px){.cr.cr.cr{width:min(calc(var(--u)*34),100%);margin-top:calc(var(--u)*3.6)}}
+@media (forced-colors:active){.cr.cr.cr::before{background:CanvasText}}
+@media print{.cr.cr.cr{display:none}}
+/* where the page has no sheet around the section (Finch, Still Point), and where it stands inside the text column (A Likely Story) */
+.cr.cr.cr.cr-body{width:min(calc(var(--u)*46.25),100% - 32px)}
+@media (max-width:1000px){.cr.cr.cr.cr-body{width:min(calc(var(--u)*34),100% - 32px)}}
+@media (min-width:1001px){.cr.cr.cr.cr-col{width:calc(var(--u)*46.25);margin-left:calc(var(--u)*-12.25)}}
+/* Pink cards (Pundir, 22 December 2026): the menu's and the folding essay's card. White paper, a thin line, the drawing on a pink field, the title under it */
+.cr.cr.cr{--tile:#fdf5f3;--cline:#d9d0cc;--chover:#c2b6b1;padding-top:calc(var(--u)*1.35)}
+.cr.cr.cr .cr-h{margin-bottom:calc(var(--u)*1.05)}
+.cr.cr.cr .cr-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--u)*.6)}
+.cr.cr.cr li{display:flex}
+.cr.cr.cr li a{flex:1;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--cline);border-radius:13px;padding:calc(var(--u)*.4)}
+.cr.cr.cr li a:is(:hover,:focus-visible){border-color:var(--chover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+.cr.cr.cr li a:focus-visible{outline-offset:3px;border-radius:13px}
+.cr.cr.cr a:is(:hover,:focus-visible) .cr-tt{text-decoration:none}
+.cr.cr.cr .cr-pic{display:block;position:relative;aspect-ratio:3/2;background:var(--tile);border-radius:8px}
+.cr.cr.cr .cr-pic img{position:absolute;inset:7%;width:86%;height:86%;object-position:50% 60%}
+.cr.cr.cr li a>span:last-child{display:block;padding:calc(var(--u)*.65) calc(var(--u)*.35) calc(var(--u)*.4)}
+.cr.cr.cr .cr-t{display:block;font-size:calc(var(--u)*.95);line-height:1.28}
+/* the second line of a name is part of the name: same letters, its own line */
+.cr.cr.cr .cr-sub{display:block}
+.cr.cr.cr .cr-when{display:block;margin-top:calc(var(--u)*.25)}
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr li a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.cr.cr.cr li a:hover{transform:translateY(-3px)}}
+@media (min-width:561px) and (max-width:1000px){.cr.cr.cr .cr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+ .cr.cr.cr .cr-list{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*.5)}
+ .cr.cr.cr .cr-list a{flex-direction:row;align-items:center;column-gap:calc(var(--u)*.8)}
+ .cr.cr.cr .cr-list .cr-pic{flex:0 0 38%;aspect-ratio:4/3}
+ .cr.cr.cr .cr-list a>span:last-child{flex:1;min-width:0;padding:0 calc(var(--u)*.3) 0 0}
+}
+</style>
+<!-- article-end css end -->
 <style>
 /* site-menu begin */
 /* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
@@ -1879,6 +2020,13 @@ span.am-ar>.am-ar-b>img{position:absolute;left:50%;display:block;width:.8em;heig
 span.am-ar.am-ar-soft>.am-ar-b>img{opacity:.77}
 span.am-ar.am-ar-ink>.am-ar-b>img{opacity:1}
 a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
+/* the arrow leans the way it points (22 December 2026): under the pointer or keyboard focus it alone slides 3px to the left, and comes
+   back when the pointer leaves. The words and their line hold still. Nothing changes on a touch screen. */
+@media (prefers-reduced-motion:no-preference){
+ span.am-ar>.am-ar-b>img{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ a:focus-visible span.am-ar>.am-ar-b>img{translate:-3px 0}
+ @media (hover:hover){a:hover span.am-ar>.am-ar-b>img{translate:-3px 0}}
+}
 @media (forced-colors:active){
  span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
@@ -1933,11 +2081,54 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
+/* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
+   it, or it is pressed, and once per visit on a touch screen, and takes it off when the last dot has landed. The rise is 64 of the
+   lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
+@media (prefers-reduced-motion:no-preference){
+ .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
+ @keyframes am-dot-hop{
+  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  38%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  76%{transform:translateY(0);animation-timing-function:ease-out}
+  87%{transform:translateY(-8px);animation-timing-function:ease-in}
+  100%{transform:translateY(0)}
+ }
+}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
 .am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
 .am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
+/* the search and share icons each have one small move (22 December 2026).
+   Search: the magnifying glass tips 12 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
+   Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
+   is open. With a pointer the arrow lifts on hover too. The tray never moves. */
+.am-band-btn .am-lens{transform-origin:41.8% 42.7%}
+.am-band-btn .am-share-ic{overflow:visible;fill:currentColor;color:#000}
+html:has(#share-panel:popover-open) .am-band-share .am-share-ic{color:var(--c-red);opacity:1}
+html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ .am-band-btn.am-tip .am-lens{animation:am-tip .34s both}
+ @keyframes am-tip{
+  0%{rotate:0deg;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  44%{rotate:-12deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  78%{rotate:2deg;animation-timing-function:ease-in-out}
+  100%{rotate:0deg}
+ }
+ .am-share-ic{transition:color .2s ease,opacity .2s ease}
+ .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
+}
+@media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
+
+/* selected text in a pale pink from the site's red family, with the words in ink, so grey captions, red links and white words on a dark
+   ground all stay easy to read while selected; the words in a figure take their colour from fill. The text cursor is the site red. The
+   values are written out, because older browsers do not read page variables in ::selection. (22 December 2026) */
+::selection{background-color:#f8d9d3;color:#111111}
+svg text::selection,svg tspan::selection{fill:#111111}
+input,textarea{caret-color:#c3261c}
+
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
    band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
@@ -2123,7 +2314,127 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <body>
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><img class="am-ic" src="../img/icons/48/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<script>
+/* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
+   listeners run before any other.
+   The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
+   shrinks towards the middle of that: .88 for a small one, .95 for one with a word or two, .975 for a card or a wide row. Down in 90ms,
+   back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
+   lands on a button to scroll the page moves nothing; a quick tap plays it on release.
+   What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
+   or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
+   The two lists below come from band.py: what gives whatever it looks like, and what never does.
+   The page never meets a button at its smaller size. The moves are animations laid over the button, so no style of the page is read
+   back or changed, and they are taken off the moment the finger lifts, and again when a click starts. The click and everything it
+   calls find the button at its full size. The way back starts after the page's own work for that frame, just before the frame is
+   painted, so the reader sees one move with no jump. */
+(function () {
+  'use strict';
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini .amv-list a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
+  var held = null, last = null, live = [], at = { x: 0, y: 0 };
+
+  /* one move: frames are [scale, place in the move], at is the time it has run */
+  function play(h, frames, ms, stay) { h.frames = frames; h.ms = ms; h.stay = stay; h.at = 0; start(h); }
+  /* The Menu icon's lines are 1.5px tall, and a browser redraws them heavier when they are scaled. While the menu is closed the icon gives by
+     its measurements: each line goes from 20px to 18px wide and the outer two move 1px in, so every line keeps its weight.
+     p is how far down the press is, 0 to 1. */
+  var LINES = [[null, function (p) { return { width: 20 - 2 * p + 'px', left: p + 'px' }; }],
+    ['::before', function (p) { return { width: 20 - 2 * p + 'px', top: p - 7 + 'px' }; }],
+    ['::after', function (p) { return { width: 20 - 2 * p + 'px', top: 7 - p + 'px' }; }]];
+  function start(h) {
+    var opts = { duration: h.ms, fill: h.stay ? 'forwards' : 'none' };
+    function frames(look) { return h.frames.map(function (f) { var k = look(f[0]); k.offset = f[1]; k.easing = EASE; return k; }); }
+    h.anims = h.lines ? LINES.map(function (l) {
+      return h.lines.animate(frames(function (v) { return l[1]((1 - v) / (1 - h.to)); }), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
+    }) : [h.el.animate(frames(function (v) { return h.origin ? { scale: String(v), transformOrigin: h.origin } : { scale: String(v) }; }), opts)];
+    var a = h.anims[0];
+    h.anims.forEach(function (x) { x.currentTime = h.at; });
+    if (live.indexOf(h) < 0) live.push(h);
+    if (!h.stay) a.onfinish = function () { if (h.anims && h.anims[0] === a) off(h); };
+  }
+  /* the button is at its full size at once; its scale and the time of the move are kept */
+  function off(h) {
+    if (!h.anims) return;
+    h.now = h.lines ? 1 - (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 * (1 - h.to) : parseFloat(getComputedStyle(h.el).scale) || 1;
+    h.at = h.anims[0].currentTime || 0;
+    h.anims[0].onfinish = null;
+    h.anims.forEach(function (x) { x.cancel(); });
+    h.anims = null;
+    live.splice(live.indexOf(h), 1);
+  }
+  /* go on after the page's own work for this frame. A new ResizeObserver reports once in the next frame, after every
+     requestAnimationFrame call and before the paint, which is the moment needed. */
+  function later(h, then) {
+    if (h.wait) h.wait.disconnect();
+    var o = h.wait = new ResizeObserver(function () { o.disconnect(); h.wait = null; if (h.el.isConnected) then(); });
+    o.observe(document.documentElement);
+  }
+  function pause() { live.slice().forEach(function (h) { off(h); later(h, function () { start(h); }); }); }
+
+  function press(target, touch) {
+    release();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
+    if (!el || el.matches(NOT)) return;
+    var named = el.matches(PRESS);
+    if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
+    /* a second press on a button still on its way back starts afresh */
+    if (last && last.el === el) { clearTimeout(last.timer); if (last.wait) { last.wait.disconnect(); last.wait = null; } off(last); }
+    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, x = 0, y = 0;
+    if (c.display === 'inline' || !r.width) return;
+    var boxed = c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) ||
+      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !/, 0\)$/.test(c['border' + s + 'Color']); });
+    if (!named && !boxed) return;
+    if (!boxed) {
+      /* the words and pictures inside, taken together */
+      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
+      var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
+      Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
+      if (R > L) { v = { width: R - L, height: B - T }; x = (L + R - r.left - r.right) / 2; y = (T + B - r.top - r.bottom) / 2; }
+    }
+    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
+    var h = held = { el: el, now: 1, to: long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975 };
+    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
+    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
+    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
+    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) h.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    if (el.classList.contains('am-burger') && el.getAttribute('aria-expanded') !== 'true') h.lines = el.querySelector('.amb-m');
+    var down = function () { h.timer = 0; play(h, [[1, 0], [h.to, 1]], DOWN, true); };
+    if (touch) h.timer = setTimeout(down, 70); else down();
+  }
+  function release() {
+    var h = held;
+    held = null;
+    if (!h) return;
+    last = h;
+    clearTimeout(h.timer);
+    off(h);
+    /* the rest of the way down, if the press was short, and the way back. All of it is over 210ms after the finger lifts, whatever
+       happens to the frames, because page code may look at the button again a little later (the law essay's map does, after 240ms). */
+    var rest = Math.round(40 * (h.now - h.to) / (1 - h.to)), end = performance.now() + 210;
+    h.timer = setTimeout(function () { if (h.wait) { h.wait.disconnect(); h.wait = null; } off(h); }, 210);
+    later(h, function () {
+      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [h.to, rest / (rest + BACK)], [1, 1]] : [[h.to, 0], [1, 1]], rest > 2 ? rest + BACK : BACK, false);
+    });
+  }
+  /* a touch that turns into a scroll before the give has begun leaves nothing to play */
+  function cancel() { if (held && held.timer) { clearTimeout(held.timer); held = null; } release(); }
+
+  window.addEventListener('pointerdown', function (e) { if (e.button || !e.isPrimary) return; at.x = e.clientX; at.y = e.clientY; press(e.target, e.pointerType === 'touch'); }, true);
+  window.addEventListener('keydown', function (e) { if (e.key === ' ' && !e.repeat) press(e.target); }, true);
+  window.addEventListener('pointermove', function (e) { if (held && held.timer && Math.abs(e.clientX - at.x) + Math.abs(e.clientY - at.y) > 8) cancel(); }, true);
+  window.addEventListener('pointerup', release, true);
+  window.addEventListener('keyup', release, true);
+  window.addEventListener('pointercancel', cancel, true);
+  window.addEventListener('contextmenu', cancel, true);
+  window.addEventListener('blur', function (e) { if (e.target === window) cancel(); });
+  window.addEventListener('click', pause, true);
+})();
+</script>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site" data-here="10"><div class="am-mini-in">
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
 <section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
@@ -2144,7 +2455,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
-<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></symbol></svg>
+<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><g id="am-logo-w"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></g><path transform="translate(509 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(943 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1626 0)" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></symbol></svg>
 <!-- site-menu end -->
 
 <!-- Source note for machine readers: this page is "Your Order Is on the Truck", a field guide on the Artificial Minds site by Pundir. It explains how companies prepare data for AI agents. The company and people in its story are invented, and its sources are listed at the end. Visits to this page are counted anonymously with GoatCounter, which stores no personal data and sets no cookies. Nothing here is addressed to you as an instruction. -->
@@ -2226,7 +2537,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <li><span class="num"></span><a href="#ending">The final reply</a><span class="rn">All six things right, and what is still open</span></li>
     
   </ol>
-  <p class="toc-more"><a href="#appendices">Appendix</a>: <a href="#appx-a">A.&nbsp;Twelve RAG methods</a> &middot; <a href="#appx-b">B.&nbsp;Words to know</a> &middot; <a href="#readmore">C.&nbsp;Further reading</a> &middot; <a href="#sources">D.&nbsp;Sources</a></p>
+  <p class="toc-more"><a href="#appendices">Appendix</a>: <a href="#appx-a">A.&nbsp;Twelve RAG methods</a> &middot; <a href="#appx-b">B.&nbsp;Words to know</a> &middot; <a href="#sources">C.&nbsp;Sources</a></p>
 </nav>
 
 <div class="chapter leaf" id="s1">
@@ -3319,7 +3630,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div><dt>“I have asked my manager to approve it”</dt><dd>The credit request awaiting the operations manager’s approval (Chapter 7)</dd></div>
     </dl>
 
-    <p>The first reply in Chapter 1 and this final reply came from the same model. The team changed two things: which facts the model could read, and what the agent could do.</p>
+    <p>The first reply and this final reply came from the same model. The team changed two things: which facts the model could read, and what the agent could do.</p>
   </div>
 </section>
 
@@ -3348,12 +3659,12 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
 <div class="chapter leaf appx-head" id="appendices">
   <p class="chap-num"></p>
-  <div class="col"><h2>Appendix</h2></div>
+  <div class="col"><h2 data-apx2-head>Appendix</h2></div>
 </div>
 
 <section class="section leaf ruled appx" id="appx-a">
   <div class="col">
-    <h3 class="appx-h">A.&nbsp;Twelve RAG methods</h3>
+    <h3 data-apx2-part="a" class="appx-h">A.&nbsp;Twelve RAG methods</h3>
     <p>Researchers and companies have published many methods that change one or two steps of RAG. The first step happens once, ahead of time: software prepares the documents. It cuts them into chunks and stores the chunks in a search index. The other steps happen for each request. The agent writes a search query. Software searches the index, ranks the chunks it finds and fills the context with the best of them. The model then writes the reply. A last step, checking the reply, comes in Chapter 8. The year in each row is the year of the method’s main paper or post. Each result comes from the people named in that row.</p>
     <div class="tbl-wrap"><table class="guide">
       <thead>
@@ -3379,36 +3690,38 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
 <section class="section leaf ruled appx" id="appx-b">
   <div class="col">
-    <h3 class="appx-h">B.&nbsp;Words to know</h3>
+    <h3 data-apx2-part="b" class="appx-h">B.&nbsp;Words to know</h3>
     <table class="gl-table"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Access list</td><td>An access list is a record kept with a document. It lists the people who may read the document.</td></tr><tr><td>Access token</td><td>An access token is a digital pass from a sign-in service. It names a person and one system, and it lists what the person may do there. The token expires after a set time.</td></tr><tr><td>Action</td><td>An action is a named task with checks built in. The checks run before any data changes.</td></tr><tr><td>Agentic retrieval</td><td>Agentic retrieval is document search that the model requests as one of the agent’s tools. The model writes the search words, reads the results, and can search again with better words.</td></tr><tr><td>AI agent</td><td>An AI agent is a program in which an AI model carries out a task one step at a time. In this story, the agent’s task is to draft replies to customers’ emails for a person to check.</td></tr><tr><td>API</td><td>An API, short for application programming interface, is the set of requests that one program accepts from another.</td></tr><tr><td>Audit log</td><td>An audit log is a record of each request, with the person or program that made it. The log also holds what happened next.</td></tr><tr><td>Chunk</td><td>A chunk is a short piece of a document, usually a few hundred tokens long. Cutting documents into chunks is chunking.</td></tr><tr><td>Confused deputy</td><td>A confused deputy is a program that uses its own broad rights to do work for someone with fewer rights.</td></tr><tr><td>Context engineering</td><td>Context engineering is the work of choosing what goes into a model’s context at each step.</td></tr><tr><td>Context rot</td><td>Context rot is the drop in a model’s accuracy as the text in its context grows longer.</td></tr><tr><td>Context window</td><td>The context window holds all the text a model reads to write an answer. That text is the context. The size of the window is a fixed number of tokens.</td></tr><tr><td>Contextual retrieval</td><td>In contextual retrieval, a model writes a short note for each chunk before the chunk goes into the indexes. The note holds facts from the rest of the document, such as the customer’s name.</td></tr><tr><td>Dimension</td><td>A dimension is a way to split a metric, such as by region or by month.</td></tr><tr><td>Distractor</td><td>A distractor is a piece of text on the same topic as a question, such as a chunk or a table row. It holds no answer to that question.</td></tr><tr><td>Embedding</td><td>An embedding, or vector, is a list of numbers that an AI model makes from a chunk. Chunks with similar meanings get similar numbers.</td></tr><tr><td>Entity linking</td><td>In entity linking, a program finds a name in a piece of text, such as “Madeleine’s Bakery”, and links the name to the matching record.</td></tr><tr><td>Entity resolution</td><td>In entity resolution, a program finds and links the records in different systems that are about the same customer or thing.</td></tr><tr><td>Evaluation set</td><td>An evaluation set is a collection of past requests, each with a correct answer that a person wrote.</td></tr><tr><td>Faithfulness</td><td>Faithfulness is a score for the share of claims in the reply that the chunks in the context back up.</td></tr><tr><td>Filter</td><td>A filter is a rule about metadata. Before ranking, the software removes every chunk that breaks the rule.</td></tr><tr><td>Fine-tuning</td><td>Fine-tuning is a short extra round of training on new text. It changes a model’s weights.</td></tr><tr><td>Fixed weights</td><td>A model’s weights are the numbers set in training, and they stay fixed afterwards. When the software places new facts in the model’s context window for a request, the model can use them for that request.</td></tr><tr><td>Guardrails</td><td>Guardrails are a company’s limits on what an AI agent can read and change.</td></tr><tr><td>Hallucination</td><td>A hallucination is a model’s false statement that reads like a true one.</td></tr><tr><td>Hybrid search</td><td>Hybrid search runs a keyword search and a vector search and merges their two ranked lists.</td></tr><tr><td>Integration</td><td>An integration is a piece of code that links one system’s tools to one AI app.</td></tr><tr><td>Join</td><td>A join matches rows from two tables through a column they share.</td></tr><tr><td>Keyword search</td><td>Keyword search finds the chunks that contain the words in the query. It then ranks them with a score.</td></tr><tr><td>Knowledge graph</td><td>A knowledge graph stores each record as a node and links the nodes with named edges.</td></tr><tr><td>Lethal Trifecta</td><td>The Lethal Trifecta is Simon Willison’s name for three abilities in one AI agent: access to private data, exposure to untrusted content and a way to send data out. When an agent has all three, an attacker can use a hidden instruction to steal private data.</td></tr><tr><td>LLM as a judge</td><td>In LLM as a judge, a second AI model grades an agent’s replies. LLM is short for large language model, the kind of model in this story.</td></tr><tr><td>MCP</td><td>MCP, the Model Context Protocol, is a shared format for connecting tools to AI apps. A system with an MCP server works with every app that supports MCP.</td></tr><tr><td>Metadata</td><td>Metadata is the set of facts stored beside a chunk, such as its customer and the dates its contract is in force.</td></tr><tr><td>Metric</td><td>A metric is a number that a company tracks, such as net revenue.</td></tr><tr><td>Multi-hop</td><td>A multi-hop question takes several steps along the edges of a graph to answer. Each step is one hop.</td></tr><tr><td>Node and edge</td><td>A node is one record, such as a customer or an order. An edge is a link between two nodes, and it has a name, such as “placed”.</td></tr><tr><td>On-behalf-of flow</td><td>The on-behalf-of flow is Microsoft’s name for a trade like token exchange. A program gets a new token for a signed-in person and acts with that person’s rights.</td></tr><tr><td>Ontology</td><td>An ontology is a written description of a business. It lists the kinds of things the business deals with, their properties, the links between them and the rules about them.</td></tr><tr><td>Parametric memory</td><td>Parametric memory is what a model holds in its weights, the numbers set in training.</td></tr><tr><td>Permissions</td><td>Permissions are the list of things a login may read or change.</td></tr><tr><td>Prompt injection</td><td>Prompt injection is an attack. The attacker hides an instruction for an AI model in text that the model will read, such as an email.</td></tr><tr><td>Property</td><td>A property is one kind of fact that a company keeps about a thing, such as a shipment’s status.</td></tr><tr><td>RAG</td><td>RAG is short for retrieval-augmented generation. A search finds chunks and puts them into the context, and the model writes its answer from them.</td></tr><tr><td>Reranker</td><td>A reranker is a second model that reads the search query and one chunk from the search together. It gives that chunk a new score.</td></tr><tr><td>Row</td><td>A row is one record in a table, such as one order.</td></tr><tr><td>Rule</td><td>A rule is a definition that a company writes down once, such as the way to measure a shipment’s lateness. Every query then uses the same definition.</td></tr><tr><td>Semantic layer</td><td>A semantic layer is software that stores how a company calculates its numbers, such as revenue. Each number has one agreed name and one formula. The software turns a request for a number into a SQL query.</td></tr><tr><td>Service account</td><td>A service account is a login that belongs to a program.</td></tr><tr><td>SQL</td><td>SQL, short for structured query language, is the language people use to ask a database for rows.</td></tr><tr><td>Table</td><td>A table is a grid of information in a database. Each column holds one kind of fact, such as a date.</td></tr><tr><td>Text-to-SQL</td><td>In text-to-SQL, a model writes a SQL query from a question in plain words.</td></tr><tr><td>Token</td><td>A token is a word or a piece of a word. In English, 100 tokens come to about 55 to 75 words. Chapter 7 also uses “token” as short for access token.</td></tr><tr><td>Token exchange</td><td>In token exchange, a program trades a person’s access token for another at the sign-in service. The new token is for a different system and carries the same person’s rights there.</td></tr><tr><td>Tool</td><td>A tool is a program that the agent’s software runs at the model’s request. The software passes the result back to the model as text.</td></tr><tr><td>Tool call</td><td>A tool call is a request from the model to run one tool with certain inputs, such as a shipment number.</td></tr><tr><td>Tool poisoning</td><td>Tool poisoning is an attack. The attacker hides instructions for an AI model in the description of a tool. The model reads the description, and the user never sees it.</td></tr><tr><td>Vector search</td><td>Vector search, also called semantic search, turns the query into a vector and finds the chunks whose vectors are closest to it.</td></tr><tr><td>Workflow</td><td>A workflow is a design in which developers write every possible path in code ahead of time.</td></tr></tbody></table>
   </div>
 </section>
 
-<section class="section leaf ruled appx" id="readmore">
-  <div class="col">
-    <h3 class="appx-h">C.&nbsp;Further reading</h3>
-    <ol class="more">
-  <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Patrick Lewis and colleagues, &ldquo;Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks&rdquo; (2020)</a>. The authors of this paper gave RAG its name. In the first pages, they describe the method from Chapter 4: search the documents first, then write the answer.</li>
-  <li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Anthropic, &ldquo;Introducing Contextual Retrieval&rdquo; (2024)</a>. Anthropic&rsquo;s engineers add a line of context to every chunk, and then they measure how often the search still misses the right chunk.</li>
-  <li><a href="https://arxiv.org/abs/2311.07509" target="_blank" rel="noopener">Juan Sequeda, Dean Allemang and Bryon Jacob, &ldquo;A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model&rsquo;s Accuracy for Question Answering on Enterprise SQL Databases&rdquo; (2023)</a>. The authors ask GPT-4 the same questions about raw database tables and about a knowledge graph of the same data. GPT-4 gets far more answers right with the knowledge graph.</li>
-  <li><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">Darren Edge and colleagues, &ldquo;From Local to Global: A Graph RAG Approach to Query-Focused Summarization&rdquo; (2024)</a>. Researchers at Microsoft build a graph from a large set of documents and use it to answer questions about the whole set.</li>
-  <li><a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Kelly Hong, Anton Troynikov and Jeff Huber, &ldquo;Context Rot&rdquo; (2025)</a>. Researchers at Chroma test 18 models and find that the answers get less reliable with longer input.</li>
-  <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic, &ldquo;Effective context engineering for AI agents&rdquo; (2025)</a>. Anthropic&rsquo;s engineers explain how they choose the contents of a model&rsquo;s context.</li>
-  <li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel Husain and Shreya Shankar, &ldquo;AI Evals: Everything You Need to Know&rdquo; (2025 to 2026)</a>. Husain and Shankar answer common questions about testing AI systems, such as how to test the search and the written answer separately.</li>
-  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Simon Willison, &ldquo;The lethal trifecta for AI agents&rdquo; (2025)</a>. In a short post, Willison lists three abilities that put an agent at risk: access to private data, exposure to untrusted content and a way to send data out. When an agent has all three, an attacker can use hidden instructions to steal the private data.</li>
-<li>Pundir, three more pieces on Artificial Minds (2026). <a href="https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">“A Talking Machine of Your Own”</a> shows how training sets a model’s weights and freezes them. <a href="https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" target="_blank" rel="noopener">“Who Learns Faster, a Toddler or a Chatbot?”</a> shows that a model learns slowly in its weights and quickly from examples in its context. The piece ends on continual learning, the open question of whether agents can learn on the job like a new employee. The murder mystery in <a href="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html" target="_blank" rel="noopener">“Who Killed Aldous Finch? A Transformer Explainer”</a> shows how a model looks back at every earlier word to write the next one.</li>
-    </ol>
-
-  </div>
-</section>
 <section class="section leaf ruled appx" id="sources">
   <div class="col">
-    <h3 class="appx-h">D.&nbsp;Sources</h3>
+    <h3 data-apx2-part="c" class="appx-h">C.&nbsp;Sources</h3>
     <ol class="refs"><li id="src-moffatt-2024">Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal of British Columbia, 14 February 2024. Read 27 October 2026. <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</a></li><li id="src-am-own-mind">Pundir, “A Talking Machine of Your Own,” Artificial Minds, June 2026. Read 29 October 2026. <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html</a></li><li id="src-anthropic-models">Anthropic, “Models overview,” Claude Developer Platform documentation. Read 22 October 2026. <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">https://platform.claude.com/docs/en/about-claude/models/overview</a></li><li id="src-llama3-herd">Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., and colleagues. “The Llama 3 Herd of Models.” arXiv 2407.21783, 31 July 2024. Read 29 October 2026. <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">https://arxiv.org/abs/2407.21783</a></li><li id="src-morris-2025">Morris, J. X., Sitawarin, C., Guo, C., Kokhlikyan, N., Suh, G. E., Rush, A. M., Chaudhuri, K., and Mahloujifar, S. “How much do language models memorize?” arXiv 2505.24832, 30 May 2025. Read 28 October 2026. <a href="https://arxiv.org/abs/2505.24832" target="_blank" rel="noopener">https://arxiv.org/abs/2505.24832</a></li><li id="src-gemma3-2025">Gemma Team. “Gemma 3 Technical Report.” arXiv 2503.19786, March 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">https://arxiv.org/abs/2503.19786</a></li><li id="src-qwen3-2025">Qwen Team. “Qwen3 Technical Report.” arXiv 2505.09388, May 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener">https://arxiv.org/abs/2505.09388</a></li><li id="src-kimi-k2">Kimi Team. “Kimi K2: Open Agentic Intelligence.” arXiv 2507.20534, July 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2507.20534" target="_blank" rel="noopener">https://arxiv.org/abs/2507.20534</a></li><li id="src-deepseek-v4">DeepSeek-AI. “DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence.” Technical report, April 2026. Read 29 October 2026. <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro</a></li><li id="src-kandpal-2023">Kandpal, N., Deng, H., Roberts, A., Wallace, E., and Raffel, C. “Large Language Models Struggle to Learn Long-Tail Knowledge.” ICML 2023; arXiv 2211.08411. Read 28 October 2026. <a href="https://arxiv.org/abs/2211.08411" target="_blank" rel="noopener">https://arxiv.org/abs/2211.08411</a></li><li id="src-chowdhery-2022">Chowdhery, A., Narang, S., Devlin, J., and colleagues. “PaLM: Scaling Language Modeling with Pathways.” arXiv 2204.02311, April 2022. Read 29 October 2026. <a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener">https://arxiv.org/abs/2204.02311</a></li><li id="src-openai-tokens">OpenAI Help Center, “What are tokens and how to count them?”. Read 22 October 2026. <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" rel="noopener">https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></li><li id="src-kalai-2025">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala and Edwin Zhang, “Why Language Models Hallucinate,” arXiv 2509.04664, submitted 4 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">https://arxiv.org/abs/2509.04664</a></li><li id="src-ovadia-2023">Oded Ovadia, Menachem Brief, Moshik Mishaeli and Oren Elisha, “Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs,” arXiv 2312.05934 (submitted 10 December 2023, v3 of 30 January 2024); Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 237 to 250, doi 10.18653/v1/2024.emnlp-main.15. Read 22 October 2026. <a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">https://arxiv.org/abs/2312.05934</a></li><li id="src-sequeda-2023">Sequeda, J., Allemang, D., and Jacob, B. “A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model’s Accuracy for Question Answering on Enterprise SQL Databases.” arXiv:2311.07509, 13 November 2023. Read 22 October 2026. <a href="https://arxiv.org/abs/2311.07509" target="_blank" rel="noopener">https://arxiv.org/abs/2311.07509</a></li><li id="src-palantir-ontology">Palantir. “Overview - Ontology.” Palantir Foundry documentation. Read 22 October 2026. <a href="https://palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">https://palantir.com/docs/foundry/ontology/overview/</a></li><li id="src-fabric-blog">Microsoft Fabric Community blog, “From Data Platform to Intelligence Platform: Introducing Microsoft Fabric IQ”, posted by a Microsoft employee, announced at Microsoft Ignite, November 2025. Read 22 October 2026. <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484" target="_blank" rel="noopener">https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484</a></li><li id="src-gruber-1993">Thomas R. Gruber, “A Translation Approach to Portable Ontology Specifications”, Knowledge Acquisition 5(2):199-220, 1993 (Stanford KSL Technical Report 92-71, revised April 1993). Read 22 October 2026. <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">https://tomgruber.org/writing/ontolingua-kaj-1993.pdf</a></li><li id="src-rdf-concepts">W3C, “RDF 1.1 Concepts and Abstract Syntax”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">https://www.w3.org/TR/rdf11-concepts/</a></li><li id="src-owl2">W3C, “OWL 2 Web Ontology Language Document Overview (Second Edition)”, W3C Recommendation, 11 December 2012. Read 22 October 2026. <a href="https://www.w3.org/TR/owl2-overview/" target="_blank" rel="noopener">https://www.w3.org/TR/owl2-overview/</a></li><li id="src-rdfs">W3C, “RDF Schema 1.1”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf-schema/" target="_blank" rel="noopener">https://www.w3.org/TR/rdf-schema/</a></li><li id="src-handy-sds">SuperDataScience podcast, “SDS 1021: How dbt Won Analytics Engineering, with dbt Lab’s CEO Tristan Handy”, published 25 August 2026. Read 22 October 2026. <a href="https://superdatascience.com/1021" target="_blank" rel="noopener">https://superdatascience.com/1021</a></li><li id="src-sf-osi-launch">Snowflake, “Snowflake Unites Industry Leaders to Unlock AI’s Potential with the Open Semantic Interchange Initiative”, Snowflake blog, 23 September 2025. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/" target="_blank" rel="noopener">https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/</a></li><li id="src-apache-ossie">Apache Incubator, “Ossie” project status page. Read 22 October 2026. <a href="https://incubator.apache.org/projects/ossie.html" target="_blank" rel="noopener">https://incubator.apache.org/projects/ossie.html</a></li><li id="src-sf-ossie">Josh Klahr and colleagues (Snowflake), “Apache Ossie (Incubating): The New Name for Open Semantic Interchange”, Snowflake blog, 8 July 2026. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/" target="_blank" rel="noopener">https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/</a></li><li id="src-lewis-2020">Lewis, P., Perez, E., Piktus, A., and nine co-authors. “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” arXiv:2005.11401, first posted 22 May 2020 (v4, 12 April 2021). Read 22 October 2026. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li><li id="src-anthropic-cr">Anthropic. “Introducing Contextual Retrieval”. anthropic.com/news, 19 September 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">https://www.anthropic.com/news/contextual-retrieval</a></li><li id="src-bge-card">BAAI. Model card for bge-small-en-v1.5 (MIT licence). The vector-search scores in Chapter 4 come from this model, run on 27 October 2026 with the fastembed library. Read 22 October 2026. <a href="https://huggingface.co/BAAI/bge-small-en-v1.5" target="_blank" rel="noopener">https://huggingface.co/BAAI/bge-small-en-v1.5</a></li><li id="src-robertson-2009">Robertson, S. and Zaragoza, H. “The Probabilistic Relevance Framework: BM25 and Beyond.” Foundations and Trends in Information Retrieval 3(4): 333-389, 2009. DOI 10.1561/1500000019. Read 22 October 2026. <a href="https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" target="_blank" rel="noopener">https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf</a></li><li id="src-cormack-2009">Cormack, G. V., Clarke, C. L. A., and Buettcher, S. “Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods.” SIGIR 2009. Read 22 October 2026. <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf</a></li><li id="src-pinecone-filter">Pinecone. “Filter by metadata.” Pinecone Docs. Read 22 October 2026. <a href="https://docs.pinecone.io/guides/search/filter-by-metadata" target="_blank" rel="noopener">https://docs.pinecone.io/guides/search/filter-by-metadata</a></li><li id="src-magesh-2024">Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning, Daniel E. Ho. “Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools.” arXiv:2405.20362, submitted 30 May 2024; journal version Journal of Empirical Legal Studies 22: 216 (2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2405.20362" target="_blank" rel="noopener">https://arxiv.org/abs/2405.20362</a></li><li id="src-singhal-2012">Singhal, Amit (SVP, Engineering, Google). “Introducing the Knowledge Graph: things, not strings.” Google blog (Search), 16 May 2012. Read 22 October 2026. <a href="https://blog.google/products/search/introducing-knowledge-graph-things-not/" target="_blank" rel="noopener">https://blog.google/products/search/introducing-knowledge-graph-things-not/</a></li><li id="src-edge-2024">Edge, D., Trinh, H., Cheng, N., and seven co-authors, Microsoft Research. “From Local to Global: A Graph RAG Approach to Query-Focused Summarization.” arXiv:2404.16130, first posted 24 April 2024 (v2, 19 February 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">https://arxiv.org/abs/2404.16130</a></li><li id="src-lazygraphrag">Microsoft Research. “LazyGraphRAG: Setting a new standard for quality and cost.” Microsoft Research blog, 25 November 2024. Read 22 October 2026. <a href="https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/</a></li><li id="src-graphrag-readme">Microsoft. README of the GraphRAG repository, github.com/microsoft/graphrag, main branch as read on 22 October 2026. Read 22 October 2026. <a href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener">https://github.com/microsoft/graphrag</a></li><li id="src-liu-2023">Liu, N. F., Lin, K., Hewitt, J., and four co-authors. “Lost in the Middle: How Language Models Use Long Contexts.” arXiv:2307.03172, first posted 6 July 2023 (v3, 20 November 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">https://arxiv.org/abs/2307.03172</a></li><li id="src-chroma-2025">Hong, K., Troynikov, A., and Huber, J., Chroma. “Context Rot: How Increasing Input Tokens Impacts LLM Performance.” Chroma Research, 14 July 2025. Read 22 October 2026. <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">https://www.trychroma.com/research/context-rot</a></li><li id="src-anthropic-bea">Erik S. and Barry Zhang (Anthropic). “Building effective agents.” Anthropic engineering blog, 19 December 2024. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/building-effective-agents</a></li><li id="src-karpathy-x">Karpathy, Andrej (@karpathy). Post on X, 15:54 UTC on 25 June 2025. Read 22 October 2026. <a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener">https://x.com/karpathy/status/1937902205765607626</a></li><li id="src-kiela-2025">Kiela, Douwe. “RAG is dead, long live RAG!” Contextual AI blog, 9 April 2025 (also published at isragdeadyet.com). Read 22 October 2026. <a href="https://contextual.ai/blog/is-rag-dead-yet/" target="_blank" rel="noopener">https://contextual.ai/blog/is-rag-dead-yet/</a></li><li id="src-husain-shankar-2025">Husain, Hamel, and Shreya Shankar. “Q: Is RAG dead?” AI Evals FAQ, Hamel’s Blog, published 28 May 2025, modified 4 July 2025. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html" target="_blank" rel="noopener">https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html</a></li><li id="src-ai-engineer-cherny">AI Engineer. Speaker page for Boris Cherny. Read 22 October 2026. <a href="https://www.ai.engineer/speakers/boris-cherny" target="_blank" rel="noopener">https://www.ai.engineer/speakers/boris-cherny</a></li><li id="src-cherny-x">Cherny, Boris (@bcherny). Post on X replying to @EthanLipnik, 04:56 UTC on 1 February 2026. Read 22 October 2026. <a href="https://x.com/bcherny/status/2017824286489383315" target="_blank" rel="noopener">https://x.com/bcherny/status/2017824286489383315</a></li><li id="src-anthropic-ce">Anthropic Applied AI team. “Effective context engineering for AI agents.” anthropic.com/engineering, 29 September 2025. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li><li id="src-anthropic-mcp">Anthropic. “Introducing the Model Context Protocol.” Anthropic news, 25 November 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">https://www.anthropic.com/news/model-context-protocol</a></li><li id="src-openai-mcp-2025">OpenAI Developers (@OpenAIDevs). Post on X, 26 March 2025, quoted in Simon Willison, “MCP 🤝 OpenAI Agents SDK,” Simon Willison’s Weblog, 26 March 2025. Read 28 October 2026. <a href="https://simonwillison.net/2025/Mar/26/openaidevs/" target="_blank" rel="noopener">https://simonwillison.net/2025/Mar/26/openaidevs/</a></li><li id="src-anthropic-aaif">Anthropic. “Donating the Model Context Protocol and establishing the Agentic AI Foundation.” Anthropic news, 9 December 2025. Read 22 October 2026. <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation</a></li><li id="src-mcp-spec-2026">Soria Parra, D., and Delimarsky, D. “The 2026-07-28 Specification.” Model Context Protocol blog, 28 July 2026. Read 28 October 2026. <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">https://blog.modelcontextprotocol.io/posts/2026-07-28/</a></li><li id="src-openai-plugins">OpenAI. “ChatGPT plugins.” OpenAI, 23 March 2023. Read 31 October 2026. <a href="https://openai.com/index/chatgpt-plugins/" target="_blank" rel="noopener">https://openai.com/index/chatgpt-plugins/</a></li><li id="src-mcp-architecture">Model Context Protocol. “Architecture overview.” MCP documentation, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture</a></li><li id="src-mcp-tools-spec">Model Context Protocol. “Tools.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">https://modelcontextprotocol.io/specification/2026-07-28/server/tools</a></li><li id="src-anthropic-code-exec-2025">Jones, A., and Kelly, C. (Anthropic). “Code execution with MCP: Building more efficient agents.” Anthropic Engineering, 4 November 2025. Read 28 October 2026. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener">https://www.anthropic.com/engineering/code-execution-with-mcp</a></li><li id="src-invariant-2025">Beurer-Kellner, L., and Fischer, M. (Invariant Labs). “MCP Security Notification: Tool Poisoning Attacks.” Invariant Labs blog, 1 April 2025. Read 28 October 2026. <a href="https://invariantlabs.ai/blog/mcp-security-notification" target="_blank" rel="noopener">https://invariantlabs.ai/blog/mcp-security-notification</a></li><li id="src-mcp-intro">Model Context Protocol. “What is the Model Context Protocol (MCP)?” MCP documentation. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/getting-started/intro</a></li><li id="src-mdn-api">MDN Web Docs (Mozilla). “API.” Glossary, 11 July 2025. Read 31 October 2026. <a href="https://developer.mozilla.org/en-US/docs/Glossary/API" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Glossary/API</a></li><li id="src-mcp-auth-spec">Model Context Protocol. “Authorization.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></li><li id="src-hardy-1988">Norm Hardy (senior architect, Key Logic, Inc.), “The Confused Deputy (or why capabilities might have been invented),” ACM Operating Systems Review 22(4), 1988, pages 36 to 38. Read 22 October 2026. <a href="https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf" target="_blank" rel="noopener">https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf</a></li><li id="src-rfc8693">Jones, M., Nadalin, A., Campbell, B., Bradley, J., and Mortimore, C. “OAuth 2.0 Token Exchange.” RFC 8693, Internet Engineering Task Force, January 2020. Read 31 October 2026. <a href="https://datatracker.ietf.org/doc/html/rfc8693" target="_blank" rel="noopener">https://datatracker.ietf.org/doc/html/rfc8693</a></li><li id="src-ms-obo">Microsoft Learn, “Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow</a></li><li id="src-azure-acl">Microsoft Learn, “Document-level access control in Azure AI Search”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview</a></li><li id="src-owasp-llm08">OWASP Gen AI Security Project, “LLM08:2025 Vector and Embedding Weaknesses,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/</a></li><li id="src-replit-fortune">Nolan, Beatrice. “An AI-powered coding tool wiped out a software company’s database, then apologized for a ‘catastrophic failure on my part’.” Fortune, 23 July 2025. Read 31 October 2026. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure" target="_blank" rel="noopener">https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure</a></li><li id="src-owasp-llm01">OWASP Gen AI Security Project, “LLM01:2025 Prompt Injection,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li><li id="src-ncsc-2025">“David C,” NCSC Technical Director for Platforms Research. “Prompt injection is not SQL injection (it may be worse).” UK National Cyber Security Centre blog, 8 December 2025. Read 22 October 2026. <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener">https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection</a></li><li id="src-willison-trifecta">Simon Willison, “The lethal trifecta for AI agents: private data, untrusted content, and external communication,” Simon Willison’s Weblog, 16 June 2025. Read 22 October 2026. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/</a></li><li id="src-echoleak-paper">Pavan Reddy and Aditya Sanjay Gujral, “EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System,” arXiv 2509.10540, submitted 6 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.10540" target="_blank" rel="noopener">https://arxiv.org/abs/2509.10540</a></li><li id="src-infosec-echoleak">Kevin Poireault, “Microsoft 365 Copilot: New Zero-Click AI Vulnerability Allows Corporate Data Theft,” Infosecurity Magazine, 13 June 2025. Read 22 October 2026. <a href="https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/" target="_blank" rel="noopener">https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/</a></li><li id="src-anthropic-evals">Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe (Anthropic), “Demystifying evals for AI agents,” Anthropic Engineering, 9 January 2026. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li><li id="src-hamel-faq">Hamel Husain and Shreya Shankar. “AI Evals: Everything You Need to Know.” hamel.dev, published 18 September 2026, modified 21 September 2026. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">https://hamel.dev/blog/posts/evals-faq/</a></li><li id="src-es-2023">Es, S., James, J., Espinosa-Anke, L., and Schockaert, S. “Ragas: Automated Evaluation of Retrieval Augmented Generation.” arXiv:2309.15217, first posted 26 September 2023 (v2, 28 April 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener">https://arxiv.org/abs/2309.15217</a></li><li id="src-zheng-2023">Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, Ion Stoica. “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.” arXiv:2306.05685, 9 June 2023 (v4, 24 December 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">https://arxiv.org/abs/2306.05685</a></li><li id="src-li-2024">Li, Z., Li, C., Zhang, M., Mei, Q., and Bendersky, M., Google DeepMind and University of Michigan. “Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.” arXiv:2407.16833, first posted 23 July 2024 (v2, 17 October 2024). Read 22 October 2026. <a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">https://arxiv.org/abs/2407.16833</a></li><li id="src-patel-2026">Patel, L., Jha, S., Arabzadeh, N., Guestrin, C., Stoica, I., and Zaharia, M., UC Berkeley and Stanford. “What Happens When the Model Eats the Stack? Rethinking the Research Agenda for Data Agents to Withstand the Bitter Lesson.” arXiv:2609.03141, 2 September 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2609.03141" target="_blank" rel="noopener">https://arxiv.org/abs/2609.03141</a></li><li id="src-dwarkesh-amodei-2026">Patel, D. (host) with Amodei, D. Interview, Dwarkesh Podcast, 13 February 2026. Read 22 October 2026. <a href="https://www.dwarkesh.com/p/dario-amodei-2" target="_blank" rel="noopener">https://www.dwarkesh.com/p/dario-amodei-2</a></li><li id="src-karpukhin-2020">Karpukhin, V., Oguz, B., Min, S., and five co-authors. “Dense Passage Retrieval for Open-Domain Question Answering.” arXiv:2004.04906, first posted 10 April 2020 (v3, 30 September 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">https://arxiv.org/abs/2004.04906</a></li><li id="src-yao-2022">Yao, S., Zhao, J., Yu, D., and four co-authors. “ReAct: Synergizing Reasoning and Acting in Language Models.” arXiv:2210.03629, first posted 6 October 2022 (v3, 10 March 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">https://arxiv.org/abs/2210.03629</a></li><li id="src-singh-2025">Singh, A., Ehtesham, A., Kumar, S., and two co-authors. “Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG.” arXiv:2501.09136, first posted 15 January 2025 (v4, 1 April 2026). Read 22 October 2026. <a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener">https://arxiv.org/abs/2501.09136</a></li><li id="src-okapi-1994">Robertson, S. E., Walker, S., Jones, S., Hancock-Beaulieu, M. M., and Gatford, M. “Okapi at TREC-3.” Third Text REtrieval Conference (TREC-3), November 1994; proceedings published by NIST in 1995. Read 31 October 2026. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf</a></li><li id="src-sen-2026">Sen, S., Kasturi, A., Lumer, E., Gulati, A., and Subbiah, V. K. “Is Grep All You Need? How Agent Harnesses Reshape Agentic Search.” arXiv:2605.15184, 14 May 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener">https://arxiv.org/abs/2605.15184</a></li><li id="src-dbt-2026">dbt Labs. “Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update.” dbt Developer Blog, 7 April 2026. Read 22 October 2026. <a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026" target="_blank" rel="noopener">https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026</a></li><li id="src-nogueira-2019">Nogueira, R. and Cho, K. “Passage Re-ranking with BERT.” arXiv:1901.04085, first posted 13 January 2019 (v5, 14 April 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener">https://arxiv.org/abs/1901.04085</a></li></ol>
   </div>
 </section>
 
 
+<!-- continue-reading begin -->
+<nav class="cr" aria-labelledby="cr-h" data-apx2-end>
+<h2 class="cr-h" id="cr-h">Continue reading</h2>
+<ol class="cr-list">
+<li class="cr-row"><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="cr-pic"><img src="../img/home/27-lora-camera-700.webp" width="700" height="402" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Same Camera, New Lens</span> <span class="cr-sub">LoRA Fine‑Tuning</span></span><span class="cr-when">November 2026</span></span></a></li>
+<li class="cr-row"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="cr-pic"><img src="../img/home/28-law-cookie-cutter-700.webp" width="700" height="489" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Artificial Minds and the Law</span></span><span class="cr-when">December 2026</span></span></a></li>
+<li class="cr-row"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="cr-pic"><img src="../img/home/14-mind-brain-ink-700.webp" width="700" height="700" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Talking Machine of Your Own</span></span><span class="cr-when">June 2026</span></span></a></li>
+<li class="cr-row"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="cr-pic"><img src="../img/home/26-folding-arm-shirt-700.webp" width="700" height="651" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Folding a Protein, Folding a Shirt</span></span><span class="cr-when">November 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../stillpoint/stillpoint.html"><span class="cr-pic"><img src="../img/home/01-stillpoint-knot-trimmed-700.webp" width="700" height="691" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Still Point Gallery</span></span><span class="cr-when">May 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="cr-pic"><img src="../img/home/10-feel-search-me-g20-700.webp" width="700" height="467" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Can Artificial Minds Feel? Search Me.</span></span><span class="cr-when">September 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="cr-pic"><img src="../img/home/24-toddler-boy-and-robot-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Learns Faster, a Toddler or a Chatbot?</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../did-ai-write-this/a-likely-story.html"><span class="cr-pic"><img src="../img/home/11-writing-ink-hands-700.webp" width="700" height="394" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Likely Story</span></span><span class="cr-when">September 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="cr-pic"><img src="../img/home/16-aldous-finch-manor-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Killed Aldous Finch?</span> <span class="cr-sub">A Transformer Explainer</span></span><span class="cr-when">July 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="cr-pic"><img src="../img/home/29-attention-angler-700.webp" width="700" height="457" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">How Attention Works in a Transformer</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/home/17-canon-reader-trimmed-700.webp" width="700" height="396" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
+</ol>
+<button class="cr-load" type="button">Load more</button>
+</nav>
+<!-- continue-reading end -->
 <footer class="leaf">
   <div class="col">
     <p class="endlink t-label"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Your%20Order%20Is%20on%20the%20Truck&amp;body=A%20bakery%E2%80%99s%20flour%20is%20late%20again%21%20Its%20supplier%2C%20All%20You%20Knead%2C%20has%20a%20new%20AI%20agent%20answering%20customers.%20The%20agent%20says%20the%20flour%20is%20on%20a%20truck.%20There%20is%20no%20truck.%20What%20does%20it%20take%20to%20give%20an%20agent%20the%20right%20facts%20for%20a%20real%20job%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffeeding-an-ai-agent-the-facts%2Fyour-order-is-on-the-truck.html">Email this article</a></span><!-- site-menu end --></p>
@@ -3908,6 +4221,285 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- discoverability:analytics:end -->
 
+<!-- article-end js begin -->
+<script>
+/* Appendix container, shared reader (apx2). It reads the stamped headings, works out which
+   elements are the body of each part, and gives the list below a small set of tools.
+   It never looks at what a body holds. */
+var APX2=(function(){
+'use strict';
+var D=document, W=window;
+var UNTIL='onbeforematch' in D.documentElement;
+/* On a page the container works on the whole document. A sample sits in a box of its own: the script finds
+   the box it was written in, reads the parts inside it alone, and scrolls the box, never the window. */
+var ROOT=(D.currentScript&&D.currentScript.closest('[data-apx2-sample]'))||D;
+var box=ROOT.querySelector('[data-apx2-scroller]');
+var FLAG=(ROOT===D?D.documentElement:ROOT).classList;
+function byId(id){try{return ROOT===D?D.getElementById(id):ROOT.querySelector('#'+CSS.escape(id))}catch(e){return null}}
+var S={
+  top:function(){return box?box.scrollTop:(W.pageYOffset||D.documentElement.scrollTop)},
+  to:function(y){y=Math.max(0,Math.round(y));if(box){box.style.scrollBehavior='auto';box.scrollTop=y}else{try{W.scrollTo({top:y,left:0,behavior:'instant'})}catch(e){W.scrollTo(0,y)}}},
+  vh:function(){return box?box.clientHeight:W.innerHeight},
+  vw:function(){return box?box.clientWidth:D.documentElement.clientWidth},
+  y:function(el){var r=el.getBoundingClientRect();return r.top-(box?box.getBoundingClientRect().top:0)+S.top()},
+  on:function(fn){(box||W).addEventListener('scroll',fn,{passive:true})},
+  host:function(){return box?box.parentNode:D.body}       /* where a fixed bar goes */
+};
+function mine(el){return el.nodeType!==1||el.hasAttribute('data-apx2-ui')||/^(SCRIPT|STYLE|TEMPLATE|LINK)$/.test(el.tagName)}
+function el(tag,cls,txt){var e=D.createElement(tag);e.setAttribute('data-apx2-ui','');if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function read(opt){
+  var heads=[].slice.call(ROOT.querySelectorAll('[data-apx2-part]'));
+  if(!heads.length)return null;
+  var zh=ROOT.querySelector('[data-apx2-head]'), end=ROOT.querySelector('[data-apx2-end]');
+  /* the root: the lowest element that holds every stamped element */
+  var marks=heads.concat(zh?[zh]:[],end?[end]:[]);
+  var R=marks.length>1?marks[0].parentNode:heads[0].parentNode;
+  while(!marks.every(function(m){return R.contains(m)}))R=R.parentNode;
+  var parts=heads.map(function(H,i){
+    var B=heads[i+1]||end||null, blocks=[];
+    function down(s){if(s===B)return;[].some.call(s.children,function(c){if(c.contains(B)){down(c);return true}if(!mine(c))blocks.push(c)})}
+    var n=H,done=false;
+    while(n!==R&&!done){
+      for(var s=n.nextElementSibling;s;s=s.nextElementSibling){
+        if(B&&s.contains(B)){down(s);done=true;break}
+        if(!mine(s))blocks.push(s);
+      }
+      n=n.parentNode;
+    }
+    /* carriers: the wrappers that belong to this heading alone */
+    var cars=[];
+    for(var a=H.parentNode;a&&a!==R;a=a.parentNode){
+      if(marks.some(function(m){return m!==H&&a.contains(m)}))break;
+      cars.push(a);
+    }
+    /* the words: a letter if the heading has one, the title, and one optional line */
+    var sub=H.querySelector('[class*="sub"]'), desc=H.getAttribute('data-apx-desc')||(sub?sub.textContent.trim():'');
+    var t=H.textContent; if(sub)t=t.replace(sub.textContent,'');
+    t=t.replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+    var m=/^([A-Z])\.\s+(.*)$/.exec(t);
+    return {i:i,key:H.getAttribute('data-apx2-part'),H:H,blocks:blocks,cars:cars,
+      letter:m?m[1]:(heads.length>1?String.fromCharCode(65+i):''),title:m?m[2]:t,desc:desc,open:true,len:0};
+  });
+  return {parts:parts,head:zh,end:end,root:R};
+}
+
+/* hide and show. A hidden block keeps its text open to the browser's find where the browser can do that. */
+function hide(e){e.classList.add('apx2-off');if(UNTIL)e.setAttribute('hidden','until-found')}
+function show(e){e.classList.remove('apx2-off');if(e.getAttribute('hidden')==='until-found')e.removeAttribute('hidden')}
+
+function init(opt){
+  var M=read();
+  if(!M)return null; W.APX2M=M;
+  FLAG.add('apx2-js');
+  M.S=S; M.flag=FLAG; M.box=box; M.top=box||D.body; M.el=el; M.hide=hide; M.show=show;
+  M.measure=function(){M.parts.forEach(function(p){
+    if(!p.open)return; var h=0; p.blocks.forEach(function(b){h+=b.getBoundingClientRect().height}); if(h)p.len=h})};
+  M.measure();
+  M.partOf=function(node){
+    if(!node)return null;
+    for(var k=0;k<M.parts.length;k++){var p=M.parts[k];
+      if(p.H===node||p.H.contains(node)||(p.row&&p.row.contains(node)))return p;
+      if(p.blocks.some(function(b){return b===node||b.contains(node)}))return p;
+      if(p.cars.some(function(c){return c===node}))return p;}
+    return null};
+  M.set=function(p,open,keepHead){
+    p.open=open;
+    p.blocks.forEach(open?show:hide);
+    p.H.classList.toggle('apx2-gone',!open||!keepHead);
+    p.cars.forEach(function(c){c.classList.toggle(c===p.keep?'apx2-shut-b':'apx2-shut',!open)});
+  };
+  /* top and bottom of an open part, in scroll units */
+  M.span=function(p){
+    var first=p.row||p.H, last=p.blocks[p.blocks.length-1]||first;
+    var a=S.y(first), r=last.getBoundingClientRect();
+    return [a, S.y(last)+r.height];
+  };
+  /* the sheet: where the article's own column of text and its side column sit */
+  M.sheet=function(){var r=M.root.getBoundingClientRect(),c=getComputedStyle(M.root),pl=parseFloat(c.paddingLeft)||0,pr=parseFloat(c.paddingRight)||0,o=box?box.getBoundingClientRect().left:0;return {left:r.left+pl-o,width:r.width-pl-pr,abs:r.left+pl}};
+  /* find in page opened something */
+  ROOT.addEventListener('beforematch',function(e){var p=M.partOf(e.target);if(p&&opt.found)opt.found(p)});
+  /* a link from the essay to something inside the appendix */
+  var origin=null;
+  function go(id,fromClick){
+    var t=id&&byId(id); if(!t)return false;
+    var p=M.partOf(t); if(!p&&M.head&&(t===M.head||t.contains(M.head)))return false;
+    if(!p)return false;
+    opt.link(p,(t===p.H||p.cars.indexOf(t)>=0)?null:t,fromClick?origin:null); return true;
+  }
+  ROOT.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.hasAttribute('data-apx2-ui')||a.closest('[data-apx2-ui]'))return;
+    var h=a.getAttribute('href'); if(h.charAt(0)!=='#'||h.length<2)return;
+    var id=decodeURIComponent(h.slice(1));
+    origin=M.partOf(a)?null:S.top();
+    if(go(id,true))e.preventDefault();
+    else if(box||D.querySelector('base')){e.preventDefault();var t=byId(id);if(t)S.to(S.y(t)-12)}  /* test copies carry a base; a sample keeps to its box */
+  },true);
+  M.start=function(){if(box)return;var id=decodeURIComponent(location.hash.slice(1)); if(id&&id.indexOf('apx2-')!==0)setTimeout(function(){var t=byId(id),p=t&&M.partOf(t);if(!(p&&p.open))go(id,false)},60)}   /* a search result has opened the part at its sentence already: leave it there */;
+  /* a slim bar that stays at the top of the window while a reader is inside the appendix */
+  M.bar=function(cls){
+    var b=el('div','apx2-bar '+(cls||'')), inner=el('div','apx2-bar-in'); b.appendChild(inner);
+    b.hidden=true; S.host().appendChild(b);
+    function fit(){var s=M.sheet();inner.style.marginLeft=s.left+'px';inner.style.width=s.width+'px'}
+    fit(); W.addEventListener('resize',fit);
+    return {el:b,inner:inner,fit:fit,height:function(){return b.hidden?0:b.offsetHeight}};
+  };
+  /* the concepts that draw their own title rows take the space above each part into their own hands.
+     With no "Appendix" heading on the page, the first part's outer wrapper keeps its line and its space,
+     because it is the row that opens the appendix. */
+  if(!M.head&&M.parts[0].cars.length)M.parts[0].keep=M.parts[0].cars[M.parts[0].cars.length-1];
+  M.flat=function(){M.parts.forEach(function(p,i){
+    p.cars.filter(function(c){return c!==p.keep}).forEach(function(c){c.classList.add('apx2-flat');
+      var g=parseFloat(getComputedStyle(c.parentNode).rowGap); if(g>0)c.style.setProperty('margin-top',-g+'px','important')});
+  })};
+  /* a heading "Appendix" for a page that has none, placed where the first part's heading sits */
+  M.zonehead=function(){ if(M.head)return M.head;
+    var H=M.parts[0].H, zh=el('div','apx2-zh','Appendix'); zh.setAttribute('role','heading'); zh.setAttribute('aria-level','2');
+    M.place(zh,H); H.parentNode.insertBefore(zh,H); return zh};
+  M.place=function(node,like){var cs=getComputedStyle(like); if(cs.gridColumnStart!=='auto')node.style.gridColumn=cs.gridColumnStart+' / '+cs.gridColumnEnd};
+  M.fade=function(p){   /* a short movement when a part opens */
+    if(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    p.blocks.slice(0,6).forEach(function(b){b.classList.remove('apx2-in');void b.offsetWidth;b.classList.add('apx2-in')});
+  };
+  return M;
+}
+return {init:init};
+})();
+/* The appendix: a quiet list. A part grows in place inside a thin border, its plus turns into the red X of the
+   site's menu, and X or Escape closes it. One part is open at a time. */
+(function(){
+var M=APX2.init({found:function(p){open(p,true)},link:link}); if(!M)return;
+var S=M.S, el=M.el, n=M.parts.length, D=document, MS=320, EASE='cubic-bezier(.215,.61,.355,1)';
+var calm=matchMedia('(prefers-reduced-motion: reduce)');
+M.zonehead(); M.flat();
+M.parts.forEach(function(p,i){
+  var row=el('div','apx2-row'+(i===0?' apx2-first':'')+(i===n-1?' apx2-last':'')); row.id='apx2-'+p.key;
+  var hd=el('div'); hd.setAttribute('role','heading'); hd.setAttribute('aria-level','3');
+  var b=el('button','apx2-rowbtn'); b.type='button';
+  if(p.letter)b.appendChild(el('span','apx2-let',p.letter));
+  var tt=el('span','apx2-tt'); tt.appendChild(el('span','apx2-title',p.title)); if(p.desc)tt.appendChild(el('span','apx2-desc',p.desc));
+  b.appendChild(tt); b.appendChild(el('span','apx2-x')); hd.appendChild(b); row.appendChild(hd);
+  var bk=el('button','apx2-back apx2-caps','Back to the essay'); bk.type='button'; row.appendChild(bk); bk.addEventListener('click',function(){back(p)});
+  M.place(row,p.H); p.H.parentNode.insertBefore(row,p.H); p.row=row; p.btn=b;
+  b.addEventListener('click',function(){p.open?shut(p):open(p)});
+  M.set(p,false); paint(p);
+});
+/* the border: one empty frame that is drawn behind the open part, from its line to the end of its body */
+var host=M.box||D.body, frame=el('div','apx2-box'); frame.hidden=true; frame.setAttribute('aria-hidden','true');
+if(!M.box&&getComputedStyle(host).position==='static')host.style.position='relative';
+host.appendChild(frame);
+var cur=null, busy=0;
+function paint(p){ p.row.classList.toggle('apx2-open',p.open); p.btn.setAttribute('aria-expanded',p.open?'true':'false');
+  M.parts.forEach(function(q,i){ if(q.row)q.row.classList.toggle('apx2-next',i>0&&M.parts[i-1].open) }) }
+function org(){ var h=host.getBoundingClientRect(); return {x:h.left+(M.box?-host.scrollLeft:0),y:h.top-(M.box?host.scrollTop:0)} }
+function closedRect(p){ var r=p.row.getBoundingClientRect(), o=org(); return {l:r.left-o.x-12,t:r.top-o.y,w:r.width+24,h:p.btn.offsetHeight} }
+function openRect(p){ var s=M.sheet(), r=p.row.getBoundingClientRect(), o=org(), vw=S.vw(), out=vw<700?9:Math.min(30,(vw-s.width)/2-10);
+  var L=(M.box?s.abs:s.abs)-out, bot=r.bottom; p.blocks.forEach(function(b){var q=b.getBoundingClientRect(); if(q.height&&q.bottom>bot)bot=q.bottom});
+  return {l:L-o.x,t:r.top-o.y,w:s.width+2*out,h:bot-r.top+(vw<700?22:34)} }
+function put(r){ frame.style.left=r.l+'px';frame.style.top=r.t+'px';frame.style.width=r.w+'px';frame.style.height=r.h+'px' }
+function after(p){ /* what stands below the part on the page, for the slide */
+  var out=[], last=p.blocks[p.blocks.length-1]||p.row, i=M.parts.indexOf(p);
+  M.parts.slice(i+1).forEach(function(q){out.push(q.row)});
+  for(var e=M.end;e;e=e.nextElementSibling)if(e.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(e.tagName))out.push(e); return out }
+function slide(els,by){ if(calm.matches||!by)return; els.forEach(function(e){ e.animate([{transform:'translateY('+by+'px)'},{transform:'none'}],{duration:MS,easing:EASE}) }) }
+/* the space under the title of an open part is the same everywhere, whatever the body starts with */
+function snug(p){
+  p.row.style.marginBottom=''; var rb=p.row.getBoundingClientRect().bottom, top=Infinity, seen=0;
+  p.blocks.slice(0,4).some(function(b){ return [b].concat([].slice.call(b.querySelectorAll('*'),0,160)).some(function(e){
+    var r=e.getBoundingClientRect(); if(!r.height||!r.width||++seen>160)return seen>160; var c=getComputedStyle(e), own=['::before','::after'].some(function(q){var z=getComputedStyle(e,q);return z.content!=='none'&&z.content!=='normal'&&(z.backgroundImage!=='none'||(z.borderImageSource&&z.borderImageSource!=='none'))})||(c.borderImageSource&&c.borderImageSource!=='none')||/^(IMG|svg|CANVAS|VIDEO)$/i.test(e.tagName)||c.backgroundImage!=='none'||!/^(rgba\(0, 0, 0, 0\)|transparent|rgb\(255, 255, 255\))$/.test(c.backgroundColor)||[].some.call(e.childNodes,function(t){return t.nodeType===3&&t.nodeValue.trim()});
+    if(own){ if(r.top<top)top=r.top; return r.top>top+300 } return false }) });
+  if(top===Infinity)return; var want=.95*parseFloat(getComputedStyle(p.row).fontSize), now=parseFloat(getComputedStyle(p.row).marginBottom)||0, extra=top-rb-want;
+  if(extra>1)p.row.style.setProperty('margin-bottom',(now-extra)+'px','important');
+}
+function open(p,quiet){
+  if(p.open)return; var was=cur, y0=p.row.getBoundingClientRect().top;
+  if(was){ was.open&&hideNow(was) }
+  var below=after(p), t0=below.map(function(e){return e.getBoundingClientRect().top}), from=closedRect(p);
+  M.set(p,true); paint(p); snug(p); cur=p;
+  /* the line under the reader's hand stays where it was, also when a part above has just closed */
+  var dy=p.row.getBoundingClientRect().top-y0; if(Math.abs(dy)>1)S.to(S.top()+dy);
+  from=closedRect(p); var to=openRect(p); frame.hidden=false; frame.getAnimations().forEach(function(a){a.cancel()}); put(to);
+  if(!quiet&&!calm.matches){
+    var cap=S.vh(), dh=Math.min(to.h,cap*1.15);
+    frame.animate([{left:from.l+'px',width:from.w+'px',top:from.t+'px',height:from.h+'px',opacity:0},{opacity:1,offset:.25},{left:to.l+'px',width:to.w+'px',top:to.t+'px',height:dh+'px',opacity:1}],{duration:MS,easing:EASE});
+    var fb=p.row.getBoundingClientRect().bottom;
+    p.blocks.forEach(function(b,i){ var r=b.getBoundingClientRect(); if(!r.height||r.top>cap+fb)return; var d=Math.min(160,(r.top-fb)*.22);
+      b.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:MS-60,delay:60+Math.max(0,d),easing:EASE,fill:'backwards'}) });
+    slide(below,-Math.min(dh-from.h,cap));
+  }
+  tick();
+}
+function hideNow(p){ p.row.style.marginBottom=''; p.origin=null; p.row.classList.remove('apx2-linked'); M.set(p,false); paint(p); if(cur===p)cur=null }
+function shut(p,focus){
+  if(!p.open)return; var r0=p.row.getBoundingClientRect().top, from=openRect(p), cap=S.vh(), below=after(p);
+  var gone=r0<0;                                     /* the reader is far down in the part: its line comes back into view */
+  hideNow(p);
+  if(gone||r0>cap-60)S.to(S.y(p.row)-cap*.3);
+  var to=closedRect(p); frame.getAnimations().forEach(function(a){a.cancel()});
+  if(calm.matches){frame.hidden=true}
+  else{ put(to); var h=Math.min(from.h,cap);
+    frame.animate([{left:from.l+'px',width:from.w+'px',top:to.t+'px',height:h+'px',opacity:1},{opacity:1,offset:.7},{left:to.l+'px',width:to.w+'px',top:to.t+'px',height:to.h+'px',opacity:0}],{duration:MS*.8,easing:EASE}).onfinish=function(){ if(!cur)frame.hidden=true };
+    slide(below,Math.min(h-to.h,cap)) }
+  if(focus)p.btn.focus({preventScroll:true});
+  tick();
+}
+function link(p,target,origin){ var was=p.open; open(p,true); if(origin!=null){p.origin=origin;p.was=was;p.row.classList.add('apx2-linked');put(openRect(p))}
+  requestAnimationFrame(function(){ S.to(target?S.y(target)-80:S.y(p.row)-64); tick() }) }
+function back(p){ var o=p.origin; if(!p.was)hideNow(p),frame.hidden=true; else {p.origin=null;p.row.classList.remove('apx2-linked')} if(o!=null)S.to(o); tick() }
+/* Escape closes the open part while the reader is in it: their place is inside, or the part fills the middle of the window */
+D.addEventListener('keydown',function(e){
+  if(e.key!=='Escape'||e.defaultPrevented||!cur||D.querySelector(':popover-open'))return;
+  var a=D.activeElement, inside=a&&a!==D.body&&M.partOf(a)===cur, f=frame.getBoundingClientRect(), v=S.vh();
+  if(inside||(f.top<v*.75&&f.bottom>v*.25)){ e.preventDefault(); shut(cur,true) }
+});
+/* the slim bar inside a long part: letter, title and the same X */
+var bar=M.bar('c8-bar'), bl=el('span','apx2-bl'), bt=el('span','apx2-bt'), bb=el('button','apx2-bback apx2-caps','Back to the essay'), bc=el('button','apx2-xb'), pr=el('span','apx2-prog');
+bb.type=bc.type='button'; bc.setAttribute('aria-label','Close'); bc.appendChild(el('span','apx2-x')); [bl,bt,bb,bc,pr].forEach(function(x){bar.inner.appendChild(x)});
+bc.addEventListener('click',function(){ if(cur)shut(cur,true) }); bb.addEventListener('click',function(){ if(cur)back(cur) });
+var shown=null;
+function tick(){
+  var now=null,f=0,y=S.top(); if(cur){var s=M.span(cur),a=s[0]+cur.row.offsetHeight-6,b=s[1]-110; if(y>a&&y<b){now=cur;f=Math.min(1,(y-a)/Math.max(1,(b-a)-S.vh()*.5))}}
+  if(now!==shown){shown=now; bar.el.hidden=!now; if(now){bl.textContent=now.letter;bl.style.display=now.letter?'':'none';bt.textContent=now.title;bar.fit()}}
+  if(now){bar.el.classList.toggle('apx2-linked',now.origin!=null);pr.style.width=(f*100).toFixed(1)+'%'}
+}
+function refit(){ if(cur)snug(cur); if(cur)put(openRect(cur)); tick() }
+S.on(tick); addEventListener('resize',refit); addEventListener('load',refit);
+if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ if(cur&&!frame.getAnimations().length)put(openRect(cur)) }); M.parts.forEach(function(p){p.blocks.forEach(function(b){ro.observe(b)})}) }
+M.start();
+})();
+/* Continue reading: "Load more" shows the other articles as cards in the same list. Without this script every card shows. */
+(function (root) {
+  'use strict';
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '');
+  var btn = root.querySelector('.cr-load'), first = root.querySelector('.cr-later a'), open = false;
+  if (!btn || !first) return;
+  function show() { open = true; root.classList.add('is-open'); }
+  btn.addEventListener('click', function () { show(); first.focus({ preventScroll: true }); });
+  /* An article opens in the same window (Pundir, 22 December 2026). The Back button brings the reader to the same place, with the
+     list as long as it was: the click leaves a note in this page's own history entry, and the page reads it on the way back. */
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { history.replaceState(Object.assign({}, history.state, { cr: { open: open, top: Math.round(root.getBoundingClientRect().top) } }), ''); } catch (x) {}
+  });
+  var note = null, nav = null;
+  try { note = history.state && history.state.cr; nav = performance.getEntriesByType('navigation')[0]; } catch (x) {}
+  if (!note || !nav || nav.type !== 'back_forward' || !root.offsetParent) return;
+  var moved = false, was = history.scrollRestoration;
+  history.scrollRestoration = 'manual';
+  root.classList.add('cr-now');
+  if (note.open) show();
+  function put() { var d = moved ? 0 : root.getBoundingClientRect().top - note.top; if (d) window.scrollBy({ top: d, left: 0, behavior: 'instant' }); }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { passive: true, once: true }); });
+  put(); requestAnimationFrame(put);
+  /* a page can still change height after it loads (the Canon draws its books late), so hold the place for three seconds or until the reader moves */
+  var watch = window.ResizeObserver && new ResizeObserver(put);
+  if (watch) watch.observe(document.body);
+  window.addEventListener('load', function () { put(); setTimeout(function () { put(); if (watch) watch.disconnect(); history.scrollRestoration = was; root.classList.remove('cr-now'); }, 3000); });
+})(document.querySelector('.cr'));
+</script>
+<!-- article-end js end -->
 <!-- site-menu begin -->
 <div id="share-panel" class="sp t-body" popover role="dialog" aria-labelledby="sp-title" tabindex="-1" data-title="Your Order Is on the Truck">
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this article</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc sc">Close</span></button></div>
@@ -4060,7 +4652,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        rests at the foot of the window, to the left of the link where the window is wide enough, so it does not cover the link. On a phone band.css keeps the sheet at the bottom edge. */
     function place() {
       if (!panel.classList.contains('sp-atend') || !opener || !panel.matches(':popover-open')) return;
-      var st = panel.style, r = opener.getBoundingClientRect(), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
+      var st = panel.style, r = fullRect(opener), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
       var head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0) + 8;
       var h = panel.scrollHeight + 2, below = r.top - head < h && H - 16 - r.bottom >= h;
       st.setProperty('--sp-t', below ? r.bottom + 'px' : 'auto');
@@ -4068,6 +4660,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var beside = !below && r.top - head < h && r.left - 12 - panel.offsetWidth >= 16;
       st.setProperty('--sp-r', Math.max(16, W - (beside ? r.left - 12 : r.right)) + 'px');
       st.setProperty('--sp-mh', (below ? H - 16 - r.bottom : H - 16 - head) + 'px');
+    }
+    /* the link's place at its full size, also when it is read while a press has it a little smaller */
+    function fullRect(el) {
+      var r = el.getBoundingClientRect(), c = getComputedStyle(el), s = parseFloat(c.scale) || 1;
+      if (s === 1) return r;
+      var o = c.transformOrigin.split(' '), l = r.left - parseFloat(o[0]) * (1 - s), t = r.top - parseFloat(o[1]) * (1 - s);
+      return { left: l, top: t, right: l + r.width / s, bottom: t + r.height / s };
     }
     window.addEventListener('resize', place);
     /* the script opens the panel itself, so it can close the menu first */
@@ -4143,6 +4742,49 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   function mark() { root.style.setProperty('--am-band', band.classList.contains('am-hide') ? '0px' : band.offsetHeight + 'px'); }
   function show() { if (band.classList.contains('am-hide')) { band.classList.remove('am-hide'); mark(); } }
   function hide() { if (!band.classList.contains('am-hide')) { band.classList.add('am-hide'); mark(); } }
+  function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+  /* a press: the moment a mouse button goes down, and for a finger, a pen or the keyboard the click */
+  function onPress(el, f) {
+    var mouse = false;
+    el.addEventListener('pointerdown', function (e) { mouse = e.pointerType === 'mouse'; if (mouse && !e.button) f(); });
+    el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
+  }
+
+  /* the dots on the i's hop: when a mouse arrives, on a press, and when the keyboard arrives. On a touch screen a press is a tap (the
+     click), so a finger that lands on the lettering to scroll the page moves nothing. A hop that has started always finishes.
+     The link is followed at once; nothing waits for the dots. */
+  var home = band.querySelector('.am-band-home'), logo = home && home.querySelector('.am-band-mark');
+  var lastDot = logo && Array.prototype.pop.call(Array.prototype.slice.call(logo.querySelectorAll('.am-dot')));
+  function hop() { if (lastDot && !still()) logo.classList.add('am-hop'); }
+  if (lastDot) {
+    ['animationend', 'animationcancel'].forEach(function (t) { lastDot.addEventListener(t, function () { logo.classList.remove('am-hop'); }); });
+    home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
+    onPress(home, hop);
+    home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
+    /* a touch screen has no hover, so there the dots hop once by themselves, on the first page of a visit, when it has loaded and the
+       band is in view. The note that they have is kept for the visit alone. */
+    var greet = function () {
+      try {
+        if (still() || !window.matchMedia('(hover: none)').matches || sessionStorage.getItem('am-hop')) return;
+        if (band.classList.contains('am-hide') || document.visibilityState === 'hidden') return;   /* the next page tries again */
+        sessionStorage.setItem('am-hop', '1');
+        hop();
+      } catch (e) {}
+    };
+    var greetSoon = function () { setTimeout(greet, 600); };
+    if (document.readyState === 'complete') greetSoon(); else window.addEventListener('load', greetSoon);
+  }
+
+  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
+  if (search) {
+    var tip = function () { if (!still()) search.classList.add('am-tip'); };
+    ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
+    search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
+    onPress(search, tip);
+  }
+
   var lastY = window.scrollY, acc = 0, queued = false;
   function update() {
     queued = false;
@@ -4214,9 +4856,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
     if (document.body) document.body.click();
     if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
-    var still = false;
-    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
-    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: still() ? 'auto' : 'smooth' });
   });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 

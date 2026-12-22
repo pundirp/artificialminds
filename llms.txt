@@ -41,7 +41,7 @@ Every page is static HTML with its own styles and pictures. Where a question is 
 ## Data and methods
 
 - [canon-data.json](https://artificial-minds.org/AI-future-canon/canon-data.json): the AI-Future Canon dataset, with every book's title, author, year, kind, ISBN-13, synopsis, scores and the three elders' verdicts.
-- [AI-Future-Canon-Methodology.md](https://artificial-minds.org/AI-future-canon/AI-Future-Canon-Methodology.md): how the canon was built, including the research beats, the three judge personas, the scoring scales and the rule that every quoted review must be copied word for word from a real source.
+- [AI-Future-Canon-Methodology.md](https://artificial-minds.org/AI-future-canon/AI-Future-Canon-Methodology.md): how the books were scored: what the two scores are, who the three judges are and how the rank is made.
 
 ## Optional
 
