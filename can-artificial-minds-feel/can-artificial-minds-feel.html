@@ -957,6 +957,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 /* the share panel: on wider screens a card under the band, its right edge on the band's right end, with no veil */
 #share-panel.sp{position:fixed;inset:auto;top:calc(var(--band-h) + 8px + var(--am-top, 0px));right:max(16px, calc((100vw - var(--band-w)) / 2));left:auto;bottom:auto;margin:0;width:min(24rem,calc(100vw - 32px));max-height:calc(100dvh - var(--band-h) - 24px - var(--am-top, 0px))}
 #share-panel.sp::backdrop{background:transparent}
+/* opened from Share this article at the end of the page: beside that link; menu-script.js gives the four values */
+@media (min-width:561px){#share-panel.sp.sp-atend{top:var(--sp-t,auto);bottom:var(--sp-b,16px);right:var(--sp-r,16px);max-height:var(--sp-mh,calc(100dvh - 32px))}}
 /* on phones (560px and below, or a narrow touch screen) a sheet from the bottom edge over a faint veil, as before */
 @media (max-width:560px),(pointer:coarse) and (max-width:760px){
  #share-panel.sp.sp{--sp-padx:1rem;inset:auto 0 0 0;top:auto;right:0;left:0;bottom:0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;border-radius:13px 13px 0 0;padding-bottom:calc(.55rem + env(safe-area-inset-bottom) + var(--am-bottom, 0px))}
@@ -1617,9 +1619,26 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       field.classList.remove('sp-show');
       status.textContent = '';
       status.classList.remove('sp-long');
+      panel.classList.toggle('sp-atend', from.classList.contains('sp-endbtn'));
       panel.showPopover();
+      place();
       copyBtn.focus({ preventScroll: true });
     }
+    /* opened from Share this article at the end of the page, the card stands beside that link (Pundir, 22 December 2026): above
+       it, or below it when the room above is too small, with the right edges level. When neither side has the room, the card
+       rests at the foot of the window, to the left of the link where the window is wide enough, so it does not cover the link. On a phone band.css keeps the sheet at the bottom edge. */
+    function place() {
+      if (!panel.classList.contains('sp-atend') || !opener || !panel.matches(':popover-open')) return;
+      var st = panel.style, r = opener.getBoundingClientRect(), H = document.documentElement.clientHeight, W = document.documentElement.clientWidth;
+      var head = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0) + 8;
+      var h = panel.scrollHeight + 2, below = r.top - head < h && H - 16 - r.bottom >= h;
+      st.setProperty('--sp-t', below ? r.bottom + 'px' : 'auto');
+      st.setProperty('--sp-b', below ? 'auto' : Math.max(16, r.top - head >= h ? H - r.top : 16) + 'px');
+      var beside = !below && r.top - head < h && r.left - 12 - panel.offsetWidth >= 16;
+      st.setProperty('--sp-r', Math.max(16, W - (beside ? r.left - 12 : r.right)) + 'px');
+      st.setProperty('--sp-mh', (below ? H - 16 - r.bottom : H - 16 - head) + 'px');
+    }
+    window.addEventListener('resize', place);
     /* the script opens the panel itself, so it can close the menu first */
     Array.prototype.forEach.call(document.querySelectorAll('[popovertarget="share-panel"]:not(.sp-close)'), function (b) {
       b.removeAttribute('popovertarget');
@@ -1736,10 +1755,12 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     next.focus({ preventScroll: true });
   }, true);
 
-  /* share opened from the end of the article: the band comes back, so the card hangs under its share icon (round 24 QA, fix 2) */
+  /* share opened from the band or the menu: the band shows, so the card hangs under its share icon. Opened from the end of the
+     article, the card stands beside that link (sp-atend, menu-script.js) and the band stays as it was (22 December 2026) */
   if (share) {
-    share.addEventListener('beforetoggle', function (e) { if (e.newState === 'open') show(); });
-    share.addEventListener('toggle', function (e) { if (e.newState === 'open') show(); });
+    var shareShow = function (e) { if (e.newState === 'open' && !share.classList.contains('sp-atend')) show(); };
+    share.addEventListener('beforetoggle', shareShow);
+    share.addEventListener('toggle', shareShow);
   }
 
   /* the note other pages read for their Previous link; it stays in this browser */
