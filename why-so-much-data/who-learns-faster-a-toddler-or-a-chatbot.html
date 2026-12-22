@@ -1567,6 +1567,10 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
    shrinks towards the middle of that: .88 for a small one, .95 for one with a word or two, .975 for a card or a wide row. Down in 90ms,
    back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
    lands on a button to scroll the page moves nothing; a quick tap plays it on release.
+   A control with no box of its own whose words fill only a part of it, such as a row as wide as the column with its words at the left
+   and a mark at the right, never shrinks as one, because its far end would slide. Each piece in it gives about its own middle, and
+   the row stays where it is. If its words lie straight in it, with no piece to hold them, it shrinks about its own middle, by so
+   little that neither end moves more than 3px.
    What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
    or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
    The two lists below come from band.py: what gives whatever it looks like, and what never does.
@@ -1580,11 +1584,11 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
-  /* one move: frames are [scale, place in the move], at is the time it has run */
+  /* one move: frames are [how far down, 0 to 1, place in the move], at is the time it has run */
   function play(h, frames, ms, stay) { h.frames = frames; h.ms = ms; h.stay = stay; h.at = 0; start(h); }
   /* The Menu icon's lines are 1.5px tall, and a browser redraws them heavier when they are scaled. While the menu is closed the icon gives by
      its measurements: each line goes from 20px to 18px wide and the outer two move 1px in, so every line keeps its weight.
-     p is how far down the press is, 0 to 1. */
+     p is how far down the press is. */
   var LINES = [[null, function (p) { return { width: 20 - 2 * p + 'px', left: p + 'px' }; }],
     ['::before', function (p) { return { width: 20 - 2 * p + 'px', top: p - 7 + 'px' }; }],
     ['::after', function (p) { return { width: 20 - 2 * p + 'px', top: 7 - p + 'px' }; }]];
@@ -1592,17 +1596,20 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     var opts = { duration: h.ms, fill: h.stay ? 'forwards' : 'none' };
     function frames(look) { return h.frames.map(function (f) { var k = look(f[0]); k.offset = f[1]; k.easing = EASE; return k; }); }
     h.anims = h.lines ? LINES.map(function (l) {
-      return h.lines.animate(frames(function (v) { return l[1]((1 - v) / (1 - h.to)); }), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
-    }) : [h.el.animate(frames(function (v) { return h.origin ? { scale: String(v), transformOrigin: h.origin } : { scale: String(v) }; }), opts)];
+      return h.lines.animate(frames(l[1]), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
+    }) : h.parts.map(function (q) {
+      return q.el.animate(frames(function (p) { var k = { scale: String(1 - p * (1 - q.to)) }; if (q.origin) k.transformOrigin = q.origin; return k; }), opts);
+    });
     var a = h.anims[0];
     h.anims.forEach(function (x) { x.currentTime = h.at; });
     if (live.indexOf(h) < 0) live.push(h);
     if (!h.stay) a.onfinish = function () { if (h.anims && h.anims[0] === a) off(h); };
   }
-  /* the button is at its full size at once; its scale and the time of the move are kept */
+  /* the button is at its full size at once; how far down it was and the time of the move are kept */
   function off(h) {
     if (!h.anims) return;
-    h.now = h.lines ? 1 - (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 * (1 - h.to) : parseFloat(getComputedStyle(h.el).scale) || 1;
+    var q = h.parts && h.parts[0], v = q && parseFloat(getComputedStyle(q.el).scale);
+    h.now = h.lines ? (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 : v ? (1 - v) / (1 - q.to) : 0;
     h.at = h.anims[0].currentTime || 0;
     h.anims[0].onfinish = null;
     h.anims.forEach(function (x) { x.cancel(); });
@@ -1618,6 +1625,57 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   }
   function pause() { live.slice().forEach(function (h) { off(h); later(h, function () { start(h); }); }); }
 
+  function clear(colour) { return /^(transparent|rgba\(.*, 0\))$/.test(colour); }
+  /* a box the reader can see: a shadow, a border on all four sides, or a ground that differs from what lies behind it */
+  function hasBox(el, c) {
+    var ground = !clear(c.backgroundColor);
+    for (var up = el.parentElement, b; ground && up; up = up.parentElement) {
+      b = getComputedStyle(up).backgroundColor;
+      if (!clear(b)) { ground = b !== c.backgroundColor; break; }
+    }
+    return c.boxShadow !== 'none' || c.backgroundImage !== 'none' || ground ||
+      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !clear(c['border' + s + 'Color']); });
+  }
+  /* the words and pictures inside, taken together */
+  function drawn(el) {
+    var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
+    var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
+    Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
+    return R > L ? { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T } : null;
+  }
+  /* how much el gives, and about which point: v is what the reader sees of it, r its box */
+  function part(el, c, r, v, to) {
+    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
+    var q = { el: el, to: to || (long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975) };
+    var x = (v.left + v.right - r.left - r.right) / 2, y = (v.top + v.bottom - r.top - r.bottom) / 2;
+    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
+    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
+    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
+    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) q.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    return q;
+  }
+  /* the pieces of a control: its children, or null when some of its words lie straight in it */
+  function pieces(el) {
+    var out = [], n, e, c, r;
+    for (n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 3 && n.data.trim()) return null;
+      if (n.nodeType !== 1) continue;
+      e = n; c = getComputedStyle(e); r = e.getBoundingClientRect();
+      if (c.display === 'none' || c.visibility === 'hidden' || r.width <= 2 || r.height <= 2) continue;
+      if (c.display === 'inline') return null;
+      out.push(part(e, c, r, drawn(e) || r));
+    }
+    return out.length ? out : null;
+  }
+  /* words in the middle of a control (a list's small triangle may push them 12px aside), and nothing else drawn in it */
+  function alone(el, c, r, v) {
+    function none(p) { return /^(none|normal)$/.test(getComputedStyle(el, p).content); }
+    return !el.children.length && Math.abs(v.left + v.right - r.left - r.right) <= 24 && none('::before') && none('::after') &&
+      !['Top', 'Right', 'Bottom', 'Left'].some(function (s) { return parseFloat(c['border' + s + 'Width']) && !clear(c['border' + s + 'Color']); });
+  }
+  var ROOM = 48;   /* px of a control beyond its words from which it counts as a row */
   function press(target, touch) {
     release();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1627,28 +1685,20 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
     /* a second press on a button still on its way back starts afresh */
     if (last && last.el === el) { clearTimeout(last.timer); if (last.wait) { last.wait.disconnect(); last.wait = null; } off(last); }
-    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, x = 0, y = 0;
+    var c = getComputedStyle(el), r = el.getBoundingClientRect(), v = r, parts = null;
     if (c.display === 'inline' || !r.width) return;
-    var boxed = c.boxShadow !== 'none' || c.backgroundImage !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) ||
-      ['Top', 'Right', 'Bottom', 'Left'].every(function (s) { return parseFloat(c['border' + s + 'Width']) && !/, 0\)$/.test(c['border' + s + 'Color']); });
-    if (!named && !boxed) return;
-    if (!boxed) {
-      /* the words and pictures inside, taken together */
-      var L = Infinity, T = Infinity, R = -Infinity, B = -Infinity, n, words = document.createRange();
-      var add = function (q) { if (q.width > 2 && q.height > 2) { L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); } };
-      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      while ((n = walk.nextNode())) if (n.data.trim()) { words.selectNodeContents(n); add(words.getBoundingClientRect()); }
-      Array.prototype.forEach.call(el.querySelectorAll('img,svg'), function (i) { add(i.getBoundingClientRect()); });
-      if (R > L) { v = { width: R - L, height: B - T }; x = (L + R - r.left - r.right) / 2; y = (T + B - r.top - r.bottom) / 2; }
+    if (!hasBox(el, c)) {
+      if (!named) return;
+      v = drawn(el) || r;
+      if (r.width - v.width > ROOM || v.width > 300) {
+        parts = pieces(el);
+        /* with nothing but words in the middle of it, it gives as much as the words would; else neither end moves more than 3px */
+        if (!parts) parts = [part(el, c, r, r, alone(el, c, r, v) ? part(el, c, r, v).to : Math.max(.975, 1 - 6 / r.width))];
+      }
     }
-    var long = Math.max(v.width, v.height), short = Math.min(v.width, v.height);
-    var h = held = { el: el, now: 1, to: long <= 64 ? .88 : long <= 300 && short <= 64 ? .95 : .975 };
-    /* a button placed by a transform (translate(-50%, -50%), say) shrinks towards the place where it stands */
-    var m = /^matrix\(1, 0, 0, 1, ([^,]+), ([^)]+)\)$/.exec(c.transform);
-    if (m) { x += parseFloat(m[1]); y += parseFloat(m[2]); }
-    if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) h.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
+    var h = held = { el: el, now: 0, parts: parts || [part(el, c, r, v)] };
     if (el.classList.contains('am-burger') && el.getAttribute('aria-expanded') !== 'true') h.lines = el.querySelector('.amb-m');
-    var down = function () { h.timer = 0; play(h, [[1, 0], [h.to, 1]], DOWN, true); };
+    var down = function () { h.timer = 0; play(h, [[0, 0], [1, 1]], DOWN, true); };
     if (touch) h.timer = setTimeout(down, 70); else down();
   }
   function release() {
@@ -1660,10 +1710,10 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     off(h);
     /* the rest of the way down, if the press was short, and the way back. All of it is over 210ms after the finger lifts, whatever
        happens to the frames, because page code may look at the button again a little later (the law essay's map does, after 240ms). */
-    var rest = Math.round(40 * (h.now - h.to) / (1 - h.to)), end = performance.now() + 210;
+    var rest = Math.round(40 * (1 - h.now)), end = performance.now() + 210;
     h.timer = setTimeout(function () { if (h.wait) { h.wait.disconnect(); h.wait = null; } off(h); }, 210);
     later(h, function () {
-      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [h.to, rest / (rest + BACK)], [1, 1]] : [[h.to, 0], [1, 1]], rest > 2 ? rest + BACK : BACK, false);
+      if (performance.now() < end) play(h, rest > 2 ? [[h.now, 0], [1, rest / (rest + BACK)], [0, 1]] : [[1, 0], [0, 1]], rest > 2 ? rest + BACK : BACK, false);
     });
   }
   /* a touch that turns into a scroll before the give has begun leaves nothing to play */
