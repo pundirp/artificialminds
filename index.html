@@ -122,6 +122,12 @@ h1 br{display:none}
 .title a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.9rem;align-items:baseline;color:var(--ink);cursor:pointer}
 .title .tt{transition:color .25s var(--change)}
 .title a:hover .tt,html:not([data-ptr]) .title a:focus-visible .tt{color:var(--red)}
+/* the whole text of a card opens its article (Pundir, 22 December 2026: "the text here should also be clickable and not just the title"):
+   the title's link reaches over the blurb and the date, so each card keeps one link. On the wide page without the script the words
+   are no box of their own, so there the title alone is the link. */
+.words{position:relative}
+.title a::after{content:"";position:absolute;inset:0}
+@media (min-width:1280px){html:not(.js) .title a::after{content:none}}
 .num{font-size:1.4rem;line-height:1;color:var(--red);font-variant-numeric:lining-nums tabular-nums}
 /* the blurb takes the size and colour of the bylines in the title column; the date is the same serif at that size */
 .blurb{font-size:.95rem;line-height:1.6;color:var(--ink-soft);max-width:30rem;text-wrap:pretty}
@@ -375,6 +381,7 @@ html.js .col.is-open .c-num{color:var(--red)}
 
   html.js .c-open{position:absolute;inset:0;width:100%;height:100%;--zone:clamp(232px, 31%, 292px)}
   html.js .c-open:focus-visible{outline-offset:-6px}
+  html.js:not([data-ptr]) .col:not(.is-open) .col-in:has(> .c-open:focus-visible:not(.no-ring))::after{content:"";position:absolute;inset:4px;border:2px solid var(--ink);z-index:5;pointer-events:none}
   html.js .c-num{transition:transform .7s var(--change), color .4s var(--change)}
   html.js .col.is-open .c-num{transform:translateX(14px)}
   html.js .col.is-sliver .c-num{transform:translateX(6px)}
@@ -1321,7 +1328,7 @@ html.rm .sitemap-label{transition:none}
 </script>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
-<script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
+<script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
 /* ===== Round 10: Pundir, 4 December 2026 ===== */
@@ -1704,7 +1711,6 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini.am-mini{padding-left:max(var(--amb-px), env(safe-area-inset-left, 0px));padding-right:max(var(--amb-px), env(safe-area-inset-right, 0px))}
 #share-panel.sp{right:max(var(--amb-px), calc((100vw - var(--band-w)) / 2))}
 @media (min-width:1280px){html #am-mini.am-mini{padding-left:max(var(--amb-px), env(safe-area-inset-left, 0px));padding-right:max(var(--amb-px), env(safe-area-inset-right, 0px))}}
-.am-band-home[aria-current]{cursor:default}
 @media (min-width:1280px){.masthead{top:calc(8px + var(--am-band))}html.js .page{margin-top:8px;height:max(600px, calc(100vh - 40px - var(--band-h)))}}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
@@ -1723,7 +1729,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <body>
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
-<header class="am-band"><div class="am-band-in"><span class="am-band-home" role="img" aria-label="Artificial Minds, home" aria-current="page"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></span><div class="am-band-tools"><a class="am-band-btn" href="site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="img/icons/48/am-search.png" srcset="img/icons/24/am-search.png 24w, img/icons/32/am-search.png 32w, img/icons/48/am-search.png 48w, img/icons/64/am-search.png 64w, img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><img class="am-ic" src="img/icons/48/am-share.png" srcset="img/icons/24/am-share.png 24w, img/icons/32/am-share.png 32w, img/icons/48/am-share.png 48w, img/icons/64/am-share.png 64w, img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="index.html" aria-label="Artificial Minds, home" aria-current="page"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="img/icons/48/am-search.png" srcset="img/icons/24/am-search.png 24w, img/icons/32/am-search.png 32w, img/icons/48/am-search.png 48w, img/icons/64/am-search.png 64w, img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><img class="am-ic" src="img/icons/48/am-share.png" srcset="img/icons/24/am-share.png 24w, img/icons/32/am-share.png 32w, img/icons/48/am-share.png 48w, img/icons/64/am-share.png 64w, img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site"><div class="am-mini-in">
 <!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
 <section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
@@ -4484,7 +4490,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       x.classList.toggle('is-open', isOpen);
       x.classList.toggle('is-sliver', !isOpen);
       btnOf(x).setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      foldFor(x, !isOpen, x !== prev, 0);
+      foldFor(x, !isOpen && wide.matches, x !== prev, 0);
     });
     if (wide.matches) {
       if (animate) {
@@ -5176,7 +5182,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     ptr();
     window.addEventListener('pointerdown', ptr, true);
     window.addEventListener('keydown', function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || (e.altKey && e.key !== 'Tab')) return;   /* Option+Tab is Safari's Tab for links */
       if (e.key === 'Tab' || (nav[e.key] && e.defaultPrevented)) root.removeAttribute('data-ptr');
     });
   })();
@@ -5243,6 +5249,21 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       localStorage.setItem('am-last', JSON.stringify({ cur: here, prev: typeof prev === 'string' ? prev : null }));
     } catch (e) {}
   }
+  /* the lettering on the home page (Pundir, 22 December 2026: "always clickable", to the front page "with everything collapsed"):
+     a click closes the menu and the share card, then a click on the page's body closes an open card (the cover closes its card on
+     any click outside the cards; the home page keeps the band's own clicks from reaching the cover), the page goes back to the
+     top and the address loses any #. Without the script it is a plain link to the front page. */
+  var homeLink = band.querySelector('a.am-band-home[aria-current]');
+  if (homeLink) homeLink.addEventListener('click', function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
+    if (document.body) document.body.click();
+    if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
+    var still = false;
+    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+  });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 
   var loaded = false;

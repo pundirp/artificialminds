@@ -1751,7 +1751,7 @@ nav.contents li{border-bottom:none}
 <script>document.documentElement.classList.add('js');</script>
 <!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
 <style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
-<script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
+<script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
 /* site-menu begin */
@@ -2101,8 +2101,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 @media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
 :root{--band-w:var(--measure)}
-@media (min-width:1001px){:root{--band-w:100vw}}
-@media (min-width:1200px){.am-band,#am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}#share-panel.sp{right:max(40px, env(safe-area-inset-right, 0px))}}
+@media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
+@media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
@@ -4115,7 +4115,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     ptr();
     window.addEventListener('pointerdown', ptr, true);
     window.addEventListener('keydown', function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || (e.altKey && e.key !== 'Tab')) return;   /* Option+Tab is Safari's Tab for links */
       if (e.key === 'Tab' || (nav[e.key] && e.defaultPrevented)) root.removeAttribute('data-ptr');
     });
   })();
@@ -4182,6 +4182,21 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       localStorage.setItem('am-last', JSON.stringify({ cur: here, prev: typeof prev === 'string' ? prev : null }));
     } catch (e) {}
   }
+  /* the lettering on the home page (Pundir, 22 December 2026: "always clickable", to the front page "with everything collapsed"):
+     a click closes the menu and the share card, then a click on the page's body closes an open card (the cover closes its card on
+     any click outside the cards; the home page keeps the band's own clicks from reaching the cover), the page goes back to the
+     top and the address loses any #. Without the script it is a plain link to the front page. */
+  var homeLink = band.querySelector('a.am-band-home[aria-current]');
+  if (homeLink) homeLink.addEventListener('click', function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    [mini, share].forEach(function (p) { if (isOpen(p)) p.hidePopover(); });
+    if (document.body) document.body.click();
+    if (location.hash) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) {} }
+    var still = false;
+    try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    window.scrollTo({ top: 0, left: 0, behavior: still ? 'auto' : 'smooth' });
+  });
   if (!mini || !burger || typeof mini.showPopover !== 'function') return;
 
   var loaded = false;

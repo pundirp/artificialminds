@@ -1083,7 +1083,9 @@
        and never where the page has two columns (720 px and wider), where the field already shows above the keyboard
        line and a scroll would cut the drawing beside the words. */
     var tapAt = 0;
-    input.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') tapAt = Date.now(); });
+    var had = false;   /* arriving at #search the field already has the focus, so no focus event follows the tap: the click does the work, and a swipe has no click */
+    input.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { tapAt = Date.now(); had = document.activeElement === input; } });
+    input.addEventListener('click', function () { if (had && phone()) { had = false; setTimeout(toTop, 350); } });
     input.addEventListener('focus', function () {
       need();
       if (Date.now() - tapAt > 1000 || !phone()) return;
