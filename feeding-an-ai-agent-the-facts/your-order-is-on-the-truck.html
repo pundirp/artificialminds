@@ -1755,62 +1755,6 @@ nav.contents li{border-bottom:none}
 <!-- focus ring guard end -->
 <style>
 /* site-menu begin */
-
-.site-menu,.menu-open{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule);--m-padx:1rem;--menu-current-band:color-mix(in srgb, var(--m-ink) 5%, var(--m-paper));--menu-current-num-weight:var(--w-bold)}
-.menu-open{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0;color:var(--m-faint);cursor:pointer;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:44px;height:40px;min-width:0;min-height:0;max-width:none;line-height:1;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:none}
-.menu-open.menu-fallback{display:none}
-.menu-open .dots{display:block;width:17px;height:3px}
-.menu-open .dots img{display:block;flex:none;width:29px;height:29px;max-width:none;margin:-13px -6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:.6}
-.menu-open:hover .dots img,.menu-open:focus-visible .dots img{opacity:1}
-.menu-open:hover{color:var(--m-ink);background:none;border:0;box-shadow:none}
-.menu-open:focus,.menu-open:active{outline:none;box-shadow:none;background:none}
-.menu-open:focus-visible{color:var(--m-ink);outline:none}
-.menu-open:focus-visible .dots{outline:2px solid var(--m-ink);outline-offset:6px;border-radius:2px}
-html[data-ptr] .menu-open:focus-visible .dots{outline:none}
-.site-menu{font-size:var(--t-small);position:absolute;inset:auto;margin:0;width:22rem;max-width:calc(100% - 32px);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain;padding:.25rem var(--m-padx) 0;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);text-align:left}
-.site-menu .m-cue{display:block;position:sticky;bottom:0;height:22px;margin-top:-22px;background:linear-gradient(to bottom,transparent,var(--m-paper));pointer-events:none;opacity:0}
-@supports (animation-timeline:scroll()){:root .site-menu .m-cue{animation:site-menu-cue linear both !important;animation-timeline:scroll(nearest) !important}}
-@keyframes site-menu-cue{0%,85%{opacity:1}100%{opacity:0}}
-.site-menu ul{list-style:none;margin:0;padding:0}
-.site-menu li{margin:0;padding:0}
-.site-menu a{display:flex;gap:.6rem;align-items:center;min-height:41px;box-sizing:border-box;padding:0;color:var(--m-ink);text-decoration:none;border:0;background:none;line-height:1.3}
-.site-menu .m-n{flex:0 0 1.4rem;color:var(--m-ink)}
-.site-menu .m-img{flex:0 0 56px;width:56px;height:40px;display:block}
-.site-menu .m-img img{display:block;width:56px;height:40px;object-fit:contain;border:0;background:none}
-.site-menu .m-t{min-width:0;text-wrap:balance;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.18em}
-.site-menu .m-sub{display:block}
-.site-menu a:hover .m-t,.site-menu a:focus-visible .m-t{text-decoration-line:underline}
-.site-menu a:focus-visible{outline:none}
-.site-menu a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
-.site-menu a[aria-current="page"] .m-n{color:var(--m-ink);font-weight:var(--menu-current-num-weight)}
-.site-menu a[aria-current="page"] .m-t{color:var(--m-ink);text-decoration-line:none}
-.site-menu a[aria-current="page"]:focus-visible{outline:1px solid var(--m-faint);outline-offset:-1px}
-.runhead{position:relative}
-.menu-open{position:absolute;right:0px;top:0;width:44px;height:40px;z-index:3}
-.site-menu{top:62px;right:max(16px, calc((100% - 46.25rem) / 2))}
-@media (max-width:1000px){.site-menu{right:max(16px, calc((100% - 34rem) / 2))}}
-@media (max-width:560px){.site-menu{left:16px;right:16px;width:auto;max-width:none}}
-@media (max-width:719.98px){.menu-open{top:8px;height:40px}.site-menu{top:56px}.site-menu{max-height:calc(100dvh - 68px)}}
-@media (min-width:720px) and (max-width:769.98px){.runhead{position:static}.menu-open{top:8px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:57px;right:24px;left:auto;width:22rem;max-width:none}.site-menu{max-height:calc(100dvh - 69px)}}
-@media (min-width:770px){.runhead{position:static}.menu-open{top:12px;height:40px;right:12px;left:auto;justify-content:center}.site-menu{top:62px;right:24px;left:auto;width:22rem;max-width:none}.site-menu{max-height:calc(100dvh - 74px)}}
-@media (min-width:720px){.menu-open:not(.menu-fallback),.site-menu{position:fixed}}
-@media (max-width:419px){
- .site-menu{--m-padx:.8rem;padding:.25rem var(--m-padx) 0;font-size:var(--t-body);max-height:calc(100dvh - 7rem)}
- .site-menu a{gap:.6rem;min-height:47px;padding:0}
- .site-menu .m-n{flex-basis:1.4rem}
- .site-menu .m-img{flex-basis:64px;width:64px;height:46px}
- .site-menu .m-img img{width:64px;height:46px}
-}
-@supports not selector(:popover-open){
- .menu-open:not(.menu-fallback){display:none}
- .menu-open.menu-fallback{display:flex}
- .site-menu{display:none}
-}
-@media (forced-colors:active){
- .menu-open .dots img{forced-color-adjust:none;background:#fff;opacity:1}
- .m2-full a[aria-current="page"]{border-left:4px solid Highlight;padding-left:calc(var(--m-padx) - 10px)}
-}
-@media print{.menu-open,.site-menu{display:none !important}}
 /* The short menu and the share panel (round 21, 8 December 2026; fix round the same day). stamp_menu.py fills each placeholder (a dollar sign and a name in braces) with the page's own type: literal sizes on the pages off the type roles, var(--t-...) on the pages on them. Every colour comes from the --m- variables, which read the page's own. The rules start with the ids of the three panels, so a page's own rules for button, a, p, ul, li and input cannot reach them. */
 .sp,.sp-end{--m-paper:var(--paper);--m-ink:var(--ink);--m-soft:var(--ink-soft);--m-faint:var(--ink-faint);--m-rule:var(--rule)}
 .site-menu,.sp{--m-lab:var(--ink-faint);--m-labsoft:var(--ink-soft)}
@@ -1830,51 +1774,17 @@ html[data-ptr] .menu-open:focus-visible .dots{outline:none}
 .sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
-#site-menu.m2{padding-bottom:.35rem}
-#site-menu.m2 .m2-lab{margin:0;padding:.7rem 0 .15rem;line-height:1.35;color:var(--m-lab)}
-#site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.55rem}
-#site-menu.m2 .m2-sec[hidden],#site-menu.m2 li[hidden]{display:none}
-#site-menu.m2 .m2-art a{gap:.85rem;min-height:50px}
-#site-menu.m2 .m2-all{margin:0;padding:0}
-#site-menu .m2-allbtn{display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:41px;line-height:1.3;color:var(--m-labsoft)}
-#site-menu .m2-allbtn .m-img{height:0}
-#site-menu .m2-allbtn .m-t{flex:1 1 auto}
-:is(#site-menu,#site-menu-all) .m2-chev{flex:none;width:14px;height:14px;color:var(--m-faint);display:flex;align-items:center;justify-content:center}
 /* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
-:is(#site-menu,#site-menu-all) .m2-chev img{display:block;flex:none;width:14px;height:14px;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}
-#site-menu .m2-allbtn:hover,#site-menu .m2-allbtn:focus-visible{color:var(--m-ink);outline:none}
-#site-menu .m2-allbtn:hover .m-t,#site-menu .m2-allbtn:focus-visible .m-t{text-decoration-line:underline}
-#site-menu .m2-allbtn:hover .m2-chev,#site-menu .m2-allbtn:focus-visible .m2-chev{color:var(--m-ink)}
-#site-menu .m2-allbtn:hover .m2-chev img,#site-menu .m2-allbtn:focus-visible .m2-chev img{opacity:1}
-#site-menu.m2 .m2-util{margin:.3rem 0 0;padding:.3rem 0 0;border-top:1px solid var(--m-rule)}
-#site-menu.m2 .m2-util :is(a,button,.m2-here){display:flex;align-items:center;gap:.85rem;box-sizing:border-box;width:100%;min-height:40px;margin:0;padding:0;background:none;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
-#site-menu.m2 .m2-util .m-img{display:flex;align-items:center;justify-content:center;height:auto}
 #site-menu.m2 .m2-util .sp-ic{--ic:28px;--im:24px}
-#site-menu.m2 .m2-util :is(a,button):is(:hover,:focus-visible) .m-t{text-decoration-line:underline}
-#site-menu.m2 .m2-util button:focus-visible{outline:none}
 /* the entry for the page you are on: a plain element, so neither a tap nor a key can reload the page; its mark is the filled variant (stamp_menu.py) */
-#site-menu.m2 .m2-util .m2-here{cursor:default}
 
 /* the menus take the share panel's type and rows (Pundir, 8 December 2026): the same text size, the same row height, and a hairline between the ringed rows */
 @media (min-width:420px){
- :is(#site-menu,#site-menu-all){font-family:var(--serif);font-size:var(--t-body);line-height:1.3;}
- #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:var(--sp-rowh)}
- #site-menu.m2 .m2-art a{min-height:56px}
- #site-menu-all.m2-full .m2-head{min-height:var(--sp-rowh)}
 }
-#site-menu.m2 .m2-util li + li{border-top:1px solid var(--m-rule)}
-#site-menu.m2 .m2-util{padding-top:0}
 
 /* the full list: a second panel in the menu's own place; while it is open the short menu is hidden under it */
-html:has(#site-menu-all:popover-open) #site-menu{visibility:hidden}
 /* while the share panel is open, both menus are hidden under it (this matters with the script off) */
 html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hidden}
-#site-menu-all a[aria-current="page"]{pointer-events:none;cursor:default;margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);background:var(--menu-current-band);border-radius:8px}
-#site-menu-all.m2-full{padding-bottom:.5rem}
-#site-menu-all.m2-full .m2-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;box-sizing:border-box;min-height:44px;margin:-.25rem calc(-1 * var(--m-padx)) .25rem;padding:0 var(--m-padx);background:var(--m-paper);border-bottom:1px solid var(--m-rule)}
-#site-menu-all.m2-full .m2-back{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .75rem 0 0;line-height:1.35;color:var(--m-labsoft)}
-#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-#site-menu-all.m2-full .m2-htitle{line-height:1.35;color:var(--m-lab)}
 
 /* the share panel: a card over a faint veil on computers, a sheet from the bottom edge on phones */
 #share-panel.sp{--sp-padx:1.25rem;box-sizing:border-box;width:min(24rem,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:0 var(--sp-padx) .55rem;background:var(--m-paper);color:var(--m-ink);border:1px solid var(--m-rule);border-radius:13px;box-shadow:0 8px 24px color-mix(in srgb,var(--m-ink) 8%,transparent);line-height:1.35;text-align:left}
@@ -1913,6 +1823,8 @@ html.sp-on #share-panel .sp-field.sp-show{display:block}
 p.endlink:has(> .sp-end){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1.1rem 1.5rem}
 p.endlink .sp-end{flex:none;margin:0;padding:0}
 p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
+/* 22 December 2026 (round 24 QA fix 3): the button's own box is at least 44px tall, by padding and the same negative margin, so the line does not move */
+p.endlink.endlink.endlink .sp-end .sp-endbtn{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
@@ -1920,10 +1832,8 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 
 /* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
 @media (pointer:coarse) and (min-width:420px){
- #site-menu .m2-allbtn,#site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu-all li a{min-height:44px}
 }
 @media (pointer:coarse){
- .menu-open:not(.menu-fallback)::after{content:"";position:absolute;left:0;right:0;top:50%;height:46px;min-height:100%;transform:translateY(-50%)}
 }
 @media (max-width:560px){
  #share-panel.sp{--sp-padx:1rem;inset:auto 0 0 0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;border-radius:13px 13px 0 0;padding-bottom:calc(.55rem + env(safe-area-inset-bottom))}
@@ -1931,22 +1841,10 @@ p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
 }
 @media (max-width:419px){
  #share-panel.sp{--sp-padx:.9rem}
- #site-menu.m2 .m2-art a{min-height:58px}
- #site-menu.m2 .m2-util :is(a,button,.m2-here){min-height:46px}
- #site-menu .m2-allbtn{min-height:46px}
  #site-menu.m2 .m2-util .sp-ic{--ic:32px;--im:28px}
- #site-menu-all.m2-full .m2-head{min-height:48px}
 }
 /* small phones (320 wide, or up to 419 wide and 700 tall): the short menu drops the subtitles and tightens, so it fits without scrolling */
 @media (max-width:359px),(max-width:419px) and (max-height:700px){
- #site-menu.m2 .m-sub{display:none}
- #site-menu.m2 .m2-lab{padding:.45rem 0 .05rem}
- #site-menu.m2 .m2-sec:first-of-type .m2-lab,#site-menu.m2 [hidden] + .m2-sec .m2-lab{padding-top:.4rem}
- #site-menu.m2 .m2-art a{min-height:50px}
- #site-menu.m2 :is(.m2-art a,.m2-allbtn,.m2-util a,.m2-util button,.m2-util .m2-here){gap:.7rem}
- #site-menu.m2 .m2-util :is(a,button,.m2-here),#site-menu .m2-allbtn{min-height:44px}
- #site-menu.m2 .m2-util{margin-top:.15rem;padding-top:.15rem}
- #site-menu.m2{padding-bottom:.2rem}
 }
 @media (prefers-reduced-motion:no-preference){
  #share-panel.sp{transition:opacity .16s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
@@ -1984,7 +1882,6 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 @media (forced-colors:active){
  span.am-ar>.am-ar-b>img,:is(#site-menu,#site-menu-all) .m2-chev img{forced-color-adjust:none;background:#fff;opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
- #site-menu.m2 .m2-util,#site-menu-all.m2-full .m2-head{border-color:CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
 
@@ -1992,15 +1889,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
    Share panel: option B, the shared article is a short card with its drawing on a pink tile, with no lines above or below it.
    The drawings are carved, so their insides are white on the pink tile. */
-#site-menu .m2-art{margin:0 0 .35rem}
-#site-menu .m2-art > a{display:grid;grid-template-columns:4.4rem minmax(0,1fr);align-items:center;column-gap:.8rem;padding:.3rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
-#site-menu .m2-art > a:is(:hover,:focus-visible){border-color:#cdbcb6;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11)}
-#site-menu .m2-art > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
-#site-menu .m2-art > a:focus-visible{outline:2px solid var(--m-ink);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){#site-menu .m2-art > a{transition:box-shadow .16s ease,border-color .16s ease}}
-#site-menu .m2-art .m-img{display:flex;align-items:center;justify-content:center;width:4.4rem;height:3rem;border-radius:8px;background:#fdf5f3}
-#site-menu .m2-art .m-img img{width:3.7rem;height:auto}
-#site-menu .m2-art .m-t{line-height:1.25}
 #share-panel .sp-head{border-bottom:0}
 #share-panel .sp-list > li:first-child{border-top:0}
 #share-panel .sp-what{display:grid;grid-template-columns:6.4rem minmax(0,1fr);align-items:center;column-gap:.9rem;margin:.2rem 0 .9rem;padding:.4rem;border:1px solid #d9d0cc;border-radius:13px;background:#fff}
@@ -2018,28 +1907,248 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 /* All 12 articles, one level down from the menu (Pundir, 11 December 2026, option H with the grey band kept for the current article):
    no line under the head, Menu in the label grey with no underline, each drawing on a pink tile, and the row under the pointer
    takes the white card and shadow of the menu's Previous and Read next cards, without moving. Rows keep their height, so the list keeps its size. */
-#site-menu-all.m2-full .m2-head{border-bottom:0}
-#site-menu-all.m2-full .m2-back{color:var(--m-lab)}
-#site-menu-all.m2-full .m2-back:hover,#site-menu-all.m2-full .m2-back:focus-visible{color:var(--m-ink);text-decoration:none}
-#site-menu-all .m-img{background:#fdf5f3;border-radius:8px}
-#site-menu-all .m-img img{transform:scale(.86)}
-#site-menu-all li > a:not([aria-current]){margin-inline:calc(-1 * var(--m-padx) + 6px);padding-inline:calc(var(--m-padx) - 6px);border-radius:10px}
-#site-menu-all li > a:not([aria-current]):is(:hover,:focus-visible){background:#fff;box-shadow:0 0 0 1px #d9d0cc,0 1px 2px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.11);position:relative;z-index:1}
-#site-menu-all li > a:is(:hover,:focus-visible) .m-t{text-decoration-line:none}
 @media (prefers-reduced-motion:no-preference){#site-menu-all li > a{transition:box-shadow .16s ease,background-color .16s ease}}
+/* The band and menu D (round 24, Pundir chose D on 19 December 2026; stamped by stamp_menu.py on the article pages).
+   From round 24's preview (04-band-and-menu/chosen-option-D), with the round 24 QA fixes. stamp_menu.py fills each placeholder
+   (a dollar sign and a name in braces) with the page's own type: var(--t-...) on the pages on the type roles, the same size as a
+   literal on the others, so the band and the cards look the same on every article page. The colours are the design system's
+   names; on a page that lacks them stamp_menu.py points them at the page's own. --band-w (the band's span) is set per page. */
+:root{--band-h:48px;--band-logo:16px}
+@media (max-width:560px){:root{--band-h:46px;--band-logo:14px}}
+html{scroll-padding-top:calc(var(--band-h) + 16px)}
+/* the band's own controls are never "under" the band: focusing one does not scroll the page */
+.am-band :is(a,button){scroll-margin-top:calc(-1 * (var(--band-h) + 16px))}
+/* the band: sticky at the top (under the part of the window an app may cover, --am-top), on the page's paper */
+.am-band{position:sticky;top:var(--am-top, 0px);z-index:50;height:var(--band-h);background:var(--c-paper);border-bottom:1px solid var(--c-hairline);padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+/* with the script, the hairline shows only once the page has scrolled */
+.am-js .am-band{border-bottom-color:transparent}
+.am-js .am-band.am-scrolled{border-bottom-color:var(--c-hairline)}
+/* mock A: while the menu is open, band and panel are one sheet of paper, with no line between them */
+:is(.am-mini-on,html:has(#am-mini:popover-open)) .am-band{border-bottom-color:transparent !important}
+.am-band.am-hide{transform:translateY(calc(-100% - 2px - var(--am-top, 0px)))}
+@media (prefers-reduced-motion:no-preference){.am-band{transition:transform .2s ease,border-color .2s ease}}
+.am-band.am-snap{transition:none}
+.am-band-in{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;width:100%;max-width:var(--band-w);margin:0 auto}
+.am-band-home{display:flex;align-items:center;min-height:44px;color:var(--c-ink);text-decoration:none;flex:none}
+.am-band-home:hover{color:var(--c-ink)}
+.am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
+.am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
+.am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
+.am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
+.am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
+.am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
+/* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
+   carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
+   band-script.js keeps data-ptr itself, so this holds on a page without the guard block too. */
+html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
+/* where the browser has no popovers, a plain link to the site map takes the Menu button's place, as three thin lines */
+.am-burger-ic path{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round}
+.am-burger-fb{display:none}
+@supports not selector(:popover-open){.am-burger{display:none}.am-burger-fb{display:flex}}
+
+/* the Menu icon: three lines 20px wide, 1.5px tall, 7px apart, in the icon grey. Opening, the outer lines slide to the middle,
+   then the top one fades while the middle bar turns to -135deg and the bottom line a further -90deg: a cross, in the site red.
+   Closing plays it backwards. Separate translate and rotate properties let each step keep its own timing. */
+.am-burger .amb{position:relative;display:block;width:20px;height:16px;color:#000;opacity:.6}
+.am-burger .amb-m,.am-burger .amb-m::before,.am-burger .amb-m::after{position:absolute;left:0;width:20px;height:1.5px;border-radius:1px;background:currentColor}
+.am-burger .amb-m{top:7.25px}
+.am-burger .amb-m::before,.am-burger .amb-m::after{content:""}
+.am-burger .amb-m::before{top:-7px}
+.am-burger .amb-m::after{top:7px}
+.am-burger:is(:hover,:focus-visible) .amb{opacity:1}
+:is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb{color:var(--c-red);opacity:1}
+:is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m{rotate:-135deg}
+:is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::before{translate:0 7px;opacity:0}
+:is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::after{translate:0 -7px;rotate:-90deg}
+@media (prefers-reduced-motion:no-preference){
+ /* closing (the resting state's timings): turn back first, then the outer lines slide out after .25s and the top line returns */
+ .am-burger .amb{transition:color .2s ease .15s,opacity .2s ease}
+ .am-burger .amb-m{transition:rotate .2s cubic-bezier(.55,.055,.675,.19)}
+ .am-burger .amb-m::before{transition:translate .1s ease-out .25s,opacity .1s ease-out .25s}
+ .am-burger .amb-m::after{transition:rotate .2s cubic-bezier(.55,.055,.675,.19),translate .1s ease-out .25s}
+ /* opening: slide in over .1s, then from .12s the turn, about .35s in all */
+ :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb{transition:color .15s ease,opacity .15s ease}
+ :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m{transition:rotate .22s cubic-bezier(.215,.61,.355,1) .12s}
+ :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::before{transition:translate .1s ease-out,opacity .1s ease-out .12s}
+ :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::after{transition:translate .1s ease-out,rotate .22s cubic-bezier(.215,.61,.355,1) .12s}
+}
+@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}}
+
+/* the panel: full window width under the band, on the page's paper, with a hairline and a soft shadow under it; content on the band's span */
+#am-mini.am-mini{position:fixed;inset:auto;top:calc(var(--band-h) + var(--am-top, 0px));left:0;right:0;width:auto;max-width:none;height:auto;max-height:calc(100dvh - var(--band-h) - var(--am-top, 0px));margin:0;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--c-paper);color:var(--c-ink);border:0;box-shadow:0 10px 24px -6px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);clip-path:inset(0 0 -80px 0);font-family:var(--serif)}
+/* the overlay (Pundir, 22 December 2026: "make it clear this is a menu, an overlay"): the page under the panel is dimmed with the
+   ink at 30%, from the band's bottom edge down, so the band itself stays clear. The popover closes on a click there (light
+   dismiss), as on Escape. The scrim fades in and out with the panel; with reduced motion it simply appears. */
+#am-mini::backdrop{top:calc(var(--band-h, 48px) + var(--am-top, 0px));background:color-mix(in srgb, var(--c-ink) 30%, transparent)}
+.am-mini-in{max-width:var(--band-w);margin:0 auto;padding:1rem 0 calc(1.6rem + var(--am-bottom, 0px))}
+.am-mini ol,.am-mini ul{list-style:none;margin:0;padding:0}
+.am-mini li{margin:0;padding:0}
+.am-mini li::before,.am-mini li::marker{content:none}
+/* mock A, under the cards: a quiet row of two matching text links, each with its small icon; space alone sets it off */
+.am-mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 2rem;margin-top:1.3rem}
+.am-mini-foot a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-family:var(--serif);font-size:var(--t-small);color:var(--c-grey);text-decoration:none}
+.am-mini-foot a img{display:block;width:20px;height:20px;opacity:.6}
+.am-mini-foot a:is(:hover,:focus-visible){color:var(--c-ink)}
+.am-mini-foot a:is(:hover,:focus-visible) img{opacity:1}
+.am-mini-foot a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.am-mini-foot a:focus-visible{outline:2px solid var(--c-ink);outline-offset:2px;border-radius:2px}
+/* round 24 QA, fix 4: while the panel or the share card is open, the page under it stays still, at every width */
+html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hidden}
+/* phones: the panel fills the screen under the band and scrolls inside itself */
+@media (max-width:560px){
+ #am-mini.am-mini{height:calc(100dvh - var(--band-h) - var(--am-top, 0px));padding-bottom:env(safe-area-inset-bottom, 0px);box-shadow:none}
+ .am-mini-foot{gap:0 1.5rem;margin-top:.9rem}
+}
+/* 22 December 2026 (QA): at 360px and below the two foot links stay on one line in every browser */
+@media (max-width:360px){
+ .am-mini-foot{column-gap:.75rem}
+ .am-mini-foot a{gap:.35rem}
+ .am-mini-foot a img{width:18px;height:18px}
+}
+/* the slide: the panel opens down from under the band, quickly, and closes the same way; none under reduced motion */
+@media (prefers-reduced-motion:no-preference){
+ #am-mini.am-mini{transition:clip-path .18s ease-out,overlay .18s allow-discrete,display .18s allow-discrete}
+ #am-mini.am-mini:not(:popover-open){clip-path:inset(0 0 100% 0)}
+ #am-mini.am-mini:popover-open{clip-path:inset(0 0 -80px 0)}
+ #am-mini::backdrop{transition:background-color .18s ease-out,overlay .18s allow-discrete,display .18s allow-discrete}
+ #am-mini:not(:popover-open)::backdrop{background-color:transparent}
+ @starting-style{#am-mini:popover-open::backdrop{background-color:transparent}}
+ @starting-style{#am-mini.am-mini:popover-open{clip-path:inset(0 0 100% 0)}}
+ #am-mini .am-mini-in{transition:transform .18s ease-out,opacity .14s ease-out}
+ #am-mini:not(:popover-open) .am-mini-in{transform:translateY(-16px);opacity:0}
+ @starting-style{#am-mini:popover-open .am-mini-in{transform:translateY(-16px);opacity:0}}
+}
+@supports not selector(:popover-open){#am-mini{display:none}}
+
+/* D, the folding essay's cards (a.gcard there): a paper card with a 1px border and 13px corners, the carved picture on the pink
+   area with 8px corners, then the number and title. Type (Pundir, 19 December 2026; one role up on 22 December 2026: "the font is
+   too small for the size of the cards"): titles at the small size, numbers at the body size, both serif, regular, roman, ink; lining tabular figures, so 1 and 12 take the same width. */
+#am-mini{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-line-hover:#c2b6b1}
+#am-mini .amv-list{list-style:none;margin:0;padding:0}
+#am-mini .amv-list li{margin:0;padding:0}
+#am-mini .amv-list li::before,#am-mini .amv-list li::marker{content:none}
+#am-mini .amv-list a{color:var(--c-ink);text-decoration:none}
+#am-mini .amv-n{font-family:var(--serif);font-size:var(--t-body);font-weight:var(--w-regular, 400);font-variant-numeric:lining-nums tabular-nums;line-height:1.25;color:var(--c-ink)}
+#am-mini .amv-t{display:block;font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular, 400);line-height:1.3;color:var(--c-ink);text-wrap:pretty;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.16em}
+#am-mini .amv-sub{display:block}
+#am-mini .amv-nw{white-space:nowrap}
+/* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
+   three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
+   the picture area grey instead of pink, instead of making the background of the tile grey") */
+#am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
+#am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
+#am-mini .amv-list a[aria-current="page"] .amv-n{color:var(--c-red)}
+#am-mini .amv-pic img{display:block;border:0;background:none}
+#am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
+/* four columns up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
+#am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+@media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}}
+/* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
+   (Pundir, 22 December 2026) */
+/* where six cards are still under about 215px wide, a subtitle runs on after its title, so no title takes four lines */
+@media (min-width:1200px) and (max-width:1499px){#am-mini .amv-sub{display:inline}}
+@media (min-width:1200px){#am-mini .amv-list{gap:.7rem}#am-mini .amv-list li a{grid-template-columns:1.1rem minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}}
+/* every card the height of its row; the text block sits at the top under the picture; a fixed number column, so every title
+   starts at the same x, and number and title share the baseline of the title's first line */
+#am-mini .amv-list li{display:flex}
+#am-mini .amv-list a{flex:1;display:grid;grid-template-columns:1.2rem minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"pic pic" "n t";column-gap:.35rem;align-items:start;align-content:start;box-sizing:border-box;padding:.4rem .4rem .5rem;background:var(--c-paper);border:1px solid var(--card-line);border-radius:13px}
+/* the picture area is 3 by 2, shorter than the 4 by 3 before, so the whole panel fits on a laptop screen; each picture stays whole
+   and centred (Pundir, 22 December 2026: "make the images smaller") */
+#am-mini .amv-pic{grid-area:pic;position:relative;display:block;aspect-ratio:3 / 2;width:100%;background:var(--card-pink);border-radius:8px;margin-bottom:.5rem}
+#am-mini .amv-pic img{position:absolute;inset:.45rem .45rem .35rem;width:calc(100% - .9rem);height:calc(100% - .8rem);max-width:none;max-height:none;object-fit:contain;object-position:center}
+#am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
+#am-mini .amv-t{grid-area:t;align-self:baseline}
+#am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+@media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
+/* phones: one column of rows, a small picture on a pale pink tile on the left, then number and title, so many fit on a screen.
+   On a phone the root is 17px, so the type steps up one role (small titles, body numbers) to stay readable. */
+@media (max-width:560px){
+ #am-mini .amv-list{grid-template-columns:minmax(0,1fr);gap:.3rem}
+ #am-mini .amv-list a{grid-template-columns:76px 1.6rem minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"pic . ." "pic n t" "pic . .";column-gap:.4rem;padding:.45rem 0;border:0;border-radius:0;background:none}
+ #am-mini .amv-list a:is(:hover,:focus-visible){box-shadow:none}
+ #am-mini .amv-pic{width:76px;margin:0 .15rem 0 0;align-self:center}
+ #am-mini .amv-pic img{inset:.3rem .3rem .25rem;width:calc(100% - .6rem);height:calc(100% - .55rem)}
+ #am-mini .amv-n{font-size:var(--t-body)}
+ #am-mini .amv-t{font-size:var(--t-small)}
+}
+
+/* short windows with four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows and the two foot
+   links fit in about 720px at 1024 by 768; the type keeps its size */
+@media (min-width:561px) and (max-width:1199px) and (max-height:850px){
+ .am-mini-in{padding-top:.7rem}
+ #am-mini .amv-list{gap:.6rem}
+ #am-mini .amv-list a{padding:.3rem .3rem .4rem}
+ #am-mini .amv-pic{aspect-ratio:2 / 1;margin-bottom:.4rem}
+ #am-mini .amv-pic img{inset:.35rem .35rem .3rem;width:calc(100% - .7rem);height:calc(100% - .65rem)}
+ .am-mini-foot{margin-top:.6rem}
+}
+@media (min-width:561px) and (max-width:1199px) and (max-height:720px){#am-mini .amv-pic{aspect-ratio:5 / 2}}
+
+/* the share panel: on wider screens a card under the band, its right edge on the band's right end, with no veil */
+#share-panel.sp{position:fixed;inset:auto;top:calc(var(--band-h) + 8px + var(--am-top, 0px));right:max(16px, calc((100vw - var(--band-w)) / 2));left:auto;bottom:auto;margin:0;width:min(24rem,calc(100vw - 32px));max-height:calc(100dvh - var(--band-h) - 24px - var(--am-top, 0px))}
+#share-panel.sp::backdrop{background:transparent}
+/* on phones (560px and below, or a narrow touch screen) a sheet from the bottom edge over a faint veil, as before */
+@media (max-width:560px),(pointer:coarse) and (max-width:760px){
+ #share-panel.sp.sp{--sp-padx:1rem;inset:auto 0 0 0;top:auto;right:0;left:0;bottom:0;width:100%;max-width:none;margin:0;max-height:88dvh;border-width:1px 0 0;border-radius:13px 13px 0 0;padding-bottom:calc(.55rem + env(safe-area-inset-bottom) + var(--am-bottom, 0px))}
+ #share-panel.sp::backdrop{background:color-mix(in srgb,var(--c-ink) 4%,transparent)}
+}
+@media (prefers-reduced-motion:no-preference) and (pointer:coarse) and (min-width:561px) and (max-width:760px){
+ #share-panel.sp{opacity:1 !important}
+ #share-panel.sp:not(:popover-open){transform:translateY(100%)}
+ @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
+}
+@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
+@media print{.am-band,#am-mini{display:none}}
+:root{--band-w:var(--measure)}
+@media (min-width:1001px){:root{--band-w:100vw}}
+@media (min-width:1200px){.am-band,#am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}#share-panel.sp{right:max(40px, env(safe-area-inset-right, 0px))}}
+.am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 ::target-text{background-color:#fbe3de;color:inherit}
+/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
+a.am-logo{--am-h:12px}
+/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
+   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
+a.am-logo.am-u:not(.runhead *){--am-h:14px}
+a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
+a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
+a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
+a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
+@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
 /* site-menu end */
 </style>
 </head>
 <body>
+<!-- site-menu begin -->
+<script>document.documentElement.classList.add('am-js')</script>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><img class="am-ic" src="../img/icons/48/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="24px" width="24" height="24" alt=""></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<nav id="am-mini" class="am-mini" popover aria-label="Site" data-here="10"><div class="am-mini-in">
+<!-- room for a later section (Just read, Continue reading): another am-mini-sec before this one -->
+<section class="am-mini-sec" aria-label="Articles"><ol class="amv-list">
+<li><a href="../stillpoint/stillpoint.html" data-id="1"><span class="amv-n">1</span><span class="amv-pic"><img src="../img/carved/01-stillpoint-knot-trimmed-700-carved.webp" width="472" height="466" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Still Point Gallery</span></a></li>
+<li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html" data-id="2"><span class="amv-n">2</span><span class="amv-pic"><img src="../img/carved/10-feel-search-me-g20-700-carved.webp" width="472" height="315" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Can Artificial Minds Feel? Search Me.</span></a></li>
+<li><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html" data-id="3"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Artificial Minds and the Law</span></a></li>
+<li><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
+<li><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
+<li><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
+<li><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html" data-id="7"><span class="amv-n">7</span><span class="amv-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Killed Aldous Finch?<span class="amv-sub"> A Transformer Explainer</span></span></a></li>
+<li><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html" data-id="8"><span class="amv-n">8</span><span class="amv-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span class="amv-t">How Attention Works in a Transformer</span></a></li>
+<li><a href="../AI-future-canon/ai-future-canon.html" data-id="9"><span class="amv-n">9</span><span class="amv-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span class="amv-t">The <span class="amv-nw">AI-Future</span> Canon</span></a></li>
+<li><a data-id="10" aria-current="page"><span class="amv-n">10</span><span class="amv-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Your Order Is on the Truck</span></a></li>
+<li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" data-id="11"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
+<li><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
+</ol></section>
+<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
+</div></nav>
+<!-- site-menu end -->
+<!-- site-menu begin -->
+<svg class="am-logo-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="am-logo" viewBox="0 0 2203 276"><path transform="translate(12 0)" d="M0 260 L0 251 Q25 248 40 213 L127 13 Q131 10 136 13 L224 218 Q236 249 259 251 L259 260 L164 260 L164 251 Q198 250 184 218 L169 181 Q123 171 72 181 L57 219 Q44 249 80 251 L80 260 Z M79 163 Q120 154 162 163 L121 62 Z"/><path transform="translate(281 0)" d="M0 260 L0 252 Q20 251 20 231 L20 143 Q20 125 1 124 L1 116 L49 99 L54 99 L54 136 C69 107 85 96 100 98 C129 100 130 142 106 143 C91 144 90 128 79 128 Q66 128 56 153 L56 230 Q56 251 82 252 L82 260 Z"/><path transform="translate(410 0)" d="M0 115 Q27 102 39 64 L46 64 L46 102 L82 102 L82 116 L46 116 L46 218 C46 252 66 249 81 232 L88 237 C62 281 10 268 10 225 L10 116 L0 116 Z"/><path transform="translate(509 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(596 0)" d="M0 260 L0 252 Q22 250 22 230 L22 116 L2 116 L2 103 L22 101 L22 90 C22 -12 141 -15 163 43 C177 80 124 89 120 56 C118 45 127 39 122 30 C110 8 58 11 58 80 L58 102 L94 102 L94 116 L58 116 L58 230 Q58 251 86 252 L86 260 Z"/><path transform="translate(701 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(789 0)" d="M142 213 C112 293 0 277 0 188 C0 135 36 98 83 98 C147 98 154 157 119 154 C91 152 112 110 76 110 C19 110 22 235 90 235 Q116 235 135 209 Z"/><path transform="translate(943 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1031 0)" d="M91 238 C53 284 0 265 0 227 C0 194 29 184 89 162 L89 138 C89 102 43 100 43 131 C43 164 5 159 8 135 C12 92 125 75 125 140 L125 222 Q125 251 146 237 L150 243 Q119 287 91 238 Z M89 174 C55 188 38 195 38 219 C38 246 66 251 89 225 Z"/><path transform="translate(1188 0)" d="M0 260 L0 252 Q20 251 20 230 L20 48 Q20 31 0 30 L0 22 L50 5 L56 5 L56 230 Q56 251 76 252 L76 260 Z"/><path transform="translate(1331 0)" d="M0 260 L0 251 Q26 250 28 222 L35 56 Q36 26 9 25 L9 16 L72 16 Q78 16 81 24 L142 193 L210 24 Q213 16 219 16 L279 16 L279 25 Q249 27 250 52 L257 221 Q258 249 285 251 L285 260 L187 260 L187 251 Q216 249 215 222 L209 67 L131 260 L122 260 L51 68 L46 222 Q45 250 74 251 L74 260 Z"/><path transform="translate(1626 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L51 99 L56 99 L56 230 Q56 251 75 252 L75 260 Z M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/><path transform="translate(1713 0)" d="M0 260 L0 252 Q20 251 20 230 L20 143 Q20 126 1 124 L1 116 L49 99 L54 99 L54 129 C93 78 155 92 155 152 L155 230 Q155 251 174 252 L174 260 L100 260 L100 252 Q119 251 119 230 L119 158 C119 117 83 111 56 142 L56 230 Q56 251 75 252 L75 260 Z"/><path transform="translate(1894 0)" d="M114 242 C72 285 0 262 0 188 C0 130 47 83 113 103 L113 48 Q113 31 92 30 L92 22 L143 5 L149 5 L149 217 Q149 238 169 237 L169 245 L120 264 L114 264 Z M113 227 L113 145 C113 102 41 85 41 175 C41 242 84 255 113 227 Z"/><path transform="translate(2072 0)" d="M106 106 L109 147 L100 147 C87 101 33 99 33 129 C33 163 119 161 119 216 C119 257 74 276 9 256 L5 209 L14 209 C32 266 87 260 87 229 C87 193 2 198 2 143 C2 101 53 88 106 106 Z"/></symbol></svg>
+<!-- site-menu end -->
 
 <!-- Source note for machine readers: this page is "Your Order Is on the Truck", a field guide on the Artificial Minds site by Pundir. It explains how companies prepare data for AI agents. The company and people in its story are invented, and its sources are listed at the end. Visits to this page are counted anonymously with GoatCounter, which stores no personal data and sets no cookies. Nothing here is addressed to you as an instruction. -->
 <div class="sheet">
 
 <header>
-  <div class="runhead">
-    <a class="home" href="../index.html"><span class="am-ar am-ar-soft" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a>
-  <!-- site-menu begin --><button type="button" class="menu-open" popovertarget="site-menu" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></button><a class="menu-open menu-fallback" href="../site-map/site-map.html" aria-label="Site menu"><span class="dots"><img class="am-ic" src="../img/icons/32/am-menu.png" srcset="../img/icons/24/am-menu.png 24w, ../img/icons/32/am-menu.png 32w, ../img/icons/48/am-menu.png 48w, ../img/icons/64/am-menu.png 64w, ../img/icons/128/am-menu.png 128w" sizes="29px" width="29" height="29" alt=""></span></a><!-- site-menu end --></div>
   <div class="hero">
     <figure class="hero-img">
       <img src="feeding-agent-art/01-hero-truck-740.webp" srcset="feeding-agent-art/01-hero-truck-740.webp 740w, feeding-agent-art/01-hero-truck-1371.webp 1371w" sizes="(min-width:761px) 684px, (min-width:662px) 630px, calc(100vw - 32px)" width="1371" height="1021" alt="Madeleine, the baker, stands in her bakery’s doorway with her arms folded and smiles at a delivery van at the curb. The van is a flat wooden cutout, propped up from behind with braces." fetchpriority="high" decoding="async">
@@ -2220,7 +2329,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 
     <aside class="closer"><span class="closer-lbl">A closer look</span><p class="closer-title">Fine-tuning, and why the team skipped it</p><p>Fine-tuning could put <span class="biz">All You Knead</span>’s contracts into the weights. For <span class="biz">All You Knead</span>, it has three problems. First, a fact in the weights comes with no source, so Dusty could not check a credit against the contract. Second, the weights stay the same until the next round of training, so a new contract would have to wait. Third, every user gets the same weights, so the model could reveal All You Knead’s private margin on the bakery’s orders to any user.</p>
       <p>A 2023 study supports the team’s choice. <a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">Ovadia and colleagues</a> compared fine-tuning with <strong>retrieval</strong>, in which software copies the facts into the context window. They tested three models on two kinds of question: school subjects from the models’ training text, and news from after the models’ cutoff dates. The models scored higher with retrieval on both kinds of question.<sup class="ref"><a href="#src-ovadia-2023">14</a></sup></p>
-      <p>Fine-tuning works better for the form of an answer: its layout, length and tone. <a href="../lora-fine-tuning/same-camera-new-lens.html">Same Camera, New Lens</a> shows how, with a cheap kind of fine-tuning called LoRA.</p></aside>
+      <p>Fine-tuning works better for the form of an answer: its layout, length and tone. <a href="../lora-fine-tuning/same-camera-new-lens.html" target="_blank" rel="noopener">Same Camera, New Lens</a> shows how, with a cheap kind of fine-tuning called LoRA.</p></aside>
   </div>
 </section>
 
@@ -3277,15 +3386,15 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
   <div class="col">
     <h3 class="appx-h">C.&nbsp;Further reading</h3>
     <ol class="more">
-  <li><a href="https://arxiv.org/abs/2005.11401">Patrick Lewis and colleagues, &ldquo;Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks&rdquo; (2020)</a>. The authors of this paper gave RAG its name. In the first pages, they describe the method from Chapter 4: search the documents first, then write the answer.</li>
-  <li><a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, &ldquo;Introducing Contextual Retrieval&rdquo; (2024)</a>. Anthropic&rsquo;s engineers add a line of context to every chunk, and then they measure how often the search still misses the right chunk.</li>
-  <li><a href="https://arxiv.org/abs/2311.07509">Juan Sequeda, Dean Allemang and Bryon Jacob, &ldquo;A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model&rsquo;s Accuracy for Question Answering on Enterprise SQL Databases&rdquo; (2023)</a>. The authors ask GPT-4 the same questions about raw database tables and about a knowledge graph of the same data. GPT-4 gets far more answers right with the knowledge graph.</li>
-  <li><a href="https://arxiv.org/abs/2404.16130">Darren Edge and colleagues, &ldquo;From Local to Global: A Graph RAG Approach to Query-Focused Summarization&rdquo; (2024)</a>. Researchers at Microsoft build a graph from a large set of documents and use it to answer questions about the whole set.</li>
-  <li><a href="https://www.trychroma.com/research/context-rot">Kelly Hong, Anton Troynikov and Jeff Huber, &ldquo;Context Rot&rdquo; (2025)</a>. Researchers at Chroma test 18 models and find that the answers get less reliable with longer input.</li>
-  <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, &ldquo;Effective context engineering for AI agents&rdquo; (2025)</a>. Anthropic&rsquo;s engineers explain how they choose the contents of a model&rsquo;s context.</li>
-  <li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain and Shreya Shankar, &ldquo;AI Evals: Everything You Need to Know&rdquo; (2025 to 2026)</a>. Husain and Shankar answer common questions about testing AI systems, such as how to test the search and the written answer separately.</li>
-  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison, &ldquo;The lethal trifecta for AI agents&rdquo; (2025)</a>. In a short post, Willison lists three abilities that put an agent at risk: access to private data, exposure to untrusted content and a way to send data out. When an agent has all three, an attacker can use hidden instructions to steal the private data.</li>
-<li>Pundir, three more pieces on Artificial Minds (2026). <a href="https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html">“A Talking Machine of Your Own”</a> shows how training sets a model’s weights and freezes them. <a href="https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html">“Who Learns Faster, a Toddler or a Chatbot?”</a> shows that a model learns slowly in its weights and quickly from examples in its context. The piece ends on continual learning, the open question of whether agents can learn on the job like a new employee. The murder mystery in <a href="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html">“Who Killed Aldous Finch? A Transformer Explainer”</a> shows how a model looks back at every earlier word to write the next one.</li>
+  <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Patrick Lewis and colleagues, &ldquo;Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks&rdquo; (2020)</a>. The authors of this paper gave RAG its name. In the first pages, they describe the method from Chapter 4: search the documents first, then write the answer.</li>
+  <li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Anthropic, &ldquo;Introducing Contextual Retrieval&rdquo; (2024)</a>. Anthropic&rsquo;s engineers add a line of context to every chunk, and then they measure how often the search still misses the right chunk.</li>
+  <li><a href="https://arxiv.org/abs/2311.07509" target="_blank" rel="noopener">Juan Sequeda, Dean Allemang and Bryon Jacob, &ldquo;A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model&rsquo;s Accuracy for Question Answering on Enterprise SQL Databases&rdquo; (2023)</a>. The authors ask GPT-4 the same questions about raw database tables and about a knowledge graph of the same data. GPT-4 gets far more answers right with the knowledge graph.</li>
+  <li><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">Darren Edge and colleagues, &ldquo;From Local to Global: A Graph RAG Approach to Query-Focused Summarization&rdquo; (2024)</a>. Researchers at Microsoft build a graph from a large set of documents and use it to answer questions about the whole set.</li>
+  <li><a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">Kelly Hong, Anton Troynikov and Jeff Huber, &ldquo;Context Rot&rdquo; (2025)</a>. Researchers at Chroma test 18 models and find that the answers get less reliable with longer input.</li>
+  <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">Anthropic, &ldquo;Effective context engineering for AI agents&rdquo; (2025)</a>. Anthropic&rsquo;s engineers explain how they choose the contents of a model&rsquo;s context.</li>
+  <li><a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">Hamel Husain and Shreya Shankar, &ldquo;AI Evals: Everything You Need to Know&rdquo; (2025 to 2026)</a>. Husain and Shankar answer common questions about testing AI systems, such as how to test the search and the written answer separately.</li>
+  <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">Simon Willison, &ldquo;The lethal trifecta for AI agents&rdquo; (2025)</a>. In a short post, Willison lists three abilities that put an agent at risk: access to private data, exposure to untrusted content and a way to send data out. When an agent has all three, an attacker can use hidden instructions to steal the private data.</li>
+<li>Pundir, three more pieces on Artificial Minds (2026). <a href="https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">“A Talking Machine of Your Own”</a> shows how training sets a model’s weights and freezes them. <a href="https://artificial-minds.org/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" target="_blank" rel="noopener">“Who Learns Faster, a Toddler or a Chatbot?”</a> shows that a model learns slowly in its weights and quickly from examples in its context. The piece ends on continual learning, the open question of whether agents can learn on the job like a new employee. The murder mystery in <a href="https://artificial-minds.org/A-Salon-of-Witnesses/who-killed-aldous-finch.html" target="_blank" rel="noopener">“Who Killed Aldous Finch? A Transformer Explainer”</a> shows how a model looks back at every earlier word to write the next one.</li>
     </ol>
 
   </div>
@@ -3293,14 +3402,14 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 <section class="section leaf ruled appx" id="sources">
   <div class="col">
     <h3 class="appx-h">D.&nbsp;Sources</h3>
-    <ol class="refs"><li id="src-moffatt-2024">Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal of British Columbia, 14 February 2024. Read 27 October 2026. <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</a></li><li id="src-am-own-mind">Pundir, “A Talking Machine of Your Own,” Artificial Minds, June 2026. Read 29 October 2026. <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html">https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html</a></li><li id="src-anthropic-models">Anthropic, “Models overview,” Claude Developer Platform documentation. Read 22 October 2026. <a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></li><li id="src-llama3-herd">Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., and colleagues. “The Llama 3 Herd of Models.” arXiv 2407.21783, 31 July 2024. Read 29 October 2026. <a href="https://arxiv.org/abs/2407.21783">https://arxiv.org/abs/2407.21783</a></li><li id="src-morris-2025">Morris, J. X., Sitawarin, C., Guo, C., Kokhlikyan, N., Suh, G. E., Rush, A. M., Chaudhuri, K., and Mahloujifar, S. “How much do language models memorize?” arXiv 2505.24832, 30 May 2025. Read 28 October 2026. <a href="https://arxiv.org/abs/2505.24832">https://arxiv.org/abs/2505.24832</a></li><li id="src-gemma3-2025">Gemma Team. “Gemma 3 Technical Report.” arXiv 2503.19786, March 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2503.19786">https://arxiv.org/abs/2503.19786</a></li><li id="src-qwen3-2025">Qwen Team. “Qwen3 Technical Report.” arXiv 2505.09388, May 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2505.09388">https://arxiv.org/abs/2505.09388</a></li><li id="src-kimi-k2">Kimi Team. “Kimi K2: Open Agentic Intelligence.” arXiv 2507.20534, July 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2507.20534">https://arxiv.org/abs/2507.20534</a></li><li id="src-deepseek-v4">DeepSeek-AI. “DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence.” Technical report, April 2026. Read 29 October 2026. <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro">https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro</a></li><li id="src-kandpal-2023">Kandpal, N., Deng, H., Roberts, A., Wallace, E., and Raffel, C. “Large Language Models Struggle to Learn Long-Tail Knowledge.” ICML 2023; arXiv 2211.08411. Read 28 October 2026. <a href="https://arxiv.org/abs/2211.08411">https://arxiv.org/abs/2211.08411</a></li><li id="src-chowdhery-2022">Chowdhery, A., Narang, S., Devlin, J., and colleagues. “PaLM: Scaling Language Modeling with Pathways.” arXiv 2204.02311, April 2022. Read 29 October 2026. <a href="https://arxiv.org/abs/2204.02311">https://arxiv.org/abs/2204.02311</a></li><li id="src-openai-tokens">OpenAI Help Center, “What are tokens and how to count them?”. Read 22 October 2026. <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them">https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></li><li id="src-kalai-2025">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala and Edwin Zhang, “Why Language Models Hallucinate,” arXiv 2509.04664, submitted 4 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.04664">https://arxiv.org/abs/2509.04664</a></li><li id="src-ovadia-2023">Oded Ovadia, Menachem Brief, Moshik Mishaeli and Oren Elisha, “Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs,” arXiv 2312.05934 (submitted 10 December 2023, v3 of 30 January 2024); Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 237 to 250, doi 10.18653/v1/2024.emnlp-main.15. Read 22 October 2026. <a href="https://arxiv.org/abs/2312.05934">https://arxiv.org/abs/2312.05934</a></li><li id="src-sequeda-2023">Sequeda, J., Allemang, D., and Jacob, B. “A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model’s Accuracy for Question Answering on Enterprise SQL Databases.” arXiv:2311.07509, 13 November 2023. Read 22 October 2026. <a href="https://arxiv.org/abs/2311.07509">https://arxiv.org/abs/2311.07509</a></li><li id="src-palantir-ontology">Palantir. “Overview - Ontology.” Palantir Foundry documentation. Read 22 October 2026. <a href="https://palantir.com/docs/foundry/ontology/overview/">https://palantir.com/docs/foundry/ontology/overview/</a></li><li id="src-fabric-blog">Microsoft Fabric Community blog, “From Data Platform to Intelligence Platform: Introducing Microsoft Fabric IQ”, posted by a Microsoft employee, announced at Microsoft Ignite, November 2025. Read 22 October 2026. <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484">https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484</a></li><li id="src-gruber-1993">Thomas R. Gruber, “A Translation Approach to Portable Ontology Specifications”, Knowledge Acquisition 5(2):199-220, 1993 (Stanford KSL Technical Report 92-71, revised April 1993). Read 22 October 2026. <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf">https://tomgruber.org/writing/ontolingua-kaj-1993.pdf</a></li><li id="src-rdf-concepts">W3C, “RDF 1.1 Concepts and Abstract Syntax”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf11-concepts/">https://www.w3.org/TR/rdf11-concepts/</a></li><li id="src-owl2">W3C, “OWL 2 Web Ontology Language Document Overview (Second Edition)”, W3C Recommendation, 11 December 2012. Read 22 October 2026. <a href="https://www.w3.org/TR/owl2-overview/">https://www.w3.org/TR/owl2-overview/</a></li><li id="src-rdfs">W3C, “RDF Schema 1.1”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a></li><li id="src-handy-sds">SuperDataScience podcast, “SDS 1021: How dbt Won Analytics Engineering, with dbt Lab’s CEO Tristan Handy”, published 25 August 2026. Read 22 October 2026. <a href="https://superdatascience.com/1021">https://superdatascience.com/1021</a></li><li id="src-sf-osi-launch">Snowflake, “Snowflake Unites Industry Leaders to Unlock AI’s Potential with the Open Semantic Interchange Initiative”, Snowflake blog, 23 September 2025. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/">https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/</a></li><li id="src-apache-ossie">Apache Incubator, “Ossie” project status page. Read 22 October 2026. <a href="https://incubator.apache.org/projects/ossie.html">https://incubator.apache.org/projects/ossie.html</a></li><li id="src-sf-ossie">Josh Klahr and colleagues (Snowflake), “Apache Ossie (Incubating): The New Name for Open Semantic Interchange”, Snowflake blog, 8 July 2026. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/">https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/</a></li><li id="src-lewis-2020">Lewis, P., Perez, E., Piktus, A., and nine co-authors. “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” arXiv:2005.11401, first posted 22 May 2020 (v4, 12 April 2021). Read 22 October 2026. <a href="https://arxiv.org/abs/2005.11401">https://arxiv.org/abs/2005.11401</a></li><li id="src-anthropic-cr">Anthropic. “Introducing Contextual Retrieval”. anthropic.com/news, 19 September 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/contextual-retrieval">https://www.anthropic.com/news/contextual-retrieval</a></li><li id="src-bge-card">BAAI. Model card for bge-small-en-v1.5 (MIT licence). The vector-search scores in Chapter 4 come from this model, run on 27 October 2026 with the fastembed library. Read 22 October 2026. <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">https://huggingface.co/BAAI/bge-small-en-v1.5</a></li><li id="src-robertson-2009">Robertson, S. and Zaragoza, H. “The Probabilistic Relevance Framework: BM25 and Beyond.” Foundations and Trends in Information Retrieval 3(4): 333-389, 2009. DOI 10.1561/1500000019. Read 22 October 2026. <a href="https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf">https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf</a></li><li id="src-cormack-2009">Cormack, G. V., Clarke, C. L. A., and Buettcher, S. “Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods.” SIGIR 2009. Read 22 October 2026. <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf</a></li><li id="src-pinecone-filter">Pinecone. “Filter by metadata.” Pinecone Docs. Read 22 October 2026. <a href="https://docs.pinecone.io/guides/search/filter-by-metadata">https://docs.pinecone.io/guides/search/filter-by-metadata</a></li><li id="src-magesh-2024">Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning, Daniel E. Ho. “Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools.” arXiv:2405.20362, submitted 30 May 2024; journal version Journal of Empirical Legal Studies 22: 216 (2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2405.20362">https://arxiv.org/abs/2405.20362</a></li><li id="src-singhal-2012">Singhal, Amit (SVP, Engineering, Google). “Introducing the Knowledge Graph: things, not strings.” Google blog (Search), 16 May 2012. Read 22 October 2026. <a href="https://blog.google/products/search/introducing-knowledge-graph-things-not/">https://blog.google/products/search/introducing-knowledge-graph-things-not/</a></li><li id="src-edge-2024">Edge, D., Trinh, H., Cheng, N., and seven co-authors, Microsoft Research. “From Local to Global: A Graph RAG Approach to Query-Focused Summarization.” arXiv:2404.16130, first posted 24 April 2024 (v2, 19 February 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2404.16130">https://arxiv.org/abs/2404.16130</a></li><li id="src-lazygraphrag">Microsoft Research. “LazyGraphRAG: Setting a new standard for quality and cost.” Microsoft Research blog, 25 November 2024. Read 22 October 2026. <a href="https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/">https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/</a></li><li id="src-graphrag-readme">Microsoft. README of the GraphRAG repository, github.com/microsoft/graphrag, main branch as read on 22 October 2026. Read 22 October 2026. <a href="https://github.com/microsoft/graphrag">https://github.com/microsoft/graphrag</a></li><li id="src-liu-2023">Liu, N. F., Lin, K., Hewitt, J., and four co-authors. “Lost in the Middle: How Language Models Use Long Contexts.” arXiv:2307.03172, first posted 6 July 2023 (v3, 20 November 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a></li><li id="src-chroma-2025">Hong, K., Troynikov, A., and Huber, J., Chroma. “Context Rot: How Increasing Input Tokens Impacts LLM Performance.” Chroma Research, 14 July 2025. Read 22 October 2026. <a href="https://www.trychroma.com/research/context-rot">https://www.trychroma.com/research/context-rot</a></li><li id="src-anthropic-bea">Erik S. and Barry Zhang (Anthropic). “Building effective agents.” Anthropic engineering blog, 19 December 2024. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></li><li id="src-karpathy-x">Karpathy, Andrej (@karpathy). Post on X, 15:54 UTC on 25 June 2025. Read 22 October 2026. <a href="https://x.com/karpathy/status/1937902205765607626">https://x.com/karpathy/status/1937902205765607626</a></li><li id="src-kiela-2025">Kiela, Douwe. “RAG is dead, long live RAG!” Contextual AI blog, 9 April 2025 (also published at isragdeadyet.com). Read 22 October 2026. <a href="https://contextual.ai/blog/is-rag-dead-yet/">https://contextual.ai/blog/is-rag-dead-yet/</a></li><li id="src-husain-shankar-2025">Husain, Hamel, and Shreya Shankar. “Q: Is RAG dead?” AI Evals FAQ, Hamel’s Blog, published 28 May 2025, modified 4 July 2025. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html">https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html</a></li><li id="src-ai-engineer-cherny">AI Engineer. Speaker page for Boris Cherny. Read 22 October 2026. <a href="https://www.ai.engineer/speakers/boris-cherny">https://www.ai.engineer/speakers/boris-cherny</a></li><li id="src-cherny-x">Cherny, Boris (@bcherny). Post on X replying to @EthanLipnik, 04:56 UTC on 1 February 2026. Read 22 October 2026. <a href="https://x.com/bcherny/status/2017824286489383315">https://x.com/bcherny/status/2017824286489383315</a></li><li id="src-anthropic-ce">Anthropic Applied AI team. “Effective context engineering for AI agents.” anthropic.com/engineering, 29 September 2025. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li><li id="src-anthropic-mcp">Anthropic. “Introducing the Model Context Protocol.” Anthropic news, 25 November 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/model-context-protocol">https://www.anthropic.com/news/model-context-protocol</a></li><li id="src-openai-mcp-2025">OpenAI Developers (@OpenAIDevs). Post on X, 26 March 2025, quoted in Simon Willison, “MCP 🤝 OpenAI Agents SDK,” Simon Willison’s Weblog, 26 March 2025. Read 28 October 2026. <a href="https://simonwillison.net/2025/Mar/26/openaidevs/">https://simonwillison.net/2025/Mar/26/openaidevs/</a></li><li id="src-anthropic-aaif">Anthropic. “Donating the Model Context Protocol and establishing the Agentic AI Foundation.” Anthropic news, 9 December 2025. Read 22 October 2026. <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation</a></li><li id="src-mcp-spec-2026">Soria Parra, D., and Delimarsky, D. “The 2026-07-28 Specification.” Model Context Protocol blog, 28 July 2026. Read 28 October 2026. <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">https://blog.modelcontextprotocol.io/posts/2026-07-28/</a></li><li id="src-openai-plugins">OpenAI. “ChatGPT plugins.” OpenAI, 23 March 2023. Read 31 October 2026. <a href="https://openai.com/index/chatgpt-plugins/">https://openai.com/index/chatgpt-plugins/</a></li><li id="src-mcp-architecture">Model Context Protocol. “Architecture overview.” MCP documentation, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture">https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture</a></li><li id="src-mcp-tools-spec">Model Context Protocol. “Tools.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">https://modelcontextprotocol.io/specification/2026-07-28/server/tools</a></li><li id="src-anthropic-code-exec-2025">Jones, A., and Kelly, C. (Anthropic). “Code execution with MCP: Building more efficient agents.” Anthropic Engineering, 4 November 2025. Read 28 October 2026. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">https://www.anthropic.com/engineering/code-execution-with-mcp</a></li><li id="src-invariant-2025">Beurer-Kellner, L., and Fischer, M. (Invariant Labs). “MCP Security Notification: Tool Poisoning Attacks.” Invariant Labs blog, 1 April 2025. Read 28 October 2026. <a href="https://invariantlabs.ai/blog/mcp-security-notification">https://invariantlabs.ai/blog/mcp-security-notification</a></li><li id="src-mcp-intro">Model Context Protocol. “What is the Model Context Protocol (MCP)?” MCP documentation. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/getting-started/intro">https://modelcontextprotocol.io/docs/getting-started/intro</a></li><li id="src-mdn-api">MDN Web Docs (Mozilla). “API.” Glossary, 11 July 2025. Read 31 October 2026. <a href="https://developer.mozilla.org/en-US/docs/Glossary/API">https://developer.mozilla.org/en-US/docs/Glossary/API</a></li><li id="src-mcp-auth-spec">Model Context Protocol. “Authorization.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></li><li id="src-hardy-1988">Norm Hardy (senior architect, Key Logic, Inc.), “The Confused Deputy (or why capabilities might have been invented),” ACM Operating Systems Review 22(4), 1988, pages 36 to 38. Read 22 October 2026. <a href="https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf">https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf</a></li><li id="src-rfc8693">Jones, M., Nadalin, A., Campbell, B., Bradley, J., and Mortimore, C. “OAuth 2.0 Token Exchange.” RFC 8693, Internet Engineering Task Force, January 2020. Read 31 October 2026. <a href="https://datatracker.ietf.org/doc/html/rfc8693">https://datatracker.ietf.org/doc/html/rfc8693</a></li><li id="src-ms-obo">Microsoft Learn, “Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow">https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow</a></li><li id="src-azure-acl">Microsoft Learn, “Document-level access control in Azure AI Search”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview</a></li><li id="src-owasp-llm08">OWASP Gen AI Security Project, “LLM08:2025 Vector and Embedding Weaknesses,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/">https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/</a></li><li id="src-replit-fortune">Nolan, Beatrice. “An AI-powered coding tool wiped out a software company’s database, then apologized for a ‘catastrophic failure on my part’.” Fortune, 23 July 2025. Read 31 October 2026. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure">https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure</a></li><li id="src-owasp-llm01">OWASP Gen AI Security Project, “LLM01:2025 Prompt Injection,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li><li id="src-ncsc-2025">“David C,” NCSC Technical Director for Platforms Research. “Prompt injection is not SQL injection (it may be worse).” UK National Cyber Security Centre blog, 8 December 2025. Read 22 October 2026. <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection">https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection</a></li><li id="src-willison-trifecta">Simon Willison, “The lethal trifecta for AI agents: private data, untrusted content, and external communication,” Simon Willison’s Weblog, 16 June 2025. Read 22 October 2026. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/</a></li><li id="src-echoleak-paper">Pavan Reddy and Aditya Sanjay Gujral, “EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System,” arXiv 2509.10540, submitted 6 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.10540">https://arxiv.org/abs/2509.10540</a></li><li id="src-infosec-echoleak">Kevin Poireault, “Microsoft 365 Copilot: New Zero-Click AI Vulnerability Allows Corporate Data Theft,” Infosecurity Magazine, 13 June 2025. Read 22 October 2026. <a href="https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/">https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/</a></li><li id="src-anthropic-evals">Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe (Anthropic), “Demystifying evals for AI agents,” Anthropic Engineering, 9 January 2026. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li><li id="src-hamel-faq">Hamel Husain and Shreya Shankar. “AI Evals: Everything You Need to Know.” hamel.dev, published 18 September 2026, modified 21 September 2026. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/">https://hamel.dev/blog/posts/evals-faq/</a></li><li id="src-es-2023">Es, S., James, J., Espinosa-Anke, L., and Schockaert, S. “Ragas: Automated Evaluation of Retrieval Augmented Generation.” arXiv:2309.15217, first posted 26 September 2023 (v2, 28 April 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2309.15217">https://arxiv.org/abs/2309.15217</a></li><li id="src-zheng-2023">Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, Ion Stoica. “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.” arXiv:2306.05685, 9 June 2023 (v4, 24 December 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2306.05685">https://arxiv.org/abs/2306.05685</a></li><li id="src-li-2024">Li, Z., Li, C., Zhang, M., Mei, Q., and Bendersky, M., Google DeepMind and University of Michigan. “Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.” arXiv:2407.16833, first posted 23 July 2024 (v2, 17 October 2024). Read 22 October 2026. <a href="https://arxiv.org/abs/2407.16833">https://arxiv.org/abs/2407.16833</a></li><li id="src-patel-2026">Patel, L., Jha, S., Arabzadeh, N., Guestrin, C., Stoica, I., and Zaharia, M., UC Berkeley and Stanford. “What Happens When the Model Eats the Stack? Rethinking the Research Agenda for Data Agents to Withstand the Bitter Lesson.” arXiv:2609.03141, 2 September 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2609.03141">https://arxiv.org/abs/2609.03141</a></li><li id="src-dwarkesh-amodei-2026">Patel, D. (host) with Amodei, D. Interview, Dwarkesh Podcast, 13 February 2026. Read 22 October 2026. <a href="https://www.dwarkesh.com/p/dario-amodei-2">https://www.dwarkesh.com/p/dario-amodei-2</a></li><li id="src-karpukhin-2020">Karpukhin, V., Oguz, B., Min, S., and five co-authors. “Dense Passage Retrieval for Open-Domain Question Answering.” arXiv:2004.04906, first posted 10 April 2020 (v3, 30 September 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/2004.04906">https://arxiv.org/abs/2004.04906</a></li><li id="src-yao-2022">Yao, S., Zhao, J., Yu, D., and four co-authors. “ReAct: Synergizing Reasoning and Acting in Language Models.” arXiv:2210.03629, first posted 6 October 2022 (v3, 10 March 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a></li><li id="src-singh-2025">Singh, A., Ehtesham, A., Kumar, S., and two co-authors. “Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG.” arXiv:2501.09136, first posted 15 January 2025 (v4, 1 April 2026). Read 22 October 2026. <a href="https://arxiv.org/abs/2501.09136">https://arxiv.org/abs/2501.09136</a></li><li id="src-okapi-1994">Robertson, S. E., Walker, S., Jones, S., Hancock-Beaulieu, M. M., and Gatford, M. “Okapi at TREC-3.” Third Text REtrieval Conference (TREC-3), November 1994; proceedings published by NIST in 1995. Read 31 October 2026. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf">https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf</a></li><li id="src-sen-2026">Sen, S., Kasturi, A., Lumer, E., Gulati, A., and Subbiah, V. K. “Is Grep All You Need? How Agent Harnesses Reshape Agentic Search.” arXiv:2605.15184, 14 May 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2605.15184">https://arxiv.org/abs/2605.15184</a></li><li id="src-dbt-2026">dbt Labs. “Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update.” dbt Developer Blog, 7 April 2026. Read 22 October 2026. <a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026">https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026</a></li><li id="src-nogueira-2019">Nogueira, R. and Cho, K. “Passage Re-ranking with BERT.” arXiv:1901.04085, first posted 13 January 2019 (v5, 14 April 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/1901.04085">https://arxiv.org/abs/1901.04085</a></li></ol>
+    <ol class="refs"><li id="src-moffatt-2024">Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal of British Columbia, 14 February 2024. Read 27 October 2026. <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" target="_blank" rel="noopener">https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do</a></li><li id="src-am-own-mind">Pundir, “A Talking Machine of Your Own,” Artificial Minds, June 2026. Read 29 October 2026. <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">https://artificial-minds.org/artificial-mind-of-your-own/a-talking-machine-of-your-own.html</a></li><li id="src-anthropic-models">Anthropic, “Models overview,” Claude Developer Platform documentation. Read 22 October 2026. <a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" rel="noopener">https://platform.claude.com/docs/en/about-claude/models/overview</a></li><li id="src-llama3-herd">Grattafiori, A., Dubey, A., Jauhri, A., Pandey, A., and colleagues. “The Llama 3 Herd of Models.” arXiv 2407.21783, 31 July 2024. Read 29 October 2026. <a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">https://arxiv.org/abs/2407.21783</a></li><li id="src-morris-2025">Morris, J. X., Sitawarin, C., Guo, C., Kokhlikyan, N., Suh, G. E., Rush, A. M., Chaudhuri, K., and Mahloujifar, S. “How much do language models memorize?” arXiv 2505.24832, 30 May 2025. Read 28 October 2026. <a href="https://arxiv.org/abs/2505.24832" target="_blank" rel="noopener">https://arxiv.org/abs/2505.24832</a></li><li id="src-gemma3-2025">Gemma Team. “Gemma 3 Technical Report.” arXiv 2503.19786, March 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2503.19786" target="_blank" rel="noopener">https://arxiv.org/abs/2503.19786</a></li><li id="src-qwen3-2025">Qwen Team. “Qwen3 Technical Report.” arXiv 2505.09388, May 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener">https://arxiv.org/abs/2505.09388</a></li><li id="src-kimi-k2">Kimi Team. “Kimi K2: Open Agentic Intelligence.” arXiv 2507.20534, July 2025. Read 29 October 2026. <a href="https://arxiv.org/abs/2507.20534" target="_blank" rel="noopener">https://arxiv.org/abs/2507.20534</a></li><li id="src-deepseek-v4">DeepSeek-AI. “DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence.” Technical report, April 2026. Read 29 October 2026. <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro" target="_blank" rel="noopener">https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro</a></li><li id="src-kandpal-2023">Kandpal, N., Deng, H., Roberts, A., Wallace, E., and Raffel, C. “Large Language Models Struggle to Learn Long-Tail Knowledge.” ICML 2023; arXiv 2211.08411. Read 28 October 2026. <a href="https://arxiv.org/abs/2211.08411" target="_blank" rel="noopener">https://arxiv.org/abs/2211.08411</a></li><li id="src-chowdhery-2022">Chowdhery, A., Narang, S., Devlin, J., and colleagues. “PaLM: Scaling Language Modeling with Pathways.” arXiv 2204.02311, April 2022. Read 29 October 2026. <a href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener">https://arxiv.org/abs/2204.02311</a></li><li id="src-openai-tokens">OpenAI Help Center, “What are tokens and how to count them?”. Read 22 October 2026. <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" rel="noopener">https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them</a></li><li id="src-kalai-2025">Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala and Edwin Zhang, “Why Language Models Hallucinate,” arXiv 2509.04664, submitted 4 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener">https://arxiv.org/abs/2509.04664</a></li><li id="src-ovadia-2023">Oded Ovadia, Menachem Brief, Moshik Mishaeli and Oren Elisha, “Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs,” arXiv 2312.05934 (submitted 10 December 2023, v3 of 30 January 2024); Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 237 to 250, doi 10.18653/v1/2024.emnlp-main.15. Read 22 October 2026. <a href="https://arxiv.org/abs/2312.05934" target="_blank" rel="noopener">https://arxiv.org/abs/2312.05934</a></li><li id="src-sequeda-2023">Sequeda, J., Allemang, D., and Jacob, B. “A Benchmark to Understand the Role of Knowledge Graphs on Large Language Model’s Accuracy for Question Answering on Enterprise SQL Databases.” arXiv:2311.07509, 13 November 2023. Read 22 October 2026. <a href="https://arxiv.org/abs/2311.07509" target="_blank" rel="noopener">https://arxiv.org/abs/2311.07509</a></li><li id="src-palantir-ontology">Palantir. “Overview - Ontology.” Palantir Foundry documentation. Read 22 October 2026. <a href="https://palantir.com/docs/foundry/ontology/overview/" target="_blank" rel="noopener">https://palantir.com/docs/foundry/ontology/overview/</a></li><li id="src-fabric-blog">Microsoft Fabric Community blog, “From Data Platform to Intelligence Platform: Introducing Microsoft Fabric IQ”, posted by a Microsoft employee, announced at Microsoft Ignite, November 2025. Read 22 October 2026. <a href="https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484" target="_blank" rel="noopener">https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-Data-Platform-to-Intelligence-Platform-Introducing/ba-p/5172484</a></li><li id="src-gruber-1993">Thomas R. Gruber, “A Translation Approach to Portable Ontology Specifications”, Knowledge Acquisition 5(2):199-220, 1993 (Stanford KSL Technical Report 92-71, revised April 1993). Read 22 October 2026. <a href="https://tomgruber.org/writing/ontolingua-kaj-1993.pdf" target="_blank" rel="noopener">https://tomgruber.org/writing/ontolingua-kaj-1993.pdf</a></li><li id="src-rdf-concepts">W3C, “RDF 1.1 Concepts and Abstract Syntax”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf11-concepts/" target="_blank" rel="noopener">https://www.w3.org/TR/rdf11-concepts/</a></li><li id="src-owl2">W3C, “OWL 2 Web Ontology Language Document Overview (Second Edition)”, W3C Recommendation, 11 December 2012. Read 22 October 2026. <a href="https://www.w3.org/TR/owl2-overview/" target="_blank" rel="noopener">https://www.w3.org/TR/owl2-overview/</a></li><li id="src-rdfs">W3C, “RDF Schema 1.1”, W3C Recommendation, 25 February 2014. Read 22 October 2026. <a href="https://www.w3.org/TR/rdf-schema/" target="_blank" rel="noopener">https://www.w3.org/TR/rdf-schema/</a></li><li id="src-handy-sds">SuperDataScience podcast, “SDS 1021: How dbt Won Analytics Engineering, with dbt Lab’s CEO Tristan Handy”, published 25 August 2026. Read 22 October 2026. <a href="https://superdatascience.com/1021" target="_blank" rel="noopener">https://superdatascience.com/1021</a></li><li id="src-sf-osi-launch">Snowflake, “Snowflake Unites Industry Leaders to Unlock AI’s Potential with the Open Semantic Interchange Initiative”, Snowflake blog, 23 September 2025. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/" target="_blank" rel="noopener">https://www.snowflake.com/en/blog/open-semantic-interchange-ai-standard/</a></li><li id="src-apache-ossie">Apache Incubator, “Ossie” project status page. Read 22 October 2026. <a href="https://incubator.apache.org/projects/ossie.html" target="_blank" rel="noopener">https://incubator.apache.org/projects/ossie.html</a></li><li id="src-sf-ossie">Josh Klahr and colleagues (Snowflake), “Apache Ossie (Incubating): The New Name for Open Semantic Interchange”, Snowflake blog, 8 July 2026. Read 22 October 2026. <a href="https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/" target="_blank" rel="noopener">https://www.snowflake.com/en/blog/apache-ossie-open-semantic-interchange-incubator/</a></li><li id="src-lewis-2020">Lewis, P., Perez, E., Piktus, A., and nine co-authors. “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.” arXiv:2005.11401, first posted 22 May 2020 (v4, 12 April 2021). Read 22 October 2026. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">https://arxiv.org/abs/2005.11401</a></li><li id="src-anthropic-cr">Anthropic. “Introducing Contextual Retrieval”. anthropic.com/news, 19 September 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">https://www.anthropic.com/news/contextual-retrieval</a></li><li id="src-bge-card">BAAI. Model card for bge-small-en-v1.5 (MIT licence). The vector-search scores in Chapter 4 come from this model, run on 27 October 2026 with the fastembed library. Read 22 October 2026. <a href="https://huggingface.co/BAAI/bge-small-en-v1.5" target="_blank" rel="noopener">https://huggingface.co/BAAI/bge-small-en-v1.5</a></li><li id="src-robertson-2009">Robertson, S. and Zaragoza, H. “The Probabilistic Relevance Framework: BM25 and Beyond.” Foundations and Trends in Information Retrieval 3(4): 333-389, 2009. DOI 10.1561/1500000019. Read 22 October 2026. <a href="https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf" target="_blank" rel="noopener">https://staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf</a></li><li id="src-cormack-2009">Cormack, G. V., Clarke, C. L. A., and Buettcher, S. “Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods.” SIGIR 2009. Read 22 October 2026. <a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf" target="_blank" rel="noopener">https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf</a></li><li id="src-pinecone-filter">Pinecone. “Filter by metadata.” Pinecone Docs. Read 22 October 2026. <a href="https://docs.pinecone.io/guides/search/filter-by-metadata" target="_blank" rel="noopener">https://docs.pinecone.io/guides/search/filter-by-metadata</a></li><li id="src-magesh-2024">Varun Magesh, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning, Daniel E. Ho. “Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools.” arXiv:2405.20362, submitted 30 May 2024; journal version Journal of Empirical Legal Studies 22: 216 (2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2405.20362" target="_blank" rel="noopener">https://arxiv.org/abs/2405.20362</a></li><li id="src-singhal-2012">Singhal, Amit (SVP, Engineering, Google). “Introducing the Knowledge Graph: things, not strings.” Google blog (Search), 16 May 2012. Read 22 October 2026. <a href="https://blog.google/products/search/introducing-knowledge-graph-things-not/" target="_blank" rel="noopener">https://blog.google/products/search/introducing-knowledge-graph-things-not/</a></li><li id="src-edge-2024">Edge, D., Trinh, H., Cheng, N., and seven co-authors, Microsoft Research. “From Local to Global: A Graph RAG Approach to Query-Focused Summarization.” arXiv:2404.16130, first posted 24 April 2024 (v2, 19 February 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">https://arxiv.org/abs/2404.16130</a></li><li id="src-lazygraphrag">Microsoft Research. “LazyGraphRAG: Setting a new standard for quality and cost.” Microsoft Research blog, 25 November 2024. Read 22 October 2026. <a href="https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/blog/lazygraphrag-setting-a-new-standard-for-quality-and-cost/</a></li><li id="src-graphrag-readme">Microsoft. README of the GraphRAG repository, github.com/microsoft/graphrag, main branch as read on 22 October 2026. Read 22 October 2026. <a href="https://github.com/microsoft/graphrag" target="_blank" rel="noopener">https://github.com/microsoft/graphrag</a></li><li id="src-liu-2023">Liu, N. F., Lin, K., Hewitt, J., and four co-authors. “Lost in the Middle: How Language Models Use Long Contexts.” arXiv:2307.03172, first posted 6 July 2023 (v3, 20 November 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">https://arxiv.org/abs/2307.03172</a></li><li id="src-chroma-2025">Hong, K., Troynikov, A., and Huber, J., Chroma. “Context Rot: How Increasing Input Tokens Impacts LLM Performance.” Chroma Research, 14 July 2025. Read 22 October 2026. <a href="https://www.trychroma.com/research/context-rot" target="_blank" rel="noopener">https://www.trychroma.com/research/context-rot</a></li><li id="src-anthropic-bea">Erik S. and Barry Zhang (Anthropic). “Building effective agents.” Anthropic engineering blog, 19 December 2024. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/building-effective-agents</a></li><li id="src-karpathy-x">Karpathy, Andrej (@karpathy). Post on X, 15:54 UTC on 25 June 2025. Read 22 October 2026. <a href="https://x.com/karpathy/status/1937902205765607626" target="_blank" rel="noopener">https://x.com/karpathy/status/1937902205765607626</a></li><li id="src-kiela-2025">Kiela, Douwe. “RAG is dead, long live RAG!” Contextual AI blog, 9 April 2025 (also published at isragdeadyet.com). Read 22 October 2026. <a href="https://contextual.ai/blog/is-rag-dead-yet/" target="_blank" rel="noopener">https://contextual.ai/blog/is-rag-dead-yet/</a></li><li id="src-husain-shankar-2025">Husain, Hamel, and Shreya Shankar. “Q: Is RAG dead?” AI Evals FAQ, Hamel’s Blog, published 28 May 2025, modified 4 July 2025. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html" target="_blank" rel="noopener">https://hamel.dev/blog/posts/evals-faq/is-rag-dead.html</a></li><li id="src-ai-engineer-cherny">AI Engineer. Speaker page for Boris Cherny. Read 22 October 2026. <a href="https://www.ai.engineer/speakers/boris-cherny" target="_blank" rel="noopener">https://www.ai.engineer/speakers/boris-cherny</a></li><li id="src-cherny-x">Cherny, Boris (@bcherny). Post on X replying to @EthanLipnik, 04:56 UTC on 1 February 2026. Read 22 October 2026. <a href="https://x.com/bcherny/status/2017824286489383315" target="_blank" rel="noopener">https://x.com/bcherny/status/2017824286489383315</a></li><li id="src-anthropic-ce">Anthropic Applied AI team. “Effective context engineering for AI agents.” anthropic.com/engineering, 29 September 2025. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li><li id="src-anthropic-mcp">Anthropic. “Introducing the Model Context Protocol.” Anthropic news, 25 November 2024. Read 22 October 2026. <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">https://www.anthropic.com/news/model-context-protocol</a></li><li id="src-openai-mcp-2025">OpenAI Developers (@OpenAIDevs). Post on X, 26 March 2025, quoted in Simon Willison, “MCP 🤝 OpenAI Agents SDK,” Simon Willison’s Weblog, 26 March 2025. Read 28 October 2026. <a href="https://simonwillison.net/2025/Mar/26/openaidevs/" target="_blank" rel="noopener">https://simonwillison.net/2025/Mar/26/openaidevs/</a></li><li id="src-anthropic-aaif">Anthropic. “Donating the Model Context Protocol and establishing the Agentic AI Foundation.” Anthropic news, 9 December 2025. Read 22 October 2026. <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation</a></li><li id="src-mcp-spec-2026">Soria Parra, D., and Delimarsky, D. “The 2026-07-28 Specification.” Model Context Protocol blog, 28 July 2026. Read 28 October 2026. <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener">https://blog.modelcontextprotocol.io/posts/2026-07-28/</a></li><li id="src-openai-plugins">OpenAI. “ChatGPT plugins.” OpenAI, 23 March 2023. Read 31 October 2026. <a href="https://openai.com/index/chatgpt-plugins/" target="_blank" rel="noopener">https://openai.com/index/chatgpt-plugins/</a></li><li id="src-mcp-architecture">Model Context Protocol. “Architecture overview.” MCP documentation, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture</a></li><li id="src-mcp-tools-spec">Model Context Protocol. “Tools.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener">https://modelcontextprotocol.io/specification/2026-07-28/server/tools</a></li><li id="src-anthropic-code-exec-2025">Jones, A., and Kelly, C. (Anthropic). “Code execution with MCP: Building more efficient agents.” Anthropic Engineering, 4 November 2025. Read 28 October 2026. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener">https://www.anthropic.com/engineering/code-execution-with-mcp</a></li><li id="src-invariant-2025">Beurer-Kellner, L., and Fischer, M. (Invariant Labs). “MCP Security Notification: Tool Poisoning Attacks.” Invariant Labs blog, 1 April 2025. Read 28 October 2026. <a href="https://invariantlabs.ai/blog/mcp-security-notification" target="_blank" rel="noopener">https://invariantlabs.ai/blog/mcp-security-notification</a></li><li id="src-mcp-intro">Model Context Protocol. “What is the Model Context Protocol (MCP)?” MCP documentation. Read 31 October 2026. <a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">https://modelcontextprotocol.io/docs/getting-started/intro</a></li><li id="src-mdn-api">MDN Web Docs (Mozilla). “API.” Glossary, 11 July 2025. Read 31 October 2026. <a href="https://developer.mozilla.org/en-US/docs/Glossary/API" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Glossary/API</a></li><li id="src-mcp-auth-spec">Model Context Protocol. “Authorization.” Specification, version 2026-07-28. Read 31 October 2026. <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a></li><li id="src-hardy-1988">Norm Hardy (senior architect, Key Logic, Inc.), “The Confused Deputy (or why capabilities might have been invented),” ACM Operating Systems Review 22(4), 1988, pages 36 to 38. Read 22 October 2026. <a href="https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf" target="_blank" rel="noopener">https://pdos.csail.mit.edu/6.1810/2004/readings/hardy88confused.pdf</a></li><li id="src-rfc8693">Jones, M., Nadalin, A., Campbell, B., Bradley, J., and Mortimore, C. “OAuth 2.0 Token Exchange.” RFC 8693, Internet Engineering Task Force, January 2020. Read 31 October 2026. <a href="https://datatracker.ietf.org/doc/html/rfc8693" target="_blank" rel="noopener">https://datatracker.ietf.org/doc/html/rfc8693</a></li><li id="src-ms-obo">Microsoft Learn, “Microsoft identity platform and OAuth 2.0 On-Behalf-Of flow”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow</a></li><li id="src-azure-acl">Microsoft Learn, “Document-level access control in Azure AI Search”. Read 22 October 2026. <a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview" target="_blank" rel="noopener">https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview</a></li><li id="src-owasp-llm08">OWASP Gen AI Security Project, “LLM08:2025 Vector and Embedding Weaknesses,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/</a></li><li id="src-replit-fortune">Nolan, Beatrice. “An AI-powered coding tool wiped out a software company’s database, then apologized for a ‘catastrophic failure on my part’.” Fortune, 23 July 2025. Read 31 October 2026. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure" target="_blank" rel="noopener">https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure</a></li><li id="src-owasp-llm01">OWASP Gen AI Security Project, “LLM01:2025 Prompt Injection,” OWASP Top 10 for LLM Applications, 2025 edition. Read 22 October 2026. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">https://genai.owasp.org/llmrisk/llm01-prompt-injection/</a></li><li id="src-ncsc-2025">“David C,” NCSC Technical Director for Platforms Research. “Prompt injection is not SQL injection (it may be worse).” UK National Cyber Security Centre blog, 8 December 2025. Read 22 October 2026. <a href="https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection" target="_blank" rel="noopener">https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection</a></li><li id="src-willison-trifecta">Simon Willison, “The lethal trifecta for AI agents: private data, untrusted content, and external communication,” Simon Willison’s Weblog, 16 June 2025. Read 22 October 2026. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/</a></li><li id="src-echoleak-paper">Pavan Reddy and Aditya Sanjay Gujral, “EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System,” arXiv 2509.10540, submitted 6 September 2025. Read 22 October 2026. <a href="https://arxiv.org/abs/2509.10540" target="_blank" rel="noopener">https://arxiv.org/abs/2509.10540</a></li><li id="src-infosec-echoleak">Kevin Poireault, “Microsoft 365 Copilot: New Zero-Click AI Vulnerability Allows Corporate Data Theft,” Infosecurity Magazine, 13 June 2025. Read 22 October 2026. <a href="https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/" target="_blank" rel="noopener">https://www.infosecurity-magazine.com/news/microsoft-365-copilot-zeroclick-ai/</a></li><li id="src-anthropic-evals">Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares and Jiri De Jonghe (Anthropic), “Demystifying evals for AI agents,” Anthropic Engineering, 9 January 2026. Read 22 October 2026. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></li><li id="src-hamel-faq">Hamel Husain and Shreya Shankar. “AI Evals: Everything You Need to Know.” hamel.dev, published 18 September 2026, modified 21 September 2026. Read 22 October 2026. <a href="https://hamel.dev/blog/posts/evals-faq/" target="_blank" rel="noopener">https://hamel.dev/blog/posts/evals-faq/</a></li><li id="src-es-2023">Es, S., James, J., Espinosa-Anke, L., and Schockaert, S. “Ragas: Automated Evaluation of Retrieval Augmented Generation.” arXiv:2309.15217, first posted 26 September 2023 (v2, 28 April 2025). Read 22 October 2026. <a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener">https://arxiv.org/abs/2309.15217</a></li><li id="src-zheng-2023">Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, Ion Stoica. “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.” arXiv:2306.05685, 9 June 2023 (v4, 24 December 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">https://arxiv.org/abs/2306.05685</a></li><li id="src-li-2024">Li, Z., Li, C., Zhang, M., Mei, Q., and Bendersky, M., Google DeepMind and University of Michigan. “Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach.” arXiv:2407.16833, first posted 23 July 2024 (v2, 17 October 2024). Read 22 October 2026. <a href="https://arxiv.org/abs/2407.16833" target="_blank" rel="noopener">https://arxiv.org/abs/2407.16833</a></li><li id="src-patel-2026">Patel, L., Jha, S., Arabzadeh, N., Guestrin, C., Stoica, I., and Zaharia, M., UC Berkeley and Stanford. “What Happens When the Model Eats the Stack? Rethinking the Research Agenda for Data Agents to Withstand the Bitter Lesson.” arXiv:2609.03141, 2 September 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2609.03141" target="_blank" rel="noopener">https://arxiv.org/abs/2609.03141</a></li><li id="src-dwarkesh-amodei-2026">Patel, D. (host) with Amodei, D. Interview, Dwarkesh Podcast, 13 February 2026. Read 22 October 2026. <a href="https://www.dwarkesh.com/p/dario-amodei-2" target="_blank" rel="noopener">https://www.dwarkesh.com/p/dario-amodei-2</a></li><li id="src-karpukhin-2020">Karpukhin, V., Oguz, B., Min, S., and five co-authors. “Dense Passage Retrieval for Open-Domain Question Answering.” arXiv:2004.04906, first posted 10 April 2020 (v3, 30 September 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">https://arxiv.org/abs/2004.04906</a></li><li id="src-yao-2022">Yao, S., Zhao, J., Yu, D., and four co-authors. “ReAct: Synergizing Reasoning and Acting in Language Models.” arXiv:2210.03629, first posted 6 October 2022 (v3, 10 March 2023). Read 22 October 2026. <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">https://arxiv.org/abs/2210.03629</a></li><li id="src-singh-2025">Singh, A., Ehtesham, A., Kumar, S., and two co-authors. “Agentic Retrieval-Augmented Generation: A Survey on Agentic RAG.” arXiv:2501.09136, first posted 15 January 2025 (v4, 1 April 2026). Read 22 October 2026. <a href="https://arxiv.org/abs/2501.09136" target="_blank" rel="noopener">https://arxiv.org/abs/2501.09136</a></li><li id="src-okapi-1994">Robertson, S. E., Walker, S., Jones, S., Hancock-Beaulieu, M. M., and Gatford, M. “Okapi at TREC-3.” Third Text REtrieval Conference (TREC-3), November 1994; proceedings published by NIST in 1995. Read 31 October 2026. <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf" target="_blank" rel="noopener">https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/okapi_trec3.pdf</a></li><li id="src-sen-2026">Sen, S., Kasturi, A., Lumer, E., Gulati, A., and Subbiah, V. K. “Is Grep All You Need? How Agent Harnesses Reshape Agentic Search.” arXiv:2605.15184, 14 May 2026. Read 22 October 2026. <a href="https://arxiv.org/abs/2605.15184" target="_blank" rel="noopener">https://arxiv.org/abs/2605.15184</a></li><li id="src-dbt-2026">dbt Labs. “Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update.” dbt Developer Blog, 7 April 2026. Read 22 October 2026. <a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026" target="_blank" rel="noopener">https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026</a></li><li id="src-nogueira-2019">Nogueira, R. and Cho, K. “Passage Re-ranking with BERT.” arXiv:1901.04085, first posted 13 January 2019 (v5, 14 April 2020). Read 22 October 2026. <a href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener">https://arxiv.org/abs/1901.04085</a></li></ol>
   </div>
 </section>
 
 
 <footer class="leaf">
   <div class="col">
-    <p class="endlink t-label"><a href="../index.html"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds, the main site</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Your%20Order%20Is%20on%20the%20Truck&amp;body=A%20bakery%E2%80%99s%20flour%20is%20late%20again%21%20Its%20supplier%2C%20All%20You%20Knead%2C%20has%20a%20new%20AI%20agent%20answering%20customers.%20The%20agent%20says%20the%20flour%20is%20on%20a%20truck.%20There%20is%20no%20truck.%20What%20does%20it%20take%20to%20give%20an%20agent%20the%20right%20facts%20for%20a%20real%20job%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffeeding-an-ai-agent-the-facts%2Fyour-order-is-on-the-truck.html">Email this article</a></span><!-- site-menu end --></p>
+    <p class="endlink t-label"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Your%20Order%20Is%20on%20the%20Truck&amp;body=A%20bakery%E2%80%99s%20flour%20is%20late%20again%21%20Its%20supplier%2C%20All%20You%20Knead%2C%20has%20a%20new%20AI%20agent%20answering%20customers.%20The%20agent%20says%20the%20flour%20is%20on%20a%20truck.%20There%20is%20no%20truck.%20What%20does%20it%20take%20to%20give%20an%20agent%20the%20right%20facts%20for%20a%20real%20job%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffeeding-an-ai-agent-the-facts%2Fyour-order-is-on-the-truck.html">Email this article</a></span><!-- site-menu end --></p>
   </div>
 </footer>
 
@@ -3798,46 +3907,9 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 <!-- discoverability:analytics:end -->
 
 <!-- site-menu begin -->
-<nav id="site-menu" class="site-menu m2 t-body" popover aria-label="Site" data-here="8">
-<div class="m2-sec m2-prev" hidden><p class="m2-lab m-sc sc">Previous</p><ul>
-<li class="m2-art"><a><span class="m-img"></span><span class="m-t"></span></a></li>
-</ul></div>
-<div class="m2-sec"><p class="m2-lab m-sc sc">Read next</p><ul class="m2-next">
-<li class="m2-art" data-id="10"><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
-<li class="m2-art" data-id="2b"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
-<li class="m2-art" data-id="5"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
-<li class="m2-art" data-id="9" hidden><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
-</ul></div>
-<p class="m2-all"><button type="button" class="m2-allbtn" popovertarget="site-menu-all"><span class="m-img"></span><span class="m-t m-sc sc">All 12 articles</span><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-right.png" srcset="../img/icons/24/am-chevron-right.png 24w, ../img/icons/32/am-chevron-right.png 32w, ../img/icons/48/am-chevron-right.png 48w" sizes="14px" width="14" height="14" alt=""></span></button></p>
-<ul class="m2-util">
-<li><button type="button" class="m2-share" popovertarget="share-panel"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Share this article</span></button></li>
-<li><a href="../index.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-home.png" srcset="../img/icons/24/am-home.png 24w, ../img/icons/32/am-home.png 32w, ../img/icons/48/am-home.png 48w, ../img/icons/64/am-home.png 64w, ../img/icons/128/am-home.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Home</span></a></li>
-<li><a href="../about/about.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">About Artificial Minds</span></a></li>
-<li><a href="../site-map/site-map.html#search"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Search</span></a></li>
-<li><a href="../site-map/site-map.html"><span class="m-img"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="(max-width:419px) 28px, 24px" width="24" height="24" alt=""></span></span><span class="m-t">Site map</span></a></li>
-</ul>
-</nav>
-<nav id="site-menu-all" class="site-menu m2-full t-body" popover aria-label="All articles">
-<div class="m2-head"><button type="button" class="m2-back" popovertarget="site-menu-all" popovertargetaction="hide"><span class="m2-chev" aria-hidden="true"><img class="am-ic" src="../img/icons/24/am-chevron-left.png" srcset="../img/icons/24/am-chevron-left.png 24w, ../img/icons/32/am-chevron-left.png 32w, ../img/icons/48/am-chevron-left.png 48w" sizes="14px" width="14" height="14" alt=""></span><span class="m-sc sc">Menu</span></button><span class="m2-htitle m-sc sc">All 12 articles</span></div>
-<ul>
-<li><a data-id="1" href="../stillpoint/stillpoint.html"><span class="m-n">1</span><span class="m-img"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Still Point Gallery</span></a></li>
-<li><a data-id="2a" href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="m-n">2a</span><span class="m-img"><img src="../img/menu/p2a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Can Artificial Minds Feel? Search Me.</span></a></li>
-<li><a data-id="2b" href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="m-n">2b</span><span class="m-img"><img src="../img/menu/p2b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Artificial Minds and the Law</span></a></li>
-<li><a data-id="3" href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="m-n">3</span><span class="m-img"><img src="../img/menu/p3.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
-<li><a data-id="4" href="../did-ai-write-this/a-likely-story.html"><span class="m-n">4</span><span class="m-img"><img src="../img/menu/p4.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Likely Story</span></a></li>
-<li><a data-id="5" href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="m-n">5</span><span class="m-img"><img src="../img/menu/p5.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">A Talking Machine of Your Own</span></a></li>
-<li><a data-id="6a" href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="m-n">6a</span><span class="m-img"><img src="../img/menu/p6a.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Who Killed Aldous Finch?<span class="m-sub"> A Transformer Explainer</span></span></a></li>
-<li><a data-id="6b" href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="m-n">6b</span><span class="m-img"><img src="../img/menu/p6b.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">How Attention Works in a Transformer</span></a></li>
-<li><a data-id="7" href="../AI-future-canon/ai-future-canon.html"><span class="m-n">7</span><span class="m-img"><img src="../img/menu/p7.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">The AI-Future Canon</span></a></li>
-<li><a data-id="8" href="your-order-is-on-the-truck.html" aria-current="page"><span class="m-n">8</span><span class="m-img"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Your Order Is on the Truck</span></a></li>
-<li><a data-id="9" href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="m-n">9</span><span class="m-img"><img src="../img/menu/p9.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Folding a Protein, Folding a Shirt</span></a></li>
-<li><a data-id="10" href="../lora-fine-tuning/same-camera-new-lens.html"><span class="m-n">10</span><span class="m-img"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="m-t">Same Camera, New Lens<span class="m-sub"> LoRA Fine‑Tuning</span></span></a></li>
-</ul>
-<i class="m-cue" aria-hidden="true"></i>
-</nav>
 <div id="share-panel" class="sp t-body" popover role="dialog" aria-labelledby="sp-title" tabindex="-1" data-title="Your Order Is on the Truck">
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this article</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc sc">Close</span></button></div>
-<p class="sp-what"><span class="sp-brain"><img src="../img/menu/p8.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Your Order Is on the Truck</cite><span class="sp-host">artificial-minds.org</span></span></p>
+<p class="sp-what"><span class="sp-brain"><img src="../img/menu/p10.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Your Order Is on the Truck</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
 <li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
 <li><a class="sp-row" href="mailto:?subject=Your%20Order%20Is%20on%20the%20Truck&amp;body=A%20bakery%E2%80%99s%20flour%20is%20late%20again%21%20Its%20supplier%2C%20All%20You%20Knead%2C%20has%20a%20new%20AI%20agent%20answering%20customers.%20The%20agent%20says%20the%20flour%20is%20on%20a%20truck.%20There%20is%20no%20truck.%20What%20does%20it%20take%20to%20give%20an%20agent%20the%20right%20facts%20for%20a%20real%20job%3F%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Ffeeding-an-ai-agent-the-facts%2Fyour-order-is-on-the-truck.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
@@ -3850,8 +3922,9 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 <p class="sp-field"><label for="sp-url"><span class="m-sc sc">Address of this article</span></label><input id="sp-url" type="text" readonly value="https://artificial-minds.org/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"></p>
 </div>
 <script>
-/* The site menu and the share panel (round 21). Without this script the menu shows three articles to read next,
-   and the share panel opens with its links and the address in a field.
+/* The site menu and the share panel (round 21). Without this script the three-dot menu shows three articles to read next,
+   and the share panel opens with its links and the address in a field. On the article pages the band's Menu button opens
+   menu D in place of the three-dot menu (band-script.js), and this script runs the share panel alone.
    Previous: the page keeps one note in this browser, under the key am-last: the article open now and the one
    before it, by the numbers of the full list. The note is never sent anywhere. Home, About and the site map read
    the note and leave it as it is.
@@ -3859,10 +3932,10 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
    and More options where the device has a share sheet. Opening the panel from the menu closes the menu first. */
 (function () {
   'use strict';
-  var menu = document.getElementById('site-menu');
+  var menu = document.getElementById('site-menu') || document.getElementById('am-mini');
   var full = document.getElementById('site-menu-all');
   var panel = document.getElementById('share-panel');
-  var dots = document.querySelector('.menu-open:not(.menu-fallback)');
+  var dots = document.querySelector('.menu-open:not(.menu-fallback)') || document.querySelector('.am-burger');
   if (menu && full) previous();
   if (panel && typeof panel.showPopover === 'function') share();
 
@@ -3970,7 +4043,7 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       opener = from;
       if (menu && menu.matches(':popover-open')) {
         menu.hidePopover();
-        opener = dots; /* the menu row is gone, so focus goes back to the three dots */
+        opener = dots; /* the menu row is gone, so focus goes back to the button that opened the menu */
       }
       field.classList.remove('sp-show');
       status.textContent = '';
@@ -4015,6 +4088,152 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
       opener = null;
     });
   }
+})();
+</script>
+<script>
+/* The band at the top of an article page, the Menu button and its panel (round 24, from option D; stamped by stamp_menu.py).
+   The band hides while the reader scrolls down and comes back on any scroll up. It stays while a panel is open or the
+   keyboard is inside it. Its hairline shows once the page has scrolled. While it shows, the page's sticky parts sit under it:
+   the script keeps the band's height in --am-band on the root (0px while it is hidden).
+   The Menu button opens the panel; its drawings start loading when the page is idle or the reader nears the button.
+   Search is the band's own icon, a link to the site map's search; the panel holds no search of its own. Escape, or a click on
+   the dimmed page under the panel, closes it. */
+(function () {
+  'use strict';
+  var band = document.querySelector('.am-band');
+  if (!band) return;
+  var root = document.documentElement;
+  var mini = document.getElementById('am-mini');
+  var share = document.getElementById('share-panel');
+  var burger = document.querySelector('.am-burger');
+  /* the focus ring guard, as the site's guard block keeps it (a page may lack the block): a pointer sets data-ptr on the root, and
+     Tab, or an arrow, Home or End key that the page itself uses, takes it off. band.css hides the band's and the panel's rings while
+     it is set, so a click leaves no ring and a keyboard reader still sees one. */
+  (function () {
+    var nav = { ArrowUp: 1, ArrowDown: 1, ArrowLeft: 1, ArrowRight: 1, Home: 1, End: 1 };
+    function ptr() { root.setAttribute('data-ptr', ''); }
+    ptr();
+    window.addEventListener('pointerdown', ptr, true);
+    window.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Tab' || (nav[e.key] && e.defaultPrevented)) root.removeAttribute('data-ptr');
+    });
+  })();
+  function isOpen(p) { try { return !!p && p.matches(':popover-open'); } catch (e) { return false; } }
+  function kbInside() { try { return !!band.querySelector(':focus-visible'); } catch (e) { return band.contains(document.activeElement); } }
+  function mark() { root.style.setProperty('--am-band', band.classList.contains('am-hide') ? '0px' : band.offsetHeight + 'px'); }
+  function show() { if (band.classList.contains('am-hide')) { band.classList.remove('am-hide'); mark(); } }
+  function hide() { if (!band.classList.contains('am-hide')) { band.classList.add('am-hide'); mark(); } }
+  var lastY = window.scrollY, acc = 0, queued = false;
+  function update() {
+    queued = false;
+    var y = Math.max(0, window.scrollY), d = y - lastY;
+    lastY = y;
+    band.classList.toggle('am-scrolled', y > 0);
+    if (y <= band.offsetHeight) { show(); acc = 0; return; }
+    if (d === 0) return;
+    if ((d > 0) !== (acc > 0)) acc = 0;
+    acc += d;
+    if (acc > 8) { if (!isOpen(mini) && !isOpen(share) && !kbInside()) hide(); }
+    else if (acc < -4) show();
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', mark);
+  band.addEventListener('focusin', show);
+  mark();
+  update();
+
+  /* Tab or Shift+Tab onto a control of the band: the script moves focus itself, without scrolling, and shows the band first if it
+     is hidden. Left to itself the browser scrolls the page to bring the sticky band "into view" below the scroll padding, about
+     400px at a time (round 24 QA, fix 1). */
+  var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+  function visible(el) {
+    try { if (el.closest('[hidden],[popover]:not(:popover-open)')) return false; } catch (e) { if (el.closest('[hidden],[popover]')) return false; }
+    return el.offsetParent !== null || el.getClientRects().length > 0;
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    var list = Array.prototype.filter.call(document.querySelectorAll(FOCUSABLE), visible);
+    var i = list.indexOf(document.activeElement);
+    var next = i < 0 ? null : list[i + (e.shiftKey ? -1 : 1)];
+    if (!next || !band.contains(next)) return;
+    e.preventDefault();
+    if (band.classList.contains('am-hide')) {
+      band.classList.add('am-snap');
+      show();
+      void band.offsetHeight;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { band.classList.remove('am-snap'); }); });
+    }
+    next.focus({ preventScroll: true });
+  }, true);
+
+  /* share opened from the end of the article: the band comes back, so the card hangs under its share icon (round 24 QA, fix 2) */
+  if (share) {
+    share.addEventListener('beforetoggle', function (e) { if (e.newState === 'open') show(); });
+    share.addEventListener('toggle', function (e) { if (e.newState === 'open') show(); });
+  }
+
+  /* the note other pages read for their Previous link; it stays in this browser */
+  var here = mini && mini.getAttribute('data-here');
+  if (here) {
+    try {
+      var n = JSON.parse(localStorage.getItem('am-last') || 'null');
+      var prev = n && typeof n === 'object' ? (n.cur === here ? n.prev : n.cur) : null;
+      localStorage.setItem('am-last', JSON.stringify({ cur: here, prev: typeof prev === 'string' ? prev : null }));
+    } catch (e) {}
+  }
+  if (!mini || !burger || typeof mini.showPopover !== 'function') return;
+
+  var loaded = false;
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    Array.prototype.forEach.call(mini.querySelectorAll('img[loading="lazy"]'), function (i) { i.loading = 'eager'; });
+  }
+  burger.addEventListener('pointerenter', load);
+  burger.addEventListener('focus', load);
+  burger.addEventListener('touchstart', load, { passive: true });
+  function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(load, { timeout: 1000 }); }
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+
+  burger.setAttribute('aria-expanded', 'false');
+  var byKey = false;
+  burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
+  mini.addEventListener('toggle', function (e) {
+    var on = e.newState === 'open';
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    burger.setAttribute('aria-label', on ? 'Close menu' : 'Menu');
+    root.classList.toggle('am-mini-on', on);
+    if (on) {
+      show();
+      /* opened from the keyboard, focus goes to the first article */
+      if (byKey) { var f = mini.querySelector('.amv-list a[href]'); if (f) f.focus({ preventScroll: true }); }
+    } else {
+      var a = document.activeElement;
+      if (!a || a === document.body || mini.contains(a)) burger.focus({ preventScroll: true });
+    }
+    byKey = false;
+  });
+  /* Tab past the panel's last link, or Shift+Tab before its first, moves focus out of the panel: the panel closes, so focus never
+     sits on the page hidden behind it */
+  mini.addEventListener('focusout', function (e) {
+    var t = e.relatedTarget;
+    if (t && isOpen(mini) && !mini.contains(t) && !band.contains(t)) mini.hidePopover();
+  });
+  mini.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && !a.hasAttribute('aria-current')) mini.hidePopover();
+  });
+  /* a click outside the open panel and outside the band only closes it, so it cannot follow a link under it */
+  var downOut = false;
+  window.addEventListener('pointerdown', function (e) {
+    downOut = isOpen(mini) && !mini.contains(e.target) && !band.contains(e.target);
+  }, true);
+  window.addEventListener('click', function (e) {
+    var stop = downOut && e.detail !== 0;
+    downOut = false;
+    if (stop) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 })();
 </script>
 <!-- site-menu end --></body>
