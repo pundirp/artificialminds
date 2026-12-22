@@ -837,8 +837,6 @@
     /* the magnifier and the X are Astra's ink icons (11 December 2026), in the boxes the drawn marks had; their grey at rest, and
        the X's ink under the hand, are the old marks' colours, given by the icon's opacity */
     '.ams-open img{flex:none;align-self:center;display:block;width:.9em;height:.9em;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}',
-    '.ams-open:disabled img{opacity:.34}',
-    '.ams-open:disabled{color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));cursor:default}',
     /* the tap area: 44 px tall and 8 px wider each side, drawn by an invisible layer that takes no room; only while the
        item can be used */
     '.ams-open{position:relative}',
@@ -862,6 +860,10 @@
     '.ams-q{box-sizing:border-box;flex:1 1 auto;min-width:0;min-height:2.75rem;margin:0;padding:.45rem .7rem;border:0;border-radius:0;background:transparent;color:var(--ink,var(--c-ink,#111111));font:var(--w-regular,400) var(--t-body,1rem)/1.3 var(--serif);-webkit-appearance:none;appearance:none}',
     '.ams-q:focus,.ams-q:focus-visible{outline:none}',
     '.ams-q::placeholder{color:var(--ink-faint,var(--c-grey,#666666));opacity:1}',
+    /* site map round 10 (Pundir, 22 December 2026): on the site map the help text has the count line's small capitals in a
+       much lighter grey, and typed words have the map's small size (body size on a phone, where a smaller field zooms) */
+    '.ams-map .ams-q::placeholder{color:var(--ink-ghost,var(--c-ink-ghost,#a8a8a8));font-variant-caps:small-caps;letter-spacing:var(--track-sc,.06em)}',
+    '@media (min-width:641px) and (pointer:fine){.ams-map .ams-q{font-size:var(--t-small,.82rem)}}',
     '.ams-q::-webkit-search-cancel-button,.ams-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none}',
     /* the count sits in the field, between the words and Clear: one short line that never pushes anything */
     '.ams-count{flex:0 0 auto;align-self:center;margin:0;padding:0 0 0 .6rem;white-space:nowrap;font:var(--w-regular,400) var(--t-small,.82rem)/1 var(--serif);font-variant-caps:small-caps;letter-spacing:var(--track-sc,var(--track-caps,.06em));color:var(--ink-faint,var(--c-grey,#666666))}',
@@ -992,10 +994,11 @@
     /* map mode and search mode (a page whose box has data-modes: the site map) */
     if (!box.getAttribute('data-results')) box.classList.add('ams-under');
     if (modes) {
+      box.classList.add('ams-map');
       opener = el('button', 'ams-open');
       opener.type = 'button';
       opener.innerHTML = icon('am-search', 15);
-      opener.appendChild(el('span', '', WORDS.search));
+      opener.appendChild(el('span', '', WORDS.search.toLowerCase()));
       /* the X closes search: the map comes back, the query and the address's #search or #q= go */
       closer = el('button', 'ams-x');
       closer.type = 'button';
@@ -1130,7 +1133,9 @@
   function setMode(on) {
     if (!modes) return;
     if (on) box.removeAttribute('data-map'); else box.setAttribute('data-map', '');
-    opener.disabled = on;   /* in search mode the item stays, greyed, so the line keeps its height */
+    /* in search mode the item stays in the count line's own grey (site map round 10, 22 December 2026) */
+    if (on) opener.setAttribute('data-on', ''); else opener.removeAttribute('data-on');
+    opener.setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) reserve();
   }
   function closeMenus() {
@@ -1146,6 +1151,7 @@
     if (!on && was && inBox) opener.focus({ preventScroll: true });
   }
   function openSearch() {
+    if (searching()) { input.focus({ preventScroll: true }); return; }
     try { history.pushState(history.state, '', location.pathname + location.search + '#search'); pushed = true; } catch (e) {}
     setMode(true);
     input.focus({ preventScroll: true });
@@ -1193,7 +1199,10 @@
     var cs = getComputedStyle(input), c = fitPlaceholder.c || (fitPlaceholder.c = document.createElement('canvas').getContext('2d'));
     c.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     var room = input.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    input.placeholder = c.measureText(WORDS.placeholder).width <= room ? WORDS.placeholder : WORDS.placeholderShort;
+    /* small capitals are wider than small letters: the site map measures capitals and takes most of their width */
+    var wide = modes ? c.measureText(WORDS.placeholder.toUpperCase()).width * 0.9 : c.measureText(WORDS.placeholder).width;
+    var help = wide <= room ? WORDS.placeholder : WORDS.placeholderShort;
+    input.placeholder = modes ? help.toLowerCase() : help;
   }
 
   /* Nothing moves because a letter is typed. Every change to the results runs inside hold(): the page keeps its

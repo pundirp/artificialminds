@@ -169,11 +169,11 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration-color:var
 @media (max-width:640px){
   .mast{max-width:none}
   .mast .count.ams-cl{align-items:center;column-gap:.75rem;row-gap:.4rem}
-  .mast .count .ams-open{flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;box-sizing:border-box;min-height:44px;margin:0 0 0 auto;padding:0 .7rem 0 .6rem;border:1px solid var(--rule);color:var(--ink)}
+  .mast .count .ams-open{flex:0 0 auto;display:inline-flex;align-items:center;gap:.45rem;box-sizing:border-box;min-height:44px;margin:0 0 0 auto;padding:0 .7rem 0 .6rem;border:1px solid var(--rule)}
   .mast .count .ams-open img{width:1em;height:1em;opacity:.75}
   .mast .count .ams-open:enabled::before{display:none}
   .mast .count .ams-open:enabled:hover,.mast .count .ams-open:focus-visible{border-color:var(--ink)}
-  .mast .count .ams-open:disabled{display:none}
+  .mast .count .ams-open[data-on]{display:none}
 }
 /* the field closes with search.js's own X (a 44px target) or with Escape on an empty field; the page adds nothing to it */
 
@@ -205,49 +205,25 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration-color:var
 .blurb{margin:.75rem 0 0 calc(var(--hang) + .75rem);color:var(--ink-soft);line-height:var(--lh-small)}
 @media (max-width:640px){.blurb{margin:var(--s2) 0 0;line-height:var(--lh-body)}}
 
-/* chapters, numbers hung in the margin under the project number */
-.ch{list-style:none;margin:var(--s2) 0 0;padding:0}
-.ch li{display:grid;grid-template-columns:var(--hang) minmax(0,1fr);column-gap:.75rem;line-height:var(--lh-fig)}
-.ch .cn{text-align:right;color:var(--ink-mid);padding:.26rem 0}
-.ch a{grid-column:2;display:block;padding:.26rem 0}
-.ch li + li a{border-top:1px solid var(--hairline)}
-.appx{margin:.45rem 0 0 calc(var(--hang) + .75rem);color:var(--ink-mid);line-height:var(--lh-fig)}
-.appx a{color:var(--ink-mid)}
-/* round 9: on a phone the chapter numerals take a narrow column at the left edge, and a list with no numerals takes none */
+/* round 10 (Pundir, 22 December 2026): every group of links has a light line and its name above it (Pages, Chapters,
+   Experiments, Appendix). One size, ink for links, one grey for numbers, letters and second lines. A group with no
+   numbers takes no number column. */
+.grp{margin:var(--s2) 0 0 calc(var(--hang) + .75rem);border-top:1px solid var(--rule);padding-top:.5rem;line-height:var(--lh-fig)}
+.grp .lbl{margin:0 0 .25rem;color:var(--ink-mid);line-height:var(--lh-fig)}
+.grp ol,.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:grid;grid-template-columns:1.5rem minmax(0,1fr)}
+.grp .cn{color:var(--ink-mid);padding:.2rem 0;white-space:nowrap}
+.grp a{display:block;padding:.2rem 0}
+.grp .sl{display:block;color:var(--ink-mid);margin-top:-.2rem;padding-bottom:.2rem}
+.grp.nn li{grid-template-columns:minmax(0,1fr)}
+/* links that belong to the chapter above them: the twelve networks of Folding a Protein, Folding a Shirt */
+.grp li.in{margin-left:1.5rem}
 @media (max-width:640px){
-  .ch li{grid-template-columns:1.9rem minmax(0,1fr);column-gap:.4rem}
-  .ch .cn,.ch a{padding:.6rem 0}
-  .ch:not(:has(.cn:not(:empty))) li{grid-template-columns:minmax(0,1fr)}
-  .ch:not(:has(.cn:not(:empty))) .cn{display:none}
-  .ch:not(:has(.cn:not(:empty))) a{grid-column:1}
-  .appx{margin:.6rem 0 0}
-}
-.appx .sep{color:var(--ink-ghost);padding:0 .3em}
-
-/* the other pages of a project */
-.subs{margin:var(--s3) 0 0}
-.body > .subs:first-child{margin-top:var(--s2)}
-.subs .lbl{margin:0 0 .45rem calc(var(--hang) + .75rem);color:var(--ink-mid);line-height:1.35}
-.subs ul{list-style:none;margin:0;padding:0}
-.subs li{display:grid;grid-template-columns:var(--hang) 3rem minmax(0,1fr);column-gap:.75rem;align-items:center;padding:.3rem 0}
-.subs .cn{text-align:right;color:var(--ink-mid);align-self:start;padding-top:.15rem}
-.subs .ic{grid-column:2;display:flex;align-items:center;justify-content:center;height:2.3rem}
-.subs .ic img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.subs .tx{grid-column:3;line-height:var(--lh-fig)}
-.subs .tx a{display:block}
-.subs .sl{display:block;color:var(--ink-soft)}
-.subs li.no-ic{grid-template-columns:var(--hang) minmax(0,1fr)}
-.subs li.no-ic .tx{grid-column:2}
-/* round 9: on a phone the numerals, pictures and words start at the left edge, with larger pictures */
-@media (max-width:640px){
-  .subs .lbl{margin:0 0 .3rem}
-  .subs li{grid-template-columns:1.9rem 4.2rem minmax(0,1fr);column-gap:.6rem;padding:.45rem 0}
-  .subs .ic{height:3.2rem}
-  .subs li.no-ic{grid-template-columns:1.9rem minmax(0,1fr)}
-  .subs ul:not(:has(.cn:not(:empty))) li.no-ic{grid-template-columns:minmax(0,1fr)}
-  .subs ul:not(:has(.cn:not(:empty))) li.no-ic .cn{display:none}
-  .subs ul:not(:has(.cn:not(:empty))) li.no-ic .tx{grid-column:1}
-  .subs .sl{margin-top:.1rem}
+  .grp{margin-left:0;padding-top:.7rem}
+  .grp li{grid-template-columns:1.9rem minmax(0,1fr)}
+  .grp li.in{margin-left:1.9rem}
+  .grp .cn,.grp a{padding:.6rem 0}
+  .grp .sl{margin-top:-.55rem;padding-bottom:.6rem}
   .proj{padding-top:var(--s3)}
   .map > .proj:first-child{padding-top:0}
 }
@@ -273,11 +249,10 @@ footer .foot a::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:
 .pt{font:var(--w-regular) var(--t-lead)/var(--lh-head) var(--serif)}
 @media (min-width:641px){.pt{font-size:var(--t-head)}}
 .count span{white-space:nowrap}
-.ch,.appx,.subs li,.blurb{font-size:var(--t-small)}
+.grp li,.blurb{font-size:var(--t-small)}
 @media (max-width:640px){
   .pt{font-size:var(--t-head)}
-  .ch,.appx,.subs li,.blurb{font-size:var(--t-body)}
-  .subs .sl{font-size:var(--t-small);line-height:var(--lh-small)}
+  .grp li,.blurb{font-size:var(--t-body)}
 }
 @media (min-width:1500px){:root{--sheet:88rem;--cols:4}}
 </style>
@@ -712,12 +687,13 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Can an artificial mind make art that quiets a human mind? Ninety-nine pictures made by seven of these minds. Look slowly.</p>
   <div class="body">
-  <div class="subs">
+    <div class="grp nn">
+    <p class="lbl t-label">Pages</p>
     <ul>
-      <li class="no-ic"><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../stillpoint/stillpoint.html">The story behind it</a></span></li>
-      <li class="no-ic"><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../stillpoint/collection.html">The Collection</a><span class="sl">All 99 AI artworks</span></span></li>
+      <li><span class="tx"><a href="../stillpoint/stillpoint.html">The story behind it</a></span></li>
+      <li><span class="tx"><a href="../stillpoint/collection.html">The Collection</a><span class="sl">All 99 AI artworks</span></span></li>
     </ul>
-  </div>
+    </div>
   </div>
 </li>
 <li class="proj" id="p2">
@@ -731,22 +707,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Is there anyone in there? The strange machinery of artificial minds, five experiments a reader can run on themselves, and why the question turns out to say more about humans than about machines.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">I</span><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch1">Is there anyone in there to feel? First, the artificial mind</a></li>
-      <li><span class="cn" aria-hidden="true">II</span><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch2">Is there anyone in there to feel? Now, humans</a></li>
-      <li><span class="cn" aria-hidden="true">III</span><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch3">Artificial minds try to survive. What does that prove?</a></li>
-      <li><span class="cn" aria-hidden="true">IV</span><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch4">The answer points back at humans</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">I</span><span class="tx"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch1">Is there anyone in there to feel? First, the artificial mind</a></span></li>
+      <li><span class="cn" aria-hidden="true">II</span><span class="tx"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch2">Is there anyone in there to feel? Now, humans</a></span></li>
+      <li><span class="cn" aria-hidden="true">III</span><span class="tx"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch3">Artificial minds try to survive. What does that prove?</a></span></li>
+      <li><span class="cn" aria-hidden="true">IV</span><span class="tx"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html#ch4">The answer points back at humans</a></span></li>
     </ol>
-  <div class="subs">
+    </div>
+    <div class="grp">
     <p class="lbl t-label">Experiments</p>
     <ul>
-      <li><span class="cn" aria-hidden="true">1</span><span class="ic"><img src="../can-artificial-minds-feel/sketch-01-mirror-search.webp" width="203" height="336" alt="" loading="lazy" decoding="async"></span><span class="tx"><a href="../can-artificial-minds-feel/c01-mirror-search.html">The Mirror Search</a><span class="sl">Try to catch the one doing the reading.</span></span></li>
-      <li><span class="cn" aria-hidden="true">2</span><span class="ic"><img src="../can-artificial-minds-feel/sketch-02-human-or-machine.webp" width="520" height="336" alt="" loading="lazy" decoding="async"></span><span class="tx"><a href="../can-artificial-minds-feel/c03-two-reports.html">Human or Machine?</a><span class="sl">Guess who wrote each one.</span></span></li>
-      <li><span class="cn" aria-hidden="true">3</span><span class="ic"><img src="../can-artificial-minds-feel/sketch-03-grammar-trap.webp" width="426" height="336" alt="" loading="lazy" decoding="async"></span><span class="tx"><a href="../can-artificial-minds-feel/c05-grammar-trap.html">The Grammar Trap</a><span class="sl">Take the word I out. See what is left.</span></span></li>
-      <li><span class="cn" aria-hidden="true">4</span><span class="ic"><img src="../can-artificial-minds-feel/sketch-04-stitched-movie-r10.webp" width="623" height="238" alt="" loading="lazy" decoding="async"></span><span class="tx"><a href="../can-artificial-minds-feel/c09-stitched-movie.html">The Stitched Movie</a><span class="sl">Check whether experience really runs unbroken.</span></span></li>
-      <li><span class="cn" aria-hidden="true">5</span><span class="ic"><img src="../can-artificial-minds-feel/sketch-05-where-light-begins.webp" width="435" height="128" alt="" loading="lazy" decoding="async"></span><span class="tx"><a href="../can-artificial-minds-feel/c08-where-light-begins.html">Where the Light Begins</a><span class="sl">Draw the line where feeling starts. Then place the artificial mind.</span></span></li>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../can-artificial-minds-feel/c01-mirror-search.html">The Mirror Search</a><span class="sl">Try to catch the one doing the reading.</span></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../can-artificial-minds-feel/c03-two-reports.html">Human or Machine?</a><span class="sl">Guess who wrote each one.</span></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../can-artificial-minds-feel/c05-grammar-trap.html">The Grammar Trap</a><span class="sl">Take the word I out. See what is left.</span></span></li>
+      <li><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../can-artificial-minds-feel/c09-stitched-movie.html">The Stitched Movie</a><span class="sl">Check whether experience really runs unbroken.</span></span></li>
+      <li><span class="cn" aria-hidden="true">5</span><span class="tx"><a href="../can-artificial-minds-feel/c08-where-light-begins.html">Where the Light Begins</a><span class="sl">Draw the line where feeling starts. Then place the artificial mind.</span></span></li>
     </ul>
-  </div>
+    </div>
   </div>
 </li>
 <li class="proj" id="p3">
@@ -760,15 +739,24 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Can an AI own property, sue someone or be sued? Four US states have already passed laws saying no. Lawmakers in three more states have gone a step further and filed bills to declare by law that AI is not sentient.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec1">Legal person</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec2">In the United States</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec3">Outside the United States</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec4">The arguments</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec5">What comes next</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#conclusion">Conclusion</a></li>
+    <div class="grp nn">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec1">Legal person</a></span></li>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec2">In the United States</a></span></li>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec3">Outside the United States</a></span></li>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec4">The arguments</a></span></li>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#sec5">What comes next</a></span></li>
+      <li><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#conclusion">Conclusion</a></span></li>
     </ol>
-    <p class="appx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#appendix">Appendix</a>: <a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#appx-a">A. Key bills and laws, with their status</a><span class="sep" aria-hidden="true">&middot;</span><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#appx-b">B. Sources</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#appx-a">Key bills and laws, with their status</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html#appx-b">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj" id="p4">
@@ -782,15 +770,24 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">It depends on the stage. Today’s chatbots need trillions of words to grow up, but they pick up a new skill in a minute. AI is slow to learn, quick to catch on.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">1</span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch1">The baby’s brain comes ready to learn</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch2">45 million words against 11.7 trillion</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch3">Four Harry Potter books, taken in at once</a></li>
-      <li><span class="cn" aria-hidden="true">4</span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch4">Monday’s lesson is still there on Friday</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch5">Four abilities models still lack</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ending">Slow to learn, quick to catch on</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch1">The baby’s brain comes ready to learn</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch2">45 million words against 11.7 trillion</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch3">Four Harry Potter books, taken in at once</a></span></li>
+      <li><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch4">Monday’s lesson is still there on Friday</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ch5">Four abilities models still lack</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#ending">Slow to learn, quick to catch on</a></span></li>
     </ol>
-    <p class="appx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#readmore">Appendix</a>: <a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#readmore">Where to read more</a><span class="sep" aria-hidden="true">&middot;</span><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#sources">Sources</a></p>
+    </div>
+    <div class="grp nn">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#readmore">Where to read more</a></span></li>
+      <li><span class="tx"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html#sources">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj" id="p5">
@@ -804,15 +801,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Two passages, and an AI model wrote one of them. Can you tell which? To catch AI writing, some detectors run their own AI to check how predictable the words are. Watermarks and editing histories are other tools in this cat-and-mouse game.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">1</span><a href="../did-ai-write-this/a-likely-story.html#clues">AI detectors</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../did-ai-write-this/a-likely-story.html#watermark">Watermarks</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../did-ai-write-this/a-likely-story.html#record">Editing history</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../did-ai-write-this/a-likely-story.html#both">What if a person and a machine both wrote it?</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../did-ai-write-this/a-likely-story.html#humanizers">Humanizers: tools that rewrite AI text to get it past detectors</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../did-ai-write-this/a-likely-story.html#summary">In summary</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#clues">AI detectors</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#watermark">Watermarks</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#record">Editing history</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#both">What if a person and a machine both wrote it?</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#humanizers">Humanizers: tools that rewrite AI text to get it past detectors</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#summary">In summary</a></span></li>
     </ol>
-    <p class="appx"><a href="../did-ai-write-this/a-likely-story.html#appendix">Appendix</a>: <a href="../did-ai-write-this/a-likely-story.html#visits">A. Most-visited tools</a><span class="sep" aria-hidden="true">&middot;</span><a href="../did-ai-write-this/a-likely-story.html#sources">B. Sources</a><span class="sep" aria-hidden="true">&middot;</span><a href="../did-ai-write-this/a-likely-story.html#timeline">C. Timeline</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#visits">Most-visited tools</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#sources">Sources</a></span></li>
+      <li><span class="cn" aria-hidden="true">C</span><span class="tx"><a href="../did-ai-write-this/a-likely-story.html#timeline">Timeline</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj" id="p6">
@@ -826,15 +833,23 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Is it like your brain? That, and five more plain questions about the machines that talk. Why would a company give away an AI that cost $100 million to make? And how do you run it on your own laptop?</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">1</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch1">Is it a brain? What&#x27;s really going on inside</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2">How does it learn?</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch3">Why are some AIs free to download?</a></li>
-      <li><span class="cn" aria-hidden="true">4</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch4">How do you run one yourself?</a></li>
-      <li><span class="cn" aria-hidden="true">5</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch5">What else can this trick do?</a></li>
-      <li><span class="cn" aria-hidden="true">6</span><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch6">Where do you start?</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch1">Is it a brain? What&#x27;s really going on inside</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch2">How does it learn?</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch3">Why are some AIs free to download?</a></span></li>
+      <li><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch4">How do you run one yourself?</a></span></li>
+      <li><span class="cn" aria-hidden="true">5</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch5">What else can this trick do?</a></span></li>
+      <li><span class="cn" aria-hidden="true">6</span><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#ch6">Where do you start?</a></span></li>
     </ol>
-    <p class="appx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#glossary">Appendix</a>: <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#glossary">Small glossary</a></p>
+    </div>
+    <div class="grp nn">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="tx"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html#glossary">Small glossary</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj" id="p7">
@@ -848,15 +863,18 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Solve the murder and you will know how artificial minds learned to think and understand our world. A plain-language guide to the transformer, the architecture they are built on.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true"></span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-people-in-this-story">The people in this story</a></li>
-      <li><span class="cn" aria-hidden="true">1</span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight">A clockmaker is dead, and his own clock stopped at twenty past eight</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#plodd-had-every-fact-in-the-case-and-no-case-at-all">Plodd had every fact in the case and no case at all</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more">Verity&#x27;s rule: read the room before you write, then say nothing more</a></li>
-      <li><span class="cn" aria-hidden="true">4</span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-first-read-told-the-footman-what-to-look-for-the-second-read-found-it">The first read told the footman what to look for. The second read found it.</a></li>
-      <li><span class="cn" aria-hidden="true">5</span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-last-witness-to-sit-down-was-the-only-one-who-had-read-everything">The last witness to sit down was the only one who had read everything</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house">The story was a transformer, acted out in a country house</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-people-in-this-story">The people in this story</a></span></li>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#a-clockmaker-is-dead-and-his-own-clock-stopped-at-twenty-past-eight">A clockmaker is dead, and his own clock stopped at twenty past eight</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#plodd-had-every-fact-in-the-case-and-no-case-at-all">Plodd had every fact in the case and no case at all</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#veritys-rule-read-the-room-before-you-write-then-say-nothing-more">Verity&#x27;s rule: read the room before you write, then say nothing more</a></span></li>
+      <li><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-first-read-told-the-footman-what-to-look-for-the-second-read-found-it">The first read told the footman what to look for. The second read found it.</a></span></li>
+      <li><span class="cn" aria-hidden="true">5</span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-last-witness-to-sit-down-was-the-only-one-who-had-read-everything">The last witness to sit down was the only one who had read everything</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html#the-story-was-a-transformer-acted-out-in-a-country-house">The story was a transformer, acted out in a country house</a></span></li>
     </ol>
+    </div>
   </div>
 </li>
 <li class="proj" id="p8">
@@ -870,13 +888,25 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">How does attention work in a transformer? A plain, step-by-step explanation of how GPT-2 predicts the next word, with diagrams and the real numbers from the model.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">1</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#big-picture">The big picture</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#inside-one-layer">Inside each layer</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#putting-it-together">Putting it together</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#conclusion">Conclusion</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#big-picture">The big picture</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#inside-one-layer">Inside each layer</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#putting-it-together">Putting it together</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#conclusion">Conclusion</a></span></li>
     </ol>
-    <p class="appx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#appendix">Appendix</a>: <a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#simplified">A. What we simplified</a><span class="sep" aria-hidden="true">&middot;</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#glossary">B. Glossary</a><span class="sep" aria-hidden="true">&middot;</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#reading">C. Further reading</a><span class="sep" aria-hidden="true">&middot;</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#advanced">D. More advanced topics</a><span class="sep" aria-hidden="true">&middot;</span><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#sources">E. Sources</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#simplified">What we simplified</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#glossary">Glossary</a></span></li>
+      <li><span class="cn" aria-hidden="true">C</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#reading">Further reading</a></span></li>
+      <li><span class="cn" aria-hidden="true">D</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#advanced">More advanced topics</a></span></li>
+      <li><span class="cn" aria-hidden="true">E</span><span class="tx"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html#sources">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj lr4" id="p9">
@@ -890,11 +920,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">In a few years, people and AI will live and work side by side everywhere. These 70 books, some stories and some serious forecasts, will prepare you for it.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true"></span><a href="../AI-future-canon/ai-future-canon.html#the-top-shelf">The Top Shelf</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../AI-future-canon/ai-future-canon.html#the-next-50">The Next 50</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../AI-future-canon/ai-future-canon.html#advice-from-the-elders">Advice From the Elders</a></li>
+    <div class="grp nn">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="tx"><a href="../AI-future-canon/ai-future-canon.html#the-top-shelf">The Top Shelf</a></span></li>
+      <li><span class="tx"><a href="../AI-future-canon/ai-future-canon.html#the-next-50">The Next 50</a></span></li>
+      <li><span class="tx"><a href="../AI-future-canon/ai-future-canon.html#advice-from-the-elders">Advice From the Elders</a></span></li>
     </ol>
+    </div>
   </div>
 </li>
 <li class="proj lr3 lr4" id="p10">
@@ -908,18 +941,29 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">A bakery’s flour is late again! Its supplier, All You Knead, has a new AI agent answering customers. The agent says the flour is on a truck. There is no truck. What does it take to give an agent the right facts for a real job?</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">1</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s1"><b>Context window</b>: the model writes from the text it is given</a></li>
-      <li><span class="cn" aria-hidden="true">2</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s2"><b>Ontology</b>: write down what each table and code stands for</a></li>
-      <li><span class="cn" aria-hidden="true">3</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s3"><b>Semantic layer</b>: define each of the company’s numbers once</a></li>
-      <li><span class="cn" aria-hidden="true">4</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s4"><b>RAG</b>: search documents and copy the best chunks into the context</a></li>
-      <li><span class="cn" aria-hidden="true">5</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s5"><b>Knowledge graph</b>: link related records so an agent can follow the connections</a></li>
-      <li><span class="cn" aria-hidden="true">6</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s6"><b>Agents and MCP</b>: fetch one piece at a time through tools</a></li>
-      <li><span class="cn" aria-hidden="true">7</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s7"><b>Guardrails</b>: limit what the agent can read and change</a></li>
-      <li><span class="cn" aria-hidden="true">8</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s8"><b>Evaluation</b>: test the agent on past requests with known answers</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#ending">The final reply</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s1">Context window: the model writes from the text it is given</a></span></li>
+      <li><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s2">Ontology: write down what each table and code stands for</a></span></li>
+      <li><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s3">Semantic layer: define each of the company’s numbers once</a></span></li>
+      <li><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s4">RAG: search documents and copy the best chunks into the context</a></span></li>
+      <li><span class="cn" aria-hidden="true">5</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s5">Knowledge graph: link related records so an agent can follow the connections</a></span></li>
+      <li><span class="cn" aria-hidden="true">6</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s6">Agents and MCP: fetch one piece at a time through tools</a></span></li>
+      <li><span class="cn" aria-hidden="true">7</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s7">Guardrails: limit what the agent can read and change</a></span></li>
+      <li><span class="cn" aria-hidden="true">8</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#s8">Evaluation: test the agent on past requests with known answers</a></span></li>
+      <li><span class="cn" aria-hidden="true"></span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#ending">The final reply</a></span></li>
     </ol>
-    <p class="appx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#appendices">Appendix</a>: <a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#appx-a">A. Twelve RAG methods</a><span class="sep" aria-hidden="true">&middot;</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#appx-b">B. Words to know</a><span class="sep" aria-hidden="true">&middot;</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#readmore">C. Further reading</a><span class="sep" aria-hidden="true">&middot;</span><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#sources">D. Sources</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#appx-a">Twelve RAG methods</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#appx-b">Words to know</a></span></li>
+      <li><span class="cn" aria-hidden="true">C</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#readmore">Further reading</a></span></li>
+      <li><span class="cn" aria-hidden="true">D</span><span class="tx"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html#sources">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj lr2 lr3 lr4" id="p11">
@@ -933,25 +977,35 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">Deep learning’s most famous win is a folded protein. Its most stubborn chore is a folded shirt. Look inside a dozen real deep learning networks and see how each one is built.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true">I</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-how-every-deep-learning-network-works">How every deep learning network works</a></li>
-      <li><span class="cn" aria-hidden="true">II</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-the-dozen-networks">The dozen networks</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n1">Recognise a song</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n2">Rank the posts in a feed</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n3">Cool a data centre</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n4">Check eyes for disease</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n5">Make a picture from text</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n6">Forecast the weather</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n7">Decipher a burnt scroll</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n8">Predict how a protein folds</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n9">Shrink video</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n10">Describe photographs</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n11">Fold a shirt</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n12">Make a quick decision</a></li>
-      <li><span class="cn" aria-hidden="true">III</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-putting-it-all-together">Putting it all together</a></li>
-      <li><span class="cn" aria-hidden="true">IV</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-why-protein-folding-was-solved-before-shirt-folding">Why protein folding was solved before shirt folding</a></li>
+    <div class="grp">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="cn" aria-hidden="true">I</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-how-every-deep-learning-network-works">How every deep learning network works</a></span></li>
+      <li><span class="cn" aria-hidden="true">II</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-the-dozen-networks">The dozen networks</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">1</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n1">Recognise a song</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">2</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n2">Rank the posts in a feed</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">3</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n3">Cool a data centre</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">4</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n4">Check eyes for disease</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">5</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n5">Make a picture from text</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">6</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n6">Forecast the weather</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">7</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n7">Decipher a burnt scroll</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">8</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n8">Predict how a protein folds</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">9</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n9">Shrink video</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">10</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n10">Describe photographs</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">11</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n11">Fold a shirt</a></span></li>
+      <li class="in"><span class="cn" aria-hidden="true">12</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#n12">Make a quick decision</a></span></li>
+      <li><span class="cn" aria-hidden="true">III</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-putting-it-all-together">Putting it all together</a></span></li>
+      <li><span class="cn" aria-hidden="true">IV</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-why-protein-folding-was-solved-before-shirt-folding">Why protein folding was solved before shirt folding</a></span></li>
     </ol>
-    <p class="appx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#s-appendix">Appendix</a>: <a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#technical-names">A. The technical names</a><span class="sep" aria-hidden="true">&middot;</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#reading">B. More on how artificial minds are built and trained</a><span class="sep" aria-hidden="true">&middot;</span><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#sources">C. Sources</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#technical-names">The technical names</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#reading">More on how artificial minds are built and trained</a></span></li>
+      <li><span class="cn" aria-hidden="true">C</span><span class="tx"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html#sources">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 <li class="proj lr1 lr2 lr3 lr4" id="p12">
@@ -965,14 +1019,26 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   </div>
   <p class="blurb">LoRA uses a small adapter to change how an AI model answers. Every AI response shown here comes from fine-tuning runs done specifically for this article.</p>
   <div class="body">
-    <ol class="ch">
-      <li><span class="cn" aria-hidden="true"></span><a href="../lora-fine-tuning/same-camera-new-lens.html#s1">LoRA and other ways to change an AI model</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../lora-fine-tuning/same-camera-new-lens.html#s2">How LoRA works</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../lora-fine-tuning/same-camera-new-lens.html#s3">Three adapters trained for this article</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../lora-fine-tuning/same-camera-new-lens.html#s4">Using LoRA</a></li>
-      <li><span class="cn" aria-hidden="true"></span><a href="../lora-fine-tuning/same-camera-new-lens.html#conclusion">Conclusion</a></li>
+    <div class="grp nn">
+    <p class="lbl t-label">Chapters</p>
+    <ol>
+      <li><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#s1">LoRA and other ways to change an AI model</a></span></li>
+      <li><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#s2">How LoRA works</a></span></li>
+      <li><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#s3">Three adapters trained for this article</a></span></li>
+      <li><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#s4">Using LoRA</a></span></li>
+      <li><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#conclusion">Conclusion</a></span></li>
     </ol>
-    <p class="appx"><a href="../lora-fine-tuning/same-camera-new-lens.html#appendix">Appendix</a>: <a href="../lora-fine-tuning/same-camera-new-lens.html#apx-a">A. How the adapters were trained</a><span class="sep" aria-hidden="true">&middot;</span><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-b">B. Where the strips sit inside a transformer</a><span class="sep" aria-hidden="true">&middot;</span><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-c">C. Glossary</a><span class="sep" aria-hidden="true">&middot;</span><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-d">D. Further reading</a><span class="sep" aria-hidden="true">&middot;</span><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-e">E. Sources</a></p>
+    </div>
+    <div class="grp">
+    <p class="lbl t-label">Appendix</p>
+    <ul>
+      <li><span class="cn" aria-hidden="true">A</span><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-a">How the adapters were trained</a></span></li>
+      <li><span class="cn" aria-hidden="true">B</span><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-b">Where the strips sit inside a transformer</a></span></li>
+      <li><span class="cn" aria-hidden="true">C</span><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-c">Glossary</a></span></li>
+      <li><span class="cn" aria-hidden="true">D</span><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-d">Further reading</a></span></li>
+      <li><span class="cn" aria-hidden="true">E</span><span class="tx"><a href="../lora-fine-tuning/same-camera-new-lens.html#apx-e">Sources</a></span></li>
+    </ul>
+    </div>
   </div>
 </li>
 </ol>
