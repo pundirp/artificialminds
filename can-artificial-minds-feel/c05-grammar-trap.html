@@ -785,7 +785,7 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
 /* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
-   it, or it is pressed, and once per visit on a touch screen, and takes it off when the last dot has landed. The rise is 64 of the
+   it, or it is pressed, and takes it off when the last dot has landed. The rise is 64 of the
    lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
 @media (prefers-reduced-motion:no-preference){
  .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
@@ -803,7 +803,7 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-btn:is(:hover,:focus-visible) :is(img,svg){opacity:1}
 .am-band-btn:focus-visible{outline:2px solid var(--c-ink);outline-offset:-6px;border-radius:4px}
 /* the search and share icons each have one small move (22 December 2026).
-   Search: the magnifying glass tips 12 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
+   Search: the magnifying glass tips 20 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
    Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
    is open. With a pointer the arrow lifts on hover too. The tray never moves. */
 .am-band-btn .am-lens{transform-origin:41.8% 42.7%}
@@ -814,7 +814,7 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  .am-band-btn.am-tip .am-lens{animation:am-tip .34s both}
  @keyframes am-tip{
   0%{rotate:0deg;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
-  44%{rotate:-12deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+  44%{rotate:-20deg;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
   78%{rotate:2deg;animation-timing-function:ease-in-out}
   100%{rotate:0deg}
  }
@@ -1025,9 +1025,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
    back in 160ms. A press shorter than 90ms still goes all the way down first, faster. On a touch screen the give waits 70ms, so a finger that
    lands on a button to scroll the page moves nothing; a quick tap plays it on release.
    A control with no box of its own whose words fill only a part of it, such as a row as wide as the column with its words at the left
-   and a mark at the right, never shrinks as one, because its far end would slide. Each piece in it gives about its own middle, and
-   the row stays where it is. If its words lie straight in it, with no piece to hold them, it shrinks about its own middle, by so
-   little that neither end moves more than 3px.
+   and a mark at the right, never shrinks as one, because its far end would slide. Its words keep their size, because
+   a line of words at another size looks like a fault in the font. A mark, an icon or a picture in it gives alone, about its own
+   middle: .88 for a mark or an icon, .975 for a picture. A row with nothing but words in its middle gives as one, about that middle.
    What gives: every button, and every link drawn as a button or a card, that is, a link in a box of its own (a border on all four sides,
    or a ground or shadow of its own) with words in it. A plain text link, a line of a contents list, a picture and a sentence do not.
    The two lists below come from band.py: what gives whatever it looks like, and what never does.
@@ -1055,7 +1055,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     h.anims = h.lines ? LINES.map(function (l) {
       return h.lines.animate(frames(l[1]), l[0] ? Object.assign({ pseudoElement: l[0] }, opts) : opts);
     }) : h.parts.map(function (q) {
-      return q.el.animate(frames(function (p) { var k = { scale: String(1 - p * (1 - q.to)) }; if (q.origin) k.transformOrigin = q.origin; return k; }), opts);
+      return q.el.animate(frames(function (p) { var k = { scale: String(1 - p * (1 - q.to)) }; if (q.origin) k.transformOrigin = q.origin; return k; }), q.pseudo ? Object.assign({ pseudoElement: q.pseudo }, opts) : opts);
     });
     var a = h.anims[0];
     h.anims.forEach(function (x) { x.currentTime = h.at; });
@@ -1065,7 +1065,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   /* the button is at its full size at once; how far down it was and the time of the move are kept */
   function off(h) {
     if (!h.anims) return;
-    var q = h.parts && h.parts[0], v = q && parseFloat(getComputedStyle(q.el).scale);
+    var q = h.parts && h.parts[0], v = q && parseFloat(getComputedStyle(q.el, q.pseudo).scale);
     h.now = h.lines ? (20 - parseFloat(getComputedStyle(h.lines).width)) / 2 : v ? (1 - v) / (1 - q.to) : 0;
     h.at = h.anims[0].currentTime || 0;
     h.anims[0].onfinish = null;
@@ -1113,18 +1113,19 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if ((m || c.transform === 'none') && (Math.abs(x) > 1 || Math.abs(y) > 1)) q.origin = 'calc(50% + ' + x.toFixed(1) + 'px) calc(50% + ' + y.toFixed(1) + 'px)';
     return q;
   }
-  /* the pieces of a control: its children, or null when some of its words lie straight in it */
+  /* what gives in a row: its marks, icons and pictures, the pieces of it that hold no words. A mark may also be drawn by the row itself */
   function pieces(el) {
-    var out = [], n, e, c, r;
-    for (n = el.firstChild; n; n = n.nextSibling) {
-      if (n.nodeType === 3 && n.data.trim()) return null;
-      if (n.nodeType !== 1) continue;
-      e = n; c = getComputedStyle(e); r = e.getBoundingClientRect();
-      if (c.display === 'none' || c.visibility === 'hidden' || r.width <= 2 || r.height <= 2) continue;
-      if (c.display === 'inline') return null;
-      out.push(part(e, c, r, drawn(e) || r));
-    }
-    return out.length ? out : null;
+    var out = [];
+    Array.prototype.forEach.call(el.children, function (e) {
+      var c = getComputedStyle(e), r = e.getBoundingClientRect();
+      if (e.textContent.trim() || c.display === 'none' || c.display === 'inline' || c.visibility === 'hidden' || r.width <= 2 || r.height <= 2) return;
+      out.push(part(e, c, r, drawn(e) || r, Math.max(r.width, r.height) <= 64 ? .88 : .975));
+    });
+    ['::before', '::after'].forEach(function (p) {
+      var c = getComputedStyle(el, p);
+      if (!/^(none|normal)$/.test(c.content) && c.position === 'static' && c.display !== 'none') out.push({ el: el, pseudo: p, to: .88 });
+    });
+    return out;
   }
   /* words in the middle of a control (a list's small triangle may push them 12px aside), and nothing else drawn in it */
   function alone(el, c, r, v) {
@@ -1148,9 +1149,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if (!named) return;
       v = drawn(el) || r;
       if (r.width - v.width > ROOM || v.width > 300) {
-        parts = pieces(el);
-        /* with nothing but words in the middle of it, it gives as much as the words would; else neither end moves more than 3px */
-        if (!parts) parts = [part(el, c, r, r, alone(el, c, r, v) ? part(el, c, r, v).to : Math.max(.975, 1 - 6 / r.width))];
+        parts = alone(el, c, r, v) ? [part(el, c, r, r, part(el, c, r, v).to)] : pieces(el);
+        if (!parts.length) return;
       }
     }
     var h = held = { el: el, now: 0, parts: parts || [part(el, c, r, v)] };
@@ -1843,18 +1843,6 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
     onPress(home, hop);
     home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
-    /* a touch screen has no hover, so there the dots hop once by themselves, on the first page of a visit, when it has loaded and the
-       band is in view. The note that they have is kept for the visit alone. */
-    var greet = function () {
-      try {
-        if (still() || !window.matchMedia('(hover: none)').matches || sessionStorage.getItem('am-hop')) return;
-        if (band.classList.contains('am-hide') || document.visibilityState === 'hidden') return;   /* the next page tries again */
-        sessionStorage.setItem('am-hop', '1');
-        hop();
-      } catch (e) {}
-    };
-    var greetSoon = function () { setTimeout(greet, 600); };
-    if (document.readyState === 'complete') greetSoon(); else window.addEventListener('load', greetSoon);
   }
 
   /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
