@@ -229,8 +229,15 @@
     color:var(--faint);
   }
 </style>
-<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
-<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
+<style>
+:where(:focus-visible){outline:1.5px solid;outline-offset:2px}
+:where(a,button,summary,[role=button]):where(:focus-visible){border-radius:4px}
+:focus-visible{outline-width:1.5px!important;outline-color:var(--c-ink,var(--ink,#111))!important}
+a:has(.am-ar):focus-visible{border-radius:0}
+html[data-ptr] :focus-visible{outline:none!important}
+html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
+</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 </head>

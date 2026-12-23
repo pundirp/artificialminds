@@ -852,13 +852,22 @@
     '.ams-x img{flex:none;display:block;width:.9rem;height:.9rem;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}',
     '.ams-x:hover,.ams-x:focus-visible{color:var(--ink,var(--c-ink,#111111))}',
     '.ams-x:hover img,.ams-x:focus-visible img{opacity:1}',
-    '@media (forced-colors:active){.ams-open img,.ams-x img{forced-color-adjust:none;background:#fff;opacity:1}}',
+    '@media (forced-colors:active){.ams-open img,.ams-x img,.ams-lens img{forced-color-adjust:none;background:#fff;opacity:1}}',
     '.ams-x:focus-visible{outline:2px solid var(--ink,var(--c-ink,#111111));outline-offset:-2px}',
     '.ams-row{box-sizing:border-box;flex:1 1 auto;min-width:0;display:flex;align-items:stretch;border:1px solid var(--ink-faint,var(--c-grey,#666666));background:var(--paper,var(--c-paper,#ffffff))}',
     '.ams-row:focus-within{border-color:var(--ink,var(--c-ink,#111111))}',
     'html:not([data-ptr]) .ams-row:focus-within{box-shadow:inset 0 0 0 1px var(--ink,var(--c-ink,#111111))}',
     '.ams-q{box-sizing:border-box;flex:1 1 auto;min-width:0;min-height:2.75rem;margin:0;padding:.45rem .7rem;border:0;border-radius:0;background:transparent;color:var(--ink,var(--c-ink,#111111));font:var(--w-regular,400) var(--t-body,1rem)/1.3 var(--serif);-webkit-appearance:none;appearance:none}',
     '.ams-q:focus,.ams-q:focus-visible{outline:none}',
+    /* the glass in the field: its pupil rests unseen in the middle of the glass, 10.4px across and 10.7px down.
+       The icon's square is 32px, so the glass itself fills the 26px. A screen too narrow
+       for the glass, the words, the count and Clear leaves the glass out */
+    '.ams-lens{position:relative;flex:none;align-self:center;width:26px;height:26px;margin:0 0 0 .5rem;cursor:text}',
+    '.ams-lens img{display:block;width:32px;height:32px;max-width:none;margin:-3px;padding:0;border:0;background:none;opacity:.6}',
+    '.ams-pupil{position:absolute;left:7.9px;top:8.2px;width:5px;height:5px;border-radius:50%;background:#c3261c;opacity:0}',
+    '.ams-lens + .ams-q{padding-left:.35rem}',
+    '@media (max-width:359px){.ams-lens{display:none}.ams-lens + .ams-q{padding-left:.7rem}}',
+    '@media print{.ams-pupil{display:none}}',
     '.ams-q::placeholder{color:var(--ink-faint,var(--c-grey,#666666));opacity:1}',
     /* site map round 10 (Pundir, 22 December 2026): on the site map the help text has the count line's small capitals in a
        much lighter grey, and typed words have the map's small size (body size on a phone, where a smaller field zooms) */
@@ -930,6 +939,7 @@
 
   var E = null, loading = null, failed = false, modes = box.hasAttribute('data-modes'), opener = null, closer = null, pushed = false;
   var form, input, clear, note, count, live, out, results, spacer, hideEls = [], announceT = 0, runT = 0, pauseT = 0;
+  var lens, pupil, glance = null, lastTotal = null;
   var gen = 0, SLICE = 8, lastQ = null, lastPlan = { terms: [], phrases: [] }, restore = null;
 
   function el(tag, cls, text) {
@@ -965,6 +975,15 @@
     count.setAttribute('aria-hidden', 'true');   /* the live line says the same words */
     note = el('p', 'ams-note');
     note.setAttribute('aria-hidden', 'true');
+    /* the magnifying glass in the site map's field (23 December 2026). look() moves its red pupil. */
+    if (modes) {
+      lens = el('span', 'ams-lens');
+      lens.setAttribute('aria-hidden', 'true');
+      lens.innerHTML = icon('am-search', 32);
+      pupil = lens.appendChild(el('span', 'ams-pupil'));
+      lens.addEventListener('mousedown', function (e) { e.preventDefault(); input.focus(); });
+      row.appendChild(lens);
+    }
     row.appendChild(input);
     row.appendChild(count);
     row.appendChild(clear);
@@ -1004,6 +1023,7 @@
       closer.type = 'button';
       closer.setAttribute('aria-label', WORDS.close);
       closer.innerHTML = icon('am-close', 17);
+      inkClose(closer, closer.firstChild);
       form.appendChild(closer);
       form.classList.add('ams-has-x');
       closer.addEventListener('click', closeSearch);
@@ -1023,7 +1043,8 @@
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a || box.contains(a)) return;
         var u = new URL(a.href, location.href);
-        if (u.pathname !== location.pathname || u.search !== location.search || u.hash) return;
+        /* the menu's link may carry #from-menu, for the small map beside the title (build_site_map.py); here it is a plain link */
+        if (u.pathname !== location.pathname || u.search !== location.search || (u.hash && u.hash !== '#from-menu')) return;
         e.preventDefault();
         closeMenus();
         if (searching()) closeSearch();
@@ -1285,6 +1306,74 @@
     return loading;
   }
 
+  /* ---- the glass looks for a lost result (23 December 2026). When a finished search has nothing and the finished search before it had
+     something, a red pupil looks left, then right, and is gone in 440ms. total is the number of results, or null when the field starts
+     again: Clear, Close, too few letters, a failed load, or a query that the address brings back. */
+  function look(total) {
+    var lost = lastTotal > 0 && total === 0;
+    lastTotal = total;
+    if (total !== 0 && glance) { glance.cancel(); glance = null; }
+    if (!lost || !pupil || !pupil.animate || matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches) return;
+    glance = pupil.animate([
+      { opacity: 0, transform: 'none' }, { opacity: 1, transform: 'translateX(-4px)', offset: .23 }, { opacity: 1, transform: 'translateX(-4px)', offset: .39 },
+      { opacity: 1, transform: 'translateX(4px)', offset: .64 }, { opacity: 1, transform: 'translateX(4px)', offset: .8 }, { opacity: 0, transform: 'none' }
+    ], { duration: 440, easing: 'ease-in-out' });
+  }
+  /* One small move for an icon under the hand (23 December 2026, after Astra's Icons in Motion). It plays once when a mouse comes onto the
+     control or the keyboard reaches it. It stops at a press, a key, a click, or when the pointer or the focus leaves. A finger gets no
+     move, and a reader who asks for less motion gets none. The page's own icon is hidden while pieces of the same picture move in its place.
+     part: [the piece as a clip-path, how it stands at t (0 to 1, a CSS transform), the point it turns about]. */
+  function inkMoves(btn, img, ms, parts) {
+    var layer = null, calm = matchMedia('(prefers-reduced-motion: reduce)'), forced = matchMedia('(forced-colors: active)');
+    function stop() { if (!layer) return; layer.remove(); layer = null; img.style.visibility = ''; }
+    function go() {
+      if (layer || calm.matches || forced.matches || !img.animate || !img.complete || !img.naturalWidth) return;
+      var css = getComputedStyle(img), dim = css.opacity;
+      layer = document.createElement('span');
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:absolute;left:0;top:0;margin:0;pointer-events:none;width:' + css.width + ';height:' + css.height + ';opacity:' + dim + ';transition:' + css.transition;
+      parts.forEach(function (q) {
+        var piece = img.cloneNode();
+        piece.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:1;transition:none;clip-path:' + q[0] + ';transform-origin:' + (q[2] || '50% 50%');
+        layer.appendChild(piece);
+      });
+      img.parentNode.appendChild(layer);
+      var a = img.getBoundingClientRect(), b = layer.getBoundingClientRect(), mine = layer;
+      layer.style.left = a.left - b.left + 'px';
+      layer.style.top = a.top - b.top + 'px';
+      layer.style.opacity = '1';
+      img.style.visibility = 'hidden';
+      parts.forEach(function (q, i) {
+        var frames = [];
+        for (var k = 0; k <= 24; k++) frames.push({ transform: q[1](k / 24) });
+        var run = mine.children[i].animate(frames, { duration: ms, fill: 'forwards' });
+        if (!i) run.onfinish = function () { if (layer === mine) stop(); };
+      });
+    }
+    btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !e.buttons && matchMedia('(hover: hover)').matches) go(); });
+    btn.addEventListener('focus', function () {
+      /* a moment later: the page may move the focus itself before it notes that the reader is on the keyboard */
+      requestAnimationFrame(function () { if (btn.matches(':focus-visible') && !document.documentElement.hasAttribute('data-ptr')) go(); });
+    });
+    ['pointerleave', 'pointerdown', 'keydown', 'click', 'blur'].forEach(function (t) {
+      /* the pointer also leaves the pieces inside: that is no reason to stop */
+      btn.addEventListener(t, function (e) { if (t !== 'pointerleave' || e.target === btn) stop(); }, true);
+    });
+    return stop;
+  }
+  /* up from a to b, down from b to c, softly */
+  function inkBeat(t, a, b, c) {
+    function rise(p, q) { return .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, (t - p) / (q - p)))); }
+    return rise(a, b) - rise(b, c);
+  }
+  /* Close: the two strokes fold into one line and open again */
+  function inkClose(btn, img) {
+    function stroke(j) { return function (t) { var h = inkBeat(t, 0, .46, 1); return 'rotate(' + j * 45 * (1 - h) + 'deg) scaleX(' + (1 - .226 * h) + ') rotate(' + -j * 45 + 'deg)'; }; }
+    return inkMoves(btn, img, 310, [
+      ['polygon(0 96%,0 100%,4% 100%,100% 4%,100% 0,96% 0)', stroke(-1)],
+      ['polygon(0 0,0 4%,96% 100%,100% 100%,100% 96%,4% 0)', stroke(1)]]);
+  }
+
   /* ---- the address: the query lives in its fragment, #q=... */
   function fromHash() {
     var m = /^#q=([^&]*)/.exec(location.hash);   /* the query ends at "&", as in an address's query string */
@@ -1309,6 +1398,7 @@
   function fromAddress() {
     var q = fromHash();
     if (q === input.value) return;
+    look(null);
     input.value = q;
     clear.hidden = !q;
     if (q) need();
@@ -1355,6 +1445,7 @@
     out.setAttribute('data-state', 'done');
   }
   function clearAll() {
+    look(null);
     hold(function () {
       results.textContent = '';
       show(false);
@@ -1363,6 +1454,7 @@
     out.removeAttribute('data-state');
   }
   function showState(text) {
+    look(null);
     hold(function () {
       results.textContent = '';
       show(true);
@@ -1377,6 +1469,7 @@
     lastPlan = pl;
     var groups = res.groups, total = 0;
     groups.forEach(function (g) { total += g.hits.length || 1; });
+    if (final !== false) look(total);
     var steps = [];
     for (var i = 0; i < groups.length; i += i ? 2 : 1) (function (part) {
       steps.push(function () {

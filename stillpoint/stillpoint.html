@@ -176,13 +176,22 @@
     font-family:var(--sans);font-size:.8em;font-weight:400;line-height:1.45;letter-spacing:0;text-align:left;white-space:nowrap;
     visibility:hidden;opacity:0;transition:opacity .15s}
   .who:hover .tip,.who:focus-visible .tip,.who.open .tip{visibility:visible;opacity:1}
+  /* Focus ring: Escape closes the box of names and the keyboard stays on the word. 23 December 2026, site-consistency round 53. */
+  .who.shut:focus-visible .tip{visibility:hidden;opacity:0}
 /* Round 7: Pundir, 2 December 2026 begin. Rounded corners, round-6 home spec. 13px on an outer box, 8px on a panel or tile inside one. Look only. */
 /* the tooltip that lists the eight minds: 3px to the panel corner */
 .who .tip{border-radius:8px}
 /* Round 7 end */
 </style>
-<!-- focus ring guard begin. The focus ring belongs to a reader on the keyboard. After a click, a browser draws the ring as soon as any key goes down, Shift or the screenshot keys included. While the html element has data-ptr, the ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. Without JavaScript nothing changes. The same block is on every page. -->
-<style>html[data-ptr] :focus-visible:not(input,textarea,select,[contenteditable]){outline:none!important}</style>
+<!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
+<style>
+:where(:focus-visible){outline:1.5px solid;outline-offset:2px}
+:where(a,button,summary,[role=button]):where(:focus-visible){border-radius:4px}
+:focus-visible{outline-width:1.5px!important;outline-color:var(--c-ink,var(--ink,#111))!important}
+a:has(.am-ar):focus-visible{border-radius:0}
+html[data-ptr] :focus-visible{outline:none!important}
+html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
+</style>
 <script>(function(){var r=document.documentElement,nav={ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Home:1,End:1};function ptr(){r.setAttribute('data-ptr','')}ptr();addEventListener('pointerdown',ptr,true);addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||(e.altKey&&e.key!=='Tab'))return;if(e.key==='Tab'||(nav[e.key]&&e.defaultPrevented))r.removeAttribute('data-ptr')});})();</script>
 <!-- focus ring guard end -->
 <style>
@@ -205,6 +214,9 @@ p.endlink.endlink{font-variant-caps:small-caps;letter-spacing:.06em;font-size:.8
 :is(#site-menu,#share-panel,.sp-end) .sp-ic{flex:0 0 var(--ic);width:var(--ic);height:var(--ic);box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 :is(#site-menu,#share-panel,.sp-end) .sp-ic img{display:block;flex:none;width:var(--im);height:var(--im);max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;object-fit:contain}
 .sp-end .sp-ic.sp-ic-ft{--ic:20px;--im:17px}
+
+/* the parts of an icon stand on it while it moves (icon-script.js) */
+#share-panel .sp-row .sp-ic{position:relative}
 
 /* the short menu: Previous, Read next, All articles, then four entries about the site */
 /* batch 2 (11 December 2026): the chevrons are Astra's ink, filling the old 14px box; the old chevron's faint grey, and its ink under the hand, by opacity */
@@ -258,7 +270,7 @@ p.endlink .sp-end{flex:none;margin:0;padding:0}
 p.endlink.endlink.endlink .sp-end .sp-endbtn{position:relative;display:inline;line-height:inherit;letter-spacing:inherit;text-decoration:none}
 /* 22 December 2026 (round 24 QA fix 3): the button's own box is at least 44px tall, by padding and the same negative margin, so the line does not move */
 p.endlink.endlink.endlink .sp-end .sp-endbtn{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em;outline:none}
+p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp-end .sp-endbtn:focus-visible{color:var(--m-ink);text-decoration:underline;text-decoration-color:var(--m-ink);text-decoration-thickness:1px;text-underline-offset:.15em}
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
@@ -540,7 +552,7 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 .am-mini li::before,.am-mini li::marker{content:none}
 /* mock A, under the cards: a quiet row of two matching text links, each with its small icon; space alone sets it off */
 .am-mini-foot{display:flex;flex-wrap:wrap;align-items:center;gap:0 calc(2 * var(--amu));margin-top:calc(1.3 * var(--amu))}
-.am-mini-foot a{display:inline-flex;align-items:center;gap:calc(.5 * var(--amu));min-height:44px;font-family:var(--serif);font-size:calc(.82 * var(--amu));color:var(--c-grey);text-decoration:none}
+.am-mini-foot a{position:relative;display:inline-flex;align-items:center;gap:calc(.5 * var(--amu));min-height:44px;font-family:var(--serif);font-size:calc(.82 * var(--amu));color:var(--c-grey);text-decoration:none}
 .am-mini-foot a img{display:block;width:20px;height:20px;opacity:.6}
 .am-mini-foot a:is(:hover,:focus-visible){color:var(--c-ink)}
 .am-mini-foot a:is(:hover,:focus-visible) img{opacity:1}
@@ -579,6 +591,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    too small for the size of the cards"): titles at the small size, numbers at the body size, both serif, regular, roman, ink; lining tabular figures, so 1 and 12 take the same width. */
 #am-mini{--card-pink:#fdf5f3;--card-line:#d9d0cc;--card-line-hover:#c2b6b1}
 #am-mini .amv-list{list-style:none;margin:0;padding:0}
+/* room for the focus ring when the keyboard scrolls the panel to a card (23 December 2026) */
+#am-mini.am-mini{scroll-padding:12px 0}
 #am-mini .amv-list li{margin:0;padding:0}
 #am-mini .amv-list li::before,#am-mini .amv-list li::marker{content:none}
 #am-mini .amv-list a{color:var(--c-ink);text-decoration:none}
@@ -593,6 +607,15 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
 #am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
 #am-mini .amv-pic img{display:block;border:0;background:none}
+/* the top right corner of that picture is folded over, as a reader folds the corner of a page to keep the place (Pundir, 23 December 2026;
+   Astra's drawing). It is 15px, a red flap with paper where the corner was, so it covers the picture's round corner. It folds each time the menu
+   opens, in .21s, .12s after the panel starts to come down, so the panel does not hide the move. It stays folded while the menu is open. */
+#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:"";position:absolute;top:0;right:0;width:15px;height:15px;background:linear-gradient(45deg,var(--c-red) calc(50% - .4px),var(--c-paper) calc(50% + .4px));transform-origin:100% 0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini:popover-open .amv-list a[aria-current="page"] .amv-pic::after{animation:am-corner .21s ease-out .12s backwards}
+ @keyframes am-corner{from{transform:scale(0)}}
+}
+@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:none}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
 /* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(.9 * var(--amu))}
@@ -671,7 +694,7 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 /* the drawn line that stands in for the rule while it bends, on a layer of its own, so that a bend repaints this strip alone */
 .am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
 .am-string path{fill:none;stroke-width:1px}
-@media print{.am-string{display:none}}
+@media print{.am-string,.am-quotes{display:none}}
 :root{--band-w:1320px}
 @media (min-width:1001px){:root{--band-w:1320px}}
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
@@ -704,6 +727,206 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- site-menu begin -->
 <script>document.documentElement.classList.add('am-js')</script>
 <script>
+/* The icons beside the share panel's rows, the two links at the foot of the menu, the appendix marks and Load more each have one small
+   move (Pundir, 23 December 2026; the moves and their times are Astra's). stamp_menu.py puts this script before press-script.js, so
+   a move is off before the press reads the icon.
+   A move plays once when a mouse arrives and once when the keyboard arrives. It never loops, and a finger never starts one. It is taken
+   off the moment a button or a key goes down, so the click finds the control as it is at rest. A mouse that leaves lets the move finish.
+   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is cut into parts by clip-path: the
+   icon itself is one part, and a copy of the same picture is each of the others. The cuts run through white, or through ink where
+   the parts overlap, so the first and the last frame are the icon at rest. Every point below is on Astra's square of 128. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var CONTROLS = '#share-panel .sp-row,.am-mini-foot a,.apx2-rowbtn,.apx2-xb,.cr-load';
+  var live = new Map();
+
+  /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
+  function rise(t, a, b) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return .5 - .5 * Math.cos(Math.PI * t); }
+  function beat(t, a, b, c) { return rise(t, a, b) - rise(t, b, c); }
+  function pct(x) { return +(x / 1.28).toFixed(3) + '%'; }
+  function shape(p) { var o = []; for (var i = 0; i < p.length; i += 2) o.push(pct(p[i]) + ' ' + pct(p[i + 1])); return o.join(','); }
+  function poly(p) { return 'polygon(' + shape(p) + ')'; }
+  function box(l, t, r, b) { return poly([l, t, r, t, r, b, l, b]); }
+  /* everything but the shape p */
+  function not(p) { return 'polygon(evenodd,' + shape([-20, -20, 148, -20, 148, 148, -20, 148, -20, -20].concat(p, p.slice(0, 2), [-20, -20])) + ')'; }
+  function ring(x, y, r) { for (var o = [], i = 0; i < 32; i++) o.push(x + r * Math.cos(i * Math.PI / 16), y + r * Math.sin(i * Math.PI / 16)); return o; }
+
+  /* one move on a control: ms is its length. look(t) gives the style of a part at t, 0 to 1. The styles are written frame by frame. A
+     browser puts an animation on a layer of its own, and there a thin line is drawn a little heavier or lighter than at rest. */
+  function Move(el, ms) { this.el = el; this.ms = ms; this.parts = []; this.extra = []; }
+  Move.prototype.run = function (node, look) { this.parts.push([node, look]); };
+  Move.prototype.at = function (t) {
+    /* the first frame and a last one are the icon itself, with no parts */
+    if (t < .015 || t > .985) return this.rest();
+    this.extra.forEach(function (x) { x.style.display = 'block'; });
+    this.parts.forEach(function (p) { var k = p[1](t), n; for (n in k) p[0].style.setProperty(n, k[n]); });
+  };
+  Move.prototype.rest = function () {
+    this.extra.forEach(function (x) { x.style.display = 'none'; });
+    this.parts.forEach(function (p) { for (var n in p[1](0)) p[0].style.removeProperty(n); if (!p[0].getAttribute('style')) p[0].removeAttribute('style'); });
+  };
+  Move.prototype.go = function () {
+    var m = this, from = performance.now();
+    live.set(m.el, m);
+    m.at(0);
+    (function next() {
+      m.frame = requestAnimationFrame(function () {
+        var t = Math.max(0, performance.now() - from) / m.ms;
+        if (t < 1) { m.at(t); next(); } else m.off();
+      });
+    })();
+  };
+  Move.prototype.off = function () {
+    cancelAnimationFrame(this.frame);
+    live.delete(this.el);
+    this.rest();
+    this.extra.forEach(function (x) { x.remove(); });
+  };
+  Move.prototype.lay = function (img, node) {
+    var h = img.parentNode, r = img.getBoundingClientRect(), p = h.getBoundingClientRect();
+    node.setAttribute('aria-hidden', 'true');
+    node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    h.appendChild(node);
+    this.extra.push(node);
+    return node;
+  };
+  /* the icon itself, cut to one part */
+  Move.prototype.cut = function (img, clip) { this.run(img, function () { return { 'clip-path': clip }; }); };
+  /* another part: a copy of the picture the browser already shows */
+  Move.prototype.part = function (img, clip, x, y, look) {
+    var c = new Image();
+    c.alt = ''; c.decoding = 'sync'; c.src = img.currentSrc || img.src;
+    this.lay(img, c);
+    c.style.clipPath = clip;
+    c.style.transformOrigin = pct(x) + ' ' + pct(y);
+    this.run(c, function (t) { return { transform: look(t) }; });
+  };
+  /* ink drawn over the icon */
+  Move.prototype.draw = function (img, inside) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 128 128');
+    s.innerHTML = inside;
+    return this.lay(img, s);
+  };
+
+  var MOVES = {
+    /* the handset shakes three times inside the still bubble */
+    'whatsapp': [460, function (m, img) {
+      m.cut(img, not(ring(64, 64, 38)));
+      m.part(img, poly(ring(64, 64, 38)), 64, 64, function (t) {
+        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .8);
+        return 'translate(' + pct(4 * k) + ',' + pct(-2 * k) + ') rotate(' + 13 * k + 'deg)';
+      });
+    }],
+    /* the flap opens over the top edge, a sheet looks out, and both go back */
+    'email': [480, function (m, img) {
+      var L = 19, T = 36.3, R = 109, B = 75;
+      m.cut(img, not([L, T, R, T, R, B, L, B]));
+      /* the picture's own flap for the start and the end, and a drawn one in between, because a picture pressed flat loses its line */
+      function open(t) { return 1 - 1.82 * beat(t, 0, .38, .93); }
+      m.part(img, box(L, T, R, B), 64, 35.5, function (t) { return 'scaleY(' + (open(t) > .75 ? open(t) : 0) + ')'; });
+      var s = m.draw(img, '<path vector-effect="non-scaling-stroke" fill="none" stroke="#000" stroke-linejoin="round" d="M18.5 35.5L64 68.5L109.5 35.5"/>' +
+        '<svg width="128" height="35" viewBox="0 0 128 35"><g fill="#fff" stroke="#000" stroke-width="3"><path d="M34 60V37H94V60"/><path stroke-width="2.4" d="M44 44H76"/></g></svg>');
+      s.firstChild.style.cssText = 'transform-origin:64px 35.5px;stroke-width:' + 3.6 / 128 * img.width + 'px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleY(' + open(t) + ')', visibility: open(t) > .75 ? 'hidden' : 'visible' }; });
+      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t, .18, .53, .85) + 'px)' }; });
+    }],
+    /* the dot of the i sends a second dot across to the n on a fine line */
+    'linkedin': [465, function (m, img) {
+      var s = m.draw(img, '<path d="M43 42H82" stroke="#000" stroke-width="2.85"/><circle cx="43" cy="42" r="6.1"/>');
+      s.firstChild.style.transformOrigin = s.lastChild.style.transformOrigin = '43px 42px';
+      m.run(s.firstChild, function (t) { return { transform: 'scaleX(' + beat(t, .03, .39, .98) + ')' }; });
+      m.run(s.lastChild, function (t) { var k = beat(t, .03, .39, .98); return { transform: 'translateX(' + 39 * k + 'px) scale(' + Math.min(1, .7 + 3 * k) + ')' }; });
+    }],
+    /* the wings fold in once, then flutter */
+    'bluesky': [450, function (m, img) {
+      m.run(img, function (t) {
+        var k = .64 * beat(t, 0, .34, .74) + .19 * beat(t, .64, .81, 1);
+        return { transform: 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')', 'transform-origin': '50% 51.6%' };
+      });
+    }],
+    /* the two strokes turn at their crossing, as scissors do */
+    'x': [360, function (m, img) {
+      var BAR = [10.5, 14, 48, 14, 117.5, 113.5, 82.5, 113.5];
+      function turn(d) { return function (t) { return 'rotate(' + d * beat(t, .01, .42, .95) + 'deg)'; }; }
+      m.cut(img, 'polygon(0 0,0 0,0 0)');
+      m.part(img, poly([99, 13, 118, 13, 118, 20, 76.5, 58.5, 70.6, 55.8, 69.8, 49.8]), 64, 64, turn(12));
+      m.part(img, poly([10, 114, 10, 108, 50.8, 64.3, 56, 67.2, 58.9, 73.8, 28, 114]), 64, 64, turn(12));
+      m.part(img, poly(BAR), 64, 64, turn(-12));
+    }],
+    /* the two branches open from the point they share, the lower a moment later */
+    'more-options': [405, function (m, img) {
+      var s = m.draw(img, '<circle cx="27.8" cy="64.5" r="10.8"/>');
+      m.cut(img, 'polygon(0 0,0 0,0 0)');
+      m.part(img, box(0, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
+      m.part(img, box(0, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+    }],
+    /* the dot nods towards the tip of the i */
+    'about': [330, function (m, img) {
+      m.cut(img, box(0, 37, 128, 128));
+      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var k = beat(t, 0, .45, 1); return 'translate(' + pct(-8 * k) + ',' + pct(8 * k) + ')'; });
+    }],
+    /* the two lower boxes move apart, and the line that joins them grows with them */
+    'site-map': [420, function (m, img) {
+      var A = 51.2, B = 76.8;
+      m.cut(img, box(0, 0, 128, A));
+      [[0, 64, -1, .03, .4, .96], [64, 128, 1, .08, .48, 1]].forEach(function (q) {
+        function k(t) { return 10 * beat(t, q[3], q[4], q[5]); }
+        m.part(img, box(q[0], A, q[1], B), 64, 64, function (t) { return 'scaleX(' + (1 + k(t) / 34) + ')'; });
+        m.part(img, box(q[0], B, q[1], 128), 64, 64, function (t) { return 'translateX(' + pct(q[2] * k(t)) + ')'; });
+      });
+    }]
+  };
+
+  function play(el) {
+    if (calm.matches || live.has(el) || el.matches('[aria-current],:disabled')) return;
+    var m, x, chain;
+    if ((x = el.querySelector('.apx2-x'))) {
+      /* the mark is still turning from the plus to the X, or back */
+      if (!x.getAnimations || x.getAnimations({ subtree: true }).some(function (a) { return a.effect && a.effect.pseudoElement; })) return;
+      /* the X: its two strokes fold shut into one line and open again. The plus: the upright folds into the level stroke. appendix.css
+         draws both from --x-fold, 0 at rest and 1 when folded. */
+      var X = el.closest('.apx2-open,.apx2-xb');
+      m = new Move(el, X ? 310 : 325);
+      m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
+    } else if (el.matches('.cr-load')) {
+      /* the arrow of Load more: its tip dips below the two ends */
+      m = new Move(el, 330);
+      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 2.44 * k + 'px) scaleY(' + (1 + .23 * k) + ')', 'transform-origin': '12px 9px' }; });
+    } else if ((chain = el.querySelector('.sp-fall'))) {
+      /* the two links of the chain slide into each other. The clipboard belongs to a copy that has worked, so nothing moves while it shows. */
+      if (el.classList.contains('sp-copied') || (chain.getAnimations && chain.getAnimations().length)) return;
+      m = new Move(el, 335);
+      [-1, 1].forEach(function (d, i) {
+        m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
+      });
+    } else {
+      x = el.querySelector('img.am-ic');
+      var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
+      if (!move || !x.complete || !x.naturalWidth) return;
+      m = new Move(el, move[0]);
+      move[1](m, x);
+    }
+    m.go();
+  }
+  var LINK = 7;   /* each link moves 1.9px at 24px. Astra's 5 is 1.3px, which is hard to see on a screen of ordinary density */
+  function stop() { live.forEach(function (m) { m.off(); }); }
+  function control(e) { return e.target && e.target.closest && e.target.closest(CONTROLS); }
+
+  document.addEventListener('pointerover', function (e) {
+    var el = e.pointerType === 'mouse' && !e.buttons && control(e);
+    if (el && !el.contains(e.relatedTarget)) play(el);
+  });
+  document.addEventListener('focusin', function (e) {
+    var el = control(e);
+    try { if (el && el.matches(':focus-visible') && !document.documentElement.hasAttribute('data-ptr')) play(el); } catch (x) {}
+  });
+  ['pointerdown', 'click', 'pagehide', 'beforeprint'].forEach(function (n) { window.addEventListener(n, stop, true); });
+  window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') stop(); }, true);
+  if (calm.addEventListener) calm.addEventListener('change', stop);
+})();
 /* Buttons give a little when pressed, on the whole page (22 December 2026). stamp_menu.py puts this script first in the page, so its
    listeners run before any other.
    The size of the give fits the size of what the reader sees: the button's box where it has one, else its words or icon, and the button
@@ -890,7 +1113,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <li><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html" data-id="11"><span class="amv-n">11</span><span class="amv-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Folding a Protein, Folding a Shirt</span></a></li>
 <li><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
 </ol></section>
-<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
+<div class="am-mini-foot"><a class="am-mini-map" href="../site-map/site-map.html#from-menu"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="20px" width="20" height="20" alt=""><span>Full site map</span></a><a class="am-mini-about" href="../about/about.html"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="20px" width="20" height="20" alt=""><span>About Artificial Minds</span></a></div>
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
@@ -937,10 +1160,11 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 (function(){
   var w=document.querySelector('.who'); if(!w) return;
   function set(o){w.classList.toggle('open',o);w.setAttribute('aria-expanded',String(o));}
-  w.addEventListener('click',function(e){e.stopPropagation();set(!w.classList.contains('open'));});
+  w.addEventListener('click',function(e){e.stopPropagation();w.classList.remove('shut');set(!w.classList.contains('open'));});
+  w.addEventListener('blur',function(){w.classList.remove('shut');});
   w.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();set(!w.classList.contains('open'));}
-    if(e.key==='Escape'){set(false);w.blur();}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();w.classList.remove('shut');set(!w.classList.contains('open'));}
+    if(e.key==='Escape'){set(false);w.classList.add('shut');}
   });
   document.addEventListener('click',function(){set(false);});
 })();
@@ -1559,6 +1783,93 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     body.appendChild(m);
     io.observe(m);
   });
+})();
+/* quotation marks round copied words (Pundir, 23 December 2026; Astra's idea). When a reader copies a passage of the page with the
+   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .11s, still
+   for .17s, gone at .41s. They stand 8px outside the selection, beside the line. Where there is no room at the side, the mark stands
+   above the line. A mark that would cover words or leave the window is not drawn, so a passage in the middle of a paragraph can have one
+   mark or none.
+   The script reads where the selection is and touches neither the selection nor the clipboard. The marks are drawn in the next frame, when
+   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. */
+(function () {
+  'use strict';
+  if (!window.matchMedia || !Element.prototype.animate) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  var OUT = 'input,textarea,select,button,label,summary,form,nav,dialog,[popover],[contenteditable],[role=button],[role=slider],[role=dialog],.am-band';
+  /* a closing mark at 34px type: its ink is 12px by 9.5px. Turned half round it is the opening mark. */
+  var W = 12, H = 9.5, GAP = 8, MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
+  var layer = null;
+  function off() { if (layer) { layer.remove(); layer = null; } }
+
+  /* the box of the first or the last character of the passage that the reader sees, or null when it is not reading text */
+  function end(range, last) {
+    var top = range.commonAncestorContainer, n, i, a, b, t, box, one = document.createRange();
+    var walk = document.createTreeWalker(top.nodeType === 3 ? top.parentNode : top, NodeFilter.SHOW_TEXT);
+    if (last) { while (walk.lastChild()) {} n = walk.currentNode; } else n = walk.nextNode();
+    for (; n; n = last ? walk.previousNode() : walk.nextNode()) {
+      if (n.nodeType !== 3 || !range.intersectsNode(n)) continue;
+      a = n === range.startContainer ? range.startOffset : 0;
+      b = n === range.endContainer ? range.endOffset : n.length;
+      t = n.data.slice(a, b);
+      i = last ? t.replace(/\s+$/, '').length - 1 : t.search(/\S/);
+      if (i < 0) continue;
+      one.setStart(n, a + i); one.setEnd(n, a + i + 1);
+      box = one.getBoundingClientRect();
+      if (box.width && box.height) return n.parentElement.closest(OUT) ? null : box;
+    }
+    return null;
+  }
+  /* true when the box x, y, W, H is in the window, below the band, and free of words */
+  function free(x, y) {
+    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0;
+    if (x < 2 || y < band + 2 || x + W > document.documentElement.clientWidth - 2 || y + H > window.innerHeight - 2) return false;
+    function hit(r, k) { return r.left < x + W + 1 && r.right > x - 1 && r.top + r.height * .2 * k < y + H && r.bottom - r.height * .1 * k > y; }
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), one = document.createRange(), seen, near, n, r, i;
+    while ((n = walk.nextNode())) {
+      if (n.parentElement !== seen) { seen = n.parentElement; near = hit(seen.getBoundingClientRect(), 0); }
+      if (!near || !/\S/.test(n.data)) continue;
+      one.selectNodeContents(n);
+      r = one.getClientRects();
+      for (i = 0; i < r.length; i++) if (hit(r[i], 1)) return false;
+    }
+    return true;
+  }
+  function mark(box, closing) {
+    var side = closing ? box.right + GAP : box.left - GAP - W, y = box.top + 1, from = closing ? -GAP : GAP, up = false;
+    if (!free(side, y)) {
+      side = closing ? box.right - W : box.left; y = box.top - GAP - H; up = true;
+      if (!free(side, y)) return;
+    }
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 12 9.5');
+    s.innerHTML = '<path fill="#c3261c" d="' + MARK + '"' + (closing ? '' : ' transform="rotate(180 6 4.75)"') + '/>';
+    s.style.cssText = 'position:absolute;overflow:visible;width:' + W + 'px;height:' + H + 'px;left:' + side + 'px;top:' + y + 'px';
+    layer.appendChild(s);
+    var start = up ? 'translateY(' + GAP + 'px)' : 'translateX(' + from + 'px)';
+    s.animate([{ opacity: 0, transform: start, easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 110 / 410 },
+      { opacity: 1, transform: 'none', offset: 280 / 410, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: 410, fill: 'both' }).onfinish = off;
+  }
+  document.addEventListener('copy', function (e) {
+    off();
+    var sel = window.getSelection(), a = document.activeElement;
+    if (calm.matches || e.defaultPrevented || !sel || sel.isCollapsed || !sel.rangeCount || (a && a.matches('input,textarea,select,[contenteditable]'))) return;
+    var range = sel.getRangeAt(0).cloneRange();
+    requestAnimationFrame(function () {
+      var first = end(range), last = end(range, true);
+      if (!first || !last) return;
+      off();
+      layer = document.createElement('div');
+      layer.className = 'am-quotes';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.cssText = 'position:fixed;inset:0;z-index:49;pointer-events:none;-webkit-user-select:none;user-select:none';
+      document.body.appendChild(layer);
+      mark(first, false);
+      mark(last, true);
+      if (!layer.firstChild) off();
+    });
+  });
+  ['scroll', 'resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true, capture: true }); });
+  if (calm.addEventListener) calm.addEventListener('change', off);
 })();
 </script>
 <!-- site-menu end -->
