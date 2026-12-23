@@ -3315,6 +3315,10 @@ var ELDER_FACES = ['elders/elder-historian-120.webp', 'elders/elder-builder-120.
     }
   }
   window.addEventListener('load', syncHeights);
+  // a cover that loads later makes its card taller, so the rows are matched again; 23 December 2026
+  document.querySelectorAll('.shelf-cover img').forEach(function(im) {
+    im.addEventListener('load', function() { clearTimeout(window.__sh); window.__sh = setTimeout(syncHeights, 120); });
+  });
   window.addEventListener('resize', function() { clearTimeout(window.__sh); window.__sh = setTimeout(syncHeights, 120); });
 
   // modal
@@ -3400,6 +3404,7 @@ var ELDER_FACES = ['elders/elder-historian-120.webp', 'elders/elder-builder-120.
     });
     document.getElementById('secVerdicts').style.display = (b.verdicts && b.verdicts.length) ? '' : 'none';
     modal.classList.add('open'); backdrop.classList.add('open');
+    modal.querySelector('.modal-dialog').scrollTop = 0;   // each book opens at its top; 23 December 2026
     document.body.style.overflow = 'hidden';
     mark(id);
     document.getElementById('modalClose').focus();

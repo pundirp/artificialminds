@@ -4897,7 +4897,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   }
   function clearPose(u) {
     var st = u.el.style;
-    ['transform', 'transformOrigin', 'opacity'].forEach(function (k) { st[k] = ''; });
+    /* a tile's inline opacity belongs to the mosaic script, so it stays: clearing it left the large tile of Still Point blank; 23 December 2026 */
+    ['transform', 'transformOrigin'].forEach(function (k) { st[k] = ''; });
     u.el.removeAttribute('data-posed');
     st.clipPath = '';
     st.removeProperty('--hs'); st.removeProperty('--htx'); st.removeProperty('--hty');

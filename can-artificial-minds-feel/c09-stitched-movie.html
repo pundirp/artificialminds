@@ -1875,7 +1875,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   function render(){
     bStart.hidden = st.started && !reduce;
     bPause.hidden = !st.started || reduce;
-    warn.hidden = reduce;
+    warn.hidden = reduce || !st.blanked;   /* the line describes the blank page, so it hides while the blank is off; 23 December 2026 */
     /* With reduced motion the blank button is there from the start, greyed until
        the first press, so it never appears under a finger that is on Next picture. */
     bPlain.hidden = !st.started && !reduce;
