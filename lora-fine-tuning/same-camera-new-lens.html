@@ -902,7 +902,6 @@ figure.wide{clear:both}
   .apx2-tt{flex:1 1 0;min-width:0;font-size:1em;line-height:1.35}
   .apx2-title{font-size:inherit}
   .apx2-desc{display:block;font-size:.82em;color:var(--x-grey);margin-top:.12em}
-  .apx2-open .apx2-title{font-size:1.12em}
   .apx2-rowbtn:hover .apx2-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .apx2-open .apx2-rowbtn:hover .apx2-title{text-decoration:none}
   .apx2-back{display:block;margin:-.2em 0 .5em}
@@ -920,7 +919,6 @@ figure.wide{clear:both}
   @media (prefers-reduced-motion:no-preference){
     .apx2-x{transition:color .2s ease,opacity .2s ease}
     .apx2-x::before,.apx2-x::after{transition:rotate .3s cubic-bezier(.215,.61,.355,1),width .2s ease-out,left .2s ease-out}
-    .apx2-title{transition:font-size .2s ease-out}
   }
   .c8-bar .apx2-bl{flex:0 0 auto;color:var(--x-faint)}
   .c8-bar .apx2-bt{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1270,16 +1268,33 @@ input,textarea{caret-color:#c3261c}
    paragraph with the class am-last and needs no script. It is an empty stretch of the last line, .42em wide and .42em tall with its foot on the
    baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
    so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
-   page's rem. It prints. band-script.js holds it back until it first scrolls into view, and then it grows from its bottom left corner. */
+   page's rem. It prints.
+   Every time the last line comes into view, a text cursor stands after the last word, blinks once and shrinks down to the square (Pundir,
+   23 December 2026): .12s of standing, then the .5s of am-end-cursor. For the move the empty stretch is twice as tall, --am-up, which
+   changes neither the line nor its height; the cursor is .24 of the square's width and twice its height, and its foot stays in place.
+   Nothing is left over when the move ends, so the square at rest is the rule above alone. band-script.js says when.
+   .am-end and .am-end-room are what that script watches: 1px wide, moved back by the same 1px, so they take no room. The first is as
+   tall as the last line. The second reaches above the line by the height of the band, which would cover the cursor, and below it by a
+   tenth of the window, so the reader sees the cursor. */
 @property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
+p.am-last{--am-up:.84rem}
 p.am-last::after{content:"\2060";font-size:0;margin-left:.2rem;padding:.42rem .42rem 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
 @supports (text-wrap-style:balance){
- p.am-last{--am-em:1em}
+ p.am-last{--am-em:1em;--am-up:calc(.84 * var(--am-em))}
  p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
 }
 @media screen and (prefers-reduced-motion:no-preference){
+ p.am-last :is(.am-end,.am-end-room){margin-left:-1px;padding-left:1px;pointer-events:none}
+ p.am-last .am-end-room{padding-top:calc(var(--band-h, 48px) + var(--am-top, 0px));padding-bottom:10vh}
  p.am-last.am-wait::after{background-size:0% 0%}
- p.am-last.am-drawn::after{transition:background-size .3s cubic-bezier(.215,.61,.355,1) .12s}
+ p.am-last.am-drawn::after{animation:am-end-cursor .5s .12s backwards}
+ @keyframes am-end-cursor{
+  0%,22%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:step-end}
+  23%{padding-top:var(--am-up);background-size:0% 0%;animation-timing-function:step-end}
+  44%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:linear}
+  62%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
+  100%{padding-top:var(--am-up);background-size:100% 50%}
+ }
 }
 
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
@@ -2952,7 +2967,8 @@ M.start();
   }, true);
 })();
 /* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
-   holds it back, and draws it once, the first time the end of the paragraph scrolls into view. */
+   says when it is drawn: every time the last line comes into view, a text cursor blinks once and shrinks down to the square. The line has
+   to leave the window completely before that can happen again. The square is taken away while the line is out of sight. */
 (function () {
   'use strict';
   Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
@@ -2960,18 +2976,24 @@ M.start();
     for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
     if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
     if (!window.IntersectionObserver) return;
-    var end = document.createElement('span');
-    p.appendChild(end);
-    p.classList.add('am-wait');
-    /* the bottom tenth of the window does not count, so the reader sees the square being drawn */
+    /* two marks at the end of the last line, one as tall as the line, one with room above and below it (band.css, .am-end-room). The line
+       wholly out of view makes ready for the next time. The line and its room wholly in view draw the square. In between nothing
+       changes, so a small scroll at the edge of the window draws nothing. */
     var io = new IntersectionObserver(function (list) {
-      if (!list.some(function (e) { return e.isIntersecting; })) return;
-      io.disconnect();
-      p.classList.add('am-drawn');
-      p.classList.remove('am-wait');
-      end.remove();
-    }, { rootMargin: '0px 0px -10% 0px' });
-    io.observe(end);
+      list.forEach(function (e) {
+        var wait = p.classList.contains('am-wait'), room = e.target.className === 'am-end-room';
+        if (room ? !wait || e.intersectionRatio < .95 : wait || e.isIntersecting) return;
+        p.classList.toggle('am-wait', !wait);
+        p.classList.toggle('am-drawn', wait);
+      });
+    }, { threshold: [0, .95] });
+    p.classList.add('am-wait');
+    ['am-end', 'am-end-room'].forEach(function (name) {
+      var mark = document.createElement('span');
+      mark.className = name;
+      p.appendChild(mark);
+      io.observe(mark);
+    });
   });
 })();
 </script>
@@ -2979,9 +3001,11 @@ M.start();
 <!-- print-view begin -->
 <style>
 /* The printed page of Artificial Minds. One style sheet for every page. On the screen nothing changes.
-   The design is one column of text, 34rem wide, in the middle of the sheet. Wide figures, boxes and tables are 45rem wide
-   on the same middle line. Everything that sits in the side column on a screen is set in the column on paper, as a box,
-   above the paragraph it belongs to. Sizes are in rem, so the sheet keeps its proportions at any print scale. */
+   The design is one column that fills the sheet, 20mm from either edge: 6mm of page margin and 14mm inside the page (Pundir, 23
+   December 2026, "this print view is too narrow"). The title, the text, the figures, the boxes and the tables share its two edges.
+   No width is named, so the column still fills the sheet when a reader prints at 75 percent or with the narrowest margins.
+   Everything that sits in the side column on a screen is set in the column on paper, as a box, above the paragraph it belongs to.
+   Sizes are in rem: body text is 11.5pt, and captions, notes and small capitals follow it. */
 /* 1. The sheet. No size is named, so the reader's own paper (A4 or US Letter) decides. A @page rule is for paper alone, so it stands
    outside @media print. No rule here is nested deeper than one level inside @media print, because the search index
    (build_search_index.py) skips print rules of that depth alone. */
@@ -2999,10 +3023,11 @@ M.start();
 
 
 
- :root{font-size:10.5pt !important;--pv-col:34rem;--pv-wide:45rem;--pv-out:calc((var(--pv-col) - var(--pv-wide)) / 2)}
+ :root{font-size:11.5pt !important;--pv-col:100%;--pv-wide:100%;--pv-out:0px}
  html{background:#fff !important}
  body{background:none !important}
- html,body{margin:0 !important;padding:0 !important;width:auto !important;min-width:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important}
+ html,body{margin:0 !important;padding:0 !important;max-width:none !important;width:auto !important;min-width:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important}
+ body{padding:0 14mm !important;box-sizing:border-box !important}
 
  /* 2. The column */
  .sheet,main,main.sheet,.wrap,.pv-links{display:block;max-width:var(--pv-col) !important;width:auto !important;margin:0 auto !important;padding:0 !important;overflow:visible !important}
@@ -3324,8 +3349,8 @@ M.start();
   function sheetHeight(){ /* pixels of text on the first sheet and on the others. Letter in the Americas, A4 elsewhere */
     var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
     var mm=(/^America\/|^US\/|^Canada\/|Honolulu/.test(z)&&!/Sao_Paulo|Argentina|Buenos/.test(z))?279.4:297;
-    if(SAFARI)return [(mm-12.7)/.28222,(mm-12.7)/.28222];
-    return [(mm-36)*96/25.4-4,(mm-44)*96/25.4-4];}   /* a few pixels spare, so a sheet that is full here is not too full in print */
+    var h=SAFARI?[(mm-12.7)/.28222,(mm-12.7)/.28222]:[(mm-36)*96/25.4-4,(mm-44)*96/25.4-4];
+    h.wide=SAFARI?((mm>290?210:215.9)-12.7)/.28222:((mm>290?210:215.9)-12)*96/25.4;return h;}   /* a few pixels spare, so a sheet that is full here is not too full in print */
   var HEAD=/^(H[1-6]|SUMMARY)$/;
   function atoms(){ /* the stretches of the page that no sheet may end inside */
     var out=[],top=scrollY;out.brk=[];
@@ -3426,8 +3451,9 @@ M.start();
     return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,8);
   }
   function compose(){
-    var at=[scrollX,scrollY],H=sheetHeight(),log=[];
+    var at=[scrollX,scrollY],H=sheetHeight(),log=[],bs=document.body.getAttribute('style');
     swapAll();
+    document.body.style.setProperty('width',H.wide+'px','important');   /* the column is as wide as the sheet allows, and here there is a window in place of a sheet */
     try{
       /* a folded appendix pulls itself up with a margin in its own style */
       document.querySelectorAll('.apx2-flat').forEach(function(x){hold(x,'style');x.style.setProperty('margin-top','1.6rem','important');});
@@ -3466,7 +3492,7 @@ M.start();
         var x=h.nextElementSibling;if(x&&x.matches('.col'))x=x.firstElementChild;
         if(x&&/avoid/.test(getComputedStyle(x).breakInside)&&x.offsetHeight>60&&x.offsetHeight<H[1]*.8){var e=x.offsetHeight+20,mb=parseFloat(getComputedStyle(h).marginBottom),pb=parseFloat(getComputedStyle(h).paddingBottom);
           hold(h,'style');h.style.setProperty('padding-bottom',e+'px','important');h.style.setProperty('margin-bottom',(mb+pb-e)+'px','important');}});
-    }finally{swapAll();try{scrollTo({left:at[0],top:at[1],behavior:'instant'});}catch(e){scrollTo(at[0],at[1]);}}
+    }finally{if(bs===null)document.body.removeAttribute('style');else document.body.setAttribute('style',bs);swapAll();try{scrollTo({left:at[0],top:at[1],behavior:'instant'});}catch(e){scrollTo(at[0],at[1]);}}
     root.pvHoles=log;   /* the empty share of each sheet, for testing */
   }
   function before(){
