@@ -743,6 +743,43 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+/* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
+   shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
+   and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
+   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once. */
+#share-panel .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
+#share-panel .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
+/* a line under one pixel wide comes out patchy on a screen of ordinary density, so there the lines are one full pixel, a little lighter */
+@media (max-resolution:1.49dppx){#share-panel .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
+#share-panel .sp-link{transform-origin:63.9px 64.1px}
+#share-panel .sp-board{color:var(--c-red);opacity:0}
+#share-panel .sp-board path{stroke-dasharray:1 2}
+#share-panel .sp-board .sp-clip{stroke-dasharray:none}
+#share-panel .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red)}
+#share-panel .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
+#share-panel .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
+#share-panel .sp-copied .sp-board{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel .sp-half{stroke-dashoffset:1}
+ #share-panel .sp-clip{translate:0 -9px;opacity:0}
+ #share-panel .sp-copied .sp-half{stroke-dashoffset:0}
+ #share-panel .sp-copied .sp-clip{translate:0 0;opacity:1}
+ /* back: the board is drawn away upward, and the chain grows into its place */
+ #share-panel .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
+ #share-panel .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-board{transition:opacity 0s linear .15s}
+ #share-panel .sp-half{transition:stroke-dashoffset .15s ease-in}
+ #share-panel .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
+ /* in */
+ #share-panel .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
+ #share-panel .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
+ #share-panel .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
+ #share-panel .sp-copied .sp-board{transition:opacity 0s linear .06s}
+ #share-panel .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
+ #share-panel .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+}
+@media (max-resolution:1.49dppx){#share-panel .sp-copied .sp-chain path{stroke-opacity:1}#share-panel .sp-copied .sp-link path{stroke-width:7.7}}
 
 /* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
@@ -839,6 +876,22 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
 ::selection{background-color:#f8d9d3;color:#111111}
 svg text::selection,svg tspan::selection{fill:#111111}
 input,textarea{caret-color:#c3261c}
+
+/* the end mark (Pundir, 22 December 2026): a small red square after the last word of an essay, as printed magazines set it. It belongs to the
+   paragraph with the class am-last and needs no script. It is an empty stretch of the last line, .42em wide and .42em tall with its foot on the
+   baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
+   so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
+   page's rem. It prints. band-script.js holds it back until it first scrolls into view, and then it grows from its bottom left corner. */
+@property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
+p.am-last::after{content:"\2060";font-size:0;margin-left:calc(.2 * var(--amu));padding:calc(.42 * var(--amu)) calc(.42 * var(--amu)) 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
+@supports (text-wrap-style:balance){
+ p.am-last{--am-em:1em}
+ p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ p.am-last.am-wait::after{background-size:0% 0%}
+ p.am-last.am-drawn::after{transition:background-size .3s cubic-bezier(.215,.61,.355,1) .12s}
+}
 
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
@@ -1432,9 +1485,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
     <div class="scorecard jsonly"><p class="score jsonly" id="score">Your score: <b>0</b> of 10<span class="coin">where guessing at random would score about five.</span></p></div>
 
-    <p>The score is not the point. A human, whose experience nobody doubts, and an artificial mind, whose inside nobody knows, described the same search in the same way. So the way a mind describes its inside cannot tell you whether it feels.</p>
+    <p>The score is not the point. A human, whose experience nobody doubts, and an artificial mind, whose inside nobody knows, described the same search in much the same way. So the way a mind describes its inside cannot tell you whether it feels.</p>
 
-    <p>All ten reports describe the same thing. The search turns up whatever is being looked at, never the one doing the looking. One of the oldest statements of this is an instruction rather than an argument.</p>
+    <p>Most of these reports describe the same thing. The search turns up whatever is being looked at, never the one doing the looking. One of the oldest statements of this is an instruction rather than an argument.</p>
 
     <div class="quoted"><img class="portrait" src="data:image/webp;base64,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" width="192" height="200" alt=""><div class="q">
     <blockquote>
@@ -1443,7 +1496,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <p class="src">The <span class="sc">Buddha</span>, Bahiya Sutta, Udana 1.10. Translated by John D. Ireland.</p>
     </div></div>
 
-    <p class="last">The reports are the same. Whether anyone is feeling anything behind them is the <strong>whole</strong> question.</p>
+    <p class="last">The reports sound alike. Whether anyone is feeling anything behind them is the <strong>whole</strong> question.</p>
   </section>
 
   <nav class="expnav xv">
@@ -1592,7 +1645,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this page</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
 <p class="sp-what"><span class="sp-brain"><img src="sketch-02-human-or-machine-card.webp" width="270" height="174" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Human or Machine?</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
-<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="sp-chain" viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false"><g class="sp-board"><path class="sp-half" pathLength="1" d="M44 18H27A9 9 0 0 0 18 27V115A9 9 0 0 0 27 124H64"/><path class="sp-half" pathLength="1" d="M84 18H101A9 9 0 0 1 110 27V115A9 9 0 0 1 101 124H64"/><path class="sp-clip" d="M50 6H78A6 6 0 0 1 84 12V22A6 6 0 0 1 78 28H50A6 6 0 0 1 44 22V12A6 6 0 0 1 50 6Z"/></g><g class="sp-link"><g class="sp-fall"><path d="M60.4 38.1L75.9 22.1A20.2 20.2 0 0 1 104.9 50.2L84.2 71.5A20.2 20.2 0 0 1 53.4 69.4"/><path d="M67.3 90.1L51.8 106.1A20.2 20.2 0 0 1 22.8 78L43.6 56.7A20.2 20.2 0 0 1 74.3 58.8"/></g></g></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
 <li><a class="sp-row" href="mailto:?subject=Human%20or%20Machine%3F&amp;body=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc03-two-reports.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
 <li><a class="sp-row" href="https://wa.me/?text=Human%20or%20Machine%3F%20https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc03-two-reports.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
 <li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fc03-two-reports.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
@@ -1673,7 +1726,17 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       status.textContent = text;
       if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
     }
+    /* the Copy link icon: onto the clipboard for half a second of moving and 1.5 seconds of rest, then back. A second press while it
+       shows starts the time again. menu-short.css has the move. */
+    var chainTimer = 0;
+    function chain(on) {
+      clearTimeout(chainTimer);
+      copyBtn.classList.toggle('sp-copied', on);
+      if (on) chainTimer = setTimeout(function () { chain(false); }, 2000);
+    }
+    function copied() { say('Link copied'); chain(true); }
     function manual() {
+      chain(false);
       /* both ways of copying failed: show the address, selected, and say how to copy it */
       field.classList.add('sp-show');
       input.focus();
@@ -1690,14 +1753,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if (ok) {
         field.classList.remove('sp-show');
         copyBtn.focus({ preventScroll: true });
-        say('Link copied');
+        copied();
       } else {
         manual();
       }
     }
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+        navigator.clipboard.writeText(url).then(copied, fallback);
       } else {
         fallback();
       }
@@ -1729,6 +1792,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       field.classList.remove('sp-show');
       status.textContent = '';
       status.classList.remove('sp-long');
+      chain(false);
       panel.classList.toggle('sp-atend', from.classList.contains('sp-endbtn'));
       panel.showPopover();
       place();
@@ -1788,6 +1852,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     panel.addEventListener('toggle', function (e) {
       if (e.newState !== 'closed') return;
       clearTimeout(timer);
+      /* the icon goes back out of sight, once the panel has faded */
+      clearTimeout(chainTimer);
+      chainTimer = setTimeout(function () { chain(false); }, 200);
       var a = document.activeElement;
       if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
       opener = null;
@@ -1985,6 +2052,29 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     downOut = false;
     if (stop) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+})();
+/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
+   holds it back, and draws it once, the first time the end of the paragraph scrolls into view. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
+    /* a space or a line break left after the last word in the source would push the square away */
+    for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
+    if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    if (!window.IntersectionObserver) return;
+    var end = document.createElement('span');
+    p.appendChild(end);
+    p.classList.add('am-wait');
+    /* the bottom tenth of the window does not count, so the reader sees the square being drawn */
+    var io = new IntersectionObserver(function (list) {
+      if (!list.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      p.classList.add('am-drawn');
+      p.classList.remove('am-wait');
+      end.remove();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(end);
+  });
 })();
 </script>
 <!-- site-menu end --></body>

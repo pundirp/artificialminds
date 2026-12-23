@@ -1007,6 +1007,43 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
  :is(#site-menu,#share-panel,.sp-end) .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText}
 }
 @media print{.sp,.sp-end{display:none !important}}
+/* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
+   shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
+   and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
+   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once. */
+#share-panel .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
+#share-panel .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
+/* a line under one pixel wide comes out patchy on a screen of ordinary density, so there the lines are one full pixel, a little lighter */
+@media (max-resolution:1.49dppx){#share-panel .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
+#share-panel .sp-link{transform-origin:63.9px 64.1px}
+#share-panel .sp-board{color:var(--c-red);opacity:0}
+#share-panel .sp-board path{stroke-dasharray:1 2}
+#share-panel .sp-board .sp-clip{stroke-dasharray:none}
+#share-panel .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red)}
+#share-panel .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
+#share-panel .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
+#share-panel .sp-copied .sp-board{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+ #share-panel .sp-half{stroke-dashoffset:1}
+ #share-panel .sp-clip{translate:0 -9px;opacity:0}
+ #share-panel .sp-copied .sp-half{stroke-dashoffset:0}
+ #share-panel .sp-copied .sp-clip{translate:0 0;opacity:1}
+ /* back: the board is drawn away upward, and the chain grows into its place */
+ #share-panel .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
+ #share-panel .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
+ #share-panel .sp-board{transition:opacity 0s linear .15s}
+ #share-panel .sp-half{transition:stroke-dashoffset .15s ease-in}
+ #share-panel .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
+ /* in */
+ #share-panel .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
+ #share-panel .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
+ #share-panel .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
+ #share-panel .sp-copied .sp-board{transition:opacity 0s linear .06s}
+ #share-panel .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
+ #share-panel .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+}
+@media (max-resolution:1.49dppx){#share-panel .sp-copied .sp-chain path{stroke-opacity:1}#share-panel .sp-copied .sp-link path{stroke-width:7.7}}
 
 /* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
@@ -1103,6 +1140,22 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
 ::selection{background-color:#f8d9d3;color:#111111}
 svg text::selection,svg tspan::selection{fill:#111111}
 input,textarea{caret-color:#c3261c}
+
+/* the end mark (Pundir, 22 December 2026): a small red square after the last word of an essay, as printed magazines set it. It belongs to the
+   paragraph with the class am-last and needs no script. It is an empty stretch of the last line, .42em wide and .42em tall with its foot on the
+   baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
+   so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
+   page's rem. It prints. band-script.js holds it back until it first scrolls into view, and then it grows from its bottom left corner. */
+@property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
+p.am-last::after{content:"\2060";font-size:0;margin-left:calc(.2 * var(--amu));padding:calc(.42 * var(--amu)) calc(.42 * var(--amu)) 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
+@supports (text-wrap-style:balance){
+ p.am-last{--am-em:1em}
+ p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ p.am-last.am-wait::after{background-size:0% 0%}
+ p.am-last.am-drawn::after{transition:background-size .3s cubic-bezier(.215,.61,.355,1) .12s}
+}
 
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
@@ -2945,7 +2998,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <div class="sp-head"><p id="sp-title" class="sp-title">Share this page</p><button type="button" class="sp-close" popovertarget="share-panel" popovertargetaction="hide"><span class="m-sc">Close</span></button></div>
 <p class="sp-what"><span class="sp-brain"><img src="../img/menu/p1.webp" width="56" height="40" alt="" loading="lazy" decoding="async"></span><span class="sp-wt"><cite>Still Point Gallery: The Collection</cite><span class="sp-host">artificial-minds.org</span></span></p>
 <ul class="sp-list">
-<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-copy-link.png" srcset="../img/icons/24/am-copy-link.png 24w, ../img/icons/32/am-copy-link.png 32w, ../img/icons/48/am-copy-link.png 48w, ../img/icons/64/am-copy-link.png 64w, ../img/icons/128/am-copy-link.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
+<li class="sp-js sp-copyrow"><button type="button" class="sp-row sp-copy"><span class="sp-ic"><svg class="sp-chain" viewBox="0 0 128 128" width="24" height="24" aria-hidden="true" focusable="false"><g class="sp-board"><path class="sp-half" pathLength="1" d="M44 18H27A9 9 0 0 0 18 27V115A9 9 0 0 0 27 124H64"/><path class="sp-half" pathLength="1" d="M84 18H101A9 9 0 0 1 110 27V115A9 9 0 0 1 101 124H64"/><path class="sp-clip" d="M50 6H78A6 6 0 0 1 84 12V22A6 6 0 0 1 78 28H50A6 6 0 0 1 44 22V12A6 6 0 0 1 50 6Z"/></g><g class="sp-link"><g class="sp-fall"><path d="M60.4 38.1L75.9 22.1A20.2 20.2 0 0 1 104.9 50.2L84.2 71.5A20.2 20.2 0 0 1 53.4 69.4"/><path d="M67.3 90.1L51.8 106.1A20.2 20.2 0 0 1 22.8 78L43.6 56.7A20.2 20.2 0 0 1 74.3 58.8"/></g></g></svg></span><span class="sp-l">Copy link</span></button><span class="sp-status" role="status"></span></li>
 <li><a class="sp-row" href="mailto:?subject=Still%20Point%20Gallery%3A%20The%20Collection&amp;body=Can%20an%20artificial%20mind%20make%20art%20that%20quiets%20a%20human%20mind%3F%20Ninety-nine%20pictures%20made%20by%20seven%20of%20these%20minds.%20Look%20slowly.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fstillpoint%2Fcollection.html"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-email.png" srcset="../img/icons/24/am-email.png 24w, ../img/icons/32/am-email.png 32w, ../img/icons/48/am-email.png 48w, ../img/icons/64/am-email.png 64w, ../img/icons/128/am-email.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">Email</span></a></li>
 <li><a class="sp-row" href="https://wa.me/?text=Still%20Point%20Gallery%3A%20The%20Collection%20https%3A%2F%2Fartificial-minds.org%2Fstillpoint%2Fcollection.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-whatsapp.png" srcset="../img/icons/24/am-whatsapp.png 24w, ../img/icons/32/am-whatsapp.png 32w, ../img/icons/48/am-whatsapp.png 48w, ../img/icons/64/am-whatsapp.png 64w, ../img/icons/128/am-whatsapp.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">WhatsApp</span></a></li>
 <li><a class="sp-row" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fartificial-minds.org%2Fstillpoint%2Fcollection.html" target="_blank" rel="noopener"><span class="sp-ic"><img class="am-ic" src="../img/icons/24/am-linkedin.png" srcset="../img/icons/24/am-linkedin.png 24w, ../img/icons/32/am-linkedin.png 32w, ../img/icons/48/am-linkedin.png 48w, ../img/icons/64/am-linkedin.png 64w, ../img/icons/128/am-linkedin.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="sp-l">LinkedIn</span></a></li>
@@ -3026,7 +3079,17 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       status.textContent = text;
       if (!long) timer = setTimeout(function () { status.textContent = ''; }, 4000);
     }
+    /* the Copy link icon: onto the clipboard for half a second of moving and 1.5 seconds of rest, then back. A second press while it
+       shows starts the time again. menu-short.css has the move. */
+    var chainTimer = 0;
+    function chain(on) {
+      clearTimeout(chainTimer);
+      copyBtn.classList.toggle('sp-copied', on);
+      if (on) chainTimer = setTimeout(function () { chain(false); }, 2000);
+    }
+    function copied() { say('Link copied'); chain(true); }
     function manual() {
+      chain(false);
       /* both ways of copying failed: show the address, selected, and say how to copy it */
       field.classList.add('sp-show');
       input.focus();
@@ -3043,14 +3106,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if (ok) {
         field.classList.remove('sp-show');
         copyBtn.focus({ preventScroll: true });
-        say('Link copied');
+        copied();
       } else {
         manual();
       }
     }
     copyBtn.addEventListener('click', function () {
       if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, fallback);
+        navigator.clipboard.writeText(url).then(copied, fallback);
       } else {
         fallback();
       }
@@ -3082,6 +3145,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       field.classList.remove('sp-show');
       status.textContent = '';
       status.classList.remove('sp-long');
+      chain(false);
       panel.classList.toggle('sp-atend', from.classList.contains('sp-endbtn'));
       panel.showPopover();
       place();
@@ -3141,6 +3205,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     panel.addEventListener('toggle', function (e) {
       if (e.newState !== 'closed') return;
       clearTimeout(timer);
+      /* the icon goes back out of sight, once the panel has faded */
+      clearTimeout(chainTimer);
+      chainTimer = setTimeout(function () { chain(false); }, 200);
       var a = document.activeElement;
       if (opener && (!a || a === document.body || panel.contains(a))) opener.focus({ preventScroll: true });
       opener = null;
@@ -3338,6 +3405,29 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     downOut = false;
     if (stop) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+})();
+/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
+   holds it back, and draws it once, the first time the end of the paragraph scrolls into view. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
+    /* a space or a line break left after the last word in the source would push the square away */
+    for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
+    if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    if (!window.IntersectionObserver) return;
+    var end = document.createElement('span');
+    p.appendChild(end);
+    p.classList.add('am-wait');
+    /* the bottom tenth of the window does not count, so the reader sees the square being drawn */
+    var io = new IntersectionObserver(function (list) {
+      if (!list.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      p.classList.add('am-drawn');
+      p.classList.remove('am-wait');
+      end.remove();
+    }, { rootMargin: '0px 0px -10% 0px' });
+    io.observe(end);
+  });
 })();
 </script>
 <!-- site-menu end --></body>
