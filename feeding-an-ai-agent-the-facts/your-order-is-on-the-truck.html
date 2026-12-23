@@ -1851,11 +1851,17 @@ nav.contents li{border-bottom:none}
 .cr.cr.cr :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
 .cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .cr.cr.cr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
-/* Load more: plain text under the cards. A press puts the other articles into the same list and takes the words away */
+/* Load more (Pundir, 23 December 2026: smaller, with a mark that shows the list will open, and in the font of the dates). Its words
+   carry the dates' own class, cr-when, so there is no type value here and a change to the dates moves both. A press puts the other
+   articles into the same list and takes the control away. The button is 44px high for a finger and stands against the cards. */
 .cr.cr.cr .cr-later{display:none}
 .cr.cr.cr.is-open .cr-later{display:flex}
-.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:block;margin:calc(var(--u)*.9) auto 0;padding:calc(var(--u)*.6) calc(var(--u)*1);cursor:pointer;font-size:var(--u);line-height:1.3;color:var(--ink);text-align:center;-webkit-tap-highlight-color:transparent}
-.cr.cr.cr .cr-load:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.cr.cr.cr .cr-load{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;width:max-content;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cr.cr.cr .cr-load .cr-chev{display:block;flex:none;width:.75em;height:.75em;margin:0;padding:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;position:relative;top:1px}
+.cr.cr.cr .cr-load:is(:hover,:focus-visible,:active) .cr-when{color:var(--ink)}
+.cr.cr.cr .cr-load:focus-visible{outline-offset:-6px}
+.cr.cr.cr .cr-load:active .cr-chev{transform:translateY(2px)}
+@media (prefers-reduced-motion:no-preference){.cr.cr.cr .cr-load .cr-when,.cr.cr.cr .cr-load .cr-chev{transition:color .16s ease,transform .16s ease}.cr.cr.cr .cr-load:hover .cr-chev{transform:translateY(2px)}}
 .cr.cr.cr.is-open .cr-load{display:none}
 @media (scripting:none){.cr.cr.cr .cr-later{display:flex}.cr.cr.cr .cr-load{display:none}}
 @media (prefers-reduced-motion:no-preference){.cr.cr.cr.is-open:not(.cr-now) .cr-later{animation:cr-in .3s ease both}}
@@ -1885,6 +1891,7 @@ nav.contents li{border-bottom:none}
 /* the second line of a name is part of the name: same letters, its own line */
 .cr.cr.cr .cr-sub{display:block}
 .cr.cr.cr .cr-when{display:block;margin-top:calc(var(--u)*.25)}
+.cr.cr.cr .cr-load .cr-when{display:flex;align-items:center;gap:.4em;margin:0}
 @media (prefers-reduced-motion:no-preference){.cr.cr.cr li a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.cr.cr.cr li a:hover{transform:translateY(-3px)}}
 @media (min-width:561px) and (max-width:1000px){.cr.cr.cr .cr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){
@@ -2297,14 +2304,16 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-nw{white-space:nowrap}
 /* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
    three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
-   the picture area grey instead of pink, instead of making the background of the tile grey") */
+   the picture area grey instead of pink, instead of making the background of the tile grey"). Its number is in the
+   same ink as the others: the grey alone marks the card (Pundir, 23 December 2026: "we don't need to make a number red") */
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
 #am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
-#am-mini .amv-list a[aria-current="page"] .amv-n{color:var(--c-red)}
 #am-mini .amv-pic img{display:block;border:0;background:none}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
-/* four columns up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
+/* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+@media (min-width:561px) and (max-width:900px){#am-mini .amv-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}}
+@media (min-width:561px) and (max-width:700px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
@@ -2323,20 +2332,19 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
 @media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
-/* phones: one column of rows, a small picture on a pale pink tile on the left, then number and title, so many fit on a screen.
-   On a phone the root is 17px, so the type steps up one role (small titles, body numbers) to stay readable. */
+/* phones: the same card as on a wide screen, two in a row (Pundir, 23 December 2026: "The cards dont look like cards. When the
+   resolution is big ... the card looks great"). The gap, the side padding and the number column are those of the wide cards, and
+   the picture, border, corners and type come from the rules above. A subtitle runs on after its title, and where the type is
+   enlarged so far that a card would be under 7.6rem wide, the cards stand one in a row. */
 @media (max-width:560px){
- #am-mini .amv-list{grid-template-columns:minmax(0,1fr);gap:.3rem}
- #am-mini .amv-list a{grid-template-columns:76px 1.6rem minmax(0,1fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"pic . ." "pic n t" "pic . .";column-gap:.4rem;padding:.45rem 0;border:0;border-radius:0;background:none}
- #am-mini .amv-list a:is(:hover,:focus-visible){box-shadow:none}
- #am-mini .amv-pic{width:76px;margin:0 .15rem 0 0;align-self:center}
- #am-mini .amv-pic img{inset:.3rem .3rem .25rem;width:calc(100% - .6rem);height:calc(100% - .55rem)}
- #am-mini .amv-n{font-size:var(--t-body)}
- #am-mini .amv-t{font-size:var(--t-small)}
+ #am-mini .amv-list{grid-template-columns:repeat(auto-fill,minmax(max(calc(50% - .36rem),min(100%,7.6rem)),1fr));gap:.7rem}
+ #am-mini .amv-list a{grid-template-columns:minmax(1.1rem,max-content) minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}
+ #am-mini .amv-t{overflow-wrap:break-word}
+ #am-mini .amv-sub{display:inline}
 }
 
-/* short windows with four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows and the two foot
-   links fit in about 720px at 1024 by 768; the type keeps its size */
+/* short windows with three or four columns (22 December 2026, QA): flatter picture boxes and less padding, so three rows of four and the two
+   foot links fit in about 720px at 1024 by 768; the type keeps its size */
 @media (min-width:561px) and (max-width:1199px) and (max-height:850px){
  .am-mini-in{padding-top:.7rem}
  #am-mini .amv-list{gap:.6rem}
@@ -2364,6 +2372,22 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 }
 @media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-mini-foot a img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
+
+/* past the end of the page (Pundir, 23 December 2026: "Past the end of the page is also good, do that one too"). When a reader pulls past
+   the top or the foot of a page and the browser lets it bounce, pale pink paper shows behind the white page, and the thin rule above the
+   footer bends with the pull. band-script.js does the moving part. The page's own white moves to a layer as tall as the page and never
+   shorter than the window. It is the lowest thing in the body, so nothing on the page looks different while the page is still. Chrome and
+   Firefox show the root's colour in the bounce, and am-paper on the root makes that pink while an end of the page is near. Safari shows
+   the body's colour and tints its own bars with it, so there the script colours the body for the length of a bounce alone. On paper there is none of this. */
+@media screen{
+ body{position:relative;isolation:isolate}
+ body::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:100%;min-height:100vh;min-height:100dvh;background:#ffffff;pointer-events:none}
+ html.am-paper,html.am-paper body{background:#fceeeb}
+}
+/* the drawn line that stands in for the rule while it bends, on a layer of its own, so that a bend repaints this strip alone */
+.am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
+.am-string path{fill:none;stroke-width:1px}
+@media print{.am-string{display:none}}
 :root{--band-w:var(--measure)}
 @media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
@@ -3840,7 +3864,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <li class="cr-row cr-later"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="cr-pic"><img src="../img/home/29-attention-angler-700.webp" width="700" height="457" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">How Attention Works in a Transformer</span></span><span class="cr-when">October 2026</span></span></a></li>
 <li class="cr-row cr-later"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/home/17-canon-reader-trimmed-700.webp" width="700" height="396" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
 </ol>
-<button class="cr-load" type="button">Load more</button>
+<button class="cr-load" type="button"><span class="cr-when">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button>
 </nav>
 <!-- continue-reading end -->
 <footer class="leaf">
@@ -5064,6 +5088,176 @@ M.start();
     });
   });
 })();
+/* past the end of the page (band.css): the space behind the page is pale pink, and the thin rule above the footer bends with the pull and
+   springs straight on release. Safari gives the length of the pull as a window.scrollY below 0 at the top and past the last possible
+   place at the foot. Chrome and Firefox do not give it, so there the paper is all.
+   Two marks, at the top and the foot of the page, say when an end is near. Away from the ends no scroll listener is on and nothing is
+   pink, so no pink can show through when a browser is late to paint a page that is scrolled fast.
+   With reduced motion the rule stays straight. It needs neither the band nor the menu. */
+(function () {
+  'use strict';
+  var root = document.documentElement, body = document.body;
+  if (!window.IntersectionObserver) return;
+  /* Safari on iPhone, iPad and Mac, every browser on an iPhone, and the app's web view */
+  var webkit = 'GestureEvent' in window;
+
+  var PINK = '#fceeeb';
+  var MAX = 14;        /* the deepest bend, in px */
+  var REACH = 70;      /* a pull of this many px gives about two thirds of it */
+  var SPRING = 300;    /* ms from letting go to straight */
+  var NEAR = 1.5;      /* a pull shorter than this is rounding */
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* how far past the end the page is: below 0 at the top, above 0 at the foot, 0 in between. A place where the page comes to rest past
+     an end (a browser bar has changed the window's height) counts as the end from then on. */
+  var restTop = 0, restFoot = 0;
+  function pull() {
+    var y = window.scrollY, v = window.visualViewport, past;
+    if (v && v.scale > 1.01) return 0;                                       /* pinched in: not a pull */
+    if (y < 0) { past = y - restTop; return past < -NEAR ? past : 0; }
+    past = y - Math.max(0, root.scrollHeight - window.innerHeight);
+    if (past < -NEAR) restFoot = 0;                                          /* back on the page: measure afresh */
+    past -= restFoot;
+    return past > NEAR ? past : 0;
+  }
+
+  /* the last rule on the page: the top border of the footer, or of the one row inside it. Some pages have none. */
+  function lastRule() {
+    var all = document.querySelectorAll('footer,footer .leaf,nav.leaf.home'), i, c;
+    for (i = all.length - 1; i >= 0; i--) {
+      c = getComputedStyle(all[i]);
+      if (parseFloat(c.borderTopWidth) > 0 && c.borderTopStyle === 'solid' && all[i].offsetWidth) return { el: all[i], colour: c.borderTopColor };
+    }
+    return null;
+  }
+
+  /* the drawn line is made when the foot of the page first comes near, and the rule's own colour is written on the rule then, so that
+     during a pull the browser only has to repaint them */
+  var NS = 'http://www.w3.org/2000/svg', line = null, bent = false;
+  function make() {
+    var r = lastRule();
+    if (!r) return;
+    var svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'am-string');
+    svg.setAttribute('aria-hidden', 'true');
+    path.style.stroke = r.colour;
+    svg.appendChild(path);
+    svg.style.opacity = 0;
+    r.el.style.borderTopColor = r.colour;
+    line = { el: r.el, colour: r.colour, svg: svg, path: path, left: 0, w: 0 };
+    place();
+    draw(0);
+    body.appendChild(svg);
+  }
+  /* measured from the sides and the foot of the page, so a turned phone or a drawing that arrives late leaves the line inside the
+     page; every pull measures again */
+  function place() {
+    var a = line.el.getBoundingClientRect(), b = body.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    var low = b.height - (Math.round((a.top - b.top) * dpr) / dpr + 20), right = b.right - a.right, left = a.left - b.left;
+    if (line.w !== a.width || line.left !== left || line.low !== low) {
+      line.svg.style.left = left + 'px';
+      line.svg.style.bottom = low + 'px';
+      line.svg.style.width = 'calc(100% - ' + (left + right) + 'px)';
+      line.left = left; line.w = a.width; line.low = low;
+    }
+  }
+  function lineOn() {
+    if (!line) make();
+    if (!line) return;
+    place();
+    bent = true;
+    line.svg.style.opacity = 1;
+    line.el.style.borderTopColor = 'transparent';
+  }
+  function lineOff() {
+    if (!bent) return;
+    bent = false;
+    line.svg.style.opacity = 0;
+    line.el.style.borderTopColor = line.colour;
+  }
+  /* one curve, its two ends held; the top of the curve is under the finger, or in the middle for a trackpad */
+  var fingerX = null, down = false;
+  function draw(d) {
+    var at = fingerX === null ? 0.5 : Math.min(0.8, Math.max(0.2, (fingerX - line.left) / line.w));
+    var w = line.w, x = w * at, y = 20.5 - d;
+    line.path.setAttribute('d', 'M0 20.5Q' + (x / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + x.toFixed(1) + ' ' + y.toFixed(2) +
+      'Q' + ((x + w) / 2).toFixed(1) + ' ' + y.toFixed(2) + ' ' + w.toFixed(1) + ' 20.5');
+  }
+
+  /* one loop, alive only while the page is past its end */
+  var running = false, white = null, mode, depth, from, t0, peak, low, last, lastP, quiet;
+  function start() {
+    running = true; mode = 'follow'; depth = 0; peak = 0; last = quiet = performance.now(); lastP = null;
+    body.style.backgroundColor = PINK;
+    requestAnimationFrame(tick);
+  }
+  function stop() {
+    running = false;
+    lineOff();
+    if (!down) fingerX = null;
+    body.style.backgroundColor = white;
+  }
+  function tick(now) {
+    var p = pull(), foot = Math.max(0, p), dt = Math.max(0, Math.min(50, now - last));
+    last = now;
+    if (p !== lastP) { lastP = p; quiet = now; }
+    /* a bounce does not rest this long with no finger down: this is simply the end of the page */
+    else if (p && !down && now - quiet > 3000) { if (p > 0) restFoot += p; else restTop += p; stop(); return; }
+
+    if (mode === 'follow') {
+      peak = Math.max(peak, foot);
+      if (foot && !still.matches) {
+        if (!bent) lineOn();
+        depth += (MAX * (1 - Math.exp(-foot / REACH)) - depth) * (1 - Math.exp(-dt / 30));
+        if (bent) draw(depth);
+      }
+      /* let go: the finger has left, or, on a trackpad or after a flick, the page has begun to come back */
+      if (bent && !down && foot < peak - NEAR) { mode = 'spring'; from = depth; t0 = now; }
+    }
+    if (mode === 'spring') {
+      var s = Math.min(1, (now - t0) / SPRING);
+      draw(from * Math.pow(1 - s, 3) * Math.cos(2 * Math.PI * s));       /* once past straight, by about a sixth, then still */
+      if (s === 1) { mode = 'spent'; low = foot; lineOff(); }
+    } else if (mode === 'spent') {
+      low = Math.min(low, foot);
+      if (foot > low + 8) { mode = 'follow'; depth = 0; peak = foot; }     /* pulled again before the page got home */
+    }
+    if (!p && mode !== 'spring') { stop(); return; }
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll() { if (!running && pull()) start(); }
+  function onTouch(e) { down = true; fingerX = e.touches[0].clientX; }
+  function onLift(e) { if (!e.touches.length) down = false; }
+  function onSize() { restTop = restFoot = 0; }
+  var ON = [['scroll', onScroll], ['touchstart', onTouch], ['touchmove', onTouch], ['touchend', onLift], ['touchcancel', onLift], ['resize', onSize]];
+  var near = [false, false], on = false;
+  function listen(yes) {
+    if (yes === on) return;
+    on = yes; down = false;
+    ON.forEach(function (l) { window[yes ? 'addEventListener' : 'removeEventListener'](l[0], l[1], { passive: true }); });
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { near[e.target.am] = e.isIntersecting; });
+    if (!webkit) { root.classList.toggle('am-paper', near[0] || near[1]); return; }
+    if ((near[0] || near[1]) && white === null) {
+      /* the body's own colour, written on the body from here on: then a pull changes one colour, and WebKit does not work out the
+         style of the whole page again */
+      white = getComputedStyle(body).backgroundColor;
+      body.style.backgroundColor = white;
+    }
+    if (near[1] && !line) make();
+    listen(near[0] || near[1]);
+  }, { rootMargin: '50% 0px' });
+  ['top', 'bottom'].forEach(function (side, i) {
+    var m = document.createElement('i');
+    m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;left:0;' + side + ':0;width:1px;height:1px;pointer-events:none';
+    m.am = i;
+    body.appendChild(m);
+    io.observe(m);
+  });
+})();
 </script>
 <!-- site-menu end -->
 <!-- print-view begin -->
@@ -5073,14 +5267,17 @@ M.start();
    December 2026, "this print view is too narrow"). The title, the text, the figures, the boxes and the tables share its two edges.
    No width is named, so the column still fills the sheet when a reader prints at 75 percent or with the narrowest margins.
    Everything that sits in the side column on a screen is set in the column on paper, as a box, above the paragraph it belongs to.
-   Sizes are in rem: body text is 11.5pt, and captions, notes and small capitals follow it. */
+   Sizes are in rem: body text is 12pt, about 90 characters a line, and captions, notes and small capitals follow it. */
 /* 1. The sheet. No size is named, so the reader's own paper (A4 or US Letter) decides. A @page rule is for paper alone, so it stands
    outside @media print. No rule here is nested deeper than one level inside @media print, because the search index
    (build_search_index.py) skips print rules of that depth alone. */
+/* A reader can set the margins in the print dialog. Chrome then drops the margins named here and keeps the running title and the sheet
+   number. So each is a box 3mm high in the middle of the margin there is. In a margin under 3mm it goes off the edge of the
+   sheet, and never onto the text. */
 @page{
  margin:23mm 6mm 21mm;
- @top-center{content:var(--pv-title,"Artificial Minds");vertical-align:top;padding-top:11mm;font-family:var(--serif,serif);font-size:8.5pt;font-style:italic;color:#555}
- @bottom-center{content:counter(page) " of " counter(pages);vertical-align:top;padding-top:6mm;font-family:var(--serif,serif);font-size:8.5pt;color:#555}
+ @top-center{content:var(--pv-title,"Artificial Minds");height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;font-style:italic;color:#555}
+ @bottom-center{content:counter(page) " of " counter(pages);height:3mm;margin-top:auto;margin-bottom:auto;vertical-align:middle;line-height:1;font-family:var(--serif,serif);font-size:8.5pt;color:#555}
  /* empty boxes keep Chrome's own date, title and address away */
  @top-left{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-right{content:""}
 }
@@ -5091,7 +5288,7 @@ M.start();
 
 
 
- :root{font-size:11.5pt !important;--pv-col:100%;--pv-wide:100%;--pv-out:0px}
+ :root{font-size:12pt !important;--pv-col:100%;--pv-wide:100%;--pv-out:0px}
  html{background:#fff !important}
  body{background:none !important}
  html,body{margin:0 !important;padding:0 !important;max-width:none !important;width:auto !important;min-width:0 !important;min-height:0 !important;height:auto !important;overflow:visible !important}
@@ -5127,7 +5324,7 @@ M.start();
 
  /* 5. Headings. The rail labels of the screen become headings in the column. A heading keeps three lines of text with it */
  p,li,blockquote,dd{orphans:3;widows:3}
- h1,h2,h3,h4,.chap-num,.dek,.chap-tag,div.chapter,header.chapter,.part.leaf,.section.leaf:has(>.chap-num),.sect,.r-fig-title,.section-head,summary,.toc-label,nav.contents>.label{break-after:avoid;break-after:avoid-page;break-inside:avoid}
+ h1,h2,h3,h4,.chap-num,.dek,.chap-tag,div.chapter,header.chapter,.part.leaf,.section.leaf:has(>.chap-num):not(:has(.col p)),.sect:not(:has(.col p)),.r-fig-title,.section-head,summary,.toc-label,nav.contents>.label{break-after:avoid;break-after:avoid-page;break-inside:avoid}
  .leaf>.chap-num,.leaf>.shoulder,.leaf>.label,.leaf>.side,.leaf>.eyebrow{display:block !important;float:none !important;position:static !important;width:auto !important;text-align:left !important}
  .chapter{margin-top:2.6rem !important;padding-top:.8rem !important;border-top:.75pt solid var(--ink,#111)}
  .chap-num{margin:0 0 .3rem !important;padding:0 !important}
@@ -5163,7 +5360,7 @@ M.start();
  /* 7. Figures, boxes and rows stay in one piece */
  figure,blockquote,.quoted,.mail,.testimony,.placard,.gloss,.reply-check,.callouts li,.spot,.scene,.closer,.closer>*,.g4-row,.g4-word,[class*="card"]:not([class*="cards"]):not([class*="card-g"]),.cmp,.note,tr,.pv-end,nav.contents li,ol.toc>li{break-inside:avoid}
  figure{margin-top:1.2rem;margin-bottom:1.4rem}
- figcaption{break-before:avoid}
+ figcaption{break-before:avoid;break-inside:avoid}
  /* a drop cap stands a little above its line. The padding keeps the tip of the letter on the same sheet as the letter */
  .drop,.r-drop{padding-top:.4rem !important;margin-top:-.4rem !important}
  /* the same for the big quote mark of a quotation */
@@ -5175,15 +5372,18 @@ M.start();
  .pv-beside,.pv-short{break-inside:avoid}
  /* a table or box shorter than a sheet never splits (the script finds them). A longer table keeps three rows on either side of a cut */
  .pv-whole{break-inside:avoid !important}
+ /* a table or a box of cards that would leave half a sheet empty may run on to the next sheet, between two rows */
+ .pv-cut.pv-cut,.pv-cut.pv-cut :is(table,ul,.tbox,.figbox,.closer){break-inside:auto !important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
  tr.pv-keep{break-after:avoid;break-after:avoid-page}
  .pv-holds{display:flow-root}
  .gloss,.g4-word,.g4-head{break-after:avoid;break-after:avoid-page}
+ .gloss.pv-loose{break-after:auto}
  .spot.trio{display:flex !important;justify-content:center;gap:1rem}.spot.trio .trio-i{flex:0 0 7rem !important;width:7rem !important;max-width:none !important;margin:0 !important}
  .col .spot.pv-alone:not(.face){float:none !important;text-align:center;margin:.4rem 0 1rem !important}
  .col .spot.pv-alone:not(.face) :is(img,svg){margin:0 auto !important;width:8rem !important}
  thead{display:table-header-group}
  img,svg{max-width:100%}
- figure.mfig .figbox>:is(img,svg){max-height:122mm;object-fit:contain;object-position:left top}
+ figure.mfig .figbox>:is(img,svg){max-height:108mm;object-fit:contain;object-position:left top}
  figure,figure *,.sz,.sz *,.closer,.closer *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  /* a drawing that scrolls sideways on a phone fits the column on paper */
  .scroll{overflow:visible !important}.scroll>*{min-width:0 !important;max-width:100% !important}.scroll-note{display:none !important}
@@ -5425,7 +5625,7 @@ M.start();
   function sheetHeight(){ /* pixels of text on the first sheet and on the others. Letter in the Americas, A4 elsewhere */
     var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
     var mm=(/^America\/|^US\/|^Canada\/|Honolulu/.test(z)&&!/Sao_Paulo|Argentina|Buenos/.test(z))?279.4:297;
-    var h=SAFARI?[(mm-12.7)/.28222,(mm-12.7)/.28222]:[(mm-36)*96/25.4-4,(mm-44)*96/25.4-4];
+    var h=SAFARI?[(mm-12.7)/.28222,(mm-12.7)/.28222]:[(mm-36)*96/25.4-.5,(mm-44)*96/25.4-.5];
     h.wide=SAFARI?((mm>290?210:215.9)-12.7)/.28222:((mm>290?210:215.9)-12)*96/25.4;return h;}   /* a few pixels spare, so a sheet that is full here is not too full in print */
   var HEAD=/^(H[1-6]|SUMMARY)$/;
   function atoms(){ /* the stretches of the page that no sheet may end inside */
@@ -5436,7 +5636,7 @@ M.start();
         if(/^(SCRIPT|STYLE|TEMPLATE|BR)$/.test(e.tagName))return;
         var c=getComputedStyle(e);if(c.display==='none'||c.position==='absolute'||c.position==='fixed'||c.display==='contents')return;
         var r=e.getBoundingClientRect();if(r.height<1)return;
-        if(c.breakBefore==='page')out.brk.push(r.top+top);
+        if(c.breakBefore==='page')out.brk.push(r.top+top);if(c.breakAfter==='page')out.brk.push(r.bottom+top+1);
         var head=HEAD.test(e.tagName)||/avoid/.test(c.breakAfter);
         if(head&&!e.querySelector('p,h1,h2,h3'))return put(e,r.top,r.bottom-parseFloat(c.paddingBottom),1);
         if(e.matches('.pv-beside')){var s=e.querySelector('.spot').getBoundingClientRect();return put(e,r.top,Math.max(r.bottom,s.bottom));}
@@ -5462,9 +5662,12 @@ M.start();
     return {next:Math.min(s,lim),hole:lim-foot,el:el.el,over:el.b-lim};
   }
   function shrink(f,k){[].forEach.call(f.children,function(c){
-    if(c.tagName==='FIGCAPTION'||!c.offsetWidth)return;var w=c.getBoundingClientRect().width;hold(c,'style');
-    c.style.boxSizing='border-box';c.style.setProperty('width',w+'px','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
-    c.style.marginLeft=c.style.marginRight='auto';});}
+    if(/^(FIGCAPTION|P|H\d)$/.test(c.tagName)||!c.offsetWidth)return;var w=c.getBoundingClientRect().width;hold(c,'style');
+    /* a box keeps the width of the column and what is inside gets smaller, in the middle. A table fills the box */
+    var cs=getComputedStyle(c),box=parseFloat(cs.borderLeftWidth)>0||c.matches('table')||c.querySelector('table'),tab=c.matches('table')||c.querySelector('table'),pad=(w/k-w)/2;
+    c.style.boxSizing='border-box';c.style.setProperty('width',(box?w/k:w)+'px','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
+    if(box&&!tab){c.style.setProperty('padding-left',parseFloat(cs.paddingLeft)+pad+'px','important');c.style.setProperty('padding-right',parseFloat(cs.paddingRight)+pad+'px','important');}
+    if(!box)c.style.marginLeft=c.style.marginRight='auto';});}
   function move(n,parent,ref){var p=n.parentNode,s=n.nextSibling;undo.push(function(){p.insertBefore(n,s);});parent.insertBefore(n,ref);}
   /* what a figure may trade places with: a plain paragraph, a word note, or a small drawing's paragraph */
   function passable(p){
@@ -5478,15 +5681,20 @@ M.start();
     /* a figure already on this sheet gives up a little of its height, so that the next piece fits as well */
     here.forEach(function(g){var cp=g.querySelector('figcaption'),ink=g.getBoundingClientRect().height-(cp?cp.offsetHeight+10:0);
       [.96,.92,.88,.84,.8].forEach(function(k){if(ink*(1-k)>=c.over+4)offer((1-k)*60+4,function(){shrink(g,k);},g);});});
-    f=f.closest('figure,.closer,.fwrow')||f;
+    f=f.closest('.clip-sheetwrap')||f.closest('figure,.closer,.fwrow,.cards')||f;
     /* a chapter whose facts card would not fit under its title: the first sections start here, and the card comes after them */
     var card=f.closest('.leaf');card=card&&f.matches('.chap-num,.netside')&&card.querySelector(':scope>.netside');
     if(card&&!card.pvDone){var s=card,sum=card.previousElementSibling.getBoundingClientRect().bottom-f.getBoundingClientRect().top;
       for(var v=1;v<4;v++){var a1=s.nextElementSibling,b1=a1&&a1.nextElementSibling;if(!b1||!b1.matches('.col'))break;sum+=span(a1,b1)+30;s=b1;
         (function(to,g,w){offer(Math.max(0,c.hole-g)/H*100+5+w*2,function(){move(card,to.parentNode,to.nextSibling);},card);})(s,sum,v);}}
-    if(f.pvDone||!f.matches('figure,.closer,.scene,.fwrow'))return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,8);
+    /* a table that would leave a third of the sheet empty may run on, with three rows or more on either side of the cut */
+    var big=c.hole>.3*H,sib=HEAD.test(f.tagName)&&f.nextElementSibling,T=[f,sib].map(function(x){return x?x.matches('table')?x:x.querySelector('table'):null;}).filter(Boolean)[0];
+    if(big&&!f.pvDone&&T&&T.rows.length>6)offer(14,function(){mark(f.contains(T)?f:sib,'pv-cut');var R=T.rows,n=R.length;[0,1,2,n-3,n-2].concat(T.tHead?[3]:[]).forEach(function(i){mark(R[i],'pv-keep');});});
+    /* a word note may stand at the foot of the sheet, with its paragraph overleaf, when a third of the sheet would be empty */
+    if(big)all('.col .gloss:not(.pv-loose)',function(g){var q=g.getBoundingClientRect();if(q.bottom+scrollY<lim&&q.top+scrollY>=lim-c.hole-2)offer(12,function(){mark(g,'pv-loose');},g);});
+    if(f.pvDone||!f.matches('figure,.closer,.scene,.fwrow,.cards,.clip-sheetwrap'))return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
     var r=f.getBoundingClientRect(),fh=r.height,cap=f.querySelector('figcaption'),ch=cap&&cap.offsetWidth>f.offsetWidth*.6?cap.offsetHeight+10:0,
-      avail=lim-(r.top+scrollY)-10,sizes=f.matches('figure')&&!f.querySelector('.closer')?[1,.96,.92,.88,.84,.8,.77]:[1],inCol=f.parentNode.matches('.col');
+      avail=lim-(r.top+scrollY)-10,sizes=f.matches('figure,.clip-sheetwrap')&&!f.querySelector('.closer')?[1,.96,.92,.88,.84,.8,.77].concat(big?[.72,.67,.62]:[]):[1],inCol=f.parentNode.matches('.col');
     function spill(g){return g>c.hole&&g-c.hole+fh+50>H?60:0;}                /* it would not fit on the next sheet either */
     function tall(k){return ch+(fh-ch)*k;}
     function scaled(k,go){return function(){if(k<1)shrink(f,k);if(go)go();};}
@@ -5524,7 +5732,7 @@ M.start();
       (function(to,g){offer((c.hole-g)/H*100+4,function(){move(f,to,null);});})(n2,sum2);h=n2.nextElementSibling;n2=h&&h.nextElementSibling;m++;}
     /* a box of small cards as tall as a sheet may split between two rows of cards */
     if(f.matches('.closer.wide'))offer(c.hole/H*50,function(){mark(f,'pv-tall');});
-    return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,8);
+    return offers.sort(function(a,b){return a.cost-b.cost;}).slice(0,14);
   }
   function compose(){
     var at=[scrollX,scrollY],H=sheetHeight(),log=[],bs=document.body.getAttribute('style');
@@ -5540,8 +5748,8 @@ M.start();
         move(s,p,/drop/.test(p.className)?p.firstChild.nextSibling:p.firstChild);   /* after a drop cap, because Safari looks for the first letter first */
         mark(p,'pv-beside');if(!passable(p.nextElementSibling)||p.nextElementSibling.matches('.gloss'))mark(p,'pv-holds');});
       document.querySelectorAll('figure,.closer,.card').forEach(function(f){if(f.offsetHeight>H[1]*.98)mark(f,'pv-tall');});
-      all('table,dl,.tbox,.figbox,.pcard,.sgrid,.paper,.notebox,.panel',function(f){if(f.offsetHeight>30&&f.offsetHeight<H[1]*.98)mark(f,'pv-whole');});
-      /* a longer table keeps its header, and three rows on either side of a cut unless its rows are very tall */
+      all('table,dl,.tbox,.figbox,.pcard,.sgrid,.paper,.notebox,.panel,.grail',function(f){if(f.rows&&f.rows.length>10&&!f.closest('figure,.tbox,.closer,.figbox'))return;if(f.offsetHeight>30&&f.offsetHeight<H[1]*(f.tagName==='DL'?.5:.98))mark(f,'pv-whole');});
+      /* a table of more than ten rows in an appendix may run on. A longer table keeps its header, and three rows on either side of a cut unless its rows are very tall */
       all('table',function(t){var R=t.rows,n=R.length,k=n>7&&!t.matches('.pv-whole')&&span(R[0],R[3])<H[1]*.26;
         if(n>1&&!t.tHead&&!R[0].querySelector('td'))mark(R[0],'pv-keep');
         if(k)[t.tHead?1:0,t.tHead?2:1,n-3,n-2].forEach(function(i){mark(R[i],'pv-keep');});});
@@ -5549,14 +5757,16 @@ M.start();
       document.querySelectorAll('.col p,.col li').forEach(function(q){var l=parseFloat(getComputedStyle(q).lineHeight)||20;if(q.offsetHeight&&q.offsetHeight<l*5.6)mark(q,'pv-short');});
       document.querySelectorAll('.col>p').forEach(function(q){var x=q.nextElementSibling;if(x&&!x.matches('figure')&&/:\s*[\d,]*$/.test(q.textContent))mark(q,'pv-lead');});
       /* how bad a sheet and the one after it look: big holes count for much more than small ones */
-      function pain(S,q){var w=cut(S,q.next,H[1]),u=100/H[1];return Math.pow(q.hole*u,2)+(w?Math.pow(w.hole*u,2):0);}
+      /* and the same for a sheet a line and a half shorter: a piece that fits by a hair here may miss on paper and leave a hole */
+      function pain(S,q,y0,h){var w=cut(S,q.next,H[1]),l=cut(S,y0,h-36),u=100/H[1];return Math.pow(q.hole*u,2)+(w?Math.pow(w.hole*u,2):0)+(l?Math.pow(Math.max(0,l.hole*u-20),2)*.7:0);}
       var A=atoms(),y=A.length?A[0].a:0,n=0,tries=0,c;
       while((c=cut(A,y,H[n?1:0]))&&n<200){
-        if(c.hole>H[1]*.11&&tries<3){
+        var near=cut(A,y,H[n?1:0]-36),risk=near&&near.hole>H[1]*.33&&near.hole>c.hole+H[1]*.1;
+        if((c.hole>H[1]*.11||risk)&&tries<4){
           /* try each cure, look at this sheet and the next one, take the cure back, and keep the best */
-          var hs=H[n?1:0],best=null,least=pain(A,c)*.9,B,d;tries++;
-          fix(c,y,hs).forEach(function(o){var mark=undo.length;o.go();B=atoms();d=cut(B,y,hs);
-            var p=d?pain(B,d)+o.cost*6:o.cost*6;if(p<least){least=p;best=o;}
+          var hs=H[n?1:0],best=null,least=pain(A,c,y,hs)*.9,B,d;tries++;
+          (risk?fix(near,y,hs-36):fix(c,y,hs)).forEach(function(o){var mark=undo.length;o.go();B=atoms();d=cut(B,y,hs);
+            var p=d?pain(B,d,y,hs)+o.cost*6:o.cost*6;if(p<least){least=p;best=o;}
             while(undo.length>mark)undo.pop()();});
           if(best){best.go();A=atoms();best.f.pvDone=1;(function(f){undo.push(function(){delete f.pvDone;});})(best.f);continue;}
         }
