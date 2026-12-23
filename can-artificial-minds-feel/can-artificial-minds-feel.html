@@ -182,7 +182,10 @@ svg.ff{--ff-root:19;--ff-max:99;overflow:visible;max-width:calc(var(--ff-w) * 1r
 @media (max-width:430px){svg.ff{--ff-root:17}}
 @media (max-width:374px){svg.ff{--ff-max:19.29}}
 @media (max-width:359px){svg.ff{--ff-max:16.94}}
-@media print{svg.ff{--ff-root:14;--ff-max:99}}
+/* print: 16 is the 12pt base of the print rules in px, so lettering prints at caption size. 23 December 2026 */
+@media print{svg.ff{--ff-root:16;--ff-max:99}}
+/* print: a figure made smaller to fit its sheet stays flush left, 23 December 2026 */
+@media print{.figbox:has(>svg.ff){margin-left:0 !important}}
 .ff text{font-size:calc(var(--t-small) * var(--ff-vb) / (min(var(--ff-w), var(--ff-max)) * var(--ff-root)))}
 .ff .ff-mid{text-anchor:middle}
 .ff .ff-red{fill:var(--c-red)}
@@ -1574,7 +1577,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <div class="col">
       <figure class="mfig" id="fig-1">
         <div class="figbox">
-        <svg class="ff" style="--ff-w:18.96;--ff-vb:1052;--ff-sw:3" viewBox="15 15 1052 1001.5" role="img" aria-labelledby="fig-1-alt">
+        <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:18.96;--ff-vb:1052;--ff-sw:3" viewBox="15 15 1052 1001.5" role="img" aria-labelledby="fig-1-alt">
           <title id="fig-1-alt">One frozen model at the top, five instances stamped from it below, with the fourth marked as the one writing the current reply</title>
           <path class="ff-rule" d="M91.5 256V949.5Q91.5 964.5 106.5 964.5H195.5M91.5 358H195.5M91.5 509.5H195.5M91.5 661H195.5M91.5 812.5H195.5"/>
           <rect class="ff-line ff-pale" x="17" y="17" width="1047.5" height="239" rx="36"/>
@@ -1610,7 +1613,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <div class="col">
       <figure class="mfig" id="fig-2">
         <div class="figbox">
-        <svg class="ff" style="--ff-w:16.63;--ff-vb:716;--ff-sw:2.7" viewBox="29 10 716 1132" role="img" aria-labelledby="fig-2-alt">
+        <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:16.63;--ff-vb:716;--ff-sw:2.7" viewBox="29 10 716 1132" role="img" aria-labelledby="fig-2-alt">
           <title id="fig-2-alt">Two turns of one chat side by side; a copy of the chat passes to the second turn, where a different instance reads the complaint</title>
           <rect class="ff-line" x="30.5" y="11.5" width="713" height="360" rx="32"/>
           <path class="ff-rule" d="M30.5 94.5H743.5"/>
@@ -1649,7 +1652,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <div class="col">
       <figure class="mfig" id="fig-3">
         <div class="figbox">
-        <svg class="ff" style="--ff-w:17.37;--ff-vb:1154;--ff-sw:4" viewBox="21 40 1154 650" role="img" aria-labelledby="fig-3-alt">
+        <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:17.37;--ff-vb:1154;--ff-sw:4" viewBox="21 40 1154 650" role="img" aria-labelledby="fig-3-alt">
           <title id="fig-3-alt">One unbroken band for a human above, five short separated flashes for an artificial mind below, along a line marked time</title>
           <text x="24" y="87.5">A human, as humans experience it</text>
           <rect class="ff-line ff-pale" x="23" y="136" width="1149" height="91" rx="18"/>
@@ -1674,7 +1677,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     <div class="col">
       <figure class="mfig" id="fig-4">
         <div class="figbox">
-        <svg class="ff" style="--ff-w:19.92;--ff-vb:1003;--ff-sw:3" viewBox="14 14 1003 1054" role="img" aria-labelledby="fig-4-alt">
+        <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:19.92;--ff-vb:1003;--ff-sw:3" viewBox="14 14 1003 1054" role="img" aria-labelledby="fig-4-alt">
           <title id="fig-4-alt">Three chat windows in a row; notes kept by the app from the first two are carried by arrows into the top of the third</title>
           <rect class="ff-line" x="15.5" y="15.5" width="476" height="526" rx="34"/>
           <path class="ff-rule" d="M15.5 160.5H491.5"/>
@@ -1991,7 +1994,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <p class="r-body">Side by side one last time: a human has experience but no self that can be found. An artificial mind has a self made of language, and no way for anyone to know whether there is experience behind it. The temptation is to settle the pair one way or the other: to say the two must be the same thing underneath, or that they are obviously nothing alike. There is no proof for either view. The question stays open.</p>
       <figure class="mfig" id="fig-5">
         <div class="figbox">
-        <svg class="ff" style="--ff-w:14.31;--ff-vb:960.7;--ff-sw:4" viewBox="62 45 960.7 1000" role="img" aria-labelledby="fig-5-alt">
+        <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:14.31;--ff-vb:960.7;--ff-sw:4" viewBox="62 45 960.7 1000" role="img" aria-labelledby="fig-5-alt">
           <title id="fig-5-alt">Two overlapping circles, one for a human and one for an artificial mind, with only the overlap shaded</title>
           <path class="ff-lens" d="M542.4 269.1A300.5 300.5 0 0 1 542.4 753.9A300.5 300.5 0 0 1 542.4 269.1Z"/>
           <circle class="ff-line ff-open" cx="364.7" cy="511.5" r="300.5"/>
