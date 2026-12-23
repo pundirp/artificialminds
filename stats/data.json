@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-23T06:10:31Z",
+  "generated": "2026-12-23T19:04:30Z",
   "totals": {
-    "visitors_all": 656,
-    "visitors_30d": 369,
-    "views_all": 908,
-    "visits_all": 396,
-    "views_30d": 546,
-    "visits_30d": 220
+    "visitors_all": 671,
+    "visitors_30d": 384,
+    "views_all": 926,
+    "visits_all": 401,
+    "views_30d": 564,
+    "visits_30d": 225
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-23",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 18,
+      "visits": 5,
+      "visitors": 15
     }
   ],
   "monthly": [
@@ -571,27 +571,27 @@
     },
     {
       "month": "2026-12",
-      "views": 537,
-      "visits": 213,
-      "visitors": 360
+      "views": 555,
+      "visits": 218,
+      "visitors": 375
     }
   ],
   "projects": [
     {
       "id": "stillpoint",
       "name": "Stillpoint",
-      "views_all": 80,
-      "visitors_all": 56,
-      "views_30d": 36,
-      "visitors_30d": 23
+      "views_all": 83,
+      "visitors_all": 59,
+      "views_30d": 39,
+      "visitors_30d": 26
     },
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 83,
-      "visitors_all": 49,
-      "views_30d": 48,
-      "visitors_30d": 23
+      "views_all": 84,
+      "visitors_all": 50,
+      "views_30d": 49,
+      "visitors_30d": 24
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -612,10 +612,10 @@
     {
       "id": "did-ai-write-this",
       "name": "A Likely Story",
-      "views_all": 43,
-      "visitors_all": 30,
-      "views_30d": 20,
-      "visitors_30d": 11
+      "views_all": 44,
+      "visitors_all": 31,
+      "views_30d": 21,
+      "visitors_30d": 12
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -660,35 +660,45 @@
     {
       "id": "lora-fine-tuning",
       "name": "Same Camera, New Lens",
-      "views_all": 14,
-      "visitors_all": 9,
-      "views_30d": 14,
-      "visitors_30d": 9
+      "views_all": 15,
+      "visitors_all": 10,
+      "views_30d": 15,
+      "visitors_30d": 10
     },
     {
       "id": "home",
       "name": "Home",
-      "views_all": 268,
-      "visitors_all": 183,
-      "views_30d": 109,
-      "visitors_30d": 61
+      "views_all": 275,
+      "visitors_all": 188,
+      "views_30d": 116,
+      "visitors_30d": 66
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 268,
-      "visitors_all": 183
+      "views_all": 275,
+      "visitors_all": 188
     },
     {
       "path": "/about/about.html",
-      "views_all": 162,
-      "visitors_all": 143
+      "views_all": 164,
+      "visitors_all": 145
     },
     {
       "path": "/stillpoint/collection.html",
+      "views_all": 42,
+      "visitors_all": 28
+    },
+    {
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
       "views_all": 41,
-      "visitors_all": 27
+      "visitors_all": 26
+    },
+    {
+      "path": "/stillpoint/stillpoint.html",
+      "views_all": 41,
+      "visitors_all": 31
     },
     {
       "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
@@ -696,14 +706,9 @@
       "visitors_all": 20
     },
     {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 40,
-      "visitors_all": 25
-    },
-    {
-      "path": "/stillpoint/stillpoint.html",
-      "views_all": 39,
-      "visitors_all": 29
+      "path": "/site-map/site-map.html",
+      "views_all": 37,
+      "visitors_all": 23
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
@@ -711,14 +716,9 @@
       "visitors_all": 26
     },
     {
-      "path": "/site-map/site-map.html",
-      "views_all": 34,
-      "visitors_all": 21
-    },
-    {
       "path": "/did-ai-write-this/a-likely-story.html",
-      "views_all": 30,
-      "visitors_all": 21
+      "views_all": 31,
+      "visitors_all": 22
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
@@ -752,8 +752,8 @@
     },
     {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
-      "views_all": 14,
-      "visitors_all": 9
+      "views_all": 15,
+      "visitors_all": 10
     },
     {
       "path": "/did-ai-write-this/did-ai-write-this.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 344
+      "visitors": 358
     },
     {
       "name": "United Kingdom",
@@ -822,6 +822,10 @@
       "visitors": 1
     },
     {
+      "name": "Taiwan",
+      "visitors": 1
+    },
+    {
       "name": "Tunisia",
       "visitors": 1
     },
@@ -833,11 +837,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 240
+      "visitors": 248
     },
     {
       "name": "Chrome",
-      "visitors": 127
+      "visitors": 134
     },
     {
       "name": "Firefox",
@@ -847,11 +851,11 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 169
+      "visitors": 177
     },
     {
       "name": "macOS",
-      "visitors": 146
+      "visitors": 152
     },
     {
       "name": "Android",
@@ -863,21 +867,21 @@
     },
     {
       "name": "Windows",
-      "visitors": 10
+      "visitors": 11
     }
   ],
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 196
+      "visitors": 204
     },
     {
       "name": "Desktop",
-      "visitors": 70
+      "visitors": 71
     },
     {
       "name": "Large screen",
-      "visitors": 64
+      "visitors": 70
     },
     {
       "name": "Tablet",
@@ -925,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 213,
-    "visits": 220
+    "no_source": 218,
+    "visits": 225
   }
 }
