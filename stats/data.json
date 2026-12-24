@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-24T06:17:48Z",
+  "generated": "2026-12-24T18:51:52Z",
   "totals": {
-    "visitors_all": 675,
-    "visitors_30d": 387,
-    "views_all": 926,
-    "visits_all": 401,
-    "views_30d": 564,
-    "visits_30d": 225
+    "visitors_all": 676,
+    "visitors_30d": 388,
+    "views_all": 931,
+    "visits_all": 406,
+    "views_30d": 568,
+    "visits_30d": 229
   },
   "daily": [
     {
@@ -539,13 +539,15 @@
     },
     {
       "day": "2026-12-23",
-      "views": 18,
-      "visits": 5,
+      "views": 22,
+      "visits": 9,
       "visitors": 19
     },
     {
       "day": "2026-12-24",
-      "visitors": 0
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "monthly": [
@@ -569,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 555,
-      "visits": 218,
-      "visitors": 379
+      "views": 560,
+      "visits": 223,
+      "visitors": 380
     }
   ],
   "projects": [
@@ -586,9 +588,9 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 84,
+      "views_all": 85,
       "visitors_all": 51,
-      "views_30d": 49,
+      "views_30d": 50,
       "visitors_30d": 25
     },
     {
@@ -610,9 +612,9 @@
     {
       "id": "did-ai-write-this",
       "name": "A Likely Story",
-      "views_all": 44,
+      "views_all": 45,
       "visitors_all": 32,
-      "views_30d": 21,
+      "views_30d": 22,
       "visitors_30d": 13
     },
     {
@@ -628,7 +630,7 @@
       "name": "A Salon of Witnesses",
       "views_all": 50,
       "visitors_all": 38,
-      "views_30d": 28,
+      "views_30d": 27,
       "visitors_30d": 16
     },
     {
@@ -666,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 275,
-      "visitors_all": 190,
-      "views_30d": 116,
-      "visitors_30d": 68
+      "views_all": 278,
+      "visitors_all": 191,
+      "views_30d": 119,
+      "visitors_30d": 69
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 275,
-      "visitors_all": 190
+      "views_all": 278,
+      "visitors_all": 191
     },
     {
       "path": "/about/about.html",
@@ -684,14 +686,14 @@
       "visitors_all": 145
     },
     {
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
+      "views_all": 42,
+      "visitors_all": 27
+    },
+    {
       "path": "/stillpoint/collection.html",
       "views_all": 42,
       "visitors_all": 28
-    },
-    {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 41,
-      "visitors_all": 27
     },
     {
       "path": "/stillpoint/stillpoint.html",
@@ -715,7 +717,7 @@
     },
     {
       "path": "/did-ai-write-this/a-likely-story.html",
-      "views_all": 31,
+      "views_all": 32,
       "visitors_all": 23
     },
     {
@@ -777,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 362
+      "visitors": 363
     },
     {
       "name": "United Kingdom",
@@ -839,7 +841,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 135
+      "visitors": 136
     },
     {
       "name": "Firefox",
@@ -865,7 +867,7 @@
     },
     {
       "name": "Windows",
-      "visitors": 11
+      "visitors": 12
     }
   ],
   "sizes": [
@@ -875,7 +877,7 @@
     },
     {
       "name": "Desktop",
-      "visitors": 71
+      "visitors": 72
     },
     {
       "name": "Large screen",
@@ -927,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 218,
-    "visits": 225
+    "no_source": 222,
+    "visits": 229
   }
 }
