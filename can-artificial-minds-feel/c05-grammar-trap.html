@@ -605,6 +605,8 @@ p.close{border-top-color:transparent}
 button.tok{border-radius:8px 8px 0 0}
 .tray-item{border-radius:8px 8px 0 0}
 /* ===== end of round 9 audit fixes ===== */
+/* a sentence that takes the focus after its word is lifted: the ring follows the words and has round corners, 23 December 2026 */
+.sent:focus-visible{width:fit-content;border-radius:4px;outline-offset:4px}
 </style>
 <style>
 /* site-menu begin */
@@ -1842,6 +1844,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     var fromRect = btn.getBoundingClientRect();
     var btnFont = fontOf(btn);
     var before = rects(p);
+    var hadFocus = (document.activeElement === btn);
 
     /* the word goes into the tray before the new token positions are measured,
        and after the old ones. On a wide screen the tray is its own column, so
@@ -1852,6 +1855,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     var item = trayAdd(word);
 
     render(p, line.after, i);
+    /* the button is gone, so focus moves to its sentence. A screen reader reads what is left, and Tab goes on
+       to the next word, or to Put them back after the last one. 23 December 2026 */
+    if(hadFocus){ p.setAttribute("tabindex", "-1"); p.focus({preventScroll:true}); }
     var after = rects(p);
 
     if(!reduced){

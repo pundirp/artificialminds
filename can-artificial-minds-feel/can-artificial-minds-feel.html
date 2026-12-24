@@ -186,6 +186,8 @@ svg.ff{--ff-root:19;--ff-max:99;overflow:visible;max-width:calc(var(--ff-w) * 1r
 @media print{svg.ff{--ff-root:16;--ff-max:99}}
 /* print: a figure made smaller to fit its sheet stays flush left, 23 December 2026 */
 @media print{.figbox:has(>svg.ff){margin-left:0 !important}}
+/* print: a figure the print view makes a little smaller to fit its sheet keeps its lettering at caption size, 23 December 2026 */
+@media print{.figbox[style*="zoom: 0.96"]>svg.ff{--ff-root:15.36}.figbox[style*="zoom: 0.92"]>svg.ff{--ff-root:14.72}.figbox[style*="zoom: 0.88"]>svg.ff{--ff-root:14.08}}
 .ff text{font-size:calc(var(--t-small) * var(--ff-vb) / (min(var(--ff-w), var(--ff-max)) * var(--ff-root)))}
 .ff .ff-mid{text-anchor:middle}
 .ff .ff-red{fill:var(--c-red)}
@@ -1888,7 +1890,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <figure class="mfig" id="fig-2">
         <div class="figbox">
         <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:16.63;--ff-vb:716;--ff-sw:2.7" viewBox="29 10 716 1132" role="img" aria-labelledby="fig-2-alt">
-          <title id="fig-2-alt">Two turns of one chat side by side; a copy of the chat passes to the second turn, where a different instance reads the complaint</title>
+          <title id="fig-2-alt">Two turns of one chat, one above the other; a copy of the chat passes to the second turn, where a different instance reads the complaint</title>
           <rect class="ff-line" x="30.5" y="11.5" width="713" height="360" rx="32"/>
           <path class="ff-rule" d="M30.5 94.5H743.5"/>
           <rect class="ff-bar" x="81" y="131" width="495" height="19.5" rx="9.75"/>
@@ -1952,7 +1954,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <figure class="mfig" id="fig-4">
         <div class="figbox">
         <svg class="ff" preserveAspectRatio="xMinYMin meet" style="--ff-w:19.92;--ff-vb:1003;--ff-sw:3" viewBox="14 14 1003 1054" role="img" aria-labelledby="fig-4-alt">
-          <title id="fig-4-alt">Three chat windows in a row; notes kept by the app from the first two are carried by arrows into the top of the third</title>
+          <title id="fig-4-alt">Two chat windows side by side above a third; notes kept by the app from the first two are carried by arrows into the top of the third</title>
           <rect class="ff-line" x="15.5" y="15.5" width="476" height="526" rx="34"/>
           <path class="ff-rule" d="M15.5 160.5H491.5"/>
           <rect class="ff-bar" x="59" y="200.5" width="390" height="21" rx="9.5"/>

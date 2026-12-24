@@ -154,7 +154,7 @@
       var chapterOf = [], cur = null;
       heads.forEach(function (h) { if (h.ch) cur = h; chapterOf.push(cur); });
       var page = {
-        id: p.id, title: p.t, url: p.u, kind: p.k, order: order, num: p.n || (parent && parent.n) || '', prose: p.k !== 'pictures' && p.u !== '404.html',
+        id: p.id, title: p.t, tbreak: p.tb || 0, url: p.u, kind: p.k, order: order, num: p.n || (parent && parent.n) || '', prose: p.k !== 'pictures' && p.u !== '404.html',
         context: parent ? (p.l ? p.l + ' \u00b7 ' : '') + parent.t : '',
         ftitle: fold(p.t), lines: [], tset: Object.create(null), oset: Object.create(null)
       };
@@ -916,6 +916,8 @@
        every title starts at the same place (11 December 2026) */
     '.amc-head{display:grid;grid-template-columns:1.9rem minmax(0,1fr);column-gap:.55rem;align-items:start}',
     '.amc-pn{font:var(--w-regular,400) var(--t-lead,1.12rem)/var(--lh-head,1.25) var(--serif);color:var(--ink-faint,var(--c-grey,#666666));text-align:right;white-space:nowrap;text-box:trim-start cap alphabetic}',
+    /* the second part of a title in two parts starts on its own line, as on the site map (23 December 2026) */
+    '.ams-t2{display:block}',
     '.amc-rows{margin:.7rem 0 0 2.45rem}',
     '.amc-row{padding:.3rem 0}',
     '.amc-row + .amc-row{border-top:1px solid var(--hairline,var(--c-hairline,#ececec))}',
@@ -1522,7 +1524,14 @@
     h.id = 'ams-g' + (++gid);
     var a = el('a');
     a.href = g.p.url;
-    marked(a, g.p.title, E.spans(g.p.ftitle, lastPlan), false);
+    /* 23 December 2026: tbreak is the place where a title's second part starts (tb in the index; 0 for a title in one part) */
+    var ts = E.spans(g.p.ftitle, lastPlan), tb = g.p.tbreak;
+    marked(a, tb ? g.p.title.slice(0, tb) : g.p.title, ts, false);
+    if (tb) {
+      var t2 = el('span', 'ams-t2');
+      marked(t2, g.p.title.slice(tb), ts.map(function (s) { return [s[0] - tb, s[1] - tb]; }), false);
+      a.appendChild(t2);
+    }
     h.appendChild(a);
     tw.appendChild(h);
     if (g.p.context) {

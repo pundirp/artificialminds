@@ -803,10 +803,14 @@ figure.wide{clear:both}
 .lap .lc3,.lap .lc4{border-left:1px solid var(--c-hairline);padding-left:.8rem}
 /* Round 25: the count in words, then its bar under it */
 .bk-n{margin:0 0 .3rem}
+/* Figure E, bars: the first column has no rule and no inset, so its bar space gives up the same width here.
+   Equal spaces keep the three bars on one scale (23 December 2026) */
+.lap .lc2 .bk-line{padding-right:calc(.8rem + 1px)}
 .bk-bar{display:block;height:.85rem;background:var(--c-fill);border:1px solid var(--c-ink)}
 @media (max-width:560px){
   .lap{display:block}
   .lap .lc3,.lap .lc4{border-left:0;padding-left:0}
+  .lap .lc2 .bk-line{padding-right:0}
   .lap-h.lc3,.lap-h.lc4{margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--c-hairline)}
 }
 /* The scores in 1.1: three bars, and their names under them in three columns of the same width */

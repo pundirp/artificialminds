@@ -1419,6 +1419,15 @@ section.appx table.guide th[scope=row] .rag-n{font-variant-numeric:tabular-nums;
 #fig-follow-edges .fe-pair,#fig-follow-edges .fe-recv{column-gap:.35rem}
 #fig-follow-edges .fe-region{border-radius:11px}
 }
+/* Figure 9 on the narrowest phones: a shorter link and tighter tiles, so "placed" stays inside the dashed frame and "September" inside its pink tile (23 December 2026) */
+@media (max-width:359.98px){
+#fig-follow-edges .fe-grid{grid-template-columns:minmax(0,.62fr) 3rem minmax(0,1fr)}
+#fig-follow-edges .fe-same span{left:var(--fe-in)}
+#fig-follow-edges .fe-edge span{margin-left:.3rem}
+#fig-follow-edges .fe-pair,#fig-follow-edges .fe-recv{column-gap:.25rem}
+#fig-follow-edges .fe-pair .fe-card{padding:2px}
+#fig-follow-edges .fe-pair .fe-txt{padding-left:0;padding-right:0}
+}
 
 /* fig-lost-label */
 /* fixed width from 561px up: the original drawing's 22rem plus about a tenth, centred, caption under it */
@@ -4006,7 +4015,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
 <section class="section leaf">
   <div class="col">
-    <div class="spot primary"><picture><source type="image/webp" srcset="feeding-agent-art/17-carbon-envelope.webp"><img src="feeding-agent-art/17-carbon-envelope.webp" width="1254" height="1254" alt="The sandwich emblem is copied perfectly, but the envelope bears a loaf of bread." loading="lazy" decoding="async"></picture></div>
+    <div class="spot primary"><picture><source type="image/webp" srcset="feeding-agent-art/17-carbon-envelope.webp"><img src="feeding-agent-art/17-carbon-envelope.webp" width="1254" height="1254" alt="A drawing of a sandwich and an exact copy of the drawing sit in an envelope, with black carbon paper between them. A loaf of bread is drawn on the envelope." loading="lazy" decoding="async"></picture></div>
     <p class="drop lede"><span class="lead">A change that</span> fixes the reply to Madeleine can break the replies to other customers. So the team built an <strong>evaluation set</strong>: past requests from real customers, each with a correct reply that a person wrote.<sup class="ref"><a href="#src-anthropic-evals">69</a></sup> Madeleine’s email is one of them. The team kept an unchanged copy of the company’s data. After every change to the agent, the team tested it on the whole set against that same data.</p>
     <span class="gloss"><span class="d"><b>Evaluation set</b>An evaluation set is a collection of past requests, each with a correct answer that a person wrote.</span><span class="d"><b>Faithfulness</b>Faithfulness is a score for the share of claims in the reply that the chunks in the context back up.</span></span>
 

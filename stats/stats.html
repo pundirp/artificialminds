@@ -46,16 +46,18 @@
     padding:clamp(1.6rem,4vw,3.2rem) clamp(1.1rem,4vw,2.6rem) clamp(3rem,7vw,5rem);
   }
 
-  /* ---------- the way back, quiet but always there ---------- */
+  /* ---------- the way back, quiet but always there ----------
+     23 December 2026: the back link, the small labels and the chart's axis words
+     take the lighter grey --dim, so they can be read on this ground. */
   .backlink{
     font-family:var(--sans);
     font-size:.66rem;
     letter-spacing:.24em;
     text-transform:uppercase;
-    color:var(--faint);
+    color:var(--dim);
     text-decoration:none;
   }
-  .backlink:hover,.backlink:focus-visible{color:var(--dim)}
+  .backlink:hover,.backlink:focus-visible{color:var(--ink)}
   .backlink:focus-visible{outline:1px solid var(--faint);outline-offset:5px}
   .backlink .ar{margin-right:.55em}
 
@@ -125,8 +127,10 @@
     font-size:.6rem;
     letter-spacing:.22em;
     text-transform:uppercase;
-    color:var(--faint);
+    color:var(--dim);
   }
+  /* 23 December 2026: hidden until the numbers are in, also with JavaScript off */
+  .stats[hidden],.legend[hidden]{display:none}
   .stat.quiet .n{color:var(--dim);font-size:clamp(1.5rem,4.4vw,2.1rem)}
 
   /* ---------- charts ---------- */
@@ -140,7 +144,7 @@
     font-size:.6rem;
     letter-spacing:.2em;
     text-transform:uppercase;
-    color:var(--faint);
+    color:var(--dim);
     margin-top:1.4rem;
   }
   .legend i{
@@ -211,7 +215,7 @@
     font-size:.6rem;
     letter-spacing:.22em;
     text-transform:uppercase;
-    color:var(--faint);
+    color:var(--dim);
     margin:0 0 .6rem;
   }
   @media (max-width:719px){
@@ -226,7 +230,7 @@
     font-size:.62rem;
     letter-spacing:.2em;
     text-transform:uppercase;
-    color:var(--faint);
+    color:var(--dim);
   }
 </style>
 <!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
@@ -255,10 +259,10 @@ html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
   <section id="s-time">
     <h2>Visits over time</h2>
     <div class="stats" id="time-stats" hidden>
-      <div class="stat"><span class="n" id="t-views-all">0</span><span class="c">Page views, all time</span></div>
-      <div class="stat"><span class="n" id="t-visitors-all">0</span><span class="c">Visits, all time</span></div>
-      <div class="stat quiet"><span class="n" id="t-views-30">0</span><span class="c">Page views, last 30 days</span></div>
-      <div class="stat quiet"><span class="n" id="t-visitors-30">0</span><span class="c">Visits, last 30 days</span></div>
+      <div class="stat"><span class="n" id="t-views-all"></span><span class="c">Page views, all time</span></div>
+      <div class="stat"><span class="n" id="t-visitors-all"></span><span class="c">Visits, all time</span></div>
+      <div class="stat quiet"><span class="n" id="t-views-30"></span><span class="c">Page views, last 30 days</span></div>
+      <div class="stat quiet"><span class="n" id="t-visitors-30"></span><span class="c">Visits, last 30 days</span></div>
     </div>
     <p class="hint" id="h-time" hidden>Hover over the chart, or tap it, to see the page views and visits for any day.</p>
     <div class="chart timeline" id="c-time"></div>
@@ -337,7 +341,7 @@ html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
     opts = opts || {};
     var t = el("text", {
       x: x, y: y,
-      fill: opts.fill || FAINT,
+      fill: opts.fill || DIM,
       "font-family": SANS,
       "font-size": opts.size || 9.5,
       "letter-spacing": opts.track || "0.16em",

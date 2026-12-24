@@ -203,6 +203,8 @@ footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration-color:var
    title's. */
 .pn{line-height:.8;color:var(--ink);text-align:right;white-space:nowrap;text-box:trim-both cap alphabetic}
 .pt{margin:0;text-wrap:balance;text-box:trim-start cap alphabetic}
+/* 23 December 2026: the second part of a title (7 and 12) starts on its own line at every width, as in the menu. */
+.pt2{display:block}
 .when{margin:.3rem 0 0;color:var(--ink-mid);line-height:1.35}
 
 .blurb{margin:.75rem 0 0 calc(var(--hang) + .75rem);color:var(--ink-soft);line-height:var(--lh-small)}
@@ -1456,7 +1458,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   <div class="head">
     <span class="pn" aria-hidden="true"><span class="pd">7</span></span>
     <div>
-      <h2 class="pt"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html">Who Killed Aldous Finch? A Transformer Explainer</a></h2>
+      <h2 class="pt"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html">Who Killed Aldous Finch? <span class="pt2">A Transformer Explainer</span></a></h2>
       <p class="when t-label">July 2026</p>
     </div>
   </div>
@@ -1609,7 +1611,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   <div class="head">
     <span class="pn" aria-hidden="true"><span class="pd">12</span></span>
     <div>
-      <h2 class="pt"><a href="../lora-fine-tuning/same-camera-new-lens.html">Same Camera, New Lens LoRA Fine‑Tuning</a></h2>
+      <h2 class="pt"><a href="../lora-fine-tuning/same-camera-new-lens.html">Same Camera, New Lens <span class="pt2">LoRA Fine‑Tuning</span></a></h2>
       <p class="when t-label">November 2026</p>
     </div>
   </div>

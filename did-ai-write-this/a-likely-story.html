@@ -750,6 +750,8 @@ h2#appendix + h3.apx{margin-top:var(--s3);border-top-color:var(--rule)}
   #ratefig > svg .sv-label,#ratefig > svg .sv-12,#ratefig > svg .sv-13{font-size:16.6px}
   #ratefig > svg .sv-label{letter-spacing:.04em}
   #ratefig > .figtitle{margin-left:.5rem;margin-right:.5rem}
+  /* rate chart: the last axis label, 20%, may reach into the frame's padding, so its percent sign is whole on a phone (23 December 2026) */
+  #ratefig > svg{overflow:visible}
   /* the watermark table: each row wraps, with what is known under the name */
   .tbox table,.tbox tbody{display:block}
   .tbox tr{display:grid;grid-template-columns:minmax(0,1fr) 5.4rem;border-bottom:1px solid var(--rule)}

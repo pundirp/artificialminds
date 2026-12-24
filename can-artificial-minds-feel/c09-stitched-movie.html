@@ -1638,7 +1638,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
 <section id="sec-2">
   <h2><span class="n">II</span> A change in plain sight can go unseen</h2>
-  <p>Two pictures of the same room, with one thing different. <span id="howto">Press start; they alternate, with a blank frame in between.</span> Tap the part that changes, or remove the blank when you&rsquo;re ready.</p>
+  <p>Two pictures of the same room, with one thing different. <span id="howto">Press start; they alternate, at first with a blank frame in between.</span> Tap the part that changes, or remove the blank when you&rsquo;re ready.</p>
 
   <figure>
     <div class="frame scene-frame">
@@ -1866,7 +1866,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   var motion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   var reduce = !!motion && motion.matches;
   /* Reduced motion: the page has no Start button, so the sentence that names it changes too (22 December 2026, Pundir agreed). */
-  if(reduce){ var howto = document.getElementById("howto"); if(howto) howto.textContent = "Each press of Next picture shows the other one, with a blank frame in between."; }
+  if(reduce){ var howto = document.getElementById("howto"); if(howto) howto.textContent = "Each press of Next picture shows the other one, at first with a blank frame in between."; }
 
   /* ------------------------------------------------------------------
      1. The flicker: change blindness, with and without the blank frame
@@ -1916,7 +1916,10 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   function render(){
     bStart.hidden = st.started && !reduce;
     bPause.hidden = !st.started || reduce;
-    warn.hidden = reduce || !st.blanked;   /* the line describes the blank page, so it hides while the blank is off; 23 December 2026 */
+    warn.hidden = reduce;
+    /* the line describes the blank page, so it hides while the blank is off. It keeps its space, so nothing
+       below it moves, and a screen reader skips it; 23 December 2026 */
+    warn.style.visibility = st.blanked ? "" : "hidden";
     /* With reduced motion the blank button is there from the start, greyed until
        the first press, so it never appears under a finger that is on Next picture. */
     bPlain.hidden = !st.started && !reduce;
