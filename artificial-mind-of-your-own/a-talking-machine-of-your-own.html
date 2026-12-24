@@ -2048,40 +2048,42 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 /* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
    shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
    and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
-   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once. */
-#share-panel .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
-#share-panel .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
+   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once.
+   The picture panel of Still Point (#po in stillpoint/collection.html) has the same drawing in its own Copy link row, and the page gives
+   that row sp-copied in the same way (Pundir, 24 December 2026: "Every copy link should have the same behavior"). */
+:is(#share-panel,#po) .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
+:is(#share-panel,#po) .sp-chain path{fill:none;stroke:currentColor;stroke-width:4.7;stroke-linecap:round;stroke-linejoin:round}
 /* a line under one pixel wide comes out patchy on a screen of ordinary density, so there the lines are one full pixel, a little lighter */
-@media (max-resolution:1.49dppx){#share-panel .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
-#share-panel .sp-link{transform-origin:63.9px 64.1px}
-#share-panel .sp-board{color:var(--c-red);opacity:0}
-#share-panel .sp-board path{stroke-dasharray:1 2}
-#share-panel .sp-board .sp-clip{stroke-dasharray:none}
-#share-panel .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red)}
-#share-panel .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
-#share-panel .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
-#share-panel .sp-copied .sp-board{opacity:1}
+@media (max-resolution:1.49dppx){:is(#share-panel,#po) .sp-chain path{stroke-width:5.4;stroke-opacity:.83}}
+:is(#share-panel,#po) .sp-link{transform-origin:63.9px 64.1px}
+:is(#share-panel,#po) .sp-board{color:var(--c-red,#c3261c);opacity:0}
+:is(#share-panel,#po) .sp-board path{stroke-dasharray:1 2}
+:is(#share-panel,#po) .sp-board .sp-clip{stroke-dasharray:none}
+:is(#share-panel,#po) .sp-copied .sp-link{translate:0 -6px;scale:.7;color:var(--c-red,#c3261c)}
+:is(#share-panel,#po) .sp-copied .sp-fall{translate:0 27.9px} /* 19.5 down at .7 of full size */
+:is(#share-panel,#po) .sp-copied .sp-link path{stroke-width:6.7} /* 4.7 over .7: the line keeps its width when the chain is small */
+:is(#share-panel,#po) .sp-copied .sp-board{opacity:1}
 @media (prefers-reduced-motion:no-preference){
- #share-panel .sp-half{stroke-dashoffset:1}
- #share-panel .sp-clip{translate:0 -9px;opacity:0}
- #share-panel .sp-copied .sp-half{stroke-dashoffset:0}
- #share-panel .sp-copied .sp-clip{translate:0 0;opacity:1}
+ :is(#share-panel,#po) .sp-half{stroke-dashoffset:1}
+ :is(#share-panel,#po) .sp-clip{translate:0 -9px;opacity:0}
+ :is(#share-panel,#po) .sp-copied .sp-half{stroke-dashoffset:0}
+ :is(#share-panel,#po) .sp-copied .sp-clip{translate:0 0;opacity:1}
  /* back: the board is drawn away upward, and the chain grows into its place */
- #share-panel .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
- #share-panel .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
- #share-panel .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
- #share-panel .sp-board{transition:opacity 0s linear .15s}
- #share-panel .sp-half{transition:stroke-dashoffset .15s ease-in}
- #share-panel .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
+ :is(#share-panel,#po) .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s,scale .16s cubic-bezier(.215,.61,.355,1) .08s,color .12s ease .08s}
+ :is(#share-panel,#po) .sp-fall{transition:translate .16s cubic-bezier(.215,.61,.355,1) .08s}
+ :is(#share-panel,#po) .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1) .08s}
+ :is(#share-panel,#po) .sp-board{transition:opacity 0s linear .15s}
+ :is(#share-panel,#po) .sp-half{transition:stroke-dashoffset .15s ease-in}
+ :is(#share-panel,#po) .sp-clip{transition:translate .1s ease-in,opacity .1s ease-in}
  /* in */
- #share-panel .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
- #share-panel .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
- #share-panel .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
- #share-panel .sp-copied .sp-board{transition:opacity 0s linear .06s}
- #share-panel .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
- #share-panel .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+ :is(#share-panel,#po) .sp-copied .sp-link{transition:translate .16s cubic-bezier(.215,.61,.355,1),scale .16s cubic-bezier(.215,.61,.355,1),color .1s ease .24s}
+ :is(#share-panel,#po) .sp-copied .sp-fall{transition:translate .24s cubic-bezier(.5,0,.5,1.3) .16s}
+ :is(#share-panel,#po) .sp-copied .sp-link path{transition:stroke-width .16s cubic-bezier(.215,.61,.355,1)}
+ :is(#share-panel,#po) .sp-copied .sp-board{transition:opacity 0s linear .06s}
+ :is(#share-panel,#po) .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
+ :is(#share-panel,#po) .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
 }
-@media (max-resolution:1.49dppx){#share-panel .sp-copied .sp-chain path{stroke-opacity:1}#share-panel .sp-copied .sp-link path{stroke-width:7.7}}
+@media (max-resolution:1.49dppx){:is(#share-panel,#po) .sp-copied .sp-chain path{stroke-opacity:1}:is(#share-panel,#po) .sp-copied .sp-link path{stroke-width:7.7}}
 
 /* Round 12 (Pundir, 11 December 2026): the card look of the folding essay in the menu and the share panel.
    Menu: option A, each Previous and Read next article is a short card with its drawing on a pink tile.
@@ -2464,7 +2466,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   'use strict';
   if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more,#modalClose';
   var live = new Map();
 
   /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
@@ -2621,6 +2623,13 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       var LOW = [-20, -20, 40, -20, 50, 44, 81, 44, 81, 64, 48, 64, 48, 84, 90, 84, 148, 148, -20, 148];
       [[not(LOW), -1], [poly(LOW), 1]].forEach(function (q) {
         m.part(img, q[0], 64, 64, function (t) { var k = q[1] * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return 'translate(' + pct(k) + ',' + pct(-k) + ')'; });
+      });
+    }],
+    /* Close on a book of the Canon: the two strokes fold into one line and open again, as the X of Still Point and of the search do. Folded,
+       a stroke is drawn a little thicker, because a thin slanted line turned level goes grey. (24 December 2026) */
+    'close': [310, function (m, img) {
+      [[[0, 119.7, 0, 128, 8.3, 128, 128, 8.3, 128, 0, 119.7, 0], -45], [[0, 0, 0, 8.3, 119.7, 128, 128, 128, 128, 119.7, 8.3, 0], 45]].forEach(function (q) {
+        m.part(img, poly(q[0]), 64, 64, function (t) { var h = beat(t, 0, .46, 1); return 'rotate(' + q[1] * (1 - h) + 'deg) scale(' + (1 - .226 * h) + ',' + (1 + .4 * h) + ') rotate(' + -q[1] + 'deg)'; });
       });
     }],
     /* the arrow lifts out of the tray by the 2px of the band's share icon and comes back */
