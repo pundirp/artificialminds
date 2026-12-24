@@ -2274,7 +2274,7 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::before{transition:translate .1s ease-out,opacity .1s ease-out .12s}
  :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-burger .amb-m::after{transition:translate .1s ease-out,rotate .22s cubic-bezier(.215,.61,.355,1) .12s}
 }
-@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}}
+@media (forced-colors:active){.am-burger .amb{color:ButtonText;opacity:1}.am-burger .amb-m,.am-burger .amb-m::before,.am-burger .amb-m::after{forced-color-adjust:none;background:ButtonText}}
 
 /* the panel: full window width under the band, on the page's paper, with a hairline and a soft shadow under it; content on the band's span */
 #am-mini.am-mini{position:fixed;inset:auto;top:calc(var(--band-h) + var(--am-top, 0px));left:0;right:0;width:auto;max-width:none;height:auto;max-height:calc(100dvh - var(--band-h) - var(--am-top, 0px));margin:0;padding:0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;background:var(--c-paper);color:var(--c-ink);border:0;box-shadow:0 10px 24px -6px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);clip-path:inset(0 0 -80px 0);font-family:var(--serif)}
@@ -2290,7 +2290,10 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
    one purpose"). Rows of the share panel's kind: a 24px icon in a 28px box, .8rem, the words at the body size, 48px high, a hairline
    between two rows and one under the last. From 1001px, where the page's column is wider, the rows stand side by side, over one hairline. */
 #am-mini .am-mini-acts{border-bottom:1px solid var(--c-hairline)}
-#am-mini .am-mini-acts li + li{border-top:1px solid var(--c-hairline)}
+#am-mini .am-mini-acts li:not(:last-child){border-bottom:1px solid var(--c-hairline)}
+/* Top of page shows when the menu opens more than one window down an article (band-script.js, am-down). It and Contents need the script */
+#am-mini .am-mini-acts :is(.am-act-top,.am-act-js){display:none}
+.am-js #am-mini .am-mini-acts .am-act-js,.am-js #am-mini.am-down .am-mini-acts .am-act-top{display:block}
 #am-mini .am-mini-acts a{display:flex;align-items:center;gap:.8rem;box-sizing:border-box;min-height:48px;margin:0;padding:0;border:0;background:none;font-family:var(--serif);font-size:var(--t-body);line-height:1.3;color:var(--c-ink);text-align:left;text-decoration:none;-webkit-tap-highlight-color:transparent}
 #am-mini .am-act-ic{position:relative;flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 #am-mini .am-act-ic img{display:block;flex:none;width:24px;height:24px;max-width:none;margin:0;padding:0;border:0;background:none}
@@ -2300,13 +2303,15 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 #am-mini .am-mini-acts a:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
 @media (min-width:1001px){
  #am-mini .am-mini-acts{display:flex;flex-wrap:wrap;gap:0 2.2rem;padding-bottom:.3rem}
- #am-mini .am-mini-acts li + li{border-top:0}
+ #am-mini .am-mini-acts li:not(:last-child){border-bottom:0}
  #am-mini .am-mini-acts a{gap:.55rem;white-space:nowrap}
  #am-mini .am-mini-acts a:focus-visible{outline-offset:2px}
 }
 /* the heading over the cards, in the grey small capitals of the share panel's Close. The class that makes small capitals is the page's
    own, on the span in it, and may carry a colour */
 #am-mini .m-sc{color:inherit;background:none}
+/* a page's own space under its sections (c09) does not reach the menu */
+#am-mini .am-mini-sec{margin:0}
 #am-mini .am-mini-h{margin:0;padding:1.1rem 0 .55rem;border:0;max-width:none;font-family:var(--serif);font-size:var(--t-body);line-height:1.3;color:var(--c-grey);text-align:left}
 /* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
    article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
@@ -2401,6 +2406,8 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
+/* Load more gives the first new card the focus: after a click it does not stand raised */
+html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(--card-line);box-shadow:none}
 @media (prefers-reduced-motion:no-preference){#am-mini .amv-list a{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}#am-mini .amv-list a:hover{transform:translateY(-3px)}}
 /* phones: the same card as on a wide screen, two in a row (Pundir, 23 December 2026: "The cards dont look like cards. When the
    resolution is big ... the card looks great"). The gap, the side padding and the number column are those of the wide cards, and
@@ -2439,7 +2446,7 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
  #share-panel.sp:not(:popover-open){transform:translateY(100%)}
  @starting-style{#share-panel.sp:popover-open{transform:translateY(100%)}}
 }
-@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,.am-act-ic img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini{border:1px solid CanvasText}}
+@media (forced-colors:active){.am-band-mark{fill:LinkText}.am-band-btn img,#am-mini .am-act-ic img{forced-color-adjust:none;background:#fff;opacity:1}.am-burger-ic path{stroke:ButtonText}#am-mini.am-mini{border:1px solid CanvasText}}
 @media print{.am-band,#am-mini{display:none}}
 
 /* past the end of the page (Pundir, 23 December 2026: "Past the end of the page is also good, do that one too"). When a reader pulls past
@@ -2859,8 +2866,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this article"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site" data-here="10"><div class="am-mini-in">
 <ul class="am-mini-acts">
-<li><a class="am-mini-top" href="#" data-act="top"><span class="am-act-ic"><img class="am-ic am-up" src="../img/icons/48/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Top of page</span></a></li>
-<li><a class="am-mini-toc" href="#contents" data-act="contents"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-contents.png" srcset="../img/icons/24/am-contents.png 24w, ../img/icons/32/am-contents.png 32w, ../img/icons/48/am-contents.png 48w, ../img/icons/64/am-contents.png 64w, ../img/icons/128/am-contents.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Contents</span></a></li>
+<li class="am-act-top"><a class="am-mini-top" href="#" data-act="top"><span class="am-act-ic"><img class="am-ic am-up" src="../img/icons/48/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Top of page</span></a></li>
+<li class="am-act-js"><a class="am-mini-toc" href="#contents" data-act="contents"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-contents.png" srcset="../img/icons/24/am-contents.png 24w, ../img/icons/32/am-contents.png 32w, ../img/icons/48/am-contents.png 48w, ../img/icons/64/am-contents.png 64w, ../img/icons/128/am-contents.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Contents</span></a></li>
 <li><a class="am-mini-map" href="../site-map/site-map.html#from-menu"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-site-map.png" srcset="../img/icons/24/am-site-map.png 24w, ../img/icons/32/am-site-map.png 32w, ../img/icons/48/am-site-map.png 48w, ../img/icons/64/am-site-map.png 64w, ../img/icons/128/am-site-map.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Full site map</span></a></li>
 <li><a class="am-mini-about" href="../about/about.html"><span class="am-act-ic"><img class="am-ic" src="../img/icons/48/am-about.png" srcset="../img/icons/24/am-about.png 24w, ../img/icons/32/am-about.png 32w, ../img/icons/48/am-about.png 48w, ../img/icons/64/am-about.png 64w, ../img/icons/128/am-about.png 128w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">About Artificial Minds</span></a></li>
 </ul>
@@ -5119,7 +5126,8 @@ M.start();
        reach a link under the veil. A click from the keyboard (detail 0) is never stopped. */
     var downOut = false;
     window.addEventListener('pointerdown', function (e) {
-      downOut = panel.matches(':popover-open') && !panel.contains(e.target);
+      /* the menu button is let through: one press closes this panel and opens the menu */
+      downOut = panel.matches(':popover-open') && !panel.contains(e.target) && !(e.target.closest && e.target.closest('.am-burger'));
     }, true);
     window.addEventListener('pointercancel', function () { downOut = false; }, true);
     window.addEventListener('click', function (e) {
@@ -5317,10 +5325,12 @@ M.start();
   });
   mini.addEventListener('beforetoggle', function (e) {
     if (e.newState !== 'open') return;
+    /* Top of page is for a reader more than one window down an article (Pundir, 23 December 2026); band.css shows the row */
+    mini.classList.toggle('am-down', window.scrollY > window.innerHeight);
     mini.classList.remove('am-all');
     cards.forEach(function (li) { li.classList.remove('am-new'); });
   });
-  var byKey = false;
+  var byKey = false, keyAt = 0;
   burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
   mini.addEventListener('toggle', function (e) {
     var on = e.newState === 'open';
@@ -5330,8 +5340,12 @@ M.start();
     if (on) {
       show();
       mini.scrollTop = 0;
-      /* opened from the keyboard, focus goes to the first row */
-      if (byKey) { var f = mini.querySelector('a[href]'); if (f) f.focus({ preventScroll: true }); }
+      /* opened from the keyboard, focus goes to the first row in sight */
+      if (byKey) {
+        keyAt = Date.now();
+        var f = Array.prototype.filter.call(mini.querySelectorAll('a[href]'), visible)[0];
+        if (f) f.focus({ preventScroll: true });
+      }
     } else {
       var a = document.activeElement;
       if (!a || a === document.body || mini.contains(a)) burger.focus({ preventScroll: true });
@@ -5344,6 +5358,10 @@ M.start();
     var t = e.relatedTarget;
     if (t && isOpen(mini) && !mini.contains(t) && !band.contains(t)) mini.hidePopover();
   });
+  /* a second quick Enter on the button would press the row that has just got the focus */
+  mini.addEventListener('click', function (e) {
+    if (e.detail === 0 && Date.now() - keyAt < 400) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
   mini.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.hasAttribute('aria-current')) return;

@@ -1041,6 +1041,17 @@
       } else box.insertBefore(opener, box.firstChild);
       setMode(wantSearch());
       opener.addEventListener('click', openSearch);
+      /* the magnifying glass in the band, on this page: the field comes into view and gets the focus, and words in it stay. As a plain
+         link it did nothing a reader could see once the page was scrolled (23 December 2026) */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.am-band-btn[href$="#search"]');
+        if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        closeMenus();
+        openSearch();
+        var r = form.getBoundingClientRect(), band = document.querySelector('.am-band'), h = band ? band.offsetHeight : 0;
+        if (r.top < h + 8 || r.bottom > innerHeight) jumpTo(Math.max(0, scrollY + r.top - h - 16));
+      });
       /* a link to this page with no fragment (the menu's Site map): back to the map, with no load */
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
