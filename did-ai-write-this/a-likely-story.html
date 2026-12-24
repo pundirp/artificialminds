@@ -1717,16 +1717,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -2969,7 +2961,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <button class="cr-load" type="button"><span class="cr-when">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button>
 </nav>
 <!-- continue-reading end -->
-<p class="backend endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=A%20Likely%20Story&amp;body=Two%20passages%2C%20and%20an%20AI%20model%20wrote%20one%20of%20them.%20Can%20you%20tell%20which%3F%20To%20catch%20AI%20writing%2C%20some%20detectors%20run%20their%20own%20AI%20to%20check%20how%20predictable%20the%20words%20are.%20Watermarks%20and%20editing%20histories%20are%20other%20tools%20in%20this%20cat-and-mouse%20game.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html">Email this article</a></span><!-- site-menu end --></p>
+<p class="backend endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=A%20Likely%20Story&amp;body=Two%20passages%2C%20and%20an%20AI%20model%20wrote%20one%20of%20them.%20Can%20you%20tell%20which%3F%20To%20catch%20AI%20writing%2C%20some%20detectors%20run%20their%20own%20AI%20to%20check%20how%20predictable%20the%20words%20are.%20Watermarks%20and%20editing%20histories%20are%20other%20tools%20in%20this%20cat-and-mouse%20game.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fdid-ai-write-this%2Fa-likely-story.html">Email this article</a></span><!-- site-menu end --></p>
 </div>
 
 </div>

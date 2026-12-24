@@ -1107,6 +1107,11 @@ html:not([data-ptr]) .line:focus-visible .handle{box-shadow:0 0 0 2px var(--pape
   .amark::before{content:"";position:absolute;inset:-8px 0}
 }
 /* ===== end of marker proposal ===== */
+/* The line's last place (Astra's detail 45, chosen by Pundir, 23 December 2026). After the red line has moved to another gap, a thin dashed
+   trace stands in the gap it left and fades. The script makes it and takes it away. It is an element of its own: .line.ghost is the
+   line that waits for its first move. */
+.wastrace{position:absolute;left:0;height:0;margin-top:-.5px;border-top:1px dashed var(--ink);opacity:0;pointer-events:none;z-index:1}
+@media print{.wastrace{display:none !important}}
 </style>
 <style>
 /* site-menu begin */
@@ -1647,16 +1652,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -2367,6 +2364,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   var parkY = 0;       // the marker waits here, below the column, until it is placed
 
   function measure(){
+    traceOff();
     sizeAnswers();
     var box = spectrum.getBoundingClientRect();
     if(!box.height || !cells.length) return;
@@ -2552,6 +2550,26 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if(first){ closing.classList.add("open"); }
   }
 
+  /* ---------- the line's last place (Astra's detail 45, 23 December 2026) ----------
+     from is the gap the line stood in before the reader's move, or null when it was not placed yet. The trace is still for .18s and gone
+     at .46s. The next move takes it away, and so does a new window size. */
+  var trace = null;
+  function traceOff(){ if(trace){ trace.remove(); trace = null; } }
+  function traceAt(from){
+    traceOff();
+    if(from === null || from === current || !line.animate || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    var el = document.createElement("div");
+    el.className = "wastrace";
+    el.setAttribute("aria-hidden", "true");
+    el.style.top = positions[from] + "px";
+    el.style.width = line.style.width;
+    spectrum.insertBefore(el, line);
+    trace = el;
+    el.animate([{opacity:.68}, {opacity:.68, offset:180/460, easing:"ease-in-out"}, {opacity:0}], 460)
+      .onfinish = function(){ if(trace === el) traceOff(); };
+  }
+  window.addEventListener("beforeprint", traceOff);
+
   /* ---------- the marker for artificial minds ---------- */
 
   function lineWords(){
@@ -2632,6 +2650,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   var grabOffset = 0;    // the control's centre minus the finger, kept for the whole drag
   var fromPark = false;  // the marker was waiting below the column when it was picked up
   var downY = 0, moved = false;
+  var lineFrom = null;   // the line's gap before this drag, for the trace
 
   function localPoint(e){
     var box = spectrum.getBoundingClientRect();
@@ -2684,6 +2703,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     var el = which === "mark" ? amark : line;
     try{ spectrum.setPointerCapture(e.pointerId); }catch(err){}
     var at = heldY(which);
+    traceOff();
+    lineFrom = which === "line" && placed ? current : null;
     // a press on the control itself (the card, or the handle and a little round it) keeps the grab distance
     var reach = which === "mark" ? Math.max(30, chip.getBoundingClientRect().height / 2 + 8) : 26;
     var onIt = Math.abs(pt.y - at) <= reach;
@@ -2751,6 +2772,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     // with the held class gone the glide is back, so the control settles on its row (or back below the column)
     render(false);
     if(which === "mark" && markPlaced){ renderMark(true); }   // the observation lands on the drop
+    if(e.type === "pointerup"){ traceAt(lineFrom); }
     if(which === "mark" ? markPlaced : placed){ showAnswer(which); }
   }
 
@@ -2775,13 +2797,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   // The first arrow press places the thing where it already sits. After that,
   // arrows step it one detent at a time. Home and End jump to the two ends.
   line.addEventListener("keydown", function(e){
-    var k = e.key;
+    var k = e.key, from = placed ? current : null;
     if(k === "ArrowDown" || k === "ArrowLeft"){ place(placed ? current-1 : current); }
     else if(k === "ArrowUp" || k === "ArrowRight"){ place(placed ? current+1 : current); }
     else if(k === "Home"){ place(0); }
     else if(k === "End"){ place(PLACEMENTS.length-1); }
     else if(k === "Enter" || k === " "){ place(current); }
     else { return; }
+    if(!dragging){ traceAt(from); }
     e.preventDefault();
   });
 

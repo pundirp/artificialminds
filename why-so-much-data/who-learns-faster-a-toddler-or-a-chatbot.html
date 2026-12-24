@@ -1004,6 +1004,19 @@ nav.contents p.toc-more a{display:inline;font-size:inherit;line-height:inherit}
 #fig-harness svg .fh-file{fill:#fdf5f3;stroke:#d9d0cc}
 #fig-harness svg .fh-fold{fill:#fff;stroke:#d9d0cc}
 #fig-harness svg .fh-model{rx:6px;ry:6px}
+/* Show the digits (Astra's detail 39, chosen by Pundir, 23 December 2026). In the comparison at the start of chapter 2, a tap on "45 million"
+   or "11.7 trillion" writes the number out, and a second tap brings the words back. The script marks the two as buttons, so without it they
+   are plain words. The dotted line under each takes its column's color: grey for people, red for our model. */
+.dg[role]{cursor:pointer;position:relative;text-decoration:underline dotted var(--engrave);text-decoration-thickness:1.5px;text-underline-offset:.24em;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cmp .c.a .dg[role]{text-decoration-color:var(--rubric)}
+@media (hover:hover){.dg[role]:hover{color:var(--ink);text-decoration-style:solid;text-decoration-thickness:1px}}
+/* a finger gets a taller target; a mouse keeps the words alone, so the lines above and below can be selected */
+@media (pointer:coarse){.dg[role]::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;margin-top:-22px}}
+/* while the groups arrive each is a box of its own, so it carries its own dotted line */
+.dg.dg-in span{display:inline-block;text-decoration:inherit}
+@media print{.dg[role]{text-decoration:none !important}.dg span{opacity:1 !important;transform:none !important}}
+/* Show the digits, end */
 </style>
 <!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
 <style>
@@ -1714,16 +1727,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -2487,7 +2492,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
   <section class="section leaf cont" id="s2-1">
     <div class="col">
-      <div class="cmp" role="group" aria-label="The two learners at this stage"><div class="c h"><span class="who"><i aria-hidden="true"></i>A child</span><p>Hears about 45 million words by age ten, and sees, touches and tries things all day long.</p></div><div class="c a"><span class="who"><i aria-hidden="true"></i>Our model</span><p>Reads about 11.7 trillion words, about 4,000 lifetimes of reading. Then it practises with rewards.</p></div></div>
+      <div class="cmp" role="group" aria-label="The two learners at this stage"><div class="c h"><span class="who"><i aria-hidden="true"></i>A child</span><p>Hears about <span class="dg" data-full="45000000">45 million</span> words by age ten, and sees, touches and tries things all day long.</p></div><div class="c a"><span class="who"><i aria-hidden="true"></i>Our model</span><p>Reads about <span class="dg" data-full="11700000000000">11.7 trillion</span> words, about 4,000 lifetimes of reading. Then it practises with rewards.</p></div></div>
       <p class="drop"><span class="lead">The words a child hears</span> by age ten fit in one corner of a person&rsquo;s lifetime of reading. That whole lifetime fits in one corner of our model&rsquo;s training text.<sup class="ref"><a href="#src-gilkerson">2</a>,<a href="#src-llama31">3</a>,<a href="#src-brysbaert">4</a></sup></p>
 
       <figure class="fig" id="fig-words"><p class="fig-take">A child hears millions of words, and our model reads trillions</p>
@@ -3551,7 +3556,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- continue-reading end -->
   <footer class="leaf">
     <div class="col">
-      <p class="endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Who%20Learns%20Faster%2C%20a%20Toddler%20or%20a%20Chatbot%3F&amp;body=It%20depends%20on%20the%20stage.%20Today%E2%80%99s%20chatbots%20need%20trillions%20of%20words%20to%20grow%20up%2C%20but%20they%20pick%20up%20a%20new%20skill%20in%20a%20minute.%20AI%20is%20slow%20to%20learn%2C%20quick%20to%20catch%20on.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fwhy-so-much-data%2Fwho-learns-faster-a-toddler-or-a-chatbot.html">Email this article</a></span><!-- site-menu end --></p>
+      <p class="endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Who%20Learns%20Faster%2C%20a%20Toddler%20or%20a%20Chatbot%3F&amp;body=It%20depends%20on%20the%20stage.%20Today%E2%80%99s%20chatbots%20need%20trillions%20of%20words%20to%20grow%20up%2C%20but%20they%20pick%20up%20a%20new%20skill%20in%20a%20minute.%20AI%20is%20slow%20to%20learn%2C%20quick%20to%20catch%20on.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fwhy-so-much-data%2Fwho-learns-faster-a-toddler-or-a-chatbot.html">Email this article</a></span><!-- site-menu end --></p>
     </div>
   </footer>
 
@@ -3578,6 +3583,51 @@ document.querySelectorAll('.quiz').forEach(function (quiz) {
   });
 });
 
+</script>
+<script>
+/* Show the digits (Astra's detail 39, 23 December 2026). Each marked number carries its value in data-full. The first tap writes it out in
+   groups of three, 50ms apart and .13s each, and the next tap brings the short form back at once. A line can break between two groups.
+   A native button cannot break across two lines and the printed page leaves buttons out, so each is a span with the button role. The role
+   reads "button none": browsers use the first word, and the script that marks copied words then still counts the number as reading text. */
+document.querySelectorAll('.dg[data-full]').forEach(function (b) {
+  var brief = b.textContent, full = Number(b.dataset.full).toLocaleString('en-US'), open = false, moves = [], down = null;
+  function stop() { moves.forEach(function (m) { m.onfinish = null; m.cancel(); }); moves = []; b.classList.remove('dg-in'); }
+  function put() {
+    stop();
+    b.setAttribute('aria-pressed', String(open));
+    b.setAttribute('aria-label', open ? full : brief);
+    b.textContent = open ? '' : brief;
+    if (!open) return;
+    full.split(',').forEach(function (g, i, all) {
+      var s = document.createElement('span');
+      s.textContent = g + (i < all.length - 1 ? ',' : '');
+      if (i) b.appendChild(document.createElement('wbr'));
+      b.appendChild(s);
+    });
+    if (!b.animate || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    b.classList.add('dg-in');
+    moves = Array.prototype.map.call(b.querySelectorAll('span'), function (s, i) {
+      return s.animate([{ opacity: 0, transform: 'translateX(-5px)' }, { opacity: 1, transform: 'none' }], { duration: 130, delay: 50 * i, easing: 'ease-in-out', fill: 'backwards' });
+    });
+    moves[moves.length - 1].onfinish = stop;
+  }
+  function flip() { open = !open; put(); }
+  b.setAttribute('role', 'button none');
+  b.tabIndex = 0;
+  put();
+  b.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; });
+  b.addEventListener('click', function (e) {
+    var d = down; down = null;
+    if (e.detail && d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;   /* the words were being selected */
+    flip();
+  });
+  b.addEventListener('keydown', function (e) {
+    if ((e.key !== 'Enter' && e.key !== ' ') || e.ctrlKey || e.metaKey || e.altKey) return;
+    e.preventDefault();
+    if (!e.repeat) flip();
+  });
+  window.addEventListener('beforeprint', stop);
+});
 </script>
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>

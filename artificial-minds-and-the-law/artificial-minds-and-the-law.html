@@ -1648,16 +1648,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 @media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
 @media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -2724,7 +2716,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- continue-reading end -->
 <footer class="leaf">
 <div class="col">
-<p class="r-footer endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Artificial%20Minds%20and%20the%20Law&amp;body=Can%20an%20AI%20own%20property%2C%20sue%20someone%20or%20be%20sued%3F%20Four%20US%20states%20have%20already%20passed%20laws%20saying%20no.%20Lawmakers%20in%20three%20more%20states%20have%20gone%20a%20step%20further%20and%20filed%20bills%20to%20declare%20by%20law%20that%20AI%20is%20not%20sentient.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-minds-and-the-law%2Fartificial-minds-and-the-law.html">Email this article</a></span><!-- site-menu end --></p>
+<p class="r-footer endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Artificial%20Minds%20and%20the%20Law&amp;body=Can%20an%20AI%20own%20property%2C%20sue%20someone%20or%20be%20sued%3F%20Four%20US%20states%20have%20already%20passed%20laws%20saying%20no.%20Lawmakers%20in%20three%20more%20states%20have%20gone%20a%20step%20further%20and%20filed%20bills%20to%20declare%20by%20law%20that%20AI%20is%20not%20sentient.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fartificial-minds-and-the-law%2Fartificial-minds-and-the-law.html">Email this article</a></span><!-- site-menu end --></p>
 </div>
 </footer>
 

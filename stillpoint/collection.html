@@ -360,16 +360,49 @@
      thickens. */
   #measure:hover::before,#measure:focus-visible::before,#measure.scrub::before{transform:scaleY(2)}
   #measure:focus-visible{outline:1px solid var(--boxfocus);outline-offset:5px}
-  /* the picture on show: a small pointer under the line, aimed up at it,
-     so it reads as "this one" and not as one more mark on a scale */
-  #tick{position:absolute;left:var(--at,0%);top:17px;width:0;height:0;margin-left:-4px;
-    border-left:4px solid transparent;border-right:4px solid transparent;
-    border-bottom:6px solid transparent;
+  /* 23 December 2026 (Astra's detail 38, chosen by Pundir): the picture on show is marked by a grip on the line, the one of Where Light
+     Begins turned on its side: three columns of two dots, white at rest and black while it is held. Its middle runs from 17px inside
+     one end of the line to 17px inside the other, so it never hangs over an end. The small chevrons say which way it goes. */
+  #tick{position:absolute;left:var(--at,17px);top:16.5px;transform:translate(-50%,-50%);z-index:1;
+    width:34px;height:22px;border-radius:11px;box-sizing:border-box;display:grid;place-items:center;
+    background:var(--ground);color:var(--lit);border:1px solid #8a8a8a;
+    box-shadow:0 1px 2px rgba(17,17,17,.12),0 3px 7px rgba(17,17,17,.07);pointer-events:none;
     transition:left .45s var(--boxease)}
-  /* 11 December 2026 (icons, batch 2): the pointer is Astra's position marker, no longer a border triangle. The span keeps its old 8 by 6
-     box and its movement; the image is centred on it, its visible triangle where the old one was: apex at the line, base 6px below. */
-  #tick img{position:absolute;left:-5px;top:-2px;display:block;width:10px;height:10px;max-width:none;margin:0;padding:0;border:0;background:none}
-  #read{position:absolute;left:var(--at,0%);top:27px;transform:translateX(-50%);
+  #tick b{display:block;width:15px;height:10px;
+    background:radial-gradient(circle at center,currentColor 1.2px,transparent 1.7px) 0 0/5px 5px}
+  #tick::before,#tick::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-3px;
+    border:solid currentColor;border-width:1.25px 0 0 1.25px;color:var(--lit);opacity:0;transition:opacity .2s ease}
+  #tick::before{left:-11px;transform:rotate(-45deg)}
+  #tick::after{right:-11px;transform:rotate(135deg)}
+  #measure.held #tick::before,#measure.held #tick::after{opacity:1}
+  html:not([data-ptr]) #measure:focus-visible #tick::before,html:not([data-ptr]) #measure:focus-visible #tick::after{opacity:1}
+  @media (hover:hover){#measure:hover #tick::before,#measure:hover #tick::after{opacity:1}}
+  html #measure #tick.first::before,html #measure #tick.last::after{opacity:0 !important}
+  /* held: the grip is under the finger at every moment, so nothing glides */
+  #measure.held #tick{left:var(--hold,17px);background:var(--lit);color:var(--ground);border-color:var(--lit);
+    box-shadow:0 2px 6px rgba(17,17,17,.22);transition:none}
+  #measure.ongrip{cursor:grab}
+  #measure.held{cursor:grabbing}
+  /* the band a finger can land on is 44px high, with the line in its middle. Nothing drawn moves. */
+  #measure::after{content:"";position:absolute;left:0;right:0;top:-6px;height:44px}
+  /* the picture under the finger, small, over the line. It is the gallery's own thumbnail, asked for when a finger gets
+     there. Until it comes the card holds a tile in the picture's color. A file that fails leaves the number and the name under the
+     line. The card is 68px wide and the line stops
+     at least 8vw inside the window, so the card stays in the window from 320px up. */
+  #peek{position:absolute;left:var(--gat,17px);bottom:calc(100% - 16.5px + 20px);transform:translateX(-50%);z-index:2;
+    box-sizing:border-box;width:68px;padding:5px 5px 4px;background:var(--ground);border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 2px 6px rgba(17,17,17,.12);text-align:center;pointer-events:none}
+  #measure.finger #peek{bottom:calc(100% - 16.5px + 34px)}
+  #peek[hidden]{display:none}
+  #peek span{display:grid;place-items:center;width:56px;height:56px}
+  #peek img{display:block;max-width:none}
+  #peek i{display:block;background:var(--paper);background:color-mix(in srgb, var(--lc, var(--boxmark)) 22%, #fff)}
+  #peek b{display:block;margin-top:4px;font-family:var(--serif);font-size:13px;line-height:12px;letter-spacing:.06em;
+    font-variant:small-caps;font-variant-numeric:lining-nums tabular-nums;font-weight:400;color:var(--count);white-space:nowrap}
+  @media (forced-colors:active){#tick,#peek{border-color:CanvasText}#tick b{forced-color-adjust:none;color:CanvasText}}
+  @media print{#tick,#peek{display:none !important}}
+  /* the number stands 4px lower than under the old small pointer, clear of the grip, and so does the number of the picture pointed at */
+  #read{position:absolute;left:var(--at,17px);top:31px;transform:translateX(-50%);
     font-family:var(--serif);font-variant:small-caps;font-variant-numeric:lining-nums tabular-nums;
     font-size:13px;line-height:12px;letter-spacing:.06em;color:var(--apparatus);
     white-space:nowrap;transition:left .45s var(--boxease), opacity .2s ease}
@@ -380,16 +413,17 @@
      would open and, under that, the name of the picture in small italic.
      The name hangs below the band, in the space --rulefoot keeps clear
      under it, so it never pushes the picture down. */
-  #ghost{position:absolute;left:var(--gat,0%);top:11px;width:1px;height:11px;background:var(--wake);
+  #ghost{position:absolute;left:var(--gat,17px);top:11px;width:1px;height:11px;background:var(--wake);
     opacity:0;transition:opacity .18s ease;pointer-events:none}
-  #gread{position:absolute;left:var(--gat,0%);top:25px;transform:translateX(-50%);
+  #gread{position:absolute;left:var(--gat,17px);top:31px;transform:translateX(-50%);
     text-align:center;opacity:0;transition:opacity .18s ease;pointer-events:none}
   #gread b{display:block;font-family:var(--serif);font-size:13px;line-height:12px;letter-spacing:.06em;
     font-variant:small-caps;font-variant-numeric:lining-nums tabular-nums;font-weight:400;color:var(--count);white-space:nowrap}
-  #gread i{display:block;margin-top:4px;font-family:var(--serif);font-style:italic;
+  #gread i{display:block;margin-top:1px;font-family:var(--serif);font-style:italic;
     font-size:11.5px;line-height:1.2;color:var(--apparatus);
     max-width:min(46vw,300px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #measure.scrub #ghost,#measure.scrub #gread{opacity:1}
+  #measure.ongrip #ghost,#measure.held #ghost{opacity:0;transition:none} /* one mark at a time: over the grip, the grip is the mark */
   #measure.scrub #read{opacity:0}
 
   /* the two step controls, pinned to the window. The number is taken out
@@ -623,6 +657,7 @@
        should be seen is seen at once, and a line that should be thicker is
        thicker at once. The other movements in the view are left as they are. */
     .step,.step .dn,.step .gl svg path,#measure::before{transition:none}
+    #tick,#tick::before,#tick::after,#read{transition:none} /* the grip goes to its place at once, 23 December 2026 */
   }
 /* Round 7: Pundir, 2 December 2026 begin. Rounded corners, round-6 home spec. 13px on an outer box, 8px on a panel or tile inside one. Look only. */
 /* the note that opens from the i button in the viewer: square to the panel corner */
@@ -751,7 +786,7 @@
 }
 /* a browser with no popover support keeps the viewer as it was, with no dots */
 @supports not selector(:popover-open){ #bcap .po-open,#po{display:none} #bcap{--mk:20px} #bcap:has(#ibtn[hidden]){--mk:0px} }
-@media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText} #x .gl img,#ibtn span img,#bcap .po-open .dots img,.step .gl img,#tick img{forced-color-adjust:none;background:#fff;opacity:1} }
+@media (forced-colors:active){ #po .sp-ic{forced-color-adjust:none;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px CanvasText} #x .gl img,#ibtn span img,#bcap .po-open .dots img,.step .gl img{forced-color-adjust:none;background:#fff;opacity:1} }
 @media print{ #po{display:none !important} }
 /* the moving copies of an icon are placed inside these (23 December 2026) */
 .step .gl,#bcap .po-open .dots,#po .sp-ic{position:relative}
@@ -802,6 +837,17 @@ html.pv-gutter #box.pv-out{right:calc(-1 * var(--pv-sb));contain:layout}
   html:has(#box.pv-out) .am-band{animation:pv-show .26s ease-out both}
 }
 /* A picture opens from its own thumbnail, end */
+/* The last zoomed area (Astra's detail 42, chosen by Pundir, 23 December 2026). When a zoomed picture is back at its full size, four corners
+   show for under half a second where the reader was looking. The script makes the element and takes it away again. Each corner is white
+   with a dark edge, so it shows on a light picture and on a dark one. */
+#zmark{position:absolute;z-index:3;pointer-events:none;opacity:0}
+#zmark i{position:absolute;width:10px;height:10px;box-sizing:border-box;border:solid #fff;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 0 .6px #000)}
+#zmark i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}
+#zmark i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+#zmark i:nth-child(3){right:0;bottom:0;border-width:0 2px 2px 0}
+#zmark i:nth-child(4){left:0;bottom:0;border-width:0 0 2px 2px}
+@media print{#zmark{display:none !important}}
+/* The last zoomed area, end */
 </style>
 <noscript><style>
   /* only with JavaScript off (23 December 2026) */
@@ -1449,16 +1495,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 html.hold .am-band{visibility:hidden}
 @media (max-width:360px){html #am-mini.am-mini{padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}}
 ::target-text{background-color:#fbe3de;color:inherit}
-/* site-logo: the back links to the main site keep their arrow; the words are Astra's lettering (site_logo.py) */
-a.am-logo{--am-h:12px}
-/* the footer links (am-u, outside a running head) are 14px tall, so the lettering reads at the size of the small capitals beside it
-   (Pundir, 22 December 2026: "we have to make the Artificial Minds bigger") */
-a.am-logo.am-u:not(.runhead *){--am-h:14px}
-a.am-logo svg.am-mark{display:inline-block;height:var(--am-h);width:calc(var(--am-h) * 7.982);max-width:none;max-height:none;margin:0 0 0 .5em;padding:0;border:0;vertical-align:-.04em;fill:currentColor;overflow:visible;box-shadow:none;background:none}
-a.am-logo.am-u:hover svg.am-mark,a.am-logo.am-u:focus-visible svg.am-mark{box-shadow:0 2px 0 -1px currentColor}
-a.am-logo.am-tap{padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
-a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
-@media (forced-colors:active){a.am-logo svg.am-mark{fill:LinkText}}
+/* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
+a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
 /* site-menu end */
 </style>
 </head>
@@ -2036,7 +2074,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 <!-- continue-reading end -->
   <footer class="foot">Free to use under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. High-resolution files <a href="../about/about.html" aria-label="Ask Pundir for high-resolution files">on request</a>.</footer>
 
-  <p class="home endlink" data-end><a href="../index.html" data-site-chrome class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span><svg class="am-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo"/></svg></a></p>
+  <p class="home endlink" data-end><a href="../index.html" data-site-chrome class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a></p>
 
   <div id="box" role="dialog" aria-modal="true" tabindex="-1" aria-label="A picture from Still Point Gallery" data-interactive>
     <button id="x" type="button" aria-label="Close the picture and go back to the full collection">
@@ -2058,10 +2096,11 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       <div id="measure" tabindex="0" role="slider"
            aria-label="Where you are in the collection."
            aria-valuemin="1" aria-valuemax="99" aria-valuenow="1" aria-valuetext="Picture 1 of 99">
-        <span id="tick" aria-hidden="true"><img src="../img/icons/24/am-position-marker.png" srcset="../img/icons/24/am-position-marker.png 24w, ../img/icons/32/am-position-marker.png 32w" sizes="10px" width="10" height="10" alt="" data-no-zoom></span>
+        <span id="tick" aria-hidden="true"><b></b></span>
         <span id="read" aria-hidden="true"><b id="num"></b> of <span id="tot"></span></span>
         <span id="ghost" aria-hidden="true"></span>
         <span id="gread" aria-hidden="true"><b id="gnum"></b><i id="gttl"></i></span>
+        <span id="peek" aria-hidden="true" hidden><span id="pkpic"></span><b id="pknum"></b></span>
       </div>
     </div>
     <p id="hint" role="status" hidden></p>
@@ -2165,6 +2204,10 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         ghost = document.getElementById('ghost'),
         gnum  = document.getElementById('gnum'),
         gttl  = document.getElementById('gttl'),
+        grip  = document.getElementById('tick'),
+        peek  = document.getElementById('peek'),
+        pkpic = document.getElementById('pkpic'),
+        pknum = document.getElementById('pknum'),
         bpB   = document.getElementById('bp'),
         bnB   = document.getElementById('bn'),
         pnN   = document.getElementById('pn'),
@@ -2181,7 +2224,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     meas.setAttribute('aria-valuemax', String(TOTAL));
 
     function at(k){ return (k + G.length) % G.length; }
-    function pos(n){ return (((n - 0.5) / TOTAL) * 100).toFixed(3) + '%'; }
+    /* the place of picture n on the line: the first is 17px (half the grip) inside the left end, the last 17px inside the right end */
+    var INSET = 17;
+    function pos(n){ return 'calc(' + INSET + 'px + (100% - ' + (2 * INSET) + 'px) * ' + ((n - 1) / Math.max(1, TOTAL - 1)).toFixed(6) + ')'; }
 
     /* how wide the picture will be drawn in the view, read from the limits
        the style sheet sets, so the viewer and the pictures loaded ahead ask
@@ -2258,7 +2303,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
       var n = cur + 1;
       tickN.textContent = String(n);
-      meas.style.setProperty('--at', pos(n));
+      meas.style.setProperty('--at', pos(n)); gripEnds();
       meas.setAttribute('aria-valuenow', String(n));
       meas.setAttribute('aria-valuetext', 'Picture ' + n + ' of ' + TOTAL + ', ' + (w.title || ''));
 
@@ -2402,47 +2447,152 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
        The hairline stands for all 99 pictures, so a point along it is a
        picture. Point at it to read where you would land, press or drag
        to go there.
+       23 December 2026 (Astra's detail 38): the grip follows the finger,
+       the picture it has reached shows small above it, and the large
+       picture changes once, when the finger lifts. A finger that lands
+       on the grip keeps its distance from the grip's middle for the
+       whole drag, so a press on the grip alone changes nothing. A mouse
+       goes to the point it stands on, which is the picture its preview
+       has already shown.
        ---------------------------------------------------------------- */
-    function numberAt(clientX){
+    /* where the grip's middle would be for this point, in px from the left end of the line, kept inside its run */
+    function placeOf(clientX){
       var r = meas.getBoundingClientRect();
-      if(!r.width) return cur + 1;
-      var f = (clientX - r.left) / r.width;
-      f = f < 0 ? 0 : (f > 1 ? 1 : f);
-      var n = Math.floor(f * TOTAL) + 1;
+      return Math.min(Math.max(INSET, r.width - INSET), Math.max(INSET, clientX - r.left));
+    }
+    function numberAt(clientX){
+      var run = meas.clientWidth - 2 * INSET;
+      if(!(run > 0)) return cur + 1;
+      var n = Math.round((placeOf(clientX) - INSET) / run * (TOTAL - 1)) + 1;
       return n < 1 ? 1 : (n > TOTAL ? TOTAL : n);
     }
+    /* near an end of the line the chevron that points out of it is left out */
+    function gripEnds(x){
+      var w = meas.clientWidth;
+      if(x === undefined) x = INSET + (w - 2 * INSET) * cur / Math.max(1, TOTAL - 1);
+      grip.classList.toggle('first', x < INSET + 13);
+      grip.classList.toggle('last', x > w - INSET - 13);
+    }
+    window.addEventListener('resize', function(){ if(box.classList.contains('open') && !scrubbing) gripEnds(); });
+    /* the small picture is the thumbnail the page already holds, or else the smallest of the grid's own files for that picture (600 wide),
+       asked for when the finger gets there. Until it is here the card shows the number over a tile in the picture's color and shape.
+       The browser unpacks a picture off the page's own thread, so the grip never waits for it, and one is unpacked at a time: after
+       it comes the one the finger has reached by then, so an older picture can never come after a newer one.
+       Nothing is asked for in passing. A finger or a mouse that has been over one picture for 50ms asks for that one and then for the
+       next one in the direction it was going. On the move, the card may show a picture up to two places behind, always with that picture's own
+       number; at rest it shows the one under the finger, or its tile. Never more than three are on the way: when a new one needs the room, the oldest is
+       dropped and its loading stops. */
+    var peekN = 0, peekWant = 0, peekBusy = false, peekDir = 1, peekT = 0, peekT2 = 0, peekHas = {}, peekWay = [];
+    /* the picture to show for n, if one is here */
+    function peekPic(n){ return n < 1 || n > TOTAL ? null : pvPic(thumb(n - 1)) || (peekHas[n] && peekHas[n].naturalWidth ? peekHas[n] : null); }
+    function peekAt(n){
+      if(n === peekWant) return;
+      if(peekWant) peekDir = n > peekWant ? 1 : -1;
+      peekWant = n;
+      clearTimeout(peekT); peekT = setTimeout(function(){ peekAsk(n, true); peekAsk(n + peekDir); }, 50);
+      clearTimeout(peekT2); peekT2 = setTimeout(function(){ if(!peekPic(n)) peekTile(n); }, 150);
+      if(peekNear()){ if(!peekBusy) peekNext(); }
+      else if(!peekN || Math.abs(peekN - n) > 2) peekTile(n);
+    }
+    /* the picture that is here for the place under the finger, or for one or two places back */
+    function peekNear(){
+      for(var d = 0; peekWant && d < 3; d++) if(peekPic(peekWant - d * peekDir)) return peekWant - d * peekDir;
+      return 0;
+    }
+    function peekAsk(n, now){
+      var w = G[n - 1], file = w && w.widths && w.widths['600'], im, k;
+      if(!file || peekPic(n) || peekHas[n] === false) return;
+      for(k = 0; k < peekWay.length; k++) if(peekWay[k].n === n) return;
+      if(peekWay.length > 2){ if(!now) return; peekDrop(peekWay[0].im).removeAttribute('src'); }
+      im = new Image(); im.fetchPriority = now ? 'high' : 'low';
+      peekWay.push({ n: n, im: im });
+      im.onload = function(){ peekDrop(im); peekHas[n] = im; if(!peekBusy) peekNext(); };
+      im.onerror = function(){ peekDrop(im); peekHas[n] = false; if(peekWant === n) peekHide(); };
+      im.src = encodeURI(file);
+    }
+    function peekDrop(im){
+      im.onload = im.onerror = null; peekWay = peekWay.filter(function(q){ return q.im !== im; });
+      return im;
+    }
+    /* a file that failed gets no card: the number and the name under the line are enough */
+    function peekTile(n){
+      var w = G[n - 1] || {}, a = thumb(n - 1), k = 56 / Math.max(w.w || 1, w.h || 1), s;
+      if(!a || peekHas[n] === false || !(w.widths && w.widths['600'])){ peekHide(); return; }
+      s = document.createElement('i'); s.style.width = (w.w || 1) * k + 'px'; s.style.height = (w.h || 1) * k + 'px';
+      s.style.setProperty('--lc', w.lc || '');
+      pkpic.replaceChildren(s); pknum.textContent = n + ' of ' + TOTAL; peekN = 0; peek.hidden = false;
+    }
+    function peekNext(){
+      var n = peekNear(), im = n && n !== peekN && peekPic(n), pic, k;
+      peekBusy = false;
+      if(!im) return;
+      function put(){
+        /* let go in the meantime, or over a picture that is not here yet */
+        if(!peekWant || Math.abs(peekWant - n) > 2) return;
+        pkpic.replaceChildren(pic); pknum.textContent = n + ' of ' + TOTAL; peekN = n; peek.hidden = false;
+      }
+      k = 56 / Math.max(im.naturalWidth, im.naturalHeight);
+      pic = new Image(im.naturalWidth * k, im.naturalHeight * k); pic.alt = ''; pic.setAttribute('data-no-zoom', ''); pic.src = im.currentSrc || im.src;
+      if(!pic.decode){ put(); return; }
+      peekBusy = true;
+      pic.decode().then(put, peekHide).then(peekNext);
+    }
+    function peekHide(){ peekN = 0; peek.hidden = true; }
+    function peekOff(){ clearTimeout(peekT); clearTimeout(peekT2); peekWant = 0; peekHide(); }
     function ghostAt(clientX){
       /* a hand on the measure is a hand that no longer needs telling */
       taught();
-      var n = numberAt(clientX), w = G[n-1] || {};
-      meas.style.setProperty('--gat', pos(n));
+      var n = numberAt(clientX), w = G[n-1] || {}, x = placeOf(clientX);
+      if(scrubbing){ meas.style.setProperty('--hold', x + 'px'); gripEnds(x); }
+      meas.style.setProperty('--gat', scrubbing ? x + 'px' : pos(n));
+      meas.classList.toggle('ongrip', !scrubbing && onGrip(clientX, INSET));
+      if(scrubbing || n - 1 !== cur) peekAt(n); else peekOff();
       gnum.textContent = n + ' of ' + TOTAL;
       gttl.textContent = w.title || '';
       meas.classList.add('scrub');
       return n;
     }
-    function ghostOff(){ meas.classList.remove('scrub'); }
+    function ghostOff(){ meas.classList.remove('scrub', 'ongrip'); peekOff(); }
+    /* is this point within so many px of the middle of the grip at rest? */
+    function onGrip(clientX, reach){ return Math.abs(clientX - gripX()) <= reach; }
+    function gripX(){ var r = meas.getBoundingClientRect(); return r.left + INSET + (r.width - 2 * INSET) * cur / Math.max(1, TOTAL - 1); }
+    /* the hand is off the grip. Without a release it goes back to the picture on show. */
+    function letGo(){
+      if(!scrubbing) return;
+      scrubbing = false; grabbed = null; meas.classList.remove('held', 'finger'); gripEnds();
+    }
     function goTo(n){ if(n - 1 === cur) return; cur = n - 1; paint(true); }
 
-    var scrubbing = false;
+    /* grabbed is the pointer that holds the grip, with its distance from the grip's middle */
+    var scrubbing = false, grabbed = null;
 
     meas.addEventListener('pointerdown', function(e){
+      if(scrubbing || e.button > 0) return;
       scrubbing = true;
+      grabbed = { id: e.pointerId, off: e.pointerType !== 'mouse' && onGrip(e.clientX, 22) ? gripX() - e.clientX : 0 };
       try { meas.setPointerCapture(e.pointerId); } catch(err){}
-      taught(); ghostAt(e.clientX); e.preventDefault();
+      meas.classList.add('held'); meas.classList.toggle('finger', e.pointerType === 'touch');
+      taught(); ghostAt(e.clientX + grabbed.off); e.preventDefault();
     });
     meas.addEventListener('pointermove', function(e){
-      if(!scrubbing && e.pointerType === 'touch') return;
+      if(scrubbing){ if(e.pointerId === grabbed.id) ghostAt(e.clientX + grabbed.off); return; }
+      if(e.pointerType === 'touch') return;
       ghostAt(e.clientX);
     });
     meas.addEventListener('pointerup', function(e){
-      if(!scrubbing) return;
-      scrubbing = false;
+      if(!scrubbing || e.pointerId !== grabbed.id) return;
+      var n = numberAt(e.clientX + grabbed.off);
+      /* the grip and its number are put in their new place first, since the picture follows a moment later */
+      meas.style.setProperty('--at', pos(n)); tickN.textContent = String(n);
+      goTo(n);
+      letGo(); peekOff();
       try { meas.releasePointerCapture(e.pointerId); } catch(err){}
-      goTo(numberAt(e.clientX));
       if(e.pointerType === 'touch') ghostOff();
     });
-    meas.addEventListener('pointercancel', function(){ scrubbing = false; ghostOff(); });
+    function measCancel(e){ if(scrubbing && e.pointerId === grabbed.id){ letGo(); ghostOff(); } }
+    meas.addEventListener('pointercancel', measCancel);
+    meas.addEventListener('lostpointercapture', measCancel);
+    window.addEventListener('blur', function(){ if(scrubbing){ letGo(); ghostOff(); } });
     meas.addEventListener('pointerleave',  function(){ if(!scrubbing) ghostOff(); });
     meas.addEventListener('keydown', function(e){
       if(e.key === 'Home'){ e.preventDefault(); taught(); goTo(1); }
@@ -2515,7 +2665,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if(!last) pvArrive();
       box.classList.remove('open');
       if(!last){ bimg.removeAttribute('src'); pvUnder(''); pvRoom(false); }
-      clearTimeout(swapT); clearTimeout(flashT); taught(); ghostOff();
+      clearTimeout(swapT); clearTimeout(flashT); taught(); letGo(); ghostOff(); zmOff();
       if(!last) zReset();
       bpB.classList.remove('awake', 'flash'); bnB.classList.remove('awake', 'flash'); xb.classList.remove('awake');
       document.documentElement.classList.remove('hold');
@@ -2890,10 +3040,48 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       if(zs <= 1 && !dragX) clipOn(false);
     }
     function zAnim(on){ bf.classList.toggle('zt', !!on && !calm); }
+    /* ---- the last zoomed area (Astra's detail 42, 23 December 2026) ----
+       When the reader zooms all the way out, four corners show where the
+       window onto the picture was. zmNow reads that place as shares of
+       the picture, after the zoom has been kept inside its edges. zmArm
+       waits until the picture has settled and shows the corners: still for
+       190ms, gone at 440ms. The reader's next press, key or turn of the
+       wheel takes them away, and so do another picture, closing the view,
+       a new window size and printing. A zoom under 1.2 times shows
+       none, because its corners would be the picture's own. */
+    var zmEl = null, zmT = 0, zmWait = null, wheelFrom = null, wheelT = 0, ZM_HOLD = 190, ZM_ALL = 440;
+    function zmNow(){ return zs > 1 ? { left: -zu / zs, top: -zv / zs, zoom: zs } : null; }
+    function zmOff(){
+      clearTimeout(zmT); zmWait = null;
+      if(zmEl){ zmEl.remove(); zmEl = null; }
+    }
+    function zmArm(r){
+      if(!r || r.zoom < 1.2 || !pvCan()) return;
+      zmOff(); zmWait = r;
+      if(bf.classList.contains('zt')) zmT = setTimeout(zmShow, 340); else zmShow();
+    }
+    bf.addEventListener('transitionend', function(e){ if(zmWait && e.target === bf && e.propertyName === 'transform') zmShow(); });
+    function zmShow(){
+      var r = zmWait; zmOff();
+      if(!r || zs > 1 || dragX || !box.classList.contains('open')) return;
+      var f = frame(), o = box.getBoundingClientRect(), el = document.createElement('div');
+      el.id = 'zmark'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<i></i><i></i><i></i><i></i>';
+      el.style.left = (f.left - o.left + r.left * f.width) + 'px'; el.style.top = (f.top - o.top + r.top * f.height) + 'px';
+      el.style.width = (f.width / r.zoom) + 'px'; el.style.height = (f.height / r.zoom) + 'px';
+      box.appendChild(el); zmEl = el;
+      el.animate([{ opacity: 1 }, { opacity: 1, offset: ZM_HOLD / ZM_ALL, easing: 'ease-in-out' }, { opacity: 0 }], ZM_ALL)
+        .onfinish = function(){ if(zmEl === el) zmOff(); };
+    }
+    box.addEventListener('pointerdown', zmOff, true);
+    box.addEventListener('wheel', zmOff, { capture: true, passive: true });
+    document.addEventListener('keydown', zmOff, true);
+    window.addEventListener('resize', zmOff);
+    window.addEventListener('beforeprint', zmOff);
     /* zoom to s, keeping the point of the picture under (x, y) on the screen where it is */
     function zTo(s, x, y, anim){
       var f = frame(), W = f.width || 1, H = f.height || 1;
       s = Math.min(5, Math.max(1, s));
+      var from = anim && s <= 1.001 ? zmNow() : null;
       if(s <= 1.001){ zs = 1; zu = zv = 0; }
       else {
         var px = x - f.left, py = y - f.top, qx = (px - zu * W) / zs, qy = (py - zv * H) / zs;
@@ -2901,12 +3089,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         zu = (px - qx * s) / W; zv = (py - qy * s) / H; zs = s;
       }
       zAnim(anim); zApply();
+      if(from) zmArm(from);
     }
     function zPan(dx, dy){
       var f = frame();
       zu += dx / (f.width || 1); zv += dy / (f.height || 1); zApply();
     }
     function zReset(){
+      zmOff(); wheelFrom = null;
       zs = 1; zu = zv = 0; dragX = 0; zg = null;
       bf.classList.remove('zt'); bf.style.transform = '';
       clearTimeout(clipT); bclip.classList.remove('zoomed', 'panning', 'clip');
@@ -2925,7 +3115,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var a = e.touches[0], b = e.touches[1], onPic = !!(e.target && e.target.closest && e.target.closest('#bf'));
       if(e.touches.length === 2){
         dragX = 0; zAnim(false);
-        zg = { pinch: true, d0: dist(a, b) || 1, s0: zs, x0: (a.clientX + b.clientX) / 2, y0: (a.clientY + b.clientY) / 2, u0: zu, v0: zv };
+        zg = { pinch: true, d0: dist(a, b) || 1, s0: zs, x0: (a.clientX + b.clientX) / 2, y0: (a.clientY + b.clientY) / 2, u0: zu, v0: zv, from: zmNow() };
         zApply();
       }
       else if(!onPic) zg = null;
@@ -2945,6 +3135,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
         zs = s; zu = (mx - qx * s) / f.width; zv = (my - qy * s) / f.height;
         if(zs <= 1){ zs = 1; zu = zv = 0; }
         zApply();
+        /* the area on show where the fingers began to close: the last one near the pinch's largest zoom */
+        if(zs > 1 && (!zg.from || zs >= zg.from.zoom * .97)) zg.from = zmNow();
       }
       else if(zg.pan && a){
         if(e.cancelable) e.preventDefault();
@@ -2958,6 +3150,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var c = e.changedTouches[0], now = Date.now(), r = e.touches[0];
       if(zg.pinch){
         if(zs < 1.05 && zs > 1) zTo(1, 0, 0, true);
+        if(zs === 1) zmArm(zg.from);
         zg = (r && zs > 1) ? { pan: true, x: r.clientX, y: r.clientY } : null;
         return;
       }
@@ -2994,6 +3187,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       var k = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? window.innerHeight : 1);
       if(e.ctrlKey){
         e.preventDefault(); zAnim(false);
+        /* a pinch on a trackpad comes as many small turns: the area at its start is kept, and 160ms of quiet is its end */
+        wheelFrom = e.deltaY > 0 ? (wheelFrom || zmNow()) : null;
+        clearTimeout(wheelT); wheelT = setTimeout(function(){ var r = wheelFrom; wheelFrom = null; if(zs === 1) zmArm(r); }, 160);
         zTo(zs * Math.exp(-e.deltaY * k * 0.01), e.clientX, e.clientY, false);
       }
       else if(zs > 1){ e.preventDefault(); zAnim(false); zPan(-e.deltaX * k, -e.deltaY * k); }
