@@ -1222,8 +1222,8 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
    a move is off before the press reads the icon.
    A move plays once when a mouse arrives and once when the keyboard arrives. It never loops, and a finger never starts one. It is taken
    off the moment a button or a key goes down, so the click finds the control as it is at rest. A mouse that leaves lets the move finish.
-   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is cut into parts by clip-path: the
-   icon itself is one part, and a copy of the same picture is each of the others. The cuts run through white, or through ink where
+   At rest the page holds the site's own icon and nothing else. For the length of a move the icon is out of sight and copies of the same
+   picture, each cut to one part by clip-path, stand in its place. The cuts run through white, or through ink where
    the parts overlap, so the first and the last frame are the icon at rest. Every point below is on Astra's square of 128. */
 (function () {
   'use strict';
@@ -1245,6 +1245,14 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
   /* one move on a control: ms is its length. look(t) gives the style of a part at t, 0 to 1. The styles are written frame by frame. A
      browser puts an animation on a layer of its own, and there a thin line is drawn a little heavier or lighter than at rest. */
+  /* Firefox puts a picture on whole pixels of the screen, but a turned or scaled one on whole CSS pixels, so on a sharp screen a part stood
+     half a pixel from its icon. This is the way back. The tiny turn keeps Firefox to the one rule for the whole move. */
+  var FIREFOX = window.CSS && CSS.supports && CSS.supports('-moz-appearance', 'none');
+  function nudge(img) {
+    var r = img.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    function n(v) { return Math.round(v * d) / d - Math.round(v); }
+    return FIREFOX && (n(r.left) || n(r.top)) ? 'translate(' + n(r.left) + 'px,' + n(r.top) + 'px) rotate(.01deg) ' : '';
+  }
   function Move(el, ms) { this.el = el; this.ms = ms; this.parts = []; this.extra = []; }
   Move.prototype.run = function (node, look) { this.parts.push([node, look]); };
   Move.prototype.at = function (t) {
@@ -1282,16 +1290,17 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     this.extra.push(node);
     return node;
   };
-  /* the icon itself, cut to one part */
-  Move.prototype.cut = function (img, clip) { this.run(img, function () { return { 'clip-path': clip }; }); };
-  /* another part: a copy of the picture the browser already shows */
+  /* a part that keeps still */
+  Move.prototype.cut = function (img, clip) { this.part(img, clip, 64, 64, function () { return 'none'; }); };
+  /* a part: a copy of the picture the browser already shows. The first part takes the icon itself out of sight. */
   Move.prototype.part = function (img, clip, x, y, look) {
-    var c = new Image();
+    if (!this.parts.length) this.run(img, function () { return { 'clip-path': 'polygon(0 0,0 0,0 0)' }; });
+    var c = new Image(), by = nudge(img);
     c.alt = ''; c.decoding = 'sync'; c.src = img.currentSrc || img.src;
     this.lay(img, c);
     c.style.clipPath = clip;
     c.style.transformOrigin = pct(x) + ' ' + pct(y);
-    this.run(c, function (t) { return { transform: look(t) }; });
+    this.run(c, function (t) { var k = look(t); return { transform: k === 'none' ? k : by + k }; });
   };
   /* ink drawn over the icon */
   Move.prototype.draw = function (img, inside) {
@@ -1306,8 +1315,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     'whatsapp': [460, function (m, img) {
       m.cut(img, not(ring(64, 64, 38)));
       m.part(img, poly(ring(64, 64, 38)), 64, 64, function (t) {
-        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .8);
-        return 'translate(' + pct(4 * k) + ',' + pct(-2 * k) + ') rotate(' + 13 * k + 'deg)';
+        /* the first and the last shake are nearly as wide as the middle one, so all three are seen */
+        var k = Math.sin(6 * Math.PI * t) * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .3);
+        return 'translate(' + pct(5 * k) + ',' + pct(-2.5 * k) + ') rotate(' + 17 * k + 'deg)';
       });
     }],
     /* the flap opens over the top edge, a sheet looks out, and both go back */
@@ -1332,38 +1342,36 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     }],
     /* the wings fold in once, then flutter */
     'bluesky': [450, function (m, img) {
-      m.run(img, function (t) {
+      m.part(img, box(-20, -20, 148, 148), 64, 66, function (t) {
         var k = .64 * beat(t, 0, .34, .74) + .19 * beat(t, .64, .81, 1);
-        return { transform: 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')', 'transform-origin': '50% 51.6%' };
+        return 'scale(' + (1 - k) + ',' + (1 + .075 * k) + ')';
       });
     }],
     /* the two strokes turn at their crossing, as scissors do */
     'x': [360, function (m, img) {
       var BAR = [10.5, 14, 48, 14, 117.5, 113.5, 82.5, 113.5];
       function turn(d) { return function (t) { return 'rotate(' + d * beat(t, .01, .42, .95) + 'deg)'; }; }
-      m.cut(img, 'polygon(0 0,0 0,0 0)');
       m.part(img, poly([99, 13, 118, 13, 118, 20, 76.5, 58.5, 70.6, 55.8, 69.8, 49.8]), 64, 64, turn(12));
       m.part(img, poly([10, 114, 10, 108, 50.8, 64.3, 56, 67.2, 58.9, 73.8, 28, 114]), 64, 64, turn(12));
       m.part(img, poly(BAR), 64, 64, turn(-12));
     }],
     /* the two branches open from the point they share, the lower a moment later */
     'more-options': [405, function (m, img) {
-      var s = m.draw(img, '<circle cx="27.8" cy="64.5" r="10.8"/>');
-      m.cut(img, 'polygon(0 0,0 0,0 0)');
-      m.part(img, box(0, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
-      m.part(img, box(0, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+      m.part(img, box(36, -20, 148, 64), 28, 64, function (t) { return 'rotate(' + -10.3 * beat(t, 0, .42, 1) + 'deg)'; });
+      m.part(img, box(36, 64, 148, 148), 28, 64, function (t) { return 'rotate(' + 10.3 * beat(t, .065, .48, 1) + 'deg)'; });
+      m.cut(img, poly(ring(27.8, 64.4, 11.6)));     /* the point they share is the picture's own dot */
     }],
-    /* the dot nods towards the tip of the i */
-    'about': [330, function (m, img) {
+    /* the dot lifts, then nods towards the tip of the i. The nod alone is 1.5px, because the tip is that near; the lift makes it 4px */
+    'about': [420, function (m, img) {
       m.cut(img, box(0, 37, 128, 128));
-      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var k = beat(t, 0, .45, 1); return 'translate(' + pct(-8 * k) + ',' + pct(8 * k) + ')'; });
+      m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var up = beat(t, 0, .28, .6), k = beat(t, .42, .7, 1); return 'translate(' + pct(2 * up - 7 * k) + ',' + pct(8 * k - 13 * up) + ')'; });
     }],
     /* the two lower boxes move apart, and the line that joins them grows with them */
     'site-map': [420, function (m, img) {
       var A = 51.2, B = 76.8;
       m.cut(img, box(0, 0, 128, A));
       [[0, 64, -1, .03, .4, .96], [64, 128, 1, .08, .48, 1]].forEach(function (q) {
-        function k(t) { return 10 * beat(t, q[3], q[4], q[5]); }
+        function k(t) { return 18 * beat(t, q[3], q[4], q[5]); }
         m.part(img, box(q[0], A, q[1], B), 64, 64, function (t) { return 'scaleX(' + (1 + k(t) / 34) + ')'; });
         m.part(img, box(q[0], B, q[1], 128), 64, 64, function (t) { return 'translateX(' + pct(q[2] * k(t)) + ')'; });
       });
@@ -1382,9 +1390,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       m = new Move(el, X ? 310 : 325);
       m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
     } else if (el.matches('.cr-load,.am-more')) {
-      /* the arrow of Load more: its tip dips below the two ends */
+      /* the arrow of Load more drops 2.5px, and its tip dips below the two ends */
       m = new Move(el, 330);
-      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 2.44 * k + 'px) scaleY(' + (1 + .23 * k) + ')', 'transform-origin': '12px 9px' }; });
+      m.run(el.querySelector('.cr-chev path'), function (t) { var k = beat(t, 0, .45, 1); return { transform: 'translateY(' + 6 * k + 'px) scaleY(' + (1 + .3 * k) + ')', 'transform-origin': '12px 9px' }; });
     } else if ((chain = el.querySelector('.sp-fall'))) {
       /* the two links of the chain slide into each other. The clipboard belongs to a copy that has worked, so nothing moves while it shows. */
       if (el.classList.contains('sp-copied') || (chain.getAnimations && chain.getAnimations().length)) return;
@@ -1969,7 +1977,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
 
     <p>That is a transformer: a reader that keeps every word it has read in the room, lets each new word look back at all of them, and then asks what comes next. Everything else about ChatGPT, Claude and Gemini is built on top of that.</p>
 
-    <p class="am-last">For more on training and running an artificial mind, and on what happens during a conversation, read <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">A Talking Machine of Your Own</a>.</p>
+    <p class="am-last">For more on training and running an artificial mind, and on what happens during a conversation, read <a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" target="_blank" rel="noopener">A Talking Machine of Your Own</a></p>
 
 
     
@@ -2690,23 +2698,33 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
   });
 })();
 /* quotation marks round copied words (Pundir, 23 December 2026; Astra's idea). When a reader copies a passage of the page with the
-   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .11s, still
-   for .17s, gone at .41s. They stand 8px outside the selection, beside the line. Where there is no room at the side, the mark stands
-   above the line. A mark that would cover words or leave the window is not drawn, so a passage in the middle of a paragraph can have one
-   mark or none.
+   browser's own Copy, a red opening mark shows before its first character and a red closing mark after its last: in over .08s, still
+   for .3s, gone at .5s. Every copy of reading text shows both. Until this evening a mark that would cover a neighbouring word was left out,
+   so two sentences in five copied from a paragraph showed no mark at all.
+   The marks are raised, as a small figure above the line is, into the white between two lines. For half a second one may touch a letter
+   there. At the edge of the window, or under the band, a mark moves in until all of it shows.
    The script reads where the selection is and touches neither the selection nor the clipboard. The marks are drawn in the next frame, when
-   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. */
+   the copy is done, as shapes with no text in them. Words in a field, a button, a menu or a panel get no marks. A card of text that
+   opens on a click (the canon's shelves) is reading text. */
 (function () {
   'use strict';
   if (!window.matchMedia || !Element.prototype.animate) return;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  var OUT = 'input,textarea,select,button,label,summary,form,nav,dialog,[popover],[contenteditable],[role=button],[role=slider],[role=dialog],.am-band';
-  /* a closing mark at 34px type: its ink is 12px by 9.5px. Turned half round it is the opening mark. */
-  var W = 12, H = 9.5, GAP = 8, MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
-  var layer = null;
+  var OUT = 'input,textarea,select,button,form,nav,[popover],[contenteditable],[role=slider],.am-band';
+  /* a closing mark. Turned half round it is the opening mark. */
+  var MARK = 'M12 3.2Q12 4.4 11.6 5.4Q11.1 6.5 10.5 7.3Q9.8 8.1 9.2 8.6Q8.6 9.2 8.3 9.5L7 9.2Q8 8.2 8.9 6.9Q9.9 5.6 9.9 4.1Q9.9 3.9 9.8 3.4H7.7Q7.1 2.7 7.1 2Q7.1 1.2 7.7 .6Q8.3 0 9.2 0Q10.5 0 11.2 .9Q12 1.7 12 3.2ZM5 3.2Q5 4.4 4.6 5.4Q4.1 6.5 3.5 7.3Q2.8 8.1 2.2 8.6Q1.6 9.2 1.3 9.5L0 9.2Q1 8.2 1.9 6.9Q2.9 5.6 2.9 4.1Q2.9 3.9 2.8 3.4H.7Q.1 2.7 .1 2Q.1 1.2 .7 .6Q1.3 0 2.2 0Q3.5 0 4.2 .9Q5 1.7 5 3.2Z';
+  var MS = 500, layer = null;
   function off() { if (layer) { layer.remove(); layer = null; } }
 
-  /* the box of the first or the last character of the passage that the reader sees, or null when it is not reading text */
+  /* true when el holds words that a reader sees and can copy */
+  function reading(el) {
+    var b = el.closest('[role=button]'), c = getComputedStyle(el), r;
+    if (el.closest(OUT) || (b && b.textContent.trim().length < 25)) return false;
+    if (c.visibility !== 'visible' || (c.userSelect || c.webkitUserSelect) === 'none') return false;
+    r = el.getBoundingClientRect();
+    return c.display === 'contents' || (r.width > 2 && r.height > 2);      /* words for screen readers alone sit in a box of 1px */
+  }
+  /* the box of the first or the last character of the passage that is reading text, or null when there is none */
   function end(range, last) {
     var top = range.commonAncestorContainer, n, i, a, b, t, box, one = document.createRange();
     var walk = document.createTreeWalker(top.nodeType === 3 ? top.parentNode : top, NodeFilter.SHOW_TEXT);
@@ -2717,63 +2735,55 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
       b = n === range.endContainer ? range.endOffset : n.length;
       t = n.data.slice(a, b);
       i = last ? t.replace(/\s+$/, '').length - 1 : t.search(/\S/);
-      if (i < 0) continue;
+      if (i < 0 || !reading(n.parentElement)) continue;
       one.setStart(n, a + i); one.setEnd(n, a + i + 1);
       box = one.getBoundingClientRect();
-      if (box.width && box.height) return n.parentElement.closest(OUT) ? null : box;
+      if (box.width && box.height) return box;
+      /* Firefox gives no box for a letter in some drawings: there the whole label stands for it */
+      if (n.parentElement.ownerSVGElement) return n.parentElement.getBoundingClientRect();
     }
     return null;
   }
-  /* true when the box x, y, W, H is in the window, below the band, and free of words */
-  function free(x, y) {
-    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0;
-    if (x < 2 || y < band + 2 || x + W > document.documentElement.clientWidth - 2 || y + H > window.innerHeight - 2) return false;
-    function hit(r, k) { return r.left < x + W + 1 && r.right > x - 1 && r.top + r.height * .2 * k < y + H && r.bottom - r.height * .1 * k > y; }
-    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), one = document.createRange(), seen, near, n, r, i;
-    while ((n = walk.nextNode())) {
-      if (n.parentElement !== seen) { seen = n.parentElement; near = hit(seen.getBoundingClientRect(), 0); }
-      if (!near || !/\S/.test(n.data)) continue;
-      one.selectNodeContents(n);
-      r = one.getClientRects();
-      for (i = 0; i < r.length; i++) if (hit(r[i], 1)) return false;
-    }
-    return true;
-  }
   function mark(box, closing) {
-    var side = closing ? box.right + GAP : box.left - GAP - W, y = box.top + 1, from = closing ? -GAP : GAP, up = false;
-    if (!free(side, y)) {
-      side = closing ? box.right - W : box.left; y = box.top - GAP - H; up = true;
-      if (!free(side, y)) return;
-    }
+    var band = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--am-band')) || 0, zero = layer.getBoundingClientRect();
+    /* 19px by 15px beside the words of an essay, larger beside a title */
+    var w = Math.min(30, Math.max(18, box.height * .8)), h = w * 9.5 / 12;
+    var x = closing ? box.right + 1 : box.left - w - 1, y = box.top + box.height * .15 - h;
+    x = Math.max(3, Math.min(x, document.documentElement.clientWidth - w - 3));
+    y = Math.max(band + 3, Math.min(y, window.innerHeight - h - 3));
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', '0 0 12 9.5');
     s.innerHTML = '<path fill="#c3261c" d="' + MARK + '"' + (closing ? '' : ' transform="rotate(180 6 4.75)"') + '/>';
-    s.style.cssText = 'position:absolute;overflow:visible;width:' + W + 'px;height:' + H + 'px;left:' + side + 'px;top:' + y + 'px';
+    s.style.cssText = 'position:absolute;display:block;max-width:none;margin:0;overflow:visible;width:' + w + 'px;height:' + h + 'px;left:' + (x - zero.left) + 'px;top:' + (y - zero.top) + 'px';
     layer.appendChild(s);
-    var start = up ? 'translateY(' + GAP + 'px)' : 'translateX(' + from + 'px)';
-    s.animate([{ opacity: 0, transform: start, easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 110 / 410 },
-      { opacity: 1, transform: 'none', offset: 280 / 410, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: 410, fill: 'both' }).onfinish = off;
+    /* it comes in from the outside, and starts nearer at the edge of the window */
+    var from = closing ? Math.min(8, document.documentElement.clientWidth - x - w) : -Math.min(8, x);
+    s.animate([{ opacity: 0, transform: 'translateX(' + from + 'px)', easing: 'ease-out' }, { opacity: 1, transform: 'none', offset: 80 / MS },
+      { opacity: 1, transform: 'none', offset: 380 / MS, easing: 'ease-in' }, { opacity: 0, transform: 'none' }], { duration: MS, fill: 'both' });
   }
   document.addEventListener('copy', function (e) {
     off();
     var sel = window.getSelection(), a = document.activeElement;
     if (calm.matches || e.defaultPrevented || !sel || sel.isCollapsed || !sel.rangeCount || (a && a.matches('input,textarea,select,[contenteditable]'))) return;
-    var range = sel.getRangeAt(0).cloneRange();
+    /* Firefox can hold several ranges, one for each cell of a table */
+    var one = sel.getRangeAt(0).cloneRange(), two = sel.getRangeAt(sel.rangeCount - 1).cloneRange();
     requestAnimationFrame(function () {
-      var first = end(range), last = end(range, true);
+      var first = end(one), last = end(two, true);
       if (!first || !last) return;
       off();
+      /* a point at the top of the page with no size, so the marks stay with the words when the page scrolls and never make it longer */
       layer = document.createElement('div');
       layer.className = 'am-quotes';
       layer.setAttribute('aria-hidden', 'true');
-      layer.style.cssText = 'position:fixed;inset:0;z-index:49;pointer-events:none;-webkit-user-select:none;user-select:none';
+      layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;z-index:2147483000;pointer-events:none;-webkit-user-select:none;user-select:none';
       document.body.appendChild(layer);
       mark(first, false);
       mark(last, true);
-      if (!layer.firstChild) off();
+      var mine = layer;
+      mine.lastChild.getAnimations()[0].onfinish = function () { if (layer === mine) off(); };
     });
   });
-  ['scroll', 'resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true, capture: true }); });
+  ['resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true }); });
   if (calm.addEventListener) calm.addEventListener('change', off);
 })();
 </script>
@@ -2876,7 +2886,7 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
  .quoted .spot.face{float:left !important;margin:.2rem 1rem .4rem 0 !important}
 
  /* 7. Figures, boxes and rows stay in one piece */
- figure,blockquote,.quoted,.mail,.testimony,.placard,.gloss,.reply-check,.callouts li,.spot,.scene,.closer,.closer>*,.g4-row,.g4-word,[class*="card"]:not([class*="cards"]):not([class*="card-g"]),.cmp,.note,tr,.pv-end,nav.contents li,ol.toc>li{break-inside:avoid}
+ figure,blockquote,ul.says>li,.quoted,.mail,.testimony,.placard,.gloss,.reply-check,.callouts li,.spot,.scene,.closer,.closer>*,.g4-row,.g4-word,[class*="card"]:not([class*="cards"]):not([class*="card-g"]),.cmp,.note,tr,.pv-end,nav.contents li,ol.toc>li{break-inside:avoid}
  figure{margin-top:1.2rem;margin-bottom:1.4rem}
  figcaption{break-before:avoid;break-inside:avoid}
  /* a drop cap stands a little above its line. The padding keeps the tip of the letter on the same sheet as the letter */
@@ -3187,7 +3197,9 @@ a.am-logo.am-tap:not(:is(.runhead *)){display:inline-block}
     if(/^(FIGCAPTION|P|H\d)$/.test(c.tagName)||!c.offsetWidth)return;var w=c.getBoundingClientRect().width;hold(c,'style');
     /* a box keeps the width of the column and what is inside gets smaller, in the middle. A table fills the box */
     var cs=getComputedStyle(c),box=parseFloat(cs.borderLeftWidth)>0||c.matches('table')||c.querySelector('table'),tab=c.matches('table')||c.querySelector('table'),pad=(w/k-w)/2;
-    c.style.boxSizing='border-box';c.style.setProperty('width',(box?w/k:w)+'px','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
+    /* the width is a share of the column, because this window does not know the sheet: A4 is 6mm narrower than Letter */
+    var share=w/(c.parentNode.getBoundingClientRect().width||w)*100;
+    c.style.boxSizing='border-box';c.style.setProperty('width',Math.min(100,box?share:share*k)+'%','important');c.style.setProperty('max-width','none','important');c.style.zoom=k;
     if(box&&!tab){c.style.setProperty('padding-left',parseFloat(cs.paddingLeft)+pad+'px','important');c.style.setProperty('padding-right',parseFloat(cs.paddingRight)+pad+'px','important');}
     if(!box)c.style.marginLeft=c.style.marginRight='auto';});}
   function move(n,parent,ref){var p=n.parentNode,s=n.nextSibling;undo.push(function(){p.insertBefore(n,s);});parent.insertBefore(n,ref);}

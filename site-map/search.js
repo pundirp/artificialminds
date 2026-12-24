@@ -979,7 +979,8 @@
     if (modes) {
       lens = el('span', 'ams-lens');
       lens.setAttribute('aria-hidden', 'true');
-      lens.innerHTML = icon('am-search', 32);
+      /* its own address: Chrome gives one picture to all the glasses on a page from its store, and the band's glass turned lighter */
+      lens.innerHTML = icon('am-search', 32).replace(/\.png/g, '.png?field');
       pupil = lens.appendChild(el('span', 'ams-pupil'));
       lens.addEventListener('mousedown', function (e) { e.preventDefault(); input.focus(); });
       row.appendChild(lens);
@@ -1338,14 +1339,17 @@
         layer.appendChild(piece);
       });
       img.parentNode.appendChild(layer);
-      var a = img.getBoundingClientRect(), b = layer.getBoundingClientRect(), mine = layer;
+      var a = img.getBoundingClientRect(), b = layer.getBoundingClientRect(), mine = layer, by = '', d = window.devicePixelRatio || 1;
+      /* Firefox puts a turned or scaled picture on whole CSS pixels and a still one on whole pixels of the screen: this is the way back */
+      function n(v) { return Math.round(v * d) / d - Math.round(v); }
+      if (CSS.supports('-moz-appearance', 'none') && (n(a.left) || n(a.top))) by = 'translate(' + n(a.left) + 'px,' + n(a.top) + 'px) rotate(.01deg) ';
       layer.style.left = a.left - b.left + 'px';
       layer.style.top = a.top - b.top + 'px';
       layer.style.opacity = '1';
       img.style.visibility = 'hidden';
       parts.forEach(function (q, i) {
         var frames = [];
-        for (var k = 0; k <= 24; k++) frames.push({ transform: q[1](k / 24) });
+        for (var k = 0; k <= 24; k++) frames.push({ transform: by + q[1](k / 24) });
         var run = mine.children[i].animate(frames, { duration: ms, fill: 'forwards' });
         if (!i) run.onfinish = function () { if (layer === mine) stop(); };
       });
@@ -1366,12 +1370,13 @@
     function rise(p, q) { return .5 - .5 * Math.cos(Math.PI * Math.min(1, Math.max(0, (t - p) / (q - p)))); }
     return rise(a, b) - rise(b, c);
   }
-  /* Close: the two strokes fold into one line and open again */
+  /* Close: the two strokes fold into one line and open again. Folded, a stroke is drawn a little thicker: a thin slanted line of a picture
+     turned level goes grey, and this keeps the weight of its ink */
   function inkClose(btn, img) {
-    function stroke(j) { return function (t) { var h = inkBeat(t, 0, .46, 1); return 'rotate(' + j * 45 * (1 - h) + 'deg) scaleX(' + (1 - .226 * h) + ') rotate(' + -j * 45 + 'deg)'; }; }
+    function stroke(j) { return function (t) { var h = inkBeat(t, 0, .46, 1); return 'rotate(' + j * 45 * (1 - h) + 'deg) scale(' + (1 - .226 * h) + ',' + (1 + .4 * h) + ') rotate(' + -j * 45 + 'deg)'; }; }
     return inkMoves(btn, img, 310, [
-      ['polygon(0 96%,0 100%,4% 100%,100% 4%,100% 0,96% 0)', stroke(-1)],
-      ['polygon(0 0,0 4%,96% 100%,100% 100%,100% 96%,4% 0)', stroke(1)]]);
+      ['polygon(0 93.5%,0 100%,6.5% 100%,100% 6.5%,100% 0,93.5% 0)', stroke(-1)],
+      ['polygon(0 0,0 6.5%,93.5% 100%,100% 100%,100% 93.5%,6.5% 0)', stroke(1)]]);
   }
 
   /* ---- the address: the query lives in its fragment, #q=... */
