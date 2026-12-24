@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-23T19:04:30Z",
+  "generated": "2026-12-24T06:17:48Z",
   "totals": {
-    "visitors_all": 671,
-    "visitors_30d": 384,
+    "visitors_all": 675,
+    "visitors_30d": 387,
     "views_all": 926,
     "visits_all": 401,
     "views_30d": 564,
     "visits_30d": 225
   },
   "daily": [
-    {
-      "day": "2026-09-25",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-26",
       "views": 0,
@@ -547,7 +541,11 @@
       "day": "2026-12-23",
       "views": 18,
       "visits": 5,
-      "visitors": 15
+      "visitors": 19
+    },
+    {
+      "day": "2026-12-24",
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -573,7 +571,7 @@
       "month": "2026-12",
       "views": 555,
       "visits": 218,
-      "visitors": 375
+      "visitors": 379
     }
   ],
   "projects": [
@@ -589,9 +587,9 @@
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
       "views_all": 84,
-      "visitors_all": 50,
+      "visitors_all": 51,
       "views_30d": 49,
-      "visitors_30d": 24
+      "visitors_30d": 25
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -613,9 +611,9 @@
       "id": "did-ai-write-this",
       "name": "A Likely Story",
       "views_all": 44,
-      "visitors_all": 31,
+      "visitors_all": 32,
       "views_30d": 21,
-      "visitors_30d": 12
+      "visitors_30d": 13
     },
     {
       "id": "artificial-mind-of-your-own",
@@ -631,7 +629,7 @@
       "views_all": 50,
       "visitors_all": 38,
       "views_30d": 28,
-      "visitors_30d": 17
+      "visitors_30d": 16
     },
     {
       "id": "AI-future-canon",
@@ -669,16 +667,16 @@
       "id": "home",
       "name": "Home",
       "views_all": 275,
-      "visitors_all": 188,
+      "visitors_all": 190,
       "views_30d": 116,
-      "visitors_30d": 66
+      "visitors_30d": 68
     }
   ],
   "pages": [
     {
       "path": "/",
       "views_all": 275,
-      "visitors_all": 188
+      "visitors_all": 190
     },
     {
       "path": "/about/about.html",
@@ -693,7 +691,7 @@
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
       "views_all": 41,
-      "visitors_all": 26
+      "visitors_all": 27
     },
     {
       "path": "/stillpoint/stillpoint.html",
@@ -718,7 +716,7 @@
     {
       "path": "/did-ai-write-this/a-likely-story.html",
       "views_all": 31,
-      "visitors_all": 22
+      "visitors_all": 23
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
@@ -779,7 +777,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 358
+      "visitors": 362
     },
     {
       "name": "United Kingdom",
@@ -837,11 +835,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 248
+      "visitors": 251
     },
     {
       "name": "Chrome",
-      "visitors": 134
+      "visitors": 135
     },
     {
       "name": "Firefox",
@@ -851,11 +849,11 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 177
+      "visitors": 180
     },
     {
       "name": "macOS",
-      "visitors": 152
+      "visitors": 153
     },
     {
       "name": "Android",
@@ -873,7 +871,7 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 204
+      "visitors": 207
     },
     {
       "name": "Desktop",
@@ -881,7 +879,7 @@
     },
     {
       "name": "Large screen",
-      "visitors": 70
+      "visitors": 71
     },
     {
       "name": "Tablet",
