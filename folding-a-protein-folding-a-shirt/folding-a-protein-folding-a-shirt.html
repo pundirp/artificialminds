@@ -1163,12 +1163,9 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 #am-mini .amv-t{display:block;font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular, 400);line-height:1.3;color:var(--c-ink);text-wrap:pretty;text-decoration-line:none;text-decoration-thickness:1px;text-underline-offset:.16em}
 #am-mini .amv-sub{display:block}
 #am-mini .amv-nw{white-space:nowrap}
-/* the article the reader is on: the white card, with its picture area light grey in place of the pink, the same grey as the
-   three-dot menu's band for the current page; it does not lift or take a click (Pundir, 22 December 2026: "make the background of
-   the picture area grey instead of pink, instead of making the background of the tile grey"). Its number is in the
-   same ink as the others: the grey alone marks the card (Pundir, 23 December 2026: "we don't need to make a number red") */
+/* the article the reader is on: a card like the others, and the folded corner below alone marks it (Pundir, 23 December 2026: "Just the
+   dog ear thing is enough to indicate what article you're on. The gray background needs to go"). It does not lift or take a click. */
 #am-mini .amv-list a[aria-current="page"]{pointer-events:none;cursor:default}
-#am-mini .amv-list a[aria-current="page"] .amv-pic{background:color-mix(in srgb, var(--c-ink) 5%, var(--c-paper))}
 #am-mini .amv-pic img{display:block;border:0;background:none}
 /* the top right corner of that picture is folded over, as a reader folds the corner of a page to keep the place (Pundir, 23 December 2026;
    Astra's drawing). It is 15px, a red flap with paper where the corner was, so it covers the picture's round corner. It folds each time the menu
@@ -1178,7 +1175,7 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
  #am-mini:popover-open .amv-list a[aria-current="page"] .amv-pic::after{animation:am-corner .21s ease-out .12s backwards}
  @keyframes am-corner{from{transform:scale(0)}}
 }
-@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{content:none}}
+@media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{forced-color-adjust:none;background:linear-gradient(45deg,var(--c-red) 50%,Canvas 50%)}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
 /* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
 #am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
@@ -3207,7 +3204,7 @@ M.start();
   });
   /* a second quick Enter on the button would press the row that has just got the focus */
   mini.addEventListener('click', function (e) {
-    if (e.detail === 0 && Date.now() - keyAt < 400) { e.preventDefault(); e.stopPropagation(); }
+    if (Date.now() - keyAt < 400) { e.preventDefault(); e.stopPropagation(); }
   }, true);
   mini.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
