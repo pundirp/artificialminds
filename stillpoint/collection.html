@@ -2452,8 +2452,8 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
        picture changes once, when the finger lifts. A finger that lands
        on the grip keeps its distance from the grip's middle for the
        whole drag, so a press on the grip alone changes nothing. A mouse
-       goes to the point it stands on, which is the picture its preview
-       has already shown.
+       does the same on the 34px of the grip. A press beside the grip
+       goes to that place, which the preview has already shown.
        ---------------------------------------------------------------- */
     /* where the grip's middle would be for this point, in px from the left end of the line, kept inside its run */
     function placeOf(clientX){
@@ -2482,9 +2482,11 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
        next one in the direction it was going. On the move, the card may show a picture up to two places behind, always with that picture's own
        number; at rest it shows the one under the finger, or its tile. Never more than three are on the way: when a new one needs the room, the oldest is
        dropped and its loading stops. */
-    var peekN = 0, peekWant = 0, peekBusy = false, peekDir = 1, peekT = 0, peekT2 = 0, peekHas = {}, peekWay = [];
+    var peekN = 0, peekWant = 0, peekBusy = false, peekDir = 1, peekT = 0, peekT2 = 0, peekHas = {}, peekWay = [], peekBad = {};
+    /* a picture with no file, or with one the browser could not unpack twice. It gets no card until the viewer is opened again. */
+    function peekDead(n){ return peekBad[n] > 1 || (peekHas[n] === false && !pvPic(thumb(n - 1))); }
     /* the picture to show for n, if one is here */
-    function peekPic(n){ return n < 1 || n > TOTAL ? null : pvPic(thumb(n - 1)) || (peekHas[n] && peekHas[n].naturalWidth ? peekHas[n] : null); }
+    function peekPic(n){ return n < 1 || n > TOTAL || peekBad[n] > 1 ? null : pvPic(thumb(n - 1)) || (peekHas[n] && peekHas[n].naturalWidth ? peekHas[n] : null); }
     function peekAt(n){
       if(n === peekWant) return;
       if(peekWant) peekDir = n > peekWant ? 1 : -1;
@@ -2492,16 +2494,16 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       clearTimeout(peekT); peekT = setTimeout(function(){ peekAsk(n, true); peekAsk(n + peekDir); }, 50);
       clearTimeout(peekT2); peekT2 = setTimeout(function(){ if(!peekPic(n)) peekTile(n); }, 150);
       if(peekNear()){ if(!peekBusy) peekNext(); }
-      else if(!peekN || Math.abs(peekN - n) > 2) peekTile(n);
+      else if(!peekN || Math.abs(peekN - n) > 2 || peekDead(n)) peekTile(n);
     }
     /* the picture that is here for the place under the finger, or for one or two places back */
     function peekNear(){
-      for(var d = 0; peekWant && d < 3; d++) if(peekPic(peekWant - d * peekDir)) return peekWant - d * peekDir;
+      if(peekWant && !peekDead(peekWant)) for(var d = 0; d < 3; d++) if(peekPic(peekWant - d * peekDir)) return peekWant - d * peekDir;
       return 0;
     }
     function peekAsk(n, now){
       var w = G[n - 1], file = w && w.widths && w.widths['600'], im, k;
-      if(!file || peekPic(n) || peekHas[n] === false) return;
+      if(!file || peekPic(n) || peekDead(n) || peekHas[n] === false) return;
       for(k = 0; k < peekWay.length; k++) if(peekWay[k].n === n) return;
       if(peekWay.length > 2){ if(!now) return; peekDrop(peekWay[0].im).removeAttribute('src'); }
       im = new Image(); im.fetchPriority = now ? 'high' : 'low';
@@ -2517,7 +2519,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     /* a file that failed gets no card: the number and the name under the line are enough */
     function peekTile(n){
       var w = G[n - 1] || {}, a = thumb(n - 1), k = 56 / Math.max(w.w || 1, w.h || 1), s;
-      if(!a || peekHas[n] === false || !(w.widths && w.widths['600'])){ peekHide(); return; }
+      if(!a || peekDead(n) || !(w.widths && w.widths['600'])){ peekHide(); return; }
       s = document.createElement('i'); s.style.width = (w.w || 1) * k + 'px'; s.style.height = (w.h || 1) * k + 'px';
       s.style.setProperty('--lc', w.lc || '');
       pkpic.replaceChildren(s); pknum.textContent = n + ' of ' + TOTAL; peekN = 0; peek.hidden = false;
@@ -2535,17 +2537,17 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       pic = new Image(im.naturalWidth * k, im.naturalHeight * k); pic.alt = ''; pic.setAttribute('data-no-zoom', ''); pic.src = im.currentSrc || im.src;
       if(!pic.decode){ put(); return; }
       peekBusy = true;
-      pic.decode().then(put, peekHide).then(peekNext);
+      pic.decode().then(put, function(){ peekBad[n] = (peekBad[n] || 0) + 1; if(peekWant === n) peekHide(); }).then(peekNext);
     }
     function peekHide(){ peekN = 0; peek.hidden = true; }
     function peekOff(){ clearTimeout(peekT); clearTimeout(peekT2); peekWant = 0; peekHide(); }
     function ghostAt(clientX){
       /* a hand on the measure is a hand that no longer needs telling */
       taught();
-      var n = numberAt(clientX), w = G[n-1] || {}, x = placeOf(clientX);
+      var over = !scrubbing && onGrip(clientX, INSET), n = over ? cur + 1 : numberAt(clientX), w = G[n-1] || {}, x = placeOf(clientX);
       if(scrubbing){ meas.style.setProperty('--hold', x + 'px'); gripEnds(x); }
       meas.style.setProperty('--gat', scrubbing ? x + 'px' : pos(n));
-      meas.classList.toggle('ongrip', !scrubbing && onGrip(clientX, INSET));
+      meas.classList.toggle('ongrip', over);
       if(scrubbing || n - 1 !== cur) peekAt(n); else peekOff();
       gnum.textContent = n + ' of ' + TOTAL;
       gttl.textContent = w.title || '';
@@ -2569,7 +2571,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     meas.addEventListener('pointerdown', function(e){
       if(scrubbing || e.button > 0) return;
       scrubbing = true;
-      grabbed = { id: e.pointerId, off: e.pointerType !== 'mouse' && onGrip(e.clientX, 22) ? gripX() - e.clientX : 0 };
+      grabbed = { id: e.pointerId, off: onGrip(e.clientX, e.pointerType === 'mouse' ? INSET : 22) ? gripX() - e.clientX : 0 };
       try { meas.setPointerCapture(e.pointerId); } catch(err){}
       meas.classList.add('held'); meas.classList.toggle('finger', e.pointerType === 'touch');
       taught(); ghostAt(e.clientX + grabbed.off); e.preventDefault();
@@ -2665,7 +2667,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       if(!last) pvArrive();
       box.classList.remove('open');
       if(!last){ bimg.removeAttribute('src'); pvUnder(''); pvRoom(false); }
-      clearTimeout(swapT); clearTimeout(flashT); taught(); letGo(); ghostOff(); zmOff();
+      clearTimeout(swapT); clearTimeout(flashT); taught(); letGo(); ghostOff(); zmOff(); peekBad = {};
       if(!last) zReset();
       bpB.classList.remove('awake', 'flash'); bnB.classList.remove('awake', 'flash'); xb.classList.remove('awake');
       document.documentElement.classList.remove('hold');
