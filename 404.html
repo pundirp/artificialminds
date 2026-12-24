@@ -520,6 +520,34 @@ p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+/* its icon does what the share icon of the band does (Pundir, 23 December 2026: "At the bottom of all articles, the icon does not animate"):
+   the arrow lifts 2px under the pointer or the keyboard and stays up until it leaves, and while the panel this link has opened shows, the
+   arrow is up and the whole icon is the site red. The tray never moves. At rest the page's one picture shows. For the lift two copies
+   of it, cut to the tray and the arrow, take its place (marks.py, end_share). On a touch screen only the red state shows. */
+:is(#share-panel,.sp-end) .sp-ic.sp-ic-ft :is(img.sh-t,img.sh-a,.sh-red){position:absolute;left:calc((var(--ic) - var(--im)) / 2);top:calc((var(--ic) - var(--im)) / 2)}
+.sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:hidden}
+.sp-end .sp-ic-ft img.sh-a{clip-path:polygon(28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%)}
+.sp-end .sp-ic-ft .sh-t{clip-path:polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%,28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%,28% -20%,-20% -20%)}
+.sp-end .sp-ic-ft .sh-red{display:block;width:var(--im);height:var(--im);overflow:visible;fill:#c3261c;opacity:0;pointer-events:none}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-red{opacity:1}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;opacity:0}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-a{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ /* the way back takes .2s, and the one picture returns when the arrow is down */
+ .sp-end .sp-ic-ft img{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease,visibility 0s .2s}
+ .sp-end .sp-ic-ft .sh-red{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease}
+ .sp-end .sp-ic-ft g.sh-a{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(img,.sh-red){transition-duration:.2s,.15s,0s;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft .sh-a{translate:0 -2px}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ @media (hover:hover){
+  .sp-endbtn:hover .sp-ic-ft .sh-a{translate:0 -2px}
+  .sp-endbtn:hover .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+  .sp-endbtn:hover .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ }
+}
 
 /* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
 @media (pointer:coarse) and (min-width:420px){
@@ -705,6 +733,7 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  .am-share-ic{transition:color .2s ease,opacity .2s ease}
  .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
  html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ html:not([data-ptr]) .am-band-share:focus-visible .sh-arrow{translate:0 -2px}
  @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
 }
 @media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
@@ -808,6 +837,12 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 #am-mini .am-act-ic{position:relative;flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 #am-mini .am-act-ic img{display:block;flex:none;width:24px;height:24px;max-width:none;margin:0;padding:0;border:0;background:none}
 #am-mini .am-act-ic .am-up{rotate:90deg}
+/* the arrow of Top of page leans 3px the way it points, as the back links' arrows do (23 December 2026, evening) */
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-act-ic .am-up{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ html:not([data-ptr]) #am-mini a:focus-visible .am-up{translate:0 -3px}
+ @media (hover:hover){#am-mini a:hover .am-up{translate:0 -3px}}
+}
 #am-mini .am-act-l{position:relative;top:.06em}
 #am-mini .am-mini-acts a:hover .am-act-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #am-mini .am-mini-acts a:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
@@ -994,7 +1029,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   'use strict';
   if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  var CONTROLS = '#share-panel .sp-row,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
   var live = new Map();
 
   /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
@@ -1052,6 +1087,9 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     node.setAttribute('aria-hidden', 'true');
     node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
     h.appendChild(node);
+    /* where the icon's own parent does not carry the place (a link with a picture in it), the copy is brought onto the icon */
+    var q = node.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) { node.style.left = parseFloat(node.style.left) + dx + 'px'; node.style.top = parseFloat(node.style.top) + dy + 'px'; }
     this.extra.push(node);
     return node;
   };
@@ -1131,6 +1169,31 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       m.cut(img, box(0, 37, 128, 128));
       m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var up = beat(t, 0, .28, .6), k = beat(t, .42, .7, 1); return 'translate(' + pct(2 * up - 7 * k) + ',' + pct(8 * k - 13 * up) + ')'; });
     }],
+    /* the three lines of the list step 2.4px to the right, one after the other from the top. The dots keep still. (23 December
+       2026; of the kind of Full site map's move, because Astra has drawn none for this icon.) */
+    'contents': [420, function (m, img) {
+      m.cut(img, box(-20, -20, 32, 148));
+      [[-20, 47.5, 0], [47.5, 80, .12], [80, 148, .24]].forEach(function (q) {
+        m.part(img, box(32, q[0], 148, q[1]), 64, 64, function (t) { return 'translateX(' + pct(12.8 * beat(t, q[2], q[2] + .34, q[2] + .74)) + ')'; });
+      });
+    }],
+    /* the magnifying glass tips round its lens and springs back, as the one in the band does */
+    'search': [340, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 53.5, 54.7, function (t) { return 'rotate(' + (-20 * beat(t, 0, .44, .78) + 2 * beat(t, .7, .82, 1)) + 'deg)'; });
+    }],
+    /* the two links of the chain slide into each other, as in the share panel */
+    'copy-link': [335, function (m, img) {
+      var LOW = [-20, -20, 40, -20, 50, 44, 81, 44, 81, 64, 48, 64, 48, 84, 90, 84, 148, 148, -20, 148];
+      [[not(LOW), -1], [poly(LOW), 1]].forEach(function (q) {
+        m.part(img, q[0], 64, 64, function (t) { var k = q[1] * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return 'translate(' + pct(k) + ',' + pct(-k) + ')'; });
+      });
+    }],
+    /* the arrow lifts out of the tray by the 2px of the band's share icon and comes back */
+    'share': [400, function (m, img) {
+      var ARROW = [35.8, -25.6, 92.2, -25.6, 92.2, 50, 75.5, 50, 75.5, 88.3, 52.5, 88.3, 52.5, 50, 35.8, 50];
+      m.cut(img, not(ARROW));
+      m.part(img, poly(ARROW), 64, 64, function (t) { return 'translateY(' + pct(-10.7 * beat(t, 0, .42, 1)) + ')'; });
+    }],
     /* the two lower boxes move apart, and the line that joins them grows with them */
     'site-map': [420, function (m, img) {
       var A = 51.2, B = 76.8;
@@ -1166,7 +1229,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
         m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
       });
     } else {
-      x = el.querySelector('img.am-ic');
+      x = el.querySelector('img.am-ic,img[src*="/icons/"]');
       var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
       if (!move || !x.complete || !x.naturalWidth) return;
       m = new Move(el, move[0]);
@@ -1209,7 +1272,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -1691,13 +1754,14 @@ if(moved){try{history.replaceState(history.state,'',href)}catch(e){}}}</script>
     home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
   }
 
-  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  /* the magnifying glass tips once when a mouse or the keyboard arrives and on a press. The link to the search is followed at once. */
   var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
   if (search) {
     var tip = function () { if (!still()) search.classList.add('am-tip'); };
     ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
     search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
     onPress(search, tip);
+    search.addEventListener('focus', function () { try { if (search.matches(':focus-visible') && !root.hasAttribute('data-ptr')) tip(); } catch (e) {} });
   }
 
   var lastY = window.scrollY, acc = 0, queued = false;

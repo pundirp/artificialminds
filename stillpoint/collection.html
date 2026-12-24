@@ -394,6 +394,10 @@
     box-shadow:0 2px 6px rgba(17,17,17,.12);text-align:center;pointer-events:none}
   #measure.finger #peek{bottom:calc(100% - 16.5px + 34px)}
   #peek[hidden]{display:none}
+  /* one number at a time (Pundir, 23 December 2026: "it repeats the same thing"): with a mouse the card is the picture alone and the
+     number and title stand under the line; under a finger the card carries the number and the words under the line wait */
+  #measure:not(.finger) #pknum{display:none}
+  #measure.finger:has(#peek:not([hidden])) :is(#read,#gread){visibility:hidden}
   #peek span{display:grid;place-items:center;width:56px;height:56px}
   #peek img{display:block;max-width:none}
   #peek i{display:block;background:var(--paper);background:color-mix(in srgb, var(--lc, var(--boxmark)) 22%, #fff)}
@@ -1023,6 +1027,34 @@ p.endlink.endlink.endlink .sp-end .sp-endbtn:hover,p.endlink.endlink.endlink .sp
 p.endlink .sp-end .sp-endbtn::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 p.endlink :is(#share-panel,.sp-end) .sp-endbtn .sp-ic{display:inline-flex;vertical-align:middle;position:relative;top:-.08em;margin-right:.5rem}
 p.endlink.endlink.endlink .sp-end .sp-endmail{display:none}
+/* its icon does what the share icon of the band does (Pundir, 23 December 2026: "At the bottom of all articles, the icon does not animate"):
+   the arrow lifts 2px under the pointer or the keyboard and stays up until it leaves, and while the panel this link has opened shows, the
+   arrow is up and the whole icon is the site red. The tray never moves. At rest the page's one picture shows. For the lift two copies
+   of it, cut to the tray and the arrow, take its place (marks.py, end_share). On a touch screen only the red state shows. */
+:is(#share-panel,.sp-end) .sp-ic.sp-ic-ft :is(img.sh-t,img.sh-a,.sh-red){position:absolute;left:calc((var(--ic) - var(--im)) / 2);top:calc((var(--ic) - var(--im)) / 2)}
+.sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:hidden}
+.sp-end .sp-ic-ft img.sh-a{clip-path:polygon(28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%)}
+.sp-end .sp-ic-ft .sh-t{clip-path:polygon(evenodd,-20% -20%,120% -20%,120% 120%,-20% 120%,-20% -20%,28% -20%,72% -20%,72% 39%,59% 39%,59% 69%,41% 69%,41% 39%,28% 39%,28% -20%,-20% -20%)}
+.sp-end .sp-ic-ft .sh-red{display:block;width:var(--im);height:var(--im);overflow:visible;fill:#c3261c;opacity:0;pointer-events:none}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-red{opacity:1}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;opacity:0}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden}
+html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft .sh-a{translate:0 -2px}
+@media (prefers-reduced-motion:no-preference){
+ /* the way back takes .2s, and the one picture returns when the arrow is down */
+ .sp-end .sp-ic-ft img{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease,visibility 0s .2s}
+ .sp-end .sp-ic-ft .sh-red{transition:translate .2s cubic-bezier(.215,.61,.355,1),opacity .2s ease}
+ .sp-end .sp-ic-ft g.sh-a{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
+ html:has(#share-panel.sp-atend:popover-open) .sp-end .sp-ic-ft :is(img,.sh-red){transition-duration:.2s,.15s,0s;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft .sh-a{translate:0 -2px}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+ html:not([data-ptr]) .sp-endbtn:focus-visible .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ @media (hover:hover){
+  .sp-endbtn:hover .sp-ic-ft .sh-a{translate:0 -2px}
+  .sp-endbtn:hover .sp-ic-ft :is(.sh-t,img.sh-a){visibility:visible;transition-delay:0s}
+  .sp-endbtn:hover .sp-ic-ft img:not(.sh-t,.sh-a){visibility:hidden;transition-delay:0s}
+ }
+}
 
 /* touch screens: every row in the menus is at least 44px tall, and the dots' tap area is 46px tall, so at least 44px of it answers a tap after the browser rounds its edges */
 @media (pointer:coarse) and (min-width:420px){
@@ -1208,6 +1240,7 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  .am-share-ic{transition:color .2s ease,opacity .2s ease}
  .sh-arrow{transition:translate .2s cubic-bezier(.215,.61,.355,1)}
  html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
+ html:not([data-ptr]) .am-band-share:focus-visible .sh-arrow{translate:0 -2px}
  @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
 }
 @media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
@@ -1311,6 +1344,12 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 #am-mini .am-act-ic{position:relative;flex:0 0 28px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 #am-mini .am-act-ic img{display:block;flex:none;width:24px;height:24px;max-width:none;margin:0;padding:0;border:0;background:none}
 #am-mini .am-act-ic .am-up{rotate:90deg}
+/* the arrow of Top of page leans 3px the way it points, as the back links' arrows do (23 December 2026, evening) */
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-act-ic .am-up{transition:translate .16s cubic-bezier(.215,.61,.355,1)}
+ html:not([data-ptr]) #am-mini a:focus-visible .am-up{translate:0 -3px}
+ @media (hover:hover){#am-mini a:hover .am-up{translate:0 -3px}}
+}
 #am-mini .am-act-l{position:relative;top:.06em}
 #am-mini .am-mini-acts a:hover .am-act-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 #am-mini .am-mini-acts a:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
@@ -1510,7 +1549,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   'use strict';
   if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  var CONTROLS = '#share-panel .sp-row,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more';
   var live = new Map();
 
   /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
@@ -1568,6 +1607,9 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     node.setAttribute('aria-hidden', 'true');
     node.style.cssText = 'position:absolute;margin:0;pointer-events:none;overflow:visible;left:' + (r.left - p.left) + 'px;top:' + (r.top - p.top) + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
     h.appendChild(node);
+    /* where the icon's own parent does not carry the place (a link with a picture in it), the copy is brought onto the icon */
+    var q = node.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top;
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) { node.style.left = parseFloat(node.style.left) + dx + 'px'; node.style.top = parseFloat(node.style.top) + dy + 'px'; }
     this.extra.push(node);
     return node;
   };
@@ -1647,6 +1689,31 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       m.cut(img, box(0, 37, 128, 128));
       m.part(img, box(0, 0, 128, 37), 64, 64, function (t) { var up = beat(t, 0, .28, .6), k = beat(t, .42, .7, 1); return 'translate(' + pct(2 * up - 7 * k) + ',' + pct(8 * k - 13 * up) + ')'; });
     }],
+    /* the three lines of the list step 2.4px to the right, one after the other from the top. The dots keep still. (23 December
+       2026; of the kind of Full site map's move, because Astra has drawn none for this icon.) */
+    'contents': [420, function (m, img) {
+      m.cut(img, box(-20, -20, 32, 148));
+      [[-20, 47.5, 0], [47.5, 80, .12], [80, 148, .24]].forEach(function (q) {
+        m.part(img, box(32, q[0], 148, q[1]), 64, 64, function (t) { return 'translateX(' + pct(12.8 * beat(t, q[2], q[2] + .34, q[2] + .74)) + ')'; });
+      });
+    }],
+    /* the magnifying glass tips round its lens and springs back, as the one in the band does */
+    'search': [340, function (m, img) {
+      m.part(img, box(-20, -20, 148, 148), 53.5, 54.7, function (t) { return 'rotate(' + (-20 * beat(t, 0, .44, .78) + 2 * beat(t, .7, .82, 1)) + 'deg)'; });
+    }],
+    /* the two links of the chain slide into each other, as in the share panel */
+    'copy-link': [335, function (m, img) {
+      var LOW = [-20, -20, 40, -20, 50, 44, 81, 44, 81, 64, 48, 64, 48, 84, 90, 84, 148, 148, -20, 148];
+      [[not(LOW), -1], [poly(LOW), 1]].forEach(function (q) {
+        m.part(img, q[0], 64, 64, function (t) { var k = q[1] * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return 'translate(' + pct(k) + ',' + pct(-k) + ')'; });
+      });
+    }],
+    /* the arrow lifts out of the tray by the 2px of the band's share icon and comes back */
+    'share': [400, function (m, img) {
+      var ARROW = [35.8, -25.6, 92.2, -25.6, 92.2, 50, 75.5, 50, 75.5, 88.3, 52.5, 88.3, 52.5, 50, 35.8, 50];
+      m.cut(img, not(ARROW));
+      m.part(img, poly(ARROW), 64, 64, function (t) { return 'translateY(' + pct(-10.7 * beat(t, 0, .42, 1)) + ')'; });
+    }],
     /* the two lower boxes move apart, and the line that joins them grows with them */
     'site-map': [420, function (m, img) {
       var A = 51.2, B = 76.8;
@@ -1682,7 +1749,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
         m.run(chain.children[i], function (t) { var k = d * LINK * (beat(t, 0, .37, .8) - .14 * beat(t, .73, .86, 1)); return { translate: k + 'px ' + -k + 'px' }; });
       });
     } else {
-      x = el.querySelector('img.am-ic');
+      x = el.querySelector('img.am-ic,img[src*="/icons/"]');
       var name = x && /\/am-([\w-]+)\.png/.exec(x.currentSrc || x.src), move = name && MOVES[name[1]];
       if (!move || !x.complete || !x.naturalWidth) return;
       m = new Move(el, move[0]);
@@ -1725,7 +1792,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -1875,7 +1942,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   window.addEventListener('click', pause, true);
 })();
 </script>
-<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
+<header class="am-band"><div class="am-band-in"><a class="am-band-home" href="../index.html" aria-label="Artificial Minds, home"><svg class="am-band-mark" viewBox="0 0 2203 276" aria-hidden="true" focusable="false"><use href="#am-logo-w"/><g transform="translate(509 0)"><path class="am-dot" style="--i:0" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(943 0)"><path class="am-dot" style="--i:1" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g><g transform="translate(1626 0)"><path class="am-dot" style="--i:2" d="M15 53 C15 23 61 23 61 53 C61 83 15 83 15 53 Z"/></g></svg></a><div class="am-band-tools"><a class="am-band-btn" href="../site-map/site-map.html#search" aria-label="Search the site"><img class="am-ic am-lens" src="../img/icons/48/am-search.png" srcset="../img/icons/24/am-search.png 24w, ../img/icons/32/am-search.png 32w, ../img/icons/48/am-search.png 48w, ../img/icons/64/am-search.png 64w, ../img/icons/128/am-search.png 128w" sizes="24px" width="24" height="24" alt=""></a><button type="button" class="am-band-btn am-band-share" popovertarget="share-panel" aria-label="Share this page"><svg class="am-share-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path id="am-sh-tray" d="M18.33 21.54C20.17 21.47 20.59 20.85 20.41 18.52C20.36 17.87 20.36 17.44 20.40 16.89C20.43 16.48 20.43 16.27 20.42 16.05C20.41 15.88 20.41 15.11 20.42 14.12C20.44 12.36 20.44 11.98 20.38 11.81C20.14 11.07 19.67 10.78 18.73 10.80C18.22 10.81 17.73 10.81 17.00 10.80C16.49 10.79 16.49 10.79 16.35 10.86C16.13 10.97 16.08 11.15 16.24 11.30C16.40 11.45 16.39 11.45 17.70 11.40C18.77 11.36 19.32 11.59 19.51 12.17C19.66 12.60 19.68 13.04 19.67 16.43C19.66 20.53 19.50 20.81 17.13 20.81C16.81 20.81 16.39 20.83 16.16 20.85C15.82 20.88 15.63 20.88 15.21 20.87C14.92 20.86 14.29 20.85 13.82 20.85C13.32 20.85 12.77 20.83 12.53 20.82C12.18 20.79 12.02 20.79 11.60 20.81C11.27 20.83 10.93 20.84 10.59 20.83C9.56 20.79 7.92 20.79 7.48 20.82C5.16 20.97 4.51 20.61 4.44 19.14C4.43 18.96 4.41 18.62 4.38 18.39C4.34 17.99 4.30 16.27 4.31 15.07C4.32 12.12 4.33 12.10 4.72 11.77C5.12 11.42 5.48 11.37 6.88 11.42C7.56 11.45 7.78 11.37 7.78 11.11C7.78 10.89 7.58 10.80 7.15 10.80C5.92 10.80 5.64 10.80 5.36 10.80C4.33 10.80 3.76 11.10 3.60 11.74C3.50 12.13 3.50 12.49 3.63 14.83C3.63 14.98 3.63 15.39 3.61 15.75C3.58 16.33 3.58 16.46 3.62 16.95C3.67 17.68 3.67 18.19 3.64 18.96C3.54 20.83 3.92 21.40 5.33 21.47C5.55 21.48 5.92 21.51 6.16 21.53C6.53 21.56 6.82 21.56 8.37 21.55C10.46 21.53 11.10 21.53 11.96 21.54C12.31 21.54 13.37 21.54 14.32 21.54C15.35 21.53 16.24 21.54 16.55 21.56C17.06 21.58 17.37 21.58 18.33 21.54Z"/><path id="am-sh-arrow" class="sh-arrow" d="M12.23 15.03C12.57 14.93 12.58 14.87 12.56 13.63C12.55 13.06 12.54 11.78 12.54 10.78C12.54 9.78 12.53 8.83 12.52 8.66C12.51 8.48 12.51 8.13 12.52 7.80C12.53 7.50 12.54 6.95 12.53 6.57C12.48 4.76 12.47 4.77 13.09 5.38C13.43 5.72 13.82 6.06 14.01 6.19C14.04 6.21 14.16 6.30 14.28 6.39C14.99 6.92 15.90 7.38 16.01 7.25C16.06 7.19 15.97 7.07 15.69 6.84C15.40 6.60 14.78 6.00 14.50 5.70C14.15 5.31 13.82 4.93 13.75 4.84C13.49 4.50 13.29 4.22 13.26 4.18C13.25 4.15 13.18 4.06 13.12 3.97C12.99 3.79 12.87 3.60 12.68 3.26C12.29 2.56 12.21 2.47 12.03 2.49C11.88 2.51 11.77 2.63 11.64 2.88C11.26 3.68 10.47 4.74 9.56 5.68C9.45 5.79 9.27 5.97 9.15 6.10C8.95 6.31 8.46 6.76 8.22 6.94C8.01 7.12 7.96 7.27 8.13 7.27C8.29 7.26 9.16 6.79 9.61 6.47C9.66 6.43 9.76 6.36 9.84 6.30C9.93 6.24 10.05 6.15 10.11 6.10C10.29 5.97 10.86 5.46 11.10 5.22C11.37 4.96 11.50 4.92 11.55 5.06C11.59 5.15 11.59 5.66 11.58 10.48C11.57 14.68 11.57 14.68 11.62 14.78C11.68 14.89 11.81 15.02 11.90 15.04C11.94 15.04 11.98 15.05 11.99 15.06C12.04 15.08 12.11 15.07 12.23 15.03Z"/></svg></button><button type="button" class="am-band-btn am-burger" popovertarget="am-mini" aria-controls="am-mini" aria-label="Menu"><span class="amb" aria-hidden="true"><span class="amb-m"></span></span></button><a class="am-band-btn am-burger-fb" href="../site-map/site-map.html" aria-label="Site map"><svg class="am-burger-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path class="b1" d="M3.5 6.5h17"/><path class="b2" d="M3.5 12h17"/><path class="b3" d="M3.5 17.5h17"/></svg></a></div></div></header>
 <nav id="am-mini" class="am-mini" popover aria-label="Site"><div class="am-mini-in">
 <ul class="am-mini-acts">
 <li class="am-act-top"><a class="am-mini-top" href="#" data-act="top"><span class="am-act-ic"><img class="am-ic am-up" src="../img/icons/48/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="24px" width="24" height="24" alt=""></span><span class="am-act-l">Top of page</span></a></li>
@@ -3894,13 +3961,14 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
   }
 
-  /* the magnifying glass tips once when a mouse arrives and on a press. The link to the search is followed at once. */
+  /* the magnifying glass tips once when a mouse or the keyboard arrives and on a press. The link to the search is followed at once. */
   var lens = band.querySelector('.am-lens'), search = lens && lens.closest('a');
   if (search) {
     var tip = function () { if (!still()) search.classList.add('am-tip'); };
     ['animationend', 'animationcancel'].forEach(function (t) { lens.addEventListener(t, function () { search.classList.remove('am-tip'); }); });
     search.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') tip(); });
     onPress(search, tip);
+    search.addEventListener('focus', function () { try { if (search.matches(':focus-visible') && !root.hasAttribute('data-ptr')) tip(); } catch (e) {} });
   }
 
   var lastY = window.scrollY, acc = 0, queued = false;
