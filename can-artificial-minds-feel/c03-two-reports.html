@@ -1077,8 +1077,6 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 @media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:calc(.8 * var(--amu))}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
-/* where six cards are still under about 215px wide, a subtitle runs on after its title, so no title takes four lines */
-@media (min-width:1200px) and (max-width:1499px){#am-mini .amv-sub{display:inline}}
 @media (min-width:1200px){#am-mini .amv-list{gap:calc(.7 * var(--amu))}#am-mini .amv-list li a{grid-template-columns:calc(1.1 * var(--amu)) minmax(0,1fr);column-gap:calc(.3 * var(--amu));padding-left:calc(.3 * var(--amu));padding-right:calc(.3 * var(--amu))}}
 /* every card the height of its row; the text block sits at the top under the picture; a fixed number column, so every title
    starts at the same x, and number and title share the baseline of the title's first line */
@@ -1151,7 +1149,6 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 @media print{.am-string,.am-quotes{display:none}}
 :root{--band-w:calc(var(--spread) - 2 * var(--pad))}
 @media (min-width:1001px){:root{--band-w:calc(var(--spread) - 2 * var(--pad))}}
-@media (min-width:1200px){html #am-mini.am-mini{padding-left:max(40px, env(safe-area-inset-left, 0px));padding-right:max(40px, env(safe-area-inset-right, 0px))}.am-mini-in{max-width:max(var(--band-w), min(1600px, 100vw - 80px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
 :root{--amu:19px}
 @media (max-width:760px){:root{--amu:17.5px}}
