@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-24T18:51:52Z",
+  "generated": "2026-12-25T06:18:11Z",
   "totals": {
-    "visitors_all": 676,
-    "visitors_30d": 388,
-    "views_all": 931,
-    "visits_all": 406,
-    "views_30d": 568,
-    "visits_30d": 229
+    "visitors_all": 680,
+    "visitors_30d": 391,
+    "views_all": 935,
+    "visits_all": 409,
+    "views_30d": 570,
+    "visits_30d": 230
   },
   "daily": [
-    {
-      "day": "2026-09-26",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-27",
       "views": 0,
@@ -545,6 +539,12 @@
     },
     {
       "day": "2026-12-24",
+      "views": 4,
+      "visits": 3,
+      "visitors": 4
+    },
+    {
+      "day": "2026-12-25",
       "views": 1,
       "visits": 1,
       "visitors": 1
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 560,
-      "visits": 223,
-      "visitors": 380
+      "views": 564,
+      "visits": 226,
+      "visitors": 384
     }
   ],
   "projects": [
@@ -588,10 +588,10 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 85,
-      "visitors_all": 51,
-      "views_30d": 50,
-      "visitors_30d": 25
+      "views_all": 86,
+      "visitors_all": 52,
+      "views_30d": 51,
+      "visitors_30d": 26
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -644,10 +644,10 @@
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
-      "views_all": 19,
-      "visitors_all": 18,
-      "views_30d": 8,
-      "visitors_30d": 7
+      "views_all": 20,
+      "visitors_all": 19,
+      "views_30d": 9,
+      "visitors_30d": 8
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 278,
-      "visitors_all": 191,
-      "views_30d": 119,
+      "views_all": 279,
+      "visitors_all": 192,
+      "views_30d": 118,
       "visitors_30d": 69
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 278,
-      "visitors_all": 191
+      "views_all": 279,
+      "visitors_all": 192
     },
     {
       "path": "/about/about.html",
@@ -687,8 +687,8 @@
     },
     {
       "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 42,
-      "visitors_all": 27
+      "views_all": 43,
+      "visitors_all": 28
     },
     {
       "path": "/stillpoint/collection.html",
@@ -707,8 +707,8 @@
     },
     {
       "path": "/site-map/site-map.html",
-      "views_all": 37,
-      "visitors_all": 23
+      "views_all": 38,
+      "visitors_all": 24
     },
     {
       "path": "/AI-future-canon/ai-future-canon.html",
@@ -747,8 +747,8 @@
     },
     {
       "path": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
-      "views_all": 15,
-      "visitors_all": 14
+      "views_all": 16,
+      "visitors_all": 15
     },
     {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
@@ -779,11 +779,15 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 363
+      "visitors": 364
     },
     {
       "name": "United Kingdom",
-      "visitors": 12
+      "visitors": 11
+    },
+    {
+      "name": "India",
+      "visitors": 4
     },
     {
       "name": "Canada",
@@ -799,10 +803,6 @@
     },
     {
       "name": "Chile",
-      "visitors": 1
-    },
-    {
-      "name": "India",
       "visitors": 1
     },
     {
@@ -837,7 +837,7 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 251
+      "visitors": 254
     },
     {
       "name": "Chrome",
@@ -851,7 +851,7 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 180
+      "visitors": 183
     },
     {
       "name": "macOS",
@@ -859,11 +859,11 @@
     },
     {
       "name": "Android",
-      "visitors": 28
+      "visitors": 29
     },
     {
       "name": "Linux",
-      "visitors": 16
+      "visitors": 15
     },
     {
       "name": "Windows",
@@ -873,11 +873,11 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 207
+      "visitors": 211
     },
     {
       "name": "Desktop",
-      "visitors": 72
+      "visitors": 71
     },
     {
       "name": "Large screen",
@@ -895,7 +895,7 @@
   "referrers": [
     {
       "name": "Google",
-      "visitors": 4
+      "visitors": 5
     },
     {
       "name": "chatgpt.com",
@@ -914,7 +914,7 @@
     "rows": [
       {
         "name": "Google",
-        "visits": 4
+        "visits": 5
       },
       {
         "name": "chatgpt.com",
@@ -930,6 +930,6 @@
       }
     ],
     "no_source": 222,
-    "visits": 229
+    "visits": 230
   }
 }
