@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-25T06:18:11Z",
+  "generated": "2026-12-26T06:06:04Z",
   "totals": {
-    "visitors_all": 680,
+    "visitors_all": 681,
     "visitors_30d": 391,
-    "views_all": 935,
-    "visits_all": 409,
-    "views_30d": 570,
-    "visits_30d": 230
+    "views_all": 936,
+    "visits_all": 410,
+    "views_30d": 571,
+    "visits_30d": 231
   },
   "daily": [
-    {
-      "day": "2026-09-27",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-28",
       "views": 0,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-25",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
+      "views": 2,
+      "visits": 2,
+      "visitors": 2
+    },
+    {
+      "day": "2026-12-26",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 564,
-      "visits": 226,
-      "visitors": 384
+      "views": 565,
+      "visits": 227,
+      "visitors": 385
     }
   ],
   "projects": [
@@ -628,10 +628,10 @@
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 50,
-      "visitors_all": 38,
-      "views_30d": 27,
-      "visitors_30d": 16
+      "views_all": 51,
+      "visitors_all": 39,
+      "views_30d": 28,
+      "visitors_30d": 17
     },
     {
       "id": "AI-future-canon",
@@ -671,7 +671,7 @@
       "views_all": 279,
       "visitors_all": 192,
       "views_30d": 118,
-      "visitors_30d": 69
+      "visitors_30d": 68
     }
   ],
   "pages": [
@@ -722,8 +722,8 @@
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
-      "views_all": 29,
-      "visitors_all": 22
+      "views_all": 30,
+      "visitors_all": 23
     },
     {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
@@ -837,11 +837,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 254
+      "visitors": 253
     },
     {
       "name": "Chrome",
-      "visitors": 136
+      "visitors": 137
     },
     {
       "name": "Firefox",
@@ -851,11 +851,11 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 183
+      "visitors": 182
     },
     {
       "name": "macOS",
-      "visitors": 153
+      "visitors": 154
     },
     {
       "name": "Android",
@@ -873,14 +873,14 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 211
-    },
-    {
-      "name": "Desktop",
-      "visitors": 71
+      "visitors": 210
     },
     {
       "name": "Large screen",
+      "visitors": 72
+    },
+    {
+      "name": "Desktop",
       "visitors": 71
     },
     {
@@ -929,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 222,
-    "visits": 230
+    "no_source": 223,
+    "visits": 231
   }
 }
