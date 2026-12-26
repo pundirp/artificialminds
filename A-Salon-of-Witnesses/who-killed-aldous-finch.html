@@ -222,6 +222,12 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
    From 0 s the first 0.6 s barely changed it. The breath itself is unchanged. */
 .lamp, .pane{animation-delay:-.6s}
 @media (prefers-reduced-motion:reduce){ .lamp, .pane{animation:none} }
+/* 26 December 2026: the lamp and the dark pane wait for the drawing. They used to show on the empty page
+   while the drawing was still on its way. A script beside the drawing puts is-waiting on .hero-shot and takes
+   it off when the drawing can be painted, and the breath starts there. If the drawing never comes, the lamp
+   stays hidden. Without script nothing waits. The drawing's three files are the ones that card 7 on the home
+   page loads (img/home/white since 22 December), so a reader who comes from there already has the drawing. */
+.is-waiting .lamp, .is-waiting .pane{visibility:hidden;animation-play-state:paused}
 
 /* on a phone the drawing runs from edge to edge of the screen and is drawn
    a quarter larger, trimmed at both sides, so the house reads at that size */
@@ -1873,7 +1879,8 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <div class="hero">
   <div class="hero-frame">
     <div class="hero-shot">
-      <img src="../img/home/16-aldous-finch-manor-1400.webp" srcset="../img/home/16-aldous-finch-manor-700.webp 700w, ../img/home/16-aldous-finch-manor-1400.webp 1400w, ../img/home/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:912px) 879px, (max-width:600px) 125vw, calc(100vw - 32px)" width="1400" height="800" fetchpriority="high" alt="An ink drawing of Harrow Manor on the night of the first snow, seen across a white lawn between two large trees. One window on the ground floor is lit.">
+      <img src="../img/home/white/16-aldous-finch-manor-1400.webp" srcset="../img/home/16-aldous-finch-manor-700.webp 700w, ../img/home/white/16-aldous-finch-manor-1400.webp 1400w, ../img/home/white/16-aldous-finch-manor-full.webp 3318w" sizes="(min-width:912px) 879px, (max-width:600px) 125vw, calc(100vw - 32px)" width="1400" height="800" fetchpriority="high" alt="An ink drawing of Harrow Manor on the night of the first snow, seen across a white lawn between two large trees. One window on the ground floor is lit.">
+      <script>(function(){var p=document.currentScript.parentNode,i=p.querySelector('img');function go(){p.classList.remove('is-waiting')}function ready(){if(i.decode)i.decode().then(go,go);else go()}p.classList.add('is-waiting');if(i.complete&&i.naturalWidth)ready();else i.addEventListener('load',ready,{once:true})})();</script>
       <span class="pane" aria-hidden="true"></span>
       <span class="lamp" aria-hidden="true">
         <i class="halo"></i>

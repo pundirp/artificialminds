@@ -316,8 +316,9 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .f-line{--fl:0px;--fr:0px;--ft:1px;--fb:0px;left:0;right:0}
   html.js .col:last-child .f-line{--fb:var(--ft)}
   html.js .is-open .c-text{opacity:0}
-  html.js .panel{padding:56px var(--pad) 1.7rem;transition:opacity .2s var(--change)}
-  html.js .is-open .panel{transition:opacity .3s var(--change) .25s}
+  /* the words and the picture come in with the height of the band, on the same clock, and are gone before the band's small picture is back (26 December 2026) */
+  html.js .panel{padding:56px var(--pad) 1.7rem;transition:opacity .4s var(--change)}
+  html.js .is-open .panel{transition-duration:.6s}
   html.js .title{font-size:1.6rem;margin:1.4rem 0 .6rem}
   html.js .art{container-type:normal}
   html.js .col::after{top:0;left:0}
@@ -401,7 +402,7 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .c-title{font-size:1.2rem;line-height:1.2}
   html.js .col[data-fold] .c-text,html.js .col[data-fold] .c-title{white-space:nowrap;text-wrap:nowrap}
   html.js .col.is-sliver .c-date{opacity:0}
-  html.js .col.is-open .c-text{opacity:0}
+  html.js .col.is-open .c-text{opacity:0;transition-duration:.1s}
   html.js .page[data-closing] .col::after{transition-delay:.12s}
 
   /* the panel is always laid out at its open size; the drawing in it is posed from script until the column opens */
@@ -433,14 +434,14 @@ html.js .col.is-open .c-num{color:var(--red)}
   html.js .page[data-open] .f-win{opacity:0;transition:opacity .2s var(--change)}
   html.js .col[data-n="1"] .f-win::after{background:linear-gradient(to bottom,var(--paper-0) calc(100% / 6 - var(--fgw)),var(--fgc) calc(100% / 6 - var(--fgw)),var(--fgc) calc(100% / 6),var(--paper-0) calc(100% / 6),var(--paper-0) calc(200% / 6 - var(--fgw)),var(--fgc) calc(200% / 6 - var(--fgw)),var(--fgc) calc(200% / 6),var(--paper-0) calc(200% / 6),var(--paper-0) calc(300% / 6 - var(--fgw)),var(--fgc) calc(300% / 6 - var(--fgw)),var(--fgc) calc(300% / 6),var(--paper-0) calc(300% / 6),var(--paper-0) calc(400% / 6 - var(--fgw)),var(--fgc) calc(400% / 6 - var(--fgw)),var(--fgc) calc(400% / 6),var(--paper-0) calc(400% / 6),var(--paper-0) calc(500% / 6 - var(--fgw)),var(--fgc) calc(500% / 6 - var(--fgw)),var(--fgc) calc(500% / 6),var(--paper-0) calc(500% / 6))}
 
-  /* words: faded out until the picture has settled */
+  /* words: laid out at their final width; they fade in while the column widens and end with it (script's DUR), once the vertical title is gone (26 December 2026) */
   html.js .words{opacity:0;transition:opacity .2s var(--change)}
-  html.js .col.is-open .words{opacity:1;transition:opacity .2s var(--change) .7s}
+  html.js .col.is-open .words{opacity:1;transition:opacity .6s var(--change) .1s}
 
   /* units: the pieces of a drawing that travel (set up from script) */
   html.js .fxu{transition:opacity .35s var(--change) .45s}
   html.js .col.is-open .fxu{transition:opacity .2s var(--change)}
-  html.js .col.is-sliver .fxu{opacity:0;transition:opacity .3s var(--change)}
+  html.js .col.is-sliver :is(.fxu,.fx-lattice){opacity:0;transition:opacity .3s var(--change)}
   /* the sixth Stillpoint picture is clear in cardfx.css (it waits offstage); it shows while the slice shows, and a sliver hides it like every other unit */
   html.js .fx[data-card="1"] .fx-tile[data-posed]:nth-child(6){opacity:1}
   html.js .col.is-sliver .fx[data-card="1"] .fx-tile:nth-child(6){opacity:0}
@@ -535,8 +536,8 @@ html.rm *,html.rm *::before,html.rm *::after{transition:none !important;animatio
 }
 
 /* the column that was open: its words are gone before its vertical title shows, so the two never overlap while it narrows */
-html.js .col.is-leaving .words{transition:opacity .1s var(--change)}
-html.js .col.is-leaving .c-text{transition:opacity .2s var(--change) .14s}
+html.js .col.is-leaving .words{transition:opacity .3s var(--change)}
+html.js .col.is-leaving .c-text{transition:opacity .2s var(--change) .26s}
 /* sitemap link (site map rounds 5 and 6, 1 November 2026). Astra's small sheet of the eight projects sits at the right
    end of the signature line and links to site-map/site-map.html. The line is justified to push it there. The picture
    file is cropped to the sheet's own edges. The sheet sits 2 px below the name's baseline: on the line exactly,
@@ -5433,7 +5434,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
           prev._units.forEach(function (u) { stopUnit(u); applyPose(u, poseOf(prev, u, g)); });
           latPose(prev);
         };
-        if (animate) { prev._units.forEach(function (u) { stopUnit(u); }); later('prevpose', settle, 420); } else settle();
+        if (animate) { prev._units.forEach(function (u) { if (u.anim || u.tile) stopUnit(u); }); later('prevpose', settle, 420); } else settle();
       }
     }
     if (prev) band(prev, false);
