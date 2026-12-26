@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-26T06:06:04Z",
+  "generated": "2026-12-26T17:42:51Z",
   "totals": {
-    "visitors_all": 681,
-    "visitors_30d": 391,
-    "views_all": 936,
-    "visits_all": 410,
-    "views_30d": 571,
-    "visits_30d": 231
+    "visitors_all": 682,
+    "visitors_30d": 392,
+    "views_all": 937,
+    "visits_all": 411,
+    "views_30d": 572,
+    "visits_30d": 232
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-26",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 565,
-      "visits": 227,
-      "visitors": 385
+      "views": 566,
+      "visits": 228,
+      "visitors": 386
     }
   ],
   "projects": [
@@ -628,10 +628,10 @@
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 51,
-      "visitors_all": 39,
-      "views_30d": 28,
-      "visitors_30d": 17
+      "views_all": 52,
+      "visitors_all": 40,
+      "views_30d": 29,
+      "visitors_30d": 18
     },
     {
       "id": "AI-future-canon",
@@ -732,8 +732,8 @@
     },
     {
       "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
-      "views_all": 21,
-      "visitors_all": 16
+      "views_all": 22,
+      "visitors_all": 17
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 364
+      "visitors": 365
     },
     {
       "name": "United Kingdom",
@@ -841,7 +841,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 137
+      "visitors": 138
     },
     {
       "name": "Firefox",
@@ -863,7 +863,7 @@
     },
     {
       "name": "Linux",
-      "visitors": 15
+      "visitors": 16
     },
     {
       "name": "Windows",
@@ -876,12 +876,12 @@
       "visitors": 210
     },
     {
-      "name": "Large screen",
+      "name": "Desktop",
       "visitors": 72
     },
     {
-      "name": "Desktop",
-      "visitors": 71
+      "name": "Large screen",
+      "visitors": 72
     },
     {
       "name": "Tablet",
@@ -929,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 223,
-    "visits": 231
+    "no_source": 224,
+    "visits": 232
   }
 }
