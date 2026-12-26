@@ -1618,6 +1618,12 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    and centred (Pundir, 22 December 2026: "make the images smaller") */
 #am-mini .amv-pic{grid-area:pic;position:relative;display:block;aspect-ratio:3 / 2;width:100%;background:var(--card-pink);border-radius:8px;margin-bottom:.5rem}
 #am-mini .amv-pic img{position:absolute;inset:.45rem .45rem .35rem;width:calc(100% - .9rem);height:calc(100% - .8rem);max-width:none;max-height:none;object-fit:contain;object-position:center}
+/* 25 December 2026: the carved drawings have opaque white inside them, which stood out as white boxes on the pink. Multiplied, the white takes the
+   color of the pink panel, as it does under Continue reading. In forced colors the panel may be black, and there the drawing keeps its own white. */
+#am-mini .amv-pic img{mix-blend-mode:multiply}
+/* one group round the whole panel, so Chrome blends the drawings on the pixels where it drew them before. Without it some came out up to half a pixel off and soft. */
+#am-mini .am-mini-in{isolation:isolate}
+@media (forced-colors:active){#am-mini .amv-pic img{mix-blend-mode:normal}}
 #am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
@@ -1682,11 +1688,13 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 :root{--band-w:var(--measure)}
 @media (min-width:1001px){:root{--band-w:max(var(--measure), min(75vw, 1440px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
-/* The hover of the article cards, in the menu and under Continue reading (Pundir chose version 12, 25 December 2026: "12 is it. Implement
+/* The hover of the cards with a drawing on a pink panel: in the menu, under Continue reading, and since part two (25 December 2026) in the
+   contents of the folding essay, experiments 1 to 4 of the feel essay and the row at the foot of the experiment pages (Pundir chose version 12, 25 December 2026: "12 is it. Implement
    it everywhere on the website."). Under the pointer the card is a small paper pocket, and the drawing slides up out of it on a pink card.
-   Astra drew it. band.py stamps this file after band.css, so it follows the card styles of both places, and card-motion.js sets the
-   variables. The source is exploration/site-delighters/round-14-push/paperC.css; what differs from it is marked "Site". */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {
+   Astra drew it. band.py stamps this file after band.css, so it follows the card styles of the menu and of Continue reading, and card-motion.js sets the
+   variables. That script gives the class pm-card to the cards it runs on, and to no others, so the class alone finds them here. The #am-mini in
+   each selector is there for its weight: with it these rules win over each place's own hover, on every page. The source is exploration/site-delighters/round-14-push/paperC.css; what differs from it is marked "Site". */
+:is(#am-mini.am-mini a,a).pm-card {
   position:relative; isolation:isolate; overflow:visible;
   --pm-up:0px; --pm-wall:0; --pm-p:0; --pm-reach:0px;
   --pm-top:0px; --pm-side:0px;
@@ -1694,37 +1702,37 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 /* Site: the lift, the shadow and the slow border of the cards' older hover are switched off here, and only where the new one runs. With
    reduced motion or forced colors the new one keeps still, so there the older border and shadow stay as the answer to the pointer. */
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {transition:none}
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:is(:hover,:focus-visible), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-running {
+:is(#am-mini.am-mini a,a).pm-card {transition:none}
+:is(#am-mini.am-mini a,a).pm-card:is(:hover,:focus-visible), :is(#am-mini.am-mini a,a).pm-card.pm-running {
   transform:none; box-shadow:none;
   border-color:rgba(217,208,204,calc(1 - var(--pm-wall)));
 }
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-row {border-color:var(--cline,#d9d0cc)}
+:is(#am-mini.am-mini a,a).pm-card.pm-row {border-color:var(--cline,var(--card-line,#d9d0cc))}
 /* Site: on a running card alone. At rest the picture keeps its own pink field. */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-running > :is(.cr-pic,.amv-pic) {
+:is(#am-mini.am-mini a,a).pm-card.pm-running > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art) {
   background:transparent; isolation:isolate; overflow:visible;
   clip-path:var(--pm-cut,none);
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card > :is(.amv-t,.amv-n,.cr-pic + span) {position:relative;z-index:3}
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-layer {pointer-events:none;display:block;position:absolute}
-/* Fix, 24 December 2026: removed a rule that set mix-blend-mode:multiply on every drawing. The menu drawings are not blended on the site, so the rule changed their color at rest. The Continue reading drawings already have it from the site's own rule. */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-row :is(.pm-ambient,.pm-foot) {display:none}
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-lip, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet {
+:is(#am-mini.am-mini a,a).pm-card :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:relative;z-index:3}
+:is(#am-mini.am-mini a,a).pm-card .pm-layer {pointer-events:none;display:block;position:absolute}
+/* Fix, 24 December 2026: removed a rule that set mix-blend-mode:multiply on every drawing. Each place sets the blend of its own drawings: Continue reading has multiply from the site's own rule, and the menu has it from band.css since 25 December 2026. */
+:is(#am-mini.am-mini a,a).pm-card.pm-row :is(.pm-ambient,.pm-foot) {display:none}
+:is(#am-mini.am-mini a,a).pm-card .pm-inside, :is(#am-mini.am-mini a,a).pm-card .pm-shadowBox, :is(#am-mini.am-mini a,a).pm-card .pm-insert, :is(#am-mini.am-mini a,a).pm-card .pm-lip, :is(#am-mini.am-mini a,a).pm-card .pm-foot, :is(#am-mini.am-mini a,a).pm-card .pm-sheet {
   display:block;
   position:absolute
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox {
+:is(#am-mini.am-mini a,a).pm-card .pm-inside, :is(#am-mini.am-mini a,a).pm-card .pm-shadowBox {
   inset:var(--pm-top) var(--pm-side) 0;
   border-radius:10px 10px 0 0;
   overflow:hidden
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside {
+:is(#am-mini.am-mini a,a).pm-card .pm-inside {
   opacity:var(--pm-wall);
   background:linear-gradient(90deg,#f5f1ed,#eee9e6 4%,#fff 10%,#fff 88%,#ebe6e2 97%,#f9f7f5),#fff;
   box-shadow:inset 1px 1px 1px #fff,inset -1px 0 2px #896c5830
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox:after {
+:is(#am-mini.am-mini a,a).pm-card .pm-shadowBox:after {
   content:"";
   position:absolute;
   inset:calc(-1 * var(--pm-top)) calc(-1 * var(--pm-side)) -44px;
@@ -1733,14 +1741,14 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
   opacity:var(--pm-p);
   box-shadow:1px 1px 2px #42221418,calc(1px + var(--pm-reach)) 3px calc(2px + var(--pm-reach)) #44231228
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert {
+:is(#am-mini.am-mini a,a).pm-card .pm-insert {
   inset:0;
   transform:translate3d(0,var(--pm-up),0);
   border-radius:8px;
   background:#fdf5f3;
   isolation:isolate
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert:before {
+:is(#am-mini.am-mini a,a).pm-card .pm-insert:before {
   content:"";
   position:absolute;
   inset:0 0 -44px;
@@ -1750,34 +1758,34 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
   /* Added 25 December 2026, for Pundir: a thin line round the pink card, so the card is easy to see when it is out. It fades in with the card. */
   box-shadow:inset 0 0 0 1px #d6c3bb,inset 1px 1px 1px #ffffff85,inset -1px 0 1px #936b5630,1px 0 1px #a3897636
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-lip {
+:is(#am-mini.am-mini a,a).pm-card .pm-lip {
   z-index:2;
   opacity:var(--pm-wall);
   filter:drop-shadow(0 -0.5px 1px #54351b28) drop-shadow(1px -2px 3px #65321c14)
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet {
+:is(#am-mini.am-mini a,a).pm-card .pm-sheet {
   inset:0;
   background:linear-gradient(0deg,#f9f7f5,white 3px,white 100%)
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet:after {
+:is(#am-mini.am-mini a,a).pm-card .pm-sheet:after {
   content:"";
   position:absolute;
   inset:0;
   background:#fff;
   clip-path:var(--pm-highlight)
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-ambient, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot {
+:is(#am-mini.am-mini a,a).pm-card .pm-ambient, :is(#am-mini.am-mini a,a).pm-card .pm-foot {
   content:"";
   position:absolute;
   pointer-events:none;
   opacity:var(--pm-wall)
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-ambient {
+:is(#am-mini.am-mini a,a).pm-card .pm-ambient {
   inset:-1px;
   border-radius:10px 10px var(--pm-r,13px) var(--pm-r,13px);
   box-shadow:3px 6px 9px #46261111,5px 12px 16px #4b2b1509
 }
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot {
+:is(#am-mini.am-mini a,a).pm-card .pm-foot {
   /* Fix, 24 December 2026: the shadow of the front starts at the seam and follows the card's round foot. It had a 3px corner and a hard cut on the right. */
   left:1px;
   right:0;
@@ -1787,20 +1795,41 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
   box-shadow:1px 2px 2px #3f271b1d,3px 5px 6px #4522111c,4px 10px 14px #4522110e
 }
 
+/* Site, part two: the focus ring goes round the raised card. The card's own outline follows the card's box, and the drawing covered the top of
+   it. While the card is up the same ring is drawn on a layer above the paper, and its top edge rises with the drawing. The page still decides
+   whether there is a ring, how wide it is and how far out it stands. */
+:is(#am-mini.am-mini a,a).pm-card.pm-running.pm-ring {outline-color:transparent!important}
+:is(#am-mini.am-mini a,a).pm-card.pm-running.pm-ring:after {
+  content:"";
+  position:absolute;
+  inset:calc(-1px - var(--pm-out,0px)) -1px -1px;
+  z-index:4;
+  pointer-events:none;
+  border-radius:inherit;
+  outline:inherit;
+  outline-offset:inherit;
+  outline-color:var(--pm-ring)
+}
+
+/* Site, 26 December 2026: when the keyboard reaches a card, the browser scrolls it into view. It leaves room for the band at the top of the
+   page (the scroll padding in band.css, made from the band's height), but the raised card and its ring stand higher than the card itself. This
+   room above and below the card keeps the whole ring in sight. The menu scrolls by itself and has room of its own. */
+a.pm-card:not(#am-mini a) {scroll-margin:14px 0 10px}
+
 /* Fix, 24 December 2026: at rest the paper has no transform, so the drawing sits on the same pixels as on the page without this effect. */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-shadowBox:after {transform:none}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert, :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-shadowBox:after {transform:none}
 /* Fix, 24 December 2026: at rest nothing is isolated. Three isolated groups, one inside the other, made the browser redraw the drawing half a pixel off and a little soft. */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) > :is(.cr-pic,.amv-pic), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert {isolation:auto}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert {isolation:auto}
 
 /* Site: at rest the paper layers are out of the page and nothing has a level of its own, so a card that is not under the pointer is drawn
    exactly as the page draws it without this file, and never stands above another part of the page */
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-layer:not(.pm-insert) {display:none}
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) > :is(.amv-t,.amv-n,.cr-pic + span) {position:static}
-:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert {display:contents}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-layer:not(.pm-insert) {display:none}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:static}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert {display:contents}
 
 @media print, (prefers-reduced-motion:reduce), (forced-colors:active) {
-  :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {--pm-wall:0!important;--pm-p:0!important;--pm-up:0px!important}
-  :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card > :is(.amv-pic,.cr-pic) {clip-path:none}
+  :is(#am-mini.am-mini a,a).pm-card {--pm-wall:0!important;--pm-p:0!important;--pm-up:0px!important}
+  :is(#am-mini.am-mini a,a).pm-card > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art) {clip-path:none}
 }
 ::target-text{background-color:#fbe3de;color:inherit}
 /* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
@@ -3394,14 +3423,21 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 
   burger.setAttribute('aria-expanded', 'false');
   /* Load more (Pundir, 23 December 2026): every opening starts with the first full row of cards, and a press shows them all and takes
-     the button away. The focus goes to the first new card, as under Continue reading. How many cards the first view holds is a matter of
+     the button away. The focus goes to the first new card that is a link, as under Continue reading. How many cards the first view holds is a matter of
      the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
   var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
   if (more) more.addEventListener('click', function () {
     var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
     fresh.forEach(function (li) { li.classList.add('am-new'); });
+    /* where scrollbars take room, the longer panel may get one. It then stands in the panel's right padding, so the cards keep their
+       places and sizes (Pundir, 25 December 2026: "who's asking the cards to move around") */
+    var wide = mini.clientWidth;
     mini.classList.add('am-all');
-    var a = fresh[0] && fresh[0].querySelector('a[href]');
+    var bar = wide - mini.clientWidth;
+    if (bar > 0) mini.style.paddingRight = Math.max(0, parseFloat(getComputedStyle(mini).paddingRight) - bar) + 'px';
+    /* the first new card may be the open article's, which is no link and cannot take the focus: then the next one gets it */
+    var a = null;
+    fresh.some(function (li) { a = li.querySelector('a[href]'); return a; });
     if (a) a.focus({ preventScroll: true });
   });
   mini.addEventListener('beforetoggle', function (e) {
@@ -3409,8 +3445,10 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     /* Top of page is for a reader more than one window down an article (Pundir, 23 December 2026); band.css shows the row */
     mini.classList.toggle('am-down', window.scrollY > window.innerHeight);
     mini.classList.remove('am-all');
+    mini.style.paddingRight = '';
     cards.forEach(function (li) { li.classList.remove('am-new'); });
   });
+  window.addEventListener('resize', function () { mini.style.paddingRight = ''; });
   var byKey = false, keyAt = 0;
   burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
   mini.addEventListener('toggle', function (e) {
@@ -3759,7 +3797,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   ['resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true }); });
   if (calm.addEventListener) calm.addEventListener('change', off);
 })();
-/* The hover of the article cards, in the menu and under Continue reading (Pundir chose version 12, 25 December 2026). band.py puts this
+/* The hover of the cards with a drawing on a pink panel (Pundir chose version 12, 25 December 2026). The list of places is in "selector" below. band.py puts this
    script after band-script.js, the last script of the menu, so both lists are in the page. card-motion.css has the drawing.
    A script that adds cards later calls window.amPaperMotion.refresh(). Load more needs no call, because its cards are in the page from
    the start. The card of the open article has aria-current and is left alone. Astra wrote the script; the source is
@@ -3768,10 +3806,14 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 'use strict';
 if(window.amPaperMotion){window.amPaperMotion.refresh();return}
 if(!window.CSS || !CSS.supports('clip-path','path("M0 0H1V1Z")') || !window.PointerEvent)return;
-const selector='.cr .cr-list a[href], #am-mini .amv-list a[href]';
+// Site, part two: the last three are the contents of the folding essay, experiments 1 to 4 of the feel essay, and the foot of the experiment pages.
+const selector='.cr .cr-list a[href], #am-mini .amv-list a[href], .netgrid a.gcard[href], .cards:not(.solo) > a.card[href], .expnav.xv a.xc[href]';
+const picture=':scope > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art)';
 const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
-const mounted=new WeakMap(), moving=new Set(), open=new Set(), contacts=new Map();
-let frame=0, previous=0;
+const mounted=new WeakMap(), moving=new Set(), open=new Set(), contacts=new Map(), cards=[];
+let frame=0, previous=0, keyed=null;   // keyed: the card that has the keyboard focus
+let tabbed=false;   // true when the last key was Tab
+const firefox=CSS.supports('-moz-appearance','none');
 function measure(c){
  const d=window.devicePixelRatio||1,snap=v=>Math.round(v*d)/d;
  const cs=getComputedStyle(c.el),z=parseFloat(cs.scale)||1,f=c.lip;
@@ -3782,7 +3824,8 @@ function measure(c){
   const full=r=>new DOMRect(l+(r.left-a.left)/z,t+(r.top-a.top)/z,r.width/z,r.height/z);
   b=full(b);a=full(a)
  }
- const row=cs.display.includes("flex") && cs.flexDirection.startsWith("row");
+ // Site, part two: a phone card of the feel essay is a grid, with the picture at its left
+ const row=cs.display.includes("flex") ? cs.flexDirection.startsWith("row") : cs.display.includes("grid") && b.width<a.width/2;
  c.el.classList.toggle("pm-row",row);
  // Horizontal phone rows have no caption below the picture. Confine the lip to its bottom.
  const box=row?b:a, seam=row?b.bottom-6:b.bottom;
@@ -3809,9 +3852,31 @@ function measure(c){
  sheet.style.setProperty('--pm-highlight',clip(edge(0,1)+'V-1H0Z'));
  const x=snap(box.left)-b.left, y=snap(seam)-b.top;
  c.el.style.setProperty('--pm-cut',clip(edge(x,y+.45)+'V-55H'+x+'Z'));
- c.travel=snap(Math.min(row?10:c.menu?17:23,w*.108));
- c.adjust=snap(b.top)-b.top;
+  c.adjust=snap(b.top)-b.top;
+ c.travel=snap(Math.min(row?10:c.menu?17:23,w*.108)+(row&&c.pic.matches('.c-art')?lower(c,b.top-a.top):0));
+ const most=room(c,a,snap(b.top));
+ if(c.travel>most)c.travel=Math.floor(most*d)/d;
+ c.pad=b.top-a.top;
  paint(c)
+}
+// Site, 26 December 2026: on a phone, experiments 1 to 4 of the feel essay have the picture in the middle of the card's height. A card with one
+// more line of words is taller, so its picture starts lower. It rises by that much more, and all four stop at the same height above their
+// cards. On a very narrow phone no picture reaches the top edge of its card, and there all four rise by the same 10px.
+function lower(c,pad){
+ let least=pad;
+ for(const o of cards)if(o.list===c.list&&o.el.getClientRects().length)least=Math.min(least,o.pic.getBoundingClientRect().top-o.el.getBoundingClientRect().top);
+ return least<10?pad-least:0
+}
+// Site, part two: how far the drawing can rise. It stops 2px below the card above it, or below the top of a list that scrolls sideways.
+// With the focus ring round it, the ring stops 1px below.
+function room(c,a,paper){
+ let top=-Infinity;
+ for(const item of c.list.children){
+  const o=(item.matches('li')?item.firstElementChild:item)?.getBoundingClientRect();
+  if(o&&o.width&&o.bottom<=a.top+1&&o.left<a.right&&o.right>a.left)top=Math.max(top,o.bottom)
+ }
+ if(getComputedStyle(c.list).overflowY!=='visible')top=Math.max(top,c.list.getBoundingClientRect().top);
+ return Math.max(0,paper-top-(keyed===c?c.ring+1:2))
 }
 function paint(c){
  const s=c.el.style,p=c.p;
@@ -3819,6 +3884,7 @@ function paint(c){
  s.setProperty('--pm-p',p.toFixed(5));
  s.setProperty('--pm-wall',wall.toFixed(5));
  s.setProperty('--pm-up',((c.adjust-c.travel)*p).toFixed(4)+'px');
+ s.setProperty('--pm-out',Math.max(0,(c.travel-c.adjust)*p-c.pad).toFixed(4)+'px');
  s.setProperty('--pm-reach',(p*2.4).toFixed(3)+'px');
 }
 // Integrate in short steps so a reversal keeps its starting speed even on a slow display.
@@ -3848,14 +3914,23 @@ function step(t){
 function reset(c){
  for(const [id,item] of contacts)if(item===c)contacts.delete(id);
  moving.delete(c);open.delete(c);
- c.mouse=c.key=c.touch=false;
+ c.mouse=c.touch=false;
  c.goal=c.p=c.v=0;
  c.el.classList.remove('pm-running');
  c.el.style.removeProperty('--pm-cut');
  paint(c)
 }
+// Site, part two: one card at a time in a list. The card with the keyboard focus stays down while a pointer is on another card.
+function busy(c){
+ for(const o of open)if(o!==c&&o.list===c.list&&(o.mouse||o.touch))return true;
+ return false
+}
 function update(c){
- const target=Number(c.mouse||c.key||c.touch);
+ settle(c);
+ if(keyed&&keyed!==c)settle(keyed)
+}
+function settle(c){
+ const target=Number(c.mouse||c.touch||(keyed===c&&!busy(c)));
  if(still.matches||c.el.hasAttribute('aria-current')||c.el.matches('[aria-disabled="true"]')){reset(c);return}
  if(target===c.goal)return;
  if(target){
@@ -3869,6 +3944,21 @@ function release(e){
  const c=contacts.get(e.pointerId);
  if(c){contacts.delete(e.pointerId);c.touch=false;update(c)}
 }
+// Site, part two: the focus ring. Its color is read before pm-ring takes the card's own outline away.
+function ring(c,on){
+ c.el.classList.remove('pm-ring');
+ keyed=on?c:keyed===c?null:keyed;
+ if(!on)return;
+ const cs=getComputedStyle(c.el);
+ c.ring=(parseFloat(cs.outlineWidth)||0)+(parseFloat(cs.outlineOffset)||0);
+ c.el.style.setProperty('--pm-ring',cs.outlineColor);
+ c.el.classList.add('pm-ring');
+ if(c.goal)measure(c);
+ // Site, 26 December 2026: when Tab reaches a card that is partly out of the window, Chrome and Safari scroll until all of it shows. Firefox
+ // leaves it cut off, ring and all, so there the script scrolls. The menu is left as it was.
+ // One Tab gives one scroll. Without this, coming back to the window focused the card again and the page jumped to it.
+ if(tabbed&&firefox&&!c.menu){tabbed=false;requestAnimationFrame(()=>{if(keyed===c)c.el.scrollIntoView({block:'nearest',inline:'nearest'})})}
+}
 function part(name){
  const node=document.createElement('span');
  node.className='pm-layer pm-'+name;
@@ -3877,7 +3967,7 @@ function part(name){
 }
 function mount(el){
  if(mounted.has(el)||el.matches('[aria-current],[aria-disabled="true"]'))return;
- const pic=el.querySelector(':scope > :is(.cr-pic,.amv-pic)');
+ const pic=el.querySelector(picture);
  const img=pic?.querySelector(':scope > img');
  if(!img||pic.classList.contains('pk'))return;
  const lip=part('lip'),insert=part('insert');
@@ -3888,13 +3978,14 @@ function mount(el){
  el.prepend(part('ambient'),part('foot'),lip);
  el.classList.add('pm-card');
  const c={el,pic,lip,menu:pic.classList.contains('amv-pic'),p:0,v:0,goal:0,adjust:0,travel:0,
-          mouse:false,key:false,touch:false};
- mounted.set(el,c);
- el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){c.mouse=true;update(c)}});
- el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){c.mouse=false;update(c)}});
+          pad:0,ring:0,list:(el.parentElement.matches('li')?el.parentElement:el).parentElement,
+          over:false,mouse:false,touch:false};
+ mounted.set(el,c);cards.push(c);
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){c.over=c.mouse=true;update(c)}});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){c.over=c.mouse=false;update(c)}});
  // Site: data-ptr on the root means the reader last used a pointer (band-script.js). Load more gives the first new card the focus, and after a click that card keeps still.
- el.addEventListener('focus',()=>{c.key=el.matches(':focus-visible')&&!document.documentElement.hasAttribute('data-ptr');update(c)});
- el.addEventListener('blur',()=>{c.key=false;update(c)});
+ el.addEventListener('focus',()=>{ring(c,el.matches(':focus-visible')&&!document.documentElement.hasAttribute('data-ptr'));update(c)});
+ el.addEventListener('blur',()=>{ring(c,false);update(c)});
  el.addEventListener('pointerdown',e=>{
   if(!e.isPrimary||e.pointerType==='mouse')return;
   contacts.set(e.pointerId,c);c.touch=true;update(c)
@@ -3908,19 +3999,26 @@ function fit(){
  }
 }
 const ro=window.ResizeObserver?new ResizeObserver(fit):null;
-function clear(){for(const c of open)reset(c);contacts.clear()}
+function clear(){if(keyed)ring(keyed,false);for(const c of open)reset(c);contacts.clear()}
+// Site, part two: when the reader comes back to the window, the card that is still under the pointer rises again. The browser gives the focus back by itself.
+function back(){for(const c of cards)if(c.over&&c.el.matches(':hover')){c.mouse=true;update(c)}}
 function refresh(){document.querySelectorAll(selector).forEach(mount);fit()}
 window.amPaperMotion={refresh,clear};
 for(const event of ['pointerup','pointercancel'])window.addEventListener(event,release,{capture:true,passive:true});
+window.addEventListener('keydown',e=>{tabbed=e.key==='Tab'},true);
+// Leaving the window or using the pointer ends the Tab, so a later focus cannot scroll the page.
+window.addEventListener('blur',()=>{tabbed=false});
+window.addEventListener('pointerdown',()=>{tabbed=false},true);
 window.addEventListener('resize',fit);
 window.addEventListener('scrollend',fit);
 window.addEventListener('blur',clear);
+window.addEventListener('focus',back);
 window.addEventListener('pagehide',clear);
-document.addEventListener('visibilitychange',clear);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else back()});
 document.addEventListener('toggle',e=>{
  if(e.target.id==='am-mini'){if(e.newState==='closed')clear();else refresh()}
 },true);
-still.addEventListener('change',clear);
+still.addEventListener('change',()=>{clear();back()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});
 else refresh();
 })();
