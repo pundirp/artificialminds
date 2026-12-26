@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-26T17:42:51Z",
+  "generated": "2026-12-26T21:58:08Z",
   "totals": {
-    "visitors_all": 682,
-    "visitors_30d": 392,
-    "views_all": 937,
-    "visits_all": 411,
-    "views_30d": 572,
-    "visits_30d": 232
+    "visitors_all": 684,
+    "visitors_30d": 394,
+    "views_all": 940,
+    "visits_all": 413,
+    "views_30d": 575,
+    "visits_30d": 234
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-26",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
+      "views": 4,
+      "visits": 3,
+      "visitors": 3
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 566,
-      "visits": 228,
-      "visitors": 386
+      "views": 569,
+      "visits": 230,
+      "visitors": 388
     }
   ],
   "projects": [
@@ -596,10 +596,10 @@
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 40,
-      "visitors_all": 20,
-      "views_30d": 40,
-      "visitors_30d": 20
+      "views_all": 42,
+      "visitors_all": 21,
+      "views_30d": 42,
+      "visitors_30d": 21
     },
     {
       "id": "why-so-much-data",
@@ -668,17 +668,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 279,
-      "visitors_all": 192,
-      "views_30d": 118,
-      "visitors_30d": 68
+      "views_all": 280,
+      "visitors_all": 193,
+      "views_30d": 119,
+      "visitors_30d": 69
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 279,
-      "visitors_all": 192
+      "views_all": 280,
+      "visitors_all": 193
     },
     {
       "path": "/about/about.html",
@@ -691,6 +691,11 @@
       "visitors_all": 28
     },
     {
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 42,
+      "visitors_all": 21
+    },
+    {
       "path": "/stillpoint/collection.html",
       "views_all": 42,
       "visitors_all": 28
@@ -699,11 +704,6 @@
       "path": "/stillpoint/stillpoint.html",
       "views_all": 41,
       "visitors_all": 31
-    },
-    {
-      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-      "views_all": 40,
-      "visitors_all": 20
     },
     {
       "path": "/site-map/site-map.html",
@@ -779,11 +779,11 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 365
+      "visitors": 366
     },
     {
       "name": "United Kingdom",
-      "visitors": 11
+      "visitors": 12
     },
     {
       "name": "India",
@@ -837,11 +837,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 253
+      "visitors": 254
     },
     {
       "name": "Chrome",
-      "visitors": 138
+      "visitors": 139
     },
     {
       "name": "Firefox",
@@ -851,7 +851,7 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 182
+      "visitors": 183
     },
     {
       "name": "macOS",
@@ -867,13 +867,13 @@
     },
     {
       "name": "Windows",
-      "visitors": 12
+      "visitors": 13
     }
   ],
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 210
+      "visitors": 211
     },
     {
       "name": "Desktop",
@@ -885,7 +885,7 @@
     },
     {
       "name": "Tablet",
-      "visitors": 39
+      "visitors": 40
     },
     {
       "name": "Unknown",
@@ -929,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 224,
-    "visits": 232
+    "no_source": 226,
+    "visits": 234
   }
 }
