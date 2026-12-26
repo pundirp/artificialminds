@@ -773,6 +773,126 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 .am-band{flex:none;margin:calc(-1 * var(--amb-pt)) calc(-1 * var(--amb-px)) var(--amb-pb, 0px);padding-left:max(var(--amb-px), env(safe-area-inset-left, 0px));padding-right:max(var(--amb-px), env(safe-area-inset-right, 0px))}
 #am-mini.am-mini{padding-left:max(var(--amb-px), env(safe-area-inset-left, 0px));padding-right:max(var(--amb-px), env(safe-area-inset-right, 0px))}
 #share-panel.sp{right:max(var(--amb-px), calc((100vw - var(--band-w)) / 2))}
+/* The hover of the article cards, in the menu and under Continue reading (Pundir chose version 12, 25 December 2026: "12 is it. Implement
+   it everywhere on the website."). Under the pointer the card is a small paper pocket, and the drawing slides up out of it on a pink card.
+   Astra drew it. band.py stamps this file after band.css, so it follows the card styles of both places, and card-motion.js sets the
+   variables. The source is exploration/site-delighters/round-14-push/paperC.css; what differs from it is marked "Site". */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {
+  position:relative; isolation:isolate; overflow:visible;
+  --pm-up:0px; --pm-wall:0; --pm-p:0; --pm-reach:0px;
+  --pm-top:0px; --pm-side:0px;
+}
+/* Site: the lift, the shadow and the slow border of the cards' older hover are switched off here, and only where the new one runs. With
+   reduced motion or forced colors the new one keeps still, so there the older border and shadow stay as the answer to the pointer. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {transition:none}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:is(:hover,:focus-visible), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-running {
+  transform:none; box-shadow:none;
+  border-color:rgba(217,208,204,calc(1 - var(--pm-wall)));
+}
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-row {border-color:var(--cline,#d9d0cc)}
+/* Site: on a running card alone. At rest the picture keeps its own pink field. */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-running > :is(.cr-pic,.amv-pic) {
+  background:transparent; isolation:isolate; overflow:visible;
+  clip-path:var(--pm-cut,none);
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card > :is(.amv-t,.amv-n,.cr-pic + span) {position:relative;z-index:3}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-layer {pointer-events:none;display:block;position:absolute}
+/* Fix, 24 December 2026: removed a rule that set mix-blend-mode:multiply on every drawing. The menu drawings are not blended on the site, so the rule changed their color at rest. The Continue reading drawings already have it from the site's own rule. */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card.pm-row :is(.pm-ambient,.pm-foot) {display:none}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-lip, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet {
+  display:block;
+  position:absolute
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox {
+  inset:var(--pm-top) var(--pm-side) 0;
+  border-radius:10px 10px 0 0;
+  overflow:hidden
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-inside {
+  opacity:var(--pm-wall);
+  background:linear-gradient(90deg,#f5f1ed,#eee9e6 4%,#fff 10%,#fff 88%,#ebe6e2 97%,#f9f7f5),#fff;
+  box-shadow:inset 1px 1px 1px #fff,inset -1px 0 2px #896c5830
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-shadowBox:after {
+  content:"";
+  position:absolute;
+  inset:calc(-1 * var(--pm-top)) calc(-1 * var(--pm-side)) -44px;
+  border-radius:11px;
+  transform:translate3d(0,var(--pm-up),0);
+  opacity:var(--pm-p);
+  box-shadow:1px 1px 2px #42221418,calc(1px + var(--pm-reach)) 3px calc(2px + var(--pm-reach)) #44231228
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert {
+  inset:0;
+  transform:translate3d(0,var(--pm-up),0);
+  border-radius:8px;
+  background:#fdf5f3;
+  isolation:isolate
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-insert:before {
+  content:"";
+  position:absolute;
+  inset:0 0 -44px;
+  border-radius:10px 10px 0 0;
+  background:#fdf5f3;
+  opacity:var(--pm-wall);
+  /* Added 25 December 2026, for Pundir: a thin line round the pink card, so the card is easy to see when it is out. It fades in with the card. */
+  box-shadow:inset 0 0 0 1px #d6c3bb,inset 1px 1px 1px #ffffff85,inset -1px 0 1px #936b5630,1px 0 1px #a3897636
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-lip {
+  z-index:2;
+  opacity:var(--pm-wall);
+  filter:drop-shadow(0 -0.5px 1px #54351b28) drop-shadow(1px -2px 3px #65321c14)
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet {
+  inset:0;
+  background:linear-gradient(0deg,#f9f7f5,white 3px,white 100%)
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-sheet:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fff;
+  clip-path:var(--pm-highlight)
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-ambient, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  opacity:var(--pm-wall)
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-ambient {
+  inset:-1px;
+  border-radius:10px 10px var(--pm-r,13px) var(--pm-r,13px);
+  box-shadow:3px 6px 9px #46261111,5px 12px 16px #4b2b1509
+}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card .pm-foot {
+  /* Fix, 24 December 2026: the shadow of the front starts at the seam and follows the card's round foot. It had a 3px corner and a hard cut on the right. */
+  left:1px;
+  right:0;
+  bottom:0;
+  top:calc(var(--pm-seam,0px) + 6px);
+  border-radius:6px 6px var(--pm-r,13px) var(--pm-r,13px);
+  box-shadow:1px 2px 2px #3f271b1d,3px 5px 6px #4522111c,4px 10px 14px #4522110e
+}
+
+/* Fix, 24 December 2026: at rest the paper has no transform, so the drawing sits on the same pixels as on the page without this effect. */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert, :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-shadowBox:after {transform:none}
+/* Fix, 24 December 2026: at rest nothing is isolated. Three isolated groups, one inside the other, made the browser redraw the drawing half a pixel off and a little soft. */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) > :is(.cr-pic,.amv-pic), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert {isolation:auto}
+
+/* Site: at rest the paper layers are out of the page and nothing has a level of its own, so a card that is not under the pointer is drawn
+   exactly as the page draws it without this file, and never stands above another part of the page */
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-layer:not(.pm-insert) {display:none}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running), :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) > :is(.amv-t,.amv-n,.cr-pic + span) {position:static}
+:is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card:not(.pm-running) .pm-insert {display:contents}
+
+@media print, (prefers-reduced-motion:reduce), (forced-colors:active) {
+  :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card {--pm-wall:0!important;--pm-p:0!important;--pm-up:0px!important}
+  :is(.cr.cr.cr .cr-list,#am-mini .amv-list) a.pm-card > :is(.amv-pic,.cr-pic) {clip-path:none}
+}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
 a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
@@ -1093,6 +1213,8 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   function clear(colour) { return /^(transparent|rgba\(.*, 0\))$/.test(colour); }
   /* a box the reader can see: a shadow, a border on all four sides, or a ground that differs from what lies behind it */
   function hasBox(el, c) {
+    /* an article card under the pointer lets its border go for the paper that takes its place (card-motion.css, 25 December 2026). It is still a card */
+    if (el.classList.contains('pm-card')) return true;
     var ground = !clear(c.backgroundColor);
     for (var up = el.parentElement, b; ground && up; up = up.parentElement) {
       b = getComputedStyle(up).backgroundColor;
@@ -2018,6 +2140,171 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   });
   ['resize', 'beforeprint'].forEach(function (n) { window.addEventListener(n, off, { passive: true }); });
   if (calm.addEventListener) calm.addEventListener('change', off);
+})();
+/* The hover of the article cards, in the menu and under Continue reading (Pundir chose version 12, 25 December 2026). band.py puts this
+   script after band-script.js, the last script of the menu, so both lists are in the page. card-motion.css has the drawing.
+   A script that adds cards later calls window.amPaperMotion.refresh(). Load more needs no call, because its cards are in the page from
+   the start. The card of the open article has aria-current and is left alone. Astra wrote the script; the source is
+   exploration/site-delighters/round-14-push/paperC.js, and what differs from it is marked "Site". */
+(() => {
+'use strict';
+if(window.amPaperMotion){window.amPaperMotion.refresh();return}
+if(!window.CSS || !CSS.supports('clip-path','path("M0 0H1V1Z")') || !window.PointerEvent)return;
+const selector='.cr .cr-list a[href], #am-mini .amv-list a[href]';
+const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
+const mounted=new WeakMap(), moving=new Set(), open=new Set(), contacts=new Map();
+let frame=0, previous=0;
+function measure(c){
+ const d=window.devicePixelRatio||1,snap=v=>Math.round(v*d)/d;
+ const cs=getComputedStyle(c.el),z=parseFloat(cs.scale)||1,f=c.lip;
+ let a=c.el.getBoundingClientRect(),b=c.pic.getBoundingClientRect();
+ // Site: a press makes the card a little smaller for a moment (press-script.js). The card is measured at its full size.
+ if(z!==1){
+  const [ox,oy]=cs.transformOrigin.split(' ').map(parseFloat),l=a.left-ox*(1-z),t=a.top-oy*(1-z);
+  const full=r=>new DOMRect(l+(r.left-a.left)/z,t+(r.top-a.top)/z,r.width/z,r.height/z);
+  b=full(b);a=full(a)
+ }
+ const row=cs.display.includes("flex") && cs.flexDirection.startsWith("row");
+ c.el.classList.toggle("pm-row",row);
+ // Horizontal phone rows have no caption below the picture. Confine the lip to its bottom.
+ const box=row?b:a, seam=row?b.bottom-6:b.bottom;
+ const w=snap(box.right)-snap(box.left),h=snap(box.bottom)-snap(seam);
+ c.el.style.setProperty("--pm-top",row?"0px":(a.top+1-b.top)+"px");
+ c.el.style.setProperty("--pm-side",row?"0px":(a.left+1-b.left)+"px");
+ if(!w||h<5)return;
+ f.style.left=(snap(box.left)-a.left-1)+'px';
+ f.style.top=(snap(seam)-a.top-1)+'px';
+ f.style.width=w+'px';f.style.height=h+'px';
+ const mid=snap(w/2),half=snap(Math.min(17,w*.08)),depth=snap(Math.min(row?3:7,half*.48));
+ // Rounded shoulders ease into the cut. Both paper surfaces share the same contour.
+ function edge(x,y){
+  const m=x+mid,k=half;
+  return 'M'+x+' '+y+' H'+(m-k)+' c'+[k*.3,0,k*.32,depth,k,depth,k*.68,0,k*.7,-depth,k,-depth].join(' ')+' H'+(x+w)
+ }
+ const clip=path=>'path("'+path+'")';
+ const sheet=f.firstElementChild;
+ // Fix, 24 December 2026: the foot of the front keeps the card's own corner radius, so the card does not change shape.
+ const R=row?3:Math.min(parseFloat(getComputedStyle(c.el).borderBottomLeftRadius)||3,h-depth-1,w/2);
+ sheet.style.clipPath=clip(edge(0,0)+' V'+(h-R)+'a'+R+' '+R+' 0 0 1 -'+R+' '+R+'H'+R+'a'+R+' '+R+' 0 0 1 -'+R+' -'+R+'Z');
+ c.el.style.setProperty('--pm-r',R+'px');
+ c.el.style.setProperty('--pm-seam',(snap(seam)-a.top-1)+'px');
+ sheet.style.setProperty('--pm-highlight',clip(edge(0,1)+'V-1H0Z'));
+ const x=snap(box.left)-b.left, y=snap(seam)-b.top;
+ c.el.style.setProperty('--pm-cut',clip(edge(x,y+.45)+'V-55H'+x+'Z'));
+ c.travel=snap(Math.min(row?10:c.menu?17:23,w*.108));
+ c.adjust=snap(b.top)-b.top;
+ paint(c)
+}
+function paint(c){
+ const s=c.el.style,p=c.p;
+ const x=Math.min(1,p*1.65),wall=x*x*(3-2*x);
+ s.setProperty('--pm-p',p.toFixed(5));
+ s.setProperty('--pm-wall',wall.toFixed(5));
+ s.setProperty('--pm-up',((c.adjust-c.travel)*p).toFixed(4)+'px');
+ s.setProperty('--pm-reach',(p*2.4).toFixed(3)+'px');
+}
+// Integrate in short steps so a reversal keeps its starting speed even on a slow display.
+function integrate(c,dt){
+ const target=c.goal,omega=target?20:18,damping=target ? .92 : 1;
+ while(dt>0){
+  const step=Math.min(dt,1/240);
+  c.v+=(omega*omega*(target-c.p)-2*damping*omega*c.v)*step;
+  c.p+=c.v*step;dt-=step;
+  if(c.p<0||c.p>1){c.p=Math.max(0,Math.min(1,c.p));c.v=0;break}
+ }
+ if(Math.abs(c.p-target)<.003&&Math.abs(c.v)<.067){c.p=target;c.v=0}
+}
+function step(t){
+ const dt=Math.max(0,Math.min(.05,(t-previous)/1000));
+ previous=t;
+ for(const c of moving){
+  if(!c.el.isConnected || c.el.hasAttribute('aria-current')){reset(c);continue}
+  integrate(c,dt);paint(c);
+  if(c.p===c.goal && c.v===0){
+   moving.delete(c);
+   if(!c.p) reset(c)
+  }
+ }
+ frame=moving.size?requestAnimationFrame(step):0;
+}
+function reset(c){
+ for(const [id,item] of contacts)if(item===c)contacts.delete(id);
+ moving.delete(c);open.delete(c);
+ c.mouse=c.key=c.touch=false;
+ c.goal=c.p=c.v=0;
+ c.el.classList.remove('pm-running');
+ c.el.style.removeProperty('--pm-cut');
+ paint(c)
+}
+function update(c){
+ const target=Number(c.mouse||c.key||c.touch);
+ if(still.matches||c.el.hasAttribute('aria-current')||c.el.matches('[aria-disabled="true"]')){reset(c);return}
+ if(target===c.goal)return;
+ if(target){
+  c.el.classList.add('pm-running');
+  measure(c);open.add(c)
+ }
+ c.goal=target;moving.add(c);
+ if(!frame){previous=performance.now();frame=requestAnimationFrame(step)}
+}
+function release(e){
+ const c=contacts.get(e.pointerId);
+ if(c){contacts.delete(e.pointerId);c.touch=false;update(c)}
+}
+function part(name){
+ const node=document.createElement('span');
+ node.className='pm-layer pm-'+name;
+ node.setAttribute('aria-hidden','true');
+ return node
+}
+function mount(el){
+ if(mounted.has(el)||el.matches('[aria-current],[aria-disabled="true"]'))return;
+ const pic=el.querySelector(':scope > :is(.cr-pic,.amv-pic)');
+ const img=pic?.querySelector(':scope > img');
+ if(!img||pic.classList.contains('pk'))return;
+ const lip=part('lip'),insert=part('insert');
+ lip.append(part('sheet'));
+ insert.removeAttribute('aria-hidden');
+ // Keep the existing image, accessible name and caption. The caption stays last.
+ insert.append(img);pic.append(part('inside'),part('shadowBox'),insert);
+ el.prepend(part('ambient'),part('foot'),lip);
+ el.classList.add('pm-card');
+ const c={el,pic,lip,menu:pic.classList.contains('amv-pic'),p:0,v:0,goal:0,adjust:0,travel:0,
+          mouse:false,key:false,touch:false};
+ mounted.set(el,c);
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){c.mouse=true;update(c)}});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){c.mouse=false;update(c)}});
+ // Site: data-ptr on the root means the reader last used a pointer (band-script.js). Load more gives the first new card the focus, and after a click that card keeps still.
+ el.addEventListener('focus',()=>{c.key=el.matches(':focus-visible')&&!document.documentElement.hasAttribute('data-ptr');update(c)});
+ el.addEventListener('blur',()=>{c.key=false;update(c)});
+ el.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.pointerType==='mouse')return;
+  contacts.set(e.pointerId,c);c.touch=true;update(c)
+ },{passive:true});
+ if(ro){ro.observe(el);ro.observe(pic)}
+}
+function fit(){
+ for(const c of open){
+  if(!c.el.isConnected || !c.el.getClientRects().length || c.el.hasAttribute('aria-current'))reset(c);
+  else measure(c)
+ }
+}
+const ro=window.ResizeObserver?new ResizeObserver(fit):null;
+function clear(){for(const c of open)reset(c);contacts.clear()}
+function refresh(){document.querySelectorAll(selector).forEach(mount);fit()}
+window.amPaperMotion={refresh,clear};
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,release,{capture:true,passive:true});
+window.addEventListener('resize',fit);
+window.addEventListener('scrollend',fit);
+window.addEventListener('blur',clear);
+window.addEventListener('pagehide',clear);
+document.addEventListener('visibilitychange',clear);
+document.addEventListener('toggle',e=>{
+ if(e.target.id==='am-mini'){if(e.newState==='closed')clear();else refresh()}
+},true);
+still.addEventListener('change',clear);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});
+else refresh();
 })();
 </script>
 <!-- site-menu end -->
