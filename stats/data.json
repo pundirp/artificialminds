@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T21:58:08Z",
+  "generated": "2026-12-27T05:55:09Z",
   "totals": {
     "visitors_all": 684,
     "visitors_30d": 394,
@@ -9,12 +9,6 @@
     "visits_30d": 234
   },
   "daily": [
-    {
-      "day": "2026-09-28",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-29",
       "views": 0,
@@ -548,6 +542,12 @@
       "views": 4,
       "visits": 3,
       "visitors": 3
+    },
+    {
+      "day": "2026-12-27",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 366
+      "visitors": 365
     },
     {
       "name": "United Kingdom",
@@ -841,7 +841,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 139
+      "visitors": 138
     },
     {
       "name": "Firefox",
@@ -867,7 +867,7 @@
     },
     {
       "name": "Windows",
-      "visitors": 13
+      "visitors": 12
     }
   ],
   "sizes": [
@@ -876,12 +876,12 @@
       "visitors": 211
     },
     {
-      "name": "Desktop",
+      "name": "Large screen",
       "visitors": 72
     },
     {
-      "name": "Large screen",
-      "visitors": 72
+      "name": "Desktop",
+      "visitors": 71
     },
     {
       "name": "Tablet",
