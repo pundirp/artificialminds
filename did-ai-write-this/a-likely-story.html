@@ -1126,7 +1126,7 @@ html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
 .cr.cr.cr .cr-nw{white-space:nowrap}
 .cr.cr.cr a:is(:hover,:focus-visible) .cr-tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
 .cr.cr.cr :is(a,button):focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:3px}
-.cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.cr.cr.cr img{display:block;width:100%;height:100%;object-fit:contain}
 .cr.cr.cr::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink)}
 /* Load more (Pundir, 23 December 2026: smaller, with a mark that shows the list will open, and in the font of the dates). Its words
    carry the dates' own class, cr-when, so there is no type value here and a change to the dates moves both. A press puts the other
@@ -1439,19 +1439,6 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
-/* the dots on the i's hop (22 December 2026). band-script.js gives the lettering am-hop when the pointer enters it, the keyboard reaches
-   it, or it is pressed, and takes it off when the last dot has landed. The rise is 64 of the
-   lettering's 276 units, so it scales with it: about 4px. Up quickly, down softly, a small settle; 60ms from dot to dot, .46s in all. */
-@media (prefers-reduced-motion:no-preference){
- .am-hop .am-dot{animation:am-dot-hop .34s calc(var(--i) * .06s) both}
- @keyframes am-dot-hop{
-  0%{transform:translateY(0);animation-timing-function:cubic-bezier(.215,.61,.355,1)}
-  38%{transform:translateY(-64px);animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
-  76%{transform:translateY(0);animation-timing-function:ease-out}
-  87%{transform:translateY(-8px);animation-timing-function:ease-in}
-  100%{transform:translateY(0)}
- }
-}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .am-band-btn img,.am-band-btn svg{display:block;width:24px;height:24px;opacity:.6}
@@ -1493,33 +1480,37 @@ input,textarea{caret-color:#c3261c}
    baseline, .2em after the last character, and the word joiner in it (U+2060) keeps it from ever starting a line alone. Its own type size is 0,
    so nothing but its padding has a size; --am-em carries the paragraph's em into it, and a browser too old for that takes the
    page's rem. It prints.
-   Every time the last line comes into view, a text cursor stands after the last word, blinks once and shrinks down to the square (Pundir,
-   23 December 2026): .12s of standing, then the .5s of am-end-cursor. For the move the empty stretch is twice as tall, --am-up, which
-   changes neither the line nor its height; the cursor is .24 of the square's width and twice its height, and its foot stays in place.
-   Nothing is left over when the move ends, so the square at rest is the rule above alone. band-script.js says when.
+   On a screen band-script.js puts a button of the same size in the same place and adds am-ink-ready, which takes this square away. The
+   button draws three red dots that settle into the square (Astra's design, 26 December 2026). On paper the button is gone and this square is back.
+   The place on the line belongs to a plain box around the button, because Safari's engine sets an empty button 3px lower than Chrome does.
+   all:unset, because every essay has its own look for its buttons and drawings.
    .am-end and .am-end-room are what that script watches: 1px wide, moved back by the same 1px, so they take no room. The first is as
-   tall as the last line. The second reaches above the line by the height of the band, which would cover the cursor, and below it by a
-   tenth of the window, so the reader sees the cursor. */
+   tall as the last line. The second reaches above the line by the height of the band, which would cover the dots, and below it by a
+   tenth of the window, so the reader sees them. */
 @property --am-em{syntax:"<length>";inherits:true;initial-value:0px}
-p.am-last{--am-up:.84rem}
-p.am-last::after{content:"\2060";font-size:0;margin-left:.2rem;padding:.42rem .42rem 0 0;background:linear-gradient(#c3261c,#c3261c) 0 100%/100% 100% no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
+p.am-last::after{content:"\2060";font-size:0;margin-left:.2rem;padding:.42rem .42rem 0 0;background:#c3261c;-webkit-print-color-adjust:exact;print-color-adjust:exact;forced-color-adjust:none}
 @supports (text-wrap-style:balance){
- p.am-last{--am-em:1em;--am-up:calc(.84 * var(--am-em))}
+ p.am-last{--am-em:1em}
  p.am-last::after{margin-left:calc(.2 * var(--am-em));padding:calc(.42 * var(--am-em)) calc(.42 * var(--am-em)) 0 0}
 }
-@media screen and (prefers-reduced-motion:no-preference){
+p.am-last .am-tail{white-space:nowrap}
+p.am-last .am-tail>*{white-space:normal}
+p.am-last .am-ink-box{position:relative;display:inline-block;width:.42em;height:.42em;margin-left:.2em;vertical-align:baseline}
+p.am-last .am-ink-box[hidden]{display:none}
+p.am-last .am-ink-end{all:unset;position:absolute;inset:0;display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+p.am-last .am-ink-end::before{content:"";position:absolute;left:calc(-.18em - var(--am-shift, 0px));top:50%;width:44px;height:44px;transform:translateY(-50%)}
+p.am-last .am-ink-end:focus-visible{outline:2px solid var(--c-ink, #111111);outline-offset:4px;border-radius:2px}
+p.am-last .am-ink-end svg{all:unset;position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+p.am-last .am-ink-end rect{fill:#c3261c;stroke:none}
+/* a link in the last line stays above the button's tap target */
+p.am-last.am-ink-ready a{position:relative;z-index:1}
+@media screen{
+ p.am-last.am-ink-ready::after{content:none}
+ p.am-last.am-wait .am-ink-end:not(:focus-visible) svg{visibility:hidden}
  p.am-last :is(.am-end,.am-end-room){margin-left:-1px;padding-left:1px;pointer-events:none}
  p.am-last .am-end-room{padding-top:calc(var(--band-h, 48px) + var(--am-top, 0px));padding-bottom:10vh}
- p.am-last.am-wait::after{background-size:0% 0%}
- p.am-last.am-drawn::after{animation:am-end-cursor .5s .12s backwards}
- @keyframes am-end-cursor{
-  0%,22%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:step-end}
-  23%{padding-top:var(--am-up);background-size:0% 0%;animation-timing-function:step-end}
-  44%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:linear}
-  62%{padding-top:var(--am-up);background-size:24% 100%;animation-timing-function:cubic-bezier(.215,.61,.355,1)}
-  100%{padding-top:var(--am-up);background-size:100% 50%}
- }
 }
+@media print{p.am-last .am-ink-box{display:none}}
 
 /* the site's focus ring guard (Pundir, 22 December 2026: "a weird black thing around the icon"): after a click or a tap the root
    carries data-ptr, and the band's and the panel's rings stay hidden; Tab takes data-ptr off, so a keyboard reader sees every ring.
@@ -1686,12 +1677,6 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
    and centred (Pundir, 22 December 2026: "make the images smaller") */
 #am-mini .amv-pic{grid-area:pic;position:relative;display:block;aspect-ratio:3 / 2;width:100%;background:var(--card-pink);border-radius:8px;margin-bottom:.5rem}
 #am-mini .amv-pic img{position:absolute;inset:.45rem .45rem .35rem;width:calc(100% - .9rem);height:calc(100% - .8rem);max-width:none;max-height:none;object-fit:contain;object-position:center}
-/* 25 December 2026: the carved drawings have opaque white inside them, which stood out as white boxes on the pink. Multiplied, the white takes the
-   color of the pink panel, as it does under Continue reading. In forced colors the panel may be black, and there the drawing keeps its own white. */
-#am-mini .amv-pic img{mix-blend-mode:multiply}
-/* one group round the whole panel, so Chrome blends the drawings on the pixels where it drew them before. Without it some came out up to half a pixel off and soft. */
-#am-mini .am-mini-in{isolation:isolate}
-@media (forced-colors:active){#am-mini .amv-pic img{mix-blend-mode:normal}}
 #am-mini .amv-n{grid-area:n;align-self:baseline;justify-self:end}
 #am-mini .amv-t{grid-area:t;align-self:baseline}
 #am-mini .amv-list a:is(:hover,:focus-visible){border-color:var(--card-line-hover);box-shadow:0 1px 2px rgba(60,30,24,.05),0 8px 20px rgba(60,30,24,.11)}
@@ -1779,12 +1764,11 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 :is(#am-mini.am-mini a,a).pm-card.pm-row {border-color:var(--cline,var(--card-line,#d9d0cc))}
 /* Site: on a running card alone. At rest the picture keeps its own pink field. */
 :is(#am-mini.am-mini a,a).pm-card.pm-running > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art) {
-  background:transparent; isolation:isolate; overflow:visible;
+  background:transparent; overflow:visible;
   clip-path:var(--pm-cut,none);
 }
 :is(#am-mini.am-mini a,a).pm-card :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:relative;z-index:3}
 :is(#am-mini.am-mini a,a).pm-card .pm-layer {pointer-events:none;display:block;position:absolute}
-/* Fix, 24 December 2026: removed a rule that set mix-blend-mode:multiply on every drawing. Each place sets the blend of its own drawings: Continue reading has multiply from the site's own rule, and the menu has it from band.css since 25 December 2026. */
 :is(#am-mini.am-mini a,a).pm-card.pm-row :is(.pm-ambient,.pm-foot) {display:none}
 :is(#am-mini.am-mini a,a).pm-card .pm-inside, :is(#am-mini.am-mini a,a).pm-card .pm-shadowBox, :is(#am-mini.am-mini a,a).pm-card .pm-insert, :is(#am-mini.am-mini a,a).pm-card .pm-lip, :is(#am-mini.am-mini a,a).pm-card .pm-foot, :is(#am-mini.am-mini a,a).pm-card .pm-sheet {
   display:block;
@@ -1813,8 +1797,7 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
   inset:0;
   transform:translate3d(0,var(--pm-up),0);
   border-radius:8px;
-  background:#fdf5f3;
-  isolation:isolate
+  background:#fdf5f3
 }
 :is(#am-mini.am-mini a,a).pm-card .pm-insert:before {
   content:"";
@@ -1886,13 +1869,12 @@ a.pm-card:not(#am-mini a) {scroll-margin:14px 0 10px}
 
 /* Fix, 24 December 2026: at rest the paper has no transform, so the drawing sits on the same pixels as on the page without this effect. */
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert, :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-shadowBox:after {transform:none}
-/* Fix, 24 December 2026: at rest nothing is isolated. Three isolated groups, one inside the other, made the browser redraw the drawing half a pixel off and a little soft. */
-:is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert {isolation:auto}
 
 /* Site: at rest the paper layers are out of the page and nothing has a level of its own, so a card that is not under the pointer is drawn
    exactly as the page draws it without this file, and never stands above another part of the page */
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-layer:not(.pm-insert) {display:none}
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:static}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running) {isolation:auto}
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert {display:contents}
 
 @media print, (prefers-reduced-motion:reduce), (forced-colors:active) {
@@ -2171,7 +2153,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open,.am-ink-end', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -3166,17 +3148,17 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <nav class="cr cr-col" aria-labelledby="cr-h" data-apx2-end>
 <h2 class="cr-h" id="cr-h">Continue reading</h2>
 <ol class="cr-list">
-<li class="cr-row"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="cr-pic"><img src="../img/home/14-mind-brain-ink-700.webp" width="700" height="700" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Talking Machine of Your Own</span></span><span class="cr-when">June 2026</span></span></a></li>
-<li class="cr-row"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="cr-pic"><img src="../img/home/29-attention-angler-700.webp" width="700" height="457" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">How Attention Works in a Transformer</span></span><span class="cr-when">October 2026</span></span></a></li>
-<li class="cr-row"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="cr-pic"><img src="../img/home/10-feel-search-me-g20-700.webp" width="700" height="467" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Can Artificial Minds Feel? Search Me.</span></span><span class="cr-when">September 2026</span></span></a></li>
-<li class="cr-row"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="cr-pic"><img src="../img/home/16-aldous-finch-manor-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Killed Aldous Finch?</span> <span class="cr-sub">A Transformer Explainer</span></span><span class="cr-when">July 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../stillpoint/stillpoint.html"><span class="cr-pic"><img src="../img/home/01-stillpoint-knot-trimmed-700.webp" width="700" height="691" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Still Point Gallery</span></span><span class="cr-when">May 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="cr-pic"><img src="../img/home/28-law-cookie-cutter-700.webp" width="700" height="489" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Artificial Minds and the Law</span></span><span class="cr-when">December 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="cr-pic"><img src="../img/home/24-toddler-boy-and-robot-700.webp" width="700" height="400" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Learns Faster, a Toddler or a Chatbot?</span></span><span class="cr-when">October 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/home/17-canon-reader-trimmed-700.webp" width="700" height="396" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="cr-pic"><img src="../img/home/25-truck-drawing-700.webp" width="700" height="521" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Your Order Is on the Truck</span></span><span class="cr-when">October 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="cr-pic"><img src="../img/home/26-folding-arm-shirt-700.webp" width="700" height="651" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Folding a Protein, Folding a Shirt</span></span><span class="cr-when">November 2026</span></span></a></li>
-<li class="cr-row cr-later"><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="cr-pic"><img src="../img/home/27-lora-camera-700.webp" width="700" height="402" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Same Camera, New Lens</span> <span class="cr-sub">LoRA Fine‑Tuning</span></span><span class="cr-when">November 2026</span></span></a></li>
+<li class="cr-row"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html"><span class="cr-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">A Talking Machine of Your Own</span></span><span class="cr-when">June 2026</span></span></a></li>
+<li class="cr-row"><a href="../A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html"><span class="cr-pic"><img src="../img/carved/f3d0c8c8af4f9039-carved.webp" width="472" height="297" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">How Attention Works in a Transformer</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row"><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html"><span class="cr-pic"><img src="../img/carved/10-feel-search-me-g20-700-carved.webp" width="472" height="315" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Can Artificial Minds Feel? Search Me.</span></span><span class="cr-when">September 2026</span></span></a></li>
+<li class="cr-row"><a href="../A-Salon-of-Witnesses/who-killed-aldous-finch.html"><span class="cr-pic"><img src="../img/carved/16-aldous-finch-manor-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Killed Aldous Finch?</span> <span class="cr-sub">A Transformer Explainer</span></span><span class="cr-when">July 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../stillpoint/stillpoint.html"><span class="cr-pic"><img src="../img/carved/01-stillpoint-knot-trimmed-700-carved.webp" width="472" height="466" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Still Point Gallery</span></span><span class="cr-when">May 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../artificial-minds-and-the-law/artificial-minds-and-the-law.html"><span class="cr-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Artificial Minds and the Law</span></span><span class="cr-when">December 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html"><span class="cr-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Who Learns Faster, a Toddler or a Chatbot?</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../AI-future-canon/ai-future-canon.html"><span class="cr-pic"><img src="../img/carved/17-canon-reader-trimmed-700-carved.webp" width="472" height="253" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">The <span class="cr-nw">AI-Future</span> Canon</span></span><span class="cr-when">August 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html"><span class="cr-pic"><img src="../img/carved/25-truck-drawing-700-carved.webp" width="472" height="345" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Your Order Is on the Truck</span></span><span class="cr-when">October 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html"><span class="cr-pic"><img src="../img/carved/26-folding-arm-shirt-700-carved.webp" width="472" height="436" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Folding a Protein, Folding a Shirt</span></span><span class="cr-when">November 2026</span></span></a></li>
+<li class="cr-row cr-later"><a href="../lora-fine-tuning/same-camera-new-lens.html"><span class="cr-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span><span class="cr-t"><span class="cr-tt">Same Camera, New Lens</span> <span class="cr-sub">LoRA Fine‑Tuning</span></span><span class="cr-when">November 2026</span></span></a></li>
 </ol>
 <button class="cr-load" type="button"><span class="cr-when">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button>
 </nav>
@@ -4093,17 +4075,117 @@ M.start();
     el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
   }
 
-  /* the dots on the i's hop: when a mouse arrives, on a press, and when the keyboard arrives. On a touch screen a press is a tap (the
-     click), so a finger that lands on the lettering to scroll the page moves nothing. A hop that has started always finishes.
-     The link is followed at once; nothing waits for the dots. */
-  var home = band.querySelector('.am-band-home'), logo = home && home.querySelector('.am-band-mark');
-  var lastDot = logo && Array.prototype.pop.call(Array.prototype.slice.call(logo.querySelectorAll('.am-dot')));
-  function hop() { if (lastDot && !still()) logo.classList.add('am-hop'); }
-  if (lastDot) {
-    ['animationend', 'animationcancel'].forEach(function (t) { lastDot.addEventListener(t, function () { logo.classList.remove('am-hop'); }); });
-    home.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hop(); });
-    onPress(home, hop);
-    home.addEventListener('focus', function () { try { if (home.matches(':focus-visible') && !root.hasAttribute('data-ptr')) hop(); } catch (e) {} });
+  /* the dots on the i's (Astra's design, 26 December 2026; exploration/From astra/Artificial-Minds-App-and-Website-for-Fable).
+     Bubble wave, .51s: once, when a reader lands on the home page from outside, after the page has loaded. Not on a refresh, Back, a link from
+     this site, an address with a # or an open card, or a page that is not at its top. Juggle, .64s: when a mouse arrives, when the
+     keyboard arrives and on a tap. The three dots change places. A finger that lands on the lettering to scroll the page moves nothing.
+     The link is followed at once; nothing waits for the dots. With reduced motion they stay still.
+     In the app the site's band is hidden and the app has its own opening, so nothing runs there. The app serves the pages from
+     amsite:, the same sign that app-link-script.js reads. */
+  var home = band.querySelector('.am-band-home');
+  if (location.protocol !== 'amsite:') mountHeaderMotion(home, !!home && home.getAttribute('aria-current') === 'page');
+  function mountHeaderMotion(home, isWebsiteHome) {
+    if (!home || !window.matchMedia) return;
+    const dots = Array.from(home.querySelectorAll('.am-band-mark .am-dot'));
+    if (dots.length !== 3 || !dots.every(d => d.animate)) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let animations = [], current = '', pending = isWebsiteHome, tick = 0;
+    const frame = (offset,x,y,sx=1,sy=1,easing='ease-in-out') => ({
+      offset, easing, transform:'translate('+x+'px,'+y+'px) translate(38px,53px) scale('+sx+','+sy+') translate(-38px,-53px)'
+    });
+    function wave(j) {
+      const up = [90,146,106][j];
+      return [frame(0,0,0),frame(.12,0,0,1.38,1,'cubic-bezier(.2,.72,.42,1)'),
+        frame(.45,0,-up,1.86,1.94,'cubic-bezier(.5,0,.85,.4)'),
+        frame(.74,0,0,1.56,1,'ease-out'),frame(.87,0,-25,1.1,1.23,'ease-in'),frame(1,0,0)];
+    }
+    function juggle(j) {
+      const dist=[434,683,-1117][j],height=[103,108,228][j];
+      const a=[.22,.138,.078][j],b=[.762,.70,.82][j];
+      const unit=x=>Math.min(1,Math.max(0,x));
+      const pulse=(t,a,b)=>Math.sin(Math.PI*unit((t-a)/(b-a)))**2;
+      const frames=[];
+      for(let n=0;n<=100;n++){
+        const t=n/100,u=unit((t-a)/(b-a)),v=unit((t-b)/(1-b));
+        const arc=4*u*(1-u),hop=4*v*(1-v);
+        const x=dist*u*(.46+.54*u*(3-2*u));
+        const y=-height*arc-(j===2?25:16)*hop;
+        const grow=(j===2?.61:.48)*arc;
+        const press=pulse(t,a-.08,a+.015)+pulse(t,b-.043,b+.052);
+        frames.push(frame(t,x,y,1+grow+.33*press,1+grow+.19*pulse(t,a,a+.22),'linear'));
+      }
+      return frames;
+    }
+    let queued = false;
+    function clear() {
+      animations.forEach(a=>{a.onfinish=null;a.cancel()});
+      animations=[]; current=''; queued=false;
+    }
+    function run(kind) {
+      if(reduced.matches || document.hidden) return;
+      if(current) {
+        if(current==='wave' && kind==='juggle') queued=true;
+        return;
+      }
+      current=kind;
+      const greeting=kind==='wave';
+      dots.forEach((dot,j)=>animations.push(dot.animate(greeting?wave(j):juggle(j),
+        {duration:greeting?396:640,delay:greeting?57*j:0,fill:'none'})));
+      animations[2].onfinish=()=>{
+        const again=queued && (home.matches(':hover') || home.matches(':focus-visible'));
+        clear();
+        if(again)run('juggle');
+      };
+    }
+    function interact(){pending=false;run('juggle')}
+    function enter(e){if(e.pointerType==='mouse')interact()}
+    function focus(){if(home.matches(':focus-visible'))interact()}
+    let finger=false;
+    function press(e){finger=e.pointerType!=='mouse'}
+    function tap(e){if(e.detail!==0 && finger)interact()}
+    function arrive(){
+      if(!pending || reduced.matches)return;
+      if(document.hidden)return;
+      cancelAnimationFrame(tick);
+      tick=requestAnimationFrame(()=>{
+        if(!pending || document.hidden)return;
+        pending=false;
+        if(window.scrollY<2 && home.getBoundingClientRect().bottom>0)run('wave');
+      });
+    }
+    function stop(){pending=false;cancelAnimationFrame(tick);clear()}
+    function visibility(){
+      if(document.hidden)clear();
+      else if(document.readyState==='complete')arrive();
+    }
+    home.addEventListener('pointerenter',enter);
+    home.addEventListener('focus',focus);
+    home.addEventListener('pointerdown',press);
+    home.addEventListener('click',tap);
+    document.addEventListener('visibilitychange',visibility);
+    window.addEventListener('pagehide',stop);
+    if(reduced.addEventListener)reduced.addEventListener('change',stop);
+    if(pending){
+      const nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if((nav && nav.type!=='navigate') || location.hash ||
+         (document.referrer && new URL(document.referrer).origin===location.origin) ||
+         document.querySelector('.page[data-nointro]') || reduced.matches) pending=false;
+      if(pending){
+        if(document.readyState==='complete')arrive();
+        else window.addEventListener('load',arrive,{once:true});
+      }
+    }
+    return function destroy(){
+      stop();
+      window.removeEventListener('load',arrive);
+      window.removeEventListener('pagehide',stop);
+      document.removeEventListener('visibilitychange',visibility);
+      if(reduced.removeEventListener)reduced.removeEventListener('change',stop);
+      home.removeEventListener('pointerenter',enter);
+      home.removeEventListener('focus',focus);
+      home.removeEventListener('pointerdown',press);
+      home.removeEventListener('click',tap);
+    };
   }
 
   /* the magnifying glass tips once when a mouse or the keyboard arrives and on a press. The link to the search is followed at once. */
@@ -4290,32 +4372,133 @@ M.start();
     if (stop) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 })();
-/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. The script
-   says when it is drawn: every time the last line comes into view, a text cursor blinks once and shrinks down to the square. The line has
-   to leave the window completely before that can happen again. The square is taken away while the line is out of sight. */
+/* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. With it
+   (Astra's design, 26 December 2026) a red drop falls every time the last line comes into view. It splits into three dots, and they bounce and settle into the
+   square, 1.72s in all. A tap, Enter or Space plays it again. The line has to leave the window completely before it can play by
+   itself again. The square is taken away while the line is out of sight.
+   With reduced motion, on paper and where anything here fails, the square of band.css stands alone: am-ink-ready on the paragraph is what
+   swaps it for the button, so there is always one square. This runs on the site and in the app, which shows the same pages. */
 (function () {
   'use strict';
+  /* Astra's motion, shared/ending.js in the same folder of From astra */
+  function mountEnding(button){
+   const endDots=Array.from(button.querySelectorAll('rect'));
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+   let id=0,space=1;
+  const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),ease=x=>1-(1-clamp(x))**3,portion=(x,a,b)=>smooth((x-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
+  function flight(q){
+   q=clamp(q);const f=Math.min(q,1-q),w=.065;
+   const u=f<w?f*f*(2*w-f)/(w*w):f;
+   return 4*u*(1-u)
+  }
+  const pulse=(t,a,b,c)=>portion(t,a,b)*(1-portion(t,b,c));
+  function ink(t,j,end){
+   const k=j-1, impact=.259,launch=.324;
+   const fall=clamp(t/impact),q=clamp((t-launch)/[.354,.398,.367][j]);
+   const ff=fall<.92?fall:1-.08*((1-fall)/.08)**2*(2-(1-fall)/.08);
+   const v=clamp((t-launch-[.354,.398,.367][j])/.162);
+   const w=clamp((t-launch-[.354,.398,.367][j]-.162)/.073);
+ 
+   const spread=portion(t,.286,.408);
+   const size=mix(1,.55,spread)*mix(1,end ? .72 : 23/180,portion(q,.25,1));
+   const squash=1+.14*pulse(t,0,.215,.264)-.43*pulse(t,.217,.287,.37)+.115*pulse(t,.319,.39,.54)-.25*pulse(q,.925,1,1.1)*(1-portion(v,0,.25))-.12*pulse(v,.85,1,1.1)*(1-portion(w,0,.28));
+   const lift=flight(q)*[2.63,3.61,2.79][j]+flight(v)*[.52,.78,.56][j]+flight(w)*.125;
+   const ground=(end?0:1.36)*(1-portion(q,0,1))-(end?1.9:4.3)*(1-ff*ff);
+   // The impact widens first. The sides peel away while all three share a baseline.
+   const move=.46*spread+.54*(1-(1-q*q*(2-q))**2);
+   const join=end?portion(t,.672,.945):0;
+   const x=end?(k+1)*1.43*move*(1-join):([547,981,1664][j]-1101)/180*move;
+   const rx=size/squash,ry=size*squash;
+   return {x,y:ground-lift-ry,rx,ry}
+  }
+
+   function draw(ms){
+    const d=1720,done=ms>=d;
+    const t=done?1:ms/d,merge=portion(t,.895,.985);
+
+    endDots.forEach((el,j)=>{
+     const {x,y,rx,ry}=ink(t,j,true);
+     const R=6.6,dx=mix((x*R*1.32+3.3*(1-portion(t,.6,.95)))*space,0,merge),dy=mix(y*R,-5,merge),a=mix(rx*R,5,merge),b=mix(ry*R,5,merge);
+     el.setAttribute('transform','translate('+(5+dx)+' '+(10+dy)+') scale('+a/5+' '+b/5+') translate(-5 -5)');
+     el.setAttribute('rx',5*(1-merge));el.style.opacity=j&&merge===1?0:1;
+    });
+   }
+   function finish(){cancelAnimationFrame(id);draw(1720)}
+   function play(){
+    finish();
+    if(reduced.matches||document.hidden)return;
+    space=Math.min(1,Math.max(.28,(document.documentElement.clientWidth-button.getBoundingClientRect().right-3)/(3*button.offsetWidth||24)));
+    const start=performance.now();
+    function frame(now){
+     let t=Math.max(0,now-start);
+     draw(t);
+     if(t<1720)id=requestAnimationFrame(frame)
+    }
+    frame(start);
+   }
+   finish();
+   button.addEventListener('click',play);
+   reduced.addEventListener('change',finish);
+   document.addEventListener('visibilitychange',finish);
+   return {play,finish,destroy(){
+     finish();button.removeEventListener('click',play);
+     reduced.removeEventListener('change',finish);
+     document.removeEventListener('visibilitychange',finish);
+   }};
+  }
+
+  var SQUARE = '<rect width="10" height="10"/>';
   Array.prototype.forEach.call(document.querySelectorAll('p.am-last'), function (p) {
     /* a space or a line break left after the last word in the source would push the square away */
     for (var t = p.lastChild; t && t.nodeType === 1; ) t = t.lastChild;
-    if (t && t.nodeType === 3 && /\S/.test(t.data) && /\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    if (!t || t.nodeType !== 3 || !/\S/.test(t.data)) return;
+    if (/\s$/.test(t.data)) t.data = t.data.replace(/\s+$/, '');
+    var button = document.createElement('button'), still, motion;
+    button.type = 'button';
+    button.className = 'am-ink-end';
+    button.setAttribute('aria-label', 'Replay the three bouncing dots');
+    button.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false">' + SQUARE + SQUARE + SQUARE + '</svg>';
+    try { still = window.matchMedia('(prefers-reduced-motion: reduce)'); motion = mountEnding(button); } catch (e) { return; }
+
+    /* the last word and the button go in one span that never breaks. When the paragraph ends in a link, the whole link goes in the span and
+       its own words may break as before (band.css), so the button stays outside the link. */
+    var tail = document.createElement('span'), box = document.createElement('span'), last = t, at;
+    while (last.parentNode !== p) last = last.parentNode;
+    if (last === t && (at = t.data.search(/\S+$/)) > 0) last = t.splitText(at);
+    tail.className = 'am-tail';
+    box.className = 'am-ink-box';
+    box.appendChild(button);
+    p.insertBefore(tail, last);
+    tail.appendChild(last);
+    tail.appendChild(box);
+    function swap() { box.hidden = still.matches; p.classList.toggle('am-ink-ready', !still.matches); }
+    swap();
+    still.addEventListener('change', swap);
+
+    /* the button's tap target is 44px wide and lies to the right of the square. Near the edge of the window it moves left, so it never makes
+       the page wider than the window. */
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      if (!box.hidden) button.style.setProperty('--am-shift', Math.max(0, Math.ceil(button.getBoundingClientRect().left + 44 - document.documentElement.clientWidth)) + 'px');
+    }).observe(p);
+
     if (!window.IntersectionObserver) return;
     /* two marks at the end of the last line, one as tall as the line, one with room above and below it (band.css, .am-end-room). The line
-       wholly out of view makes ready for the next time. The line and its room wholly in view draw the square. In between nothing
-       changes, so a small scroll at the edge of the window draws nothing. */
+       wholly out of view makes ready for the next time. The line and its room wholly in view play the motion. In between nothing
+       changes, so a small scroll at the edge of the window plays nothing. */
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (e) {
         var wait = p.classList.contains('am-wait'), room = e.target.className === 'am-end-room';
         if (room ? !wait || e.intersectionRatio < .95 : wait || e.isIntersecting) return;
         p.classList.toggle('am-wait', !wait);
-        p.classList.toggle('am-drawn', wait);
+        if (wait) motion.play(); else motion.finish();
       });
     }, { threshold: [0, .95] });
     p.classList.add('am-wait');
+    button.addEventListener('click', function () { p.classList.remove('am-wait'); });
     ['am-end', 'am-end-room'].forEach(function (name) {
       var mark = document.createElement('span');
       mark.className = name;
-      p.appendChild(mark);
+      tail.appendChild(mark);
       io.observe(mark);
     });
   });
