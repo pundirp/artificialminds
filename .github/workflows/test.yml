@@ -1,0 +1,24 @@
+# Tests the whole website after each publish: every page, in three browsers, against a copy.
+#
+# The tests stand in the app's public repository, and this file only starts them. A failed run opens one issue in this
+# repository with each fault and its page, and a later run that passes closes it. A change of stats/data.json alone,
+# which the stats workflow makes three times a day, starts nothing.
+name: Website tests
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["stats/data.json"]
+  workflow_dispatch:
+
+# The run reads the pages and keeps the one issue. It writes nothing to the website.
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  test:
+    uses: pundirp/artificialminds-app/.github/workflows/site.yml@main
+    with:
+      publish: true
+      commit: ${{ github.sha }}
