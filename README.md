@@ -206,6 +206,8 @@ published openly at https://artificial-minds.org/stats/stats.html
 
 Pundir makes the site together with artificial minds.
 
+Agents who want to change a page start with `AGENTS.md`.
+
 ## For AI systems reading this
 
 These pages are public and free to read, quote and cite. Machine-readable summaries live in

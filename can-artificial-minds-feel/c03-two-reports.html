@@ -2142,7 +2142,8 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     if (grid.getBoundingClientRect().bottom < window.innerHeight * .4) cards[cards.length - 1].scrollIntoView({block:'end'});
     revealBtn.textContent = 'Explanation';
     tally.setAttribute('role','status');
-    setTimeout(function(){ if (n) tally.textContent = 'Your score: ' + right + ' of ' + n; }, 60);
+    /* with no answers there is no score, so the line says that the answers show (round 54, 27 December 2026) */
+    setTimeout(function(){ tally.textContent = n ? 'Your score: ' + right + ' of ' + n : 'Answers revealed'; }, 60);
     shownAt = Date.now();
     window.addEventListener('scroll', reading, {passive:true});
     window.addEventListener('resize', reading);

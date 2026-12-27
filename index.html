@@ -4202,6 +4202,10 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     cover.decoding = 'async';
     lamp.appendChild(cover);
     layer.appendChild(lamp);
+    /* closing: only the lamp fades. A fade of the whole layer would cut the lamp's multiply off from the drawing, and
+       its white cover would lie on the drawing like a pale sheet (round 54, 27 December 2026). The foot turns back to
+       rest on its own, and at rest the three pictures are the drawing itself. */
+    c.fades = [lamp];
 
     /* the pictures that match the card's file; until the foot's three are in,
        the foot stays at rest, where the stack is the drawing itself */
