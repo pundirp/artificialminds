@@ -3691,18 +3691,40 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     /* 2 December 2026: the cycle starts 1 s in, with the screen mostly lit, so the bubble starts to show 0.13 s after
        the card starts and is half shown by 0.63 s. From 0 s it took 1.13 s to start. The cycle itself is unchanged. */
     /* The top of the bubble swells over each dot as it rises, in the dots' own 1.6 s (Astra's design, 28 December 2026). The tail and
-       the foot stay where they are. A browser that cannot move a path from its styles keeps the plain bubble. */
+       the foot stay where they are. Safari's engine cuts the bubble and its shadow at the top of the svg, whichever way the outline
+       moves, so there the svg has 40px more room (whole pixels at each of Safari's zoom steps). Its bottom edge is what holds it, so
+       the bubble stays in its place. */
+    if (window.CSS && CSS.supports && CSS.supports('-webkit-nbsp-mode', 'space')) bubble.style.paddingTop = '40px';
+    var outline = function (ms) {
+      var h = [0, 1, 2].map(function (j) {
+        var f = (ms - j * 266.7 + 1600) % 1600 / 1600;
+        return 2 - 9 * Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * f), 3);
+      });
+      return 'M22 2 C32 ' + h[0] + ' 39 ' + h[0] + ' 50 ' + h[1] + ' Q61 ' + h[2] + ' 70 ' + h[2] + ' Q74 ' + h[2] +
+        ' 78 2 A20 20 0 0 1 78 42 H56 L50 55 L44 42 H22 A20 20 0 0 1 22 2Z';
+    };
     if (window.CSS && CSS.supports && CSS.supports('d', 'path("M0 0L1 1")')) {
       var frames = [];
-      for (var q = 0; q <= 60; q++) {
-        var h = [0, 1, 2].map(function (j) {
-          var f = (1600 * q / 60 - j * 266.7 + 1600) % 1600 / 1600;
-          return 2 - 9 * Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * f), 3);
-        });
-        frames.push({ d: 'path("M22 2 C32 ' + h[0] + ' 39 ' + h[0] + ' 50 ' + h[1] + ' Q61 ' + h[2] + ' 70 ' + h[2] + ' Q74 ' + h[2] +
-          ' 78 2 A20 20 0 0 1 78 42 H56 L50 55 L44 42 H22 A20 20 0 0 1 22 2Z")' });
-      }
+      for (var q = 0; q <= 60; q++) frames.push({ d: 'path("' + outline(1600 * q / 60) + '")' });
       c.anim(shape, frames, { duration: 1600, iterations: Infinity });
+    } else if (shape.getAnimations && window.matchMedia) {
+      /* Safari's engine cannot move a path from its styles, so there the shared frame loop draws the outline (28 December 2026). It
+         reads the time of the first dot's own cycle, so the two cannot drift, and it waits whenever that loop waits. Reduced motion
+         switched on while the card is open brings the plain bubble back. An older browser keeps the plain bubble all the time. */
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var draw = function () {
+        var a = dots[0].getAnimations()[0];
+        if (a && a.currentTime !== null) shape.setAttribute('d', outline(a.currentTime));
+      };
+      var follow = function () {
+        c.card.tick = c.card.close = calm.matches ? null : draw;
+        if (calm.matches) shape.setAttribute('d', BUBBLE_PATH); else wake();
+      };
+      follow();
+      if (calm.addEventListener) {
+        calm.addEventListener('change', follow);
+        c.card.end = function () { calm.removeEventListener('change', follow); };
+      }
     }
     c.cycle(screen, 'cardfx-phone-breathe', 6.667, -1, 'ease-in-out');
     c.cycle(halo, 'cardfx-phone-halo', 6.667, -1, 'ease-in-out');
