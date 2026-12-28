@@ -1120,7 +1120,8 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 /* Copy link, onto the clipboard (Pundir, 22 December 2026: "Use B"). The row's chain is drawn as lines (COPY_SVG in marks.py; a 128 square
    shown at 24px, line width 4.7). Once the link has been copied, menu-script.js gives the row sp-copied for 2 seconds: the chain shrinks
    and lifts, a red clipboard is drawn round it from the top, the chain drops onto the board and turns red, and the clip comes down on
-   it. .46s in, .24s back. With reduced motion the end state shows at once and leaves at once.
+   it. .46s in, .24s back. As the chain lands, the board and the chain dip together, 1.5px at 24px, and settle at .53s (Astra's design, 28
+   December 2026). With reduced motion the end state shows at once and leaves at once.
    The picture panel of Still Point (#po in stillpoint/collection.html) has the same drawing in its own Copy link row, and the page gives
    that row sp-copied in the same way (Pundir, 24 December 2026: "Every copy link should have the same behavior"). */
 :is(#share-panel,#po) .sp-chain{display:block;flex:none;width:var(--im);height:var(--im);overflow:visible;pointer-events:none;color:#000}
@@ -1154,6 +1155,14 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
  :is(#share-panel,#po) .sp-copied .sp-board{transition:opacity 0s linear .06s}
  :is(#share-panel,#po) .sp-copied .sp-half{transition:stroke-dashoffset .22s cubic-bezier(.215,.61,.355,1) .06s}
  :is(#share-panel,#po) .sp-copied .sp-clip{transition:translate .12s cubic-bezier(.55,.055,.675,.19) .34s,opacity .06s linear .32s}
+ @keyframes am-board-catch{
+  0%{translate:0 0}
+  25.11%{translate:0 6.25%}
+  53%{translate:0 0}
+  67.23%{translate:0 -1.5625%}
+  100%{translate:0 0}
+ }
+ :is(#share-panel,#po) .sp-copied .sp-chain{animation:am-board-catch .235s ease-in-out .295s}
 }
 @media (max-resolution:1.49dppx){:is(#share-panel,#po) .sp-copied .sp-chain path{stroke-opacity:1}:is(#share-panel,#po) .sp-copied .sp-link path{stroke-width:7.7}}
 
@@ -1213,7 +1222,8 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 /* the search and share icons each have one small move (22 December 2026).
    Search: the magnifying glass tips 20 degrees around the centre of its lens and springs back, .34s in all (band-script.js adds am-tip).
    Share: while the share panel is open the arrow sits 2px higher and the whole icon is the site red, as the Menu icon is while the menu
-   is open. With a pointer the arrow lifts on hover too. The tray never moves. */
+   is open. With a pointer the arrow lifts on hover too, and the tray dips 1.4px once under the push, .31s in all (Astra's design, 28 December
+   2026). */
 .am-band-btn .am-lens{transform-origin:41.8% 42.7%}
 .am-band-btn .am-share-ic{overflow:visible;fill:currentColor;color:#000}
 html:has(#share-panel:popover-open) .am-band-share .am-share-ic{color:var(--c-red);opacity:1}
@@ -1231,6 +1241,15 @@ html:has(#share-panel:popover-open) .am-band-share .sh-arrow{translate:0 -2px}
  html:has(#share-panel:popover-open) .am-band-share .am-share-ic{transition-duration:.15s}
  html:not([data-ptr]) .am-band-share:focus-visible .sh-arrow{translate:0 -2px}
  @media (hover:hover){.am-band-share:hover .sh-arrow{translate:0 -2px}}
+ @keyframes am-tray-push{
+  0%{translate:0 0}
+  26.11%{translate:0 1.38px}
+  57%{translate:0 0}
+  70.06%{translate:0 -.32px}
+  100%{translate:0 0}
+ }
+ html:not([data-ptr]) .am-band-share:focus-visible #am-sh-tray{animation:am-tray-push .314s ease-in-out}
+ @media (hover:hover){.am-band-share:hover #am-sh-tray{animation:am-tray-push .314s ease-in-out}}
 }
 @media (forced-colors:active){.am-band-btn .am-share-ic{color:ButtonText;opacity:1}}
 
@@ -1776,18 +1795,30 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
         return 'translate(' + pct(5 * k) + ',' + pct(-2.5 * k) + ') rotate(' + 17 * k + 'deg)';
       });
     }],
-    /* the flap opens over the top edge, a sheet looks out, and both go back */
-    'email': [480, function (m, img) {
+    /* the flap opens over the top edge, a sheet looks out, and both go back in .48s. The whole envelope then gives and settles (Astra's
+       design, 28 December 2026). */
+    'email': [615, function (m, img) {
+      var firstLayer = m.extra.length;
       var L = 19, T = 36.3, R = 109, B = 75;
       m.cut(img, not([L, T, R, T, R, B, L, B]));
       /* the picture's own flap for the start and the end, and a drawn one in between, because a picture pressed flat loses its line */
-      function open(t) { return 1 - 1.82 * beat(t, 0, .38, .93); }
+      function open(t) { t=Math.min(1,t*615/480); return 1 - 1.82 * beat(t, 0, .38, .93); }
       m.part(img, box(L, T, R, B), 64, 35.5, function (t) { return 'scaleY(' + (open(t) > .75 ? open(t) : 0) + ')'; });
       var s = m.draw(img, '<path vector-effect="non-scaling-stroke" fill="none" stroke="#000" stroke-linejoin="round" d="M18.5 35.5L64 68.5L109.5 35.5"/>' +
         '<svg width="128" height="35" viewBox="0 0 128 35"><g fill="#fff" stroke="#000" stroke-width="3"><path d="M34 60V37H94V60"/><path stroke-width="2.4" d="M44 44H76"/></g></svg>');
       s.firstChild.style.cssText = 'transform-origin:64px 35.5px;stroke-width:' + 3.6 / 128 * img.width + 'px';
       m.run(s.firstChild, function (t) { return { transform: 'scaleY(' + open(t) + ')', visibility: open(t) > .75 ? 'hidden' : 'visible' }; });
-      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t, .18, .53, .85) + 'px)' }; });
+      m.run(s.querySelector('g'), function (t) { return { transform: 'translateY(' + -15 * beat(t*615/480, .18, .53, .85) + 'px)' }; });
+      /* the envelope gives around its foot as the sheet drops back in: a second transform, on the parts of this move alone */
+      m.extra.slice(firstLayer).forEach(function(layer){
+        m.run(layer,function(t){
+          var ms=t*615, s=.135*beat(ms,408,459,524)-.046*beat(ms,483,542,612);
+          var origin=layer.style.transformOrigin.split(' ');
+          var ox=parseFloat(origin[0]) || 50, oy=parseFloat(origin[1]) || 50;
+          return {scale:(1+s*.46)+' '+(1-s),
+            translate:((ox-50)*s*.46)+'% '+((94/1.28-oy)*s)+'%'};
+        });
+      });
     }],
     /* the dot of the i sends a second dot across to the n on a fine line */
     'linkedin': [465, function (m, img) {
@@ -3762,9 +3793,15 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
         [left ? 'inset(0 0 0 39%)' : 'inset(0 39% 0 0)', function(t){ return 'scaleX(' + (1 + .154 * inkBeat(t, 0, .45, 1)) + ')'; }, left ? '100% 50%' : '0 50%']]);
     });
     var DOWN_ARROW = 'inset(0 18% 25% 18%)', DOWN_TRAY = 'polygon(0 0,17% 0,17% 76%,83% 76%,83% 0,100% 0,100% 100%,0 100%)';
-    var poHush = inkMoves(poDown, poDown.querySelector('.sp-ic img'), 410, [
-      [DOWN_ARROW, function(t){ return 'translateY(' + (11.7 * inkBeat(t, .06, .56, .92) - 2.3 * inkBeat(t, 0, .12, .25)) + '%)'; }],
-      [DOWN_TRAY, function(t){ return 'translateY(' + 4.7 * inkBeat(t, .5, .66, 1) + '%)'; }]]);
+    /* The arrow takes 410ms, as before. The tray spreads and gives as the arrow lands, springs back once and is still at 490ms (Astra's
+       design, 28 December 2026). */
+    var poHush = inkMoves(poDown, poDown.querySelector('.sp-ic img'), 490, [
+      [DOWN_ARROW, function(t){ t *= 490 / 410; return 'translateY(' + (11.7 * inkBeat(t, .06, .56, .92) - 2.3 * inkBeat(t, 0, .12, .25)) + '%)'; }],
+      [DOWN_TRAY, function(t){
+        t *= 490 / 410;
+        var g = inkBeat(t, .51, .67, .91) - .28 * inkBeat(t, .77, .93, 1.17);
+        return 'translateY(' + 4.5 * g + '%) scale(' + (1 + .09 * g) + ',' + (1 - .17 * g) + ')';
+      }, '50% 89%']]);
 
     /* A download starts: a tiny picture takes the place of the arrow, drops into the tray and is gone, in 420ms. It says that the
        download has begun, as the words in the row do, and nothing about the end of it. */
@@ -4102,11 +4139,15 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     el.addEventListener('click', function (e) { if (!mouse || e.detail === 0) f(); mouse = false; });
   }
 
-  /* the dots on the i's (Astra's design, 26 December 2026; exploration/From astra/Artificial-Minds-App-and-Website-for-Fable).
-     Bubble wave, .51s: once, when a reader lands on the home page from outside, after the page has loaded. Not on a refresh, Back, a link from
-     this site, an address with a # or an open card, or a page that is not at its top. Juggle, .64s: when a mouse arrives, when the
-     keyboard arrives and on a tap. The three dots change places. A finger that lands on the lettering to scroll the page moves nothing.
+  /* the dots on the i's (Astra's design, 26 December 2026; the i's that give, 28 December 2026: exploration/From astra/
+     Artificial-Minds-Ten-Movements-for-Fable, numbers 01 and 02).
+     Bubble wave, .65s: once, when a reader lands on the home page from outside, after the page has loaded. Not on a refresh, Back, a link from
+     this site, an address with a # or an open card, or a page that is not at its top. Juggle, .78s: when a mouse arrives, when the
+     keyboard arrives and on a tap. The three dots change places. Each i bends before its dot leaves and gives when one lands on it.
+     A finger that lands on the lettering to scroll the page moves nothing.
      The link is followed at once; nothing waits for the dots. With reduced motion they stay still.
+     For the i's to move, the script puts the letters themselves in the place of the header's <use>. The sprite is never touched, and
+     where it is missing the dots move as they did before and the i's stand still.
      In the app the site's band is hidden and the app has its own opening, so nothing runs there. The app serves the pages from
      amsite:, the same sign that app-link-script.js reads. */
   var home = band.querySelector('.am-band-home');
@@ -4143,6 +4184,51 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       }
       return frames;
     }
+
+    // Animate only this header instance. Never animate the shared master.
+    const use = home.querySelector('.am-band-mark use[href="#am-logo-w"]');
+    const master = document.getElementById('am-logo-w');
+    const wrap = node => {
+      const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+      node.before(g); g.appendChild(node); return g;
+    };
+    let moving=null, word=null;
+    if(use && master && master.children.length===15 &&
+       dots.every(d=>d.parentNode.hasAttribute('transform'))){
+      word=master.cloneNode(true);
+      word.removeAttribute('id');
+      const paths=Array.from(word.children);
+      moving={dots, stems:[3,7,11].map(i=>wrap(paths[i]))};
+      dots.forEach(wrap);
+      use.replaceWith(word);
+    }
+    function motion(node,frames,duration,delay){
+      animations.push(node.animate(frames,{duration,delay,fill:'none'}));
+    }
+    function flex(m,j,w){
+     const dest=(j+1)%3,src=(j+2)%3;
+     const start=w?57*j:0, length=w?396:640;
+     const release=k=>w?47.52:[.22,.138,.078][k]*640;
+     const landing=k=>w?293.04:[.762,.70,.82][k]*640;
+     const X=[547,981,1664][j],dir=w?0:j===2?-1:1,arrival=w?0:src===2?-1:1;
+     const span=length+144,stems=[],carry=[];
+     const bump=(t,c,r)=>Math.abs(t-c)>=r?0:Math.cos((t-c)*Math.PI/(2*r))**2;
+     for(let n=0;n<=200;n++){
+     const offset=n/200,t=offset*span-64;
+     const wind=bump(t,release(j)-43,70),toss=bump(t,release(j)+20,62);
+     const catchAt=k=>bump(t,landing(k)+28,63),spring=k=>bump(t,landing(k)+87,53);
+     const dy=32*wind-21*toss+30*catchAt(src)-8*spring(src);
+     const dx=dir*(-15*wind+23*toss)+arrival*(19*catchAt(src)-5*spring(src));
+     const width=1+dy*.0027;
+     stems.push({offset,transform:'translate('+X+'px,260px) matrix('+width+',0,'+(-dx/161)+','+(1-dy/161)+',0,0) translate('+(-X)+'px,-260px)'});
+     const shiftX=dir*(-15*wind+12*toss+17*catchAt(j)-4*spring(j));
+     const shiftY=32*wind-11*toss+27*catchAt(j)-6*spring(j);
+     carry.push({offset,transform:'translate('+shiftX+'px,'+shiftY+'px)'});
+     }
+     motion(m.stems[j],stems,span,start);
+     motion(m.dots[j].parentNode,carry,span,start);
+    }
+
     let queued = false;
     function clear() {
       animations.forEach(a=>{a.onfinish=null;a.cancel()});
@@ -4157,8 +4243,9 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       current=kind;
       const greeting=kind==='wave';
       dots.forEach((dot,j)=>animations.push(dot.animate(greeting?wave(j):juggle(j),
-        {duration:greeting?396:640,delay:greeting?57*j:0,fill:'none'})));
-      animations[2].onfinish=()=>{
+        {duration:greeting?396:640,delay:(moving?64:0)+(greeting?57*j:0),fill:'none'})));
+      if(moving) dots.forEach((_,j)=>flex(moving,j,greeting));
+      animations[animations.length-1].onfinish=()=>{
         const again=queued && (home.matches(':hover') || home.matches(':focus-visible'));
         clear();
         if(again)run('juggle');
@@ -4204,6 +4291,10 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     }
     return function destroy(){
       stop();
+      if(moving){
+        word.replaceWith(use);
+        dots.forEach(dot=>dot.parentNode.replaceWith(dot));
+      }
       window.removeEventListener('load',arrive);
       window.removeEventListener('pagehide',stop);
       document.removeEventListener('visibilitychange',visibility);
@@ -4401,13 +4492,13 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 })();
 /* the end mark, the red square after an essay's last word (band.css, p.am-last). The square is there without this script. With it
    (Astra's design, 26 December 2026) a red drop falls every time the last line comes into view. It splits into three dots, and they bounce and settle into the
-   square, 1.72s in all. A tap, Enter or Space plays it again. The line has to leave the window completely before it can play by
+   square, which gives a little under the last of them, 1.9s in all. A tap, Enter or Space plays it again. The line has to leave the window completely before it can play by
    itself again. The square is taken away while the line is out of sight.
    With reduced motion, on paper and where anything here fails, the square of band.css stands alone: am-ink-ready on the paragraph is what
    swaps it for the button, so there is always one square. This runs on the site and in the app, which shows the same pages. */
 (function () {
   'use strict';
-  /* Astra's motion, shared/ending.js in the same folder of From astra */
+  /* Astra's motion, Both/04-ending.js in the same folder of From astra */
   function mountEnding(button){
    const endDots=Array.from(button.querySelectorAll('rect'));
    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -4425,7 +4516,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    const ff=fall<.92?fall:1-.08*((1-fall)/.08)**2*(2-(1-fall)/.08);
    const v=clamp((t-launch-[.354,.398,.367][j])/.162);
    const w=clamp((t-launch-[.354,.398,.367][j]-.162)/.073);
- 
+
    const spread=portion(t,.286,.408);
    const size=mix(1,.55,spread)*mix(1,end ? .72 : 23/180,portion(q,.25,1));
    const squash=1+.14*pulse(t,0,.215,.264)-.43*pulse(t,.217,.287,.37)+.115*pulse(t,.319,.39,.54)-.25*pulse(q,.925,1,1.1)*(1-portion(v,0,.25))-.12*pulse(v,.85,1,1.1)*(1-portion(w,0,.28));
@@ -4440,6 +4531,14 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   }
 
    function draw(ms){
+    const surface=button.querySelector('svg');
+    const beat=(a,b,c)=>{
+      const rise=(l,r)=>.5-.5*Math.cos(Math.PI*clamp((ms-l)/(r-l)));
+      return rise(a,b)-rise(b,c);
+    };
+    const s=.21*beat(1610,1696,1780)-.075*beat(1720,1796,1898);
+    surface.style.transformOrigin='50% 100%';
+    surface.style.transform=s ? 'scale('+(1+s)+','+(1-s)+')' : '';
     const d=1720,done=ms>=d;
     const t=done?1:ms/d,merge=portion(t,.895,.985);
 
@@ -4450,7 +4549,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
      el.setAttribute('rx',5*(1-merge));el.style.opacity=j&&merge===1?0:1;
     });
    }
-   function finish(){cancelAnimationFrame(id);draw(1720)}
+   function finish(){cancelAnimationFrame(id);draw(1900)}
    function play(){
     finish();
     if(reduced.matches||document.hidden)return;
@@ -4459,7 +4558,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     function frame(now){
      let t=Math.max(0,now-start);
      draw(t);
-     if(t<1720)id=requestAnimationFrame(frame)
+     if(t<1900)id=requestAnimationFrame(frame)
     }
     frame(start);
    }
