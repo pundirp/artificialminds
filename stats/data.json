@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-27T22:24:16Z",
+  "generated": "2026-12-28T06:50:25Z",
   "totals": {
-    "visitors_all": 711,
-    "visitors_30d": 421,
-    "views_all": 985,
-    "visits_all": 416,
-    "views_30d": 620,
-    "visits_30d": 237
+    "visitors_all": 736,
+    "visitors_30d": 446,
+    "views_all": 1019,
+    "visits_all": 418,
+    "views_30d": 654,
+    "visits_30d": 239
   },
   "daily": [
-    {
-      "day": "2026-09-29",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
-    },
     {
       "day": "2026-09-30",
       "views": 2,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-27",
-      "views": 45,
-      "visits": 3,
-      "visitors": 27
+      "views": 79,
+      "visits": 5,
+      "visitors": 52
+    },
+    {
+      "day": "2026-12-28",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,189 +571,199 @@
     },
     {
       "month": "2026-12",
-      "views": 614,
-      "visits": 233,
-      "visitors": 415
+      "views": 648,
+      "visits": 235,
+      "visitors": 440
     }
   ],
   "projects": [
     {
       "id": "stillpoint",
       "name": "Stillpoint",
-      "views_all": 88,
-      "visitors_all": 61,
-      "views_30d": 44,
-      "visitors_30d": 28
+      "views_all": 90,
+      "visitors_all": 63,
+      "views_30d": 46,
+      "visitors_30d": 30
     },
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 98,
-      "visitors_all": 60,
-      "views_30d": 63,
-      "visitors_30d": 34
+      "views_all": 107,
+      "visitors_all": 68,
+      "views_30d": 72,
+      "visitors_30d": 42
     },
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 43,
-      "visitors_all": 22,
-      "views_30d": 43,
-      "visitors_30d": 22
+      "views_all": 44,
+      "visitors_all": 23,
+      "views_30d": 44,
+      "visitors_30d": 23
     },
     {
       "id": "why-so-much-data",
       "name": "Who Learns Faster, a Toddler or a Chatbot?",
-      "views_all": 22,
-      "visitors_all": 16,
-      "views_30d": 13,
-      "visitors_30d": 8
+      "views_all": 23,
+      "visitors_all": 17,
+      "views_30d": 14,
+      "visitors_30d": 9
     },
     {
       "id": "did-ai-write-this",
       "name": "A Likely Story",
-      "views_all": 48,
-      "visitors_all": 34,
-      "views_30d": 25,
-      "visitors_30d": 15
+      "views_all": 50,
+      "visitors_all": 35,
+      "views_30d": 27,
+      "visitors_30d": 16
     },
     {
       "id": "artificial-mind-of-your-own",
       "name": "A Talking Machine of Your Own",
-      "views_all": 23,
-      "visitors_all": 19,
-      "views_30d": 11,
-      "visitors_30d": 9
+      "views_all": 24,
+      "visitors_all": 20,
+      "views_30d": 12,
+      "visitors_30d": 10
     },
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 54,
-      "visitors_all": 42,
-      "views_30d": 31,
-      "visitors_30d": 20
+      "views_all": 56,
+      "visitors_all": 44,
+      "views_30d": 33,
+      "visitors_30d": 22
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
-      "views_all": 37,
-      "visitors_all": 27,
-      "views_30d": 15,
-      "visitors_30d": 9
+      "views_all": 38,
+      "visitors_all": 28,
+      "views_30d": 16,
+      "visitors_30d": 10
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
-      "views_all": 22,
-      "visitors_all": 20,
-      "views_30d": 11,
-      "visitors_30d": 9
+      "views_all": 23,
+      "visitors_all": 21,
+      "views_30d": 12,
+      "visitors_30d": 10
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
       "name": "Folding a Protein, Folding a Shirt",
-      "views_all": 30,
-      "visitors_all": 23,
-      "views_30d": 14,
-      "visitors_30d": 10
+      "views_all": 31,
+      "visitors_all": 24,
+      "views_30d": 15,
+      "visitors_30d": 11
     },
     {
       "id": "lora-fine-tuning",
       "name": "Same Camera, New Lens",
-      "views_all": 16,
-      "visitors_all": 11,
-      "views_30d": 16,
-      "visitors_30d": 11
+      "views_all": 17,
+      "visitors_all": 12,
+      "views_30d": 17,
+      "visitors_30d": 12
     },
     {
       "id": "home",
       "name": "Home",
-      "views_all": 286,
-      "visitors_all": 195,
-      "views_30d": 125,
-      "visitors_30d": 71
+      "views_all": 290,
+      "visitors_all": 196,
+      "views_30d": 129,
+      "visitors_30d": 72
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 286,
-      "visitors_all": 195
+      "views_all": 290,
+      "visitors_all": 196
     },
     {
       "path": "/about/about.html",
-      "views_all": 166,
-      "visitors_all": 147
-    },
-    {
-      "path": "/stillpoint/collection.html",
-      "views_all": 45,
-      "visitors_all": 29
-    },
-    {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 44,
-      "visitors_all": 29
+      "views_all": 169,
+      "visitors_all": 149
     },
     {
       "path": "/site-map/site-map.html",
-      "views_all": 44,
-      "visitors_all": 26
-    },
-    {
-      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-      "views_all": 43,
-      "visitors_all": 22
-    },
-    {
-      "path": "/stillpoint/stillpoint.html",
-      "views_all": 43,
-      "visitors_all": 32
-    },
-    {
-      "path": "/AI-future-canon/ai-future-canon.html",
-      "views_all": 37,
+      "views_all": 48,
       "visitors_all": 27
     },
     {
+      "path": "/stillpoint/collection.html",
+      "views_all": 46,
+      "visitors_all": 30
+    },
+    {
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
+      "views_all": 45,
+      "visitors_all": 30
+    },
+    {
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 44,
+      "visitors_all": 23
+    },
+    {
+      "path": "/stillpoint/stillpoint.html",
+      "views_all": 44,
+      "visitors_all": 33
+    },
+    {
+      "path": "/AI-future-canon/ai-future-canon.html",
+      "views_all": 38,
+      "visitors_all": 28
+    },
+    {
       "path": "/did-ai-write-this/a-likely-story.html",
-      "views_all": 35,
-      "visitors_all": 25
+      "views_all": 37,
+      "visitors_all": 26
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
+      "views_all": 32,
+      "visitors_all": 25
+    },
+    {
+      "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
       "views_all": 31,
       "visitors_all": 24
     },
     {
-      "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
-      "views_all": 30,
-      "visitors_all": 23
-    },
-    {
       "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
-      "views_all": 23,
-      "visitors_all": 18
+      "views_all": 24,
+      "visitors_all": 19
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
-      "views_all": 22,
-      "visitors_all": 18
+      "views_all": 23,
+      "visitors_all": 19
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
-      "views_all": 19,
-      "visitors_all": 14
+      "views_all": 20,
+      "visitors_all": 15
     },
     {
       "path": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
-      "views_all": 18,
-      "visitors_all": 16
+      "views_all": 19,
+      "visitors_all": 17
     },
     {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
-      "views_all": 16,
-      "visitors_all": 11
+      "views_all": 17,
+      "visitors_all": 12
+    },
+    {
+      "path": "/can-artificial-minds-feel/c03-two-reports.html",
+      "views_all": 14,
+      "visitors_all": 8
+    },
+    {
+      "path": "/can-artificial-minds-feel/c08-where-light-begins.html",
+      "views_all": 14,
+      "visitors_all": 7
     },
     {
       "path": "/did-ai-write-this/did-ai-write-this.html",
@@ -761,25 +771,15 @@
       "visitors_all": 9
     },
     {
-      "path": "/can-artificial-minds-feel/c08-where-light-begins.html",
-      "views_all": 12,
-      "visitors_all": 5
-    },
-    {
-      "path": "/can-artificial-minds-feel/c03-two-reports.html",
-      "views_all": 11,
-      "visitors_all": 6
-    },
-    {
       "path": "/can-artificial-minds-feel/c05-grammar-trap.html",
-      "views_all": 11,
-      "visitors_all": 8
+      "views_all": 12,
+      "visitors_all": 9
     }
   ],
   "countries": [
     {
       "name": "United States",
-      "visitors": 392
+      "visitors": 417
     },
     {
       "name": "United Kingdom",
@@ -837,11 +837,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 255
+      "visitors": 256
     },
     {
       "name": "Chrome",
-      "visitors": 164
+      "visitors": 188
     },
     {
       "name": "Firefox",
@@ -851,19 +851,19 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 184
+      "visitors": 185
     },
     {
       "name": "macOS",
-      "visitors": 180
+      "visitors": 182
+    },
+    {
+      "name": "Linux",
+      "visitors": 38
     },
     {
       "name": "Android",
       "visitors": 29
-    },
-    {
-      "name": "Linux",
-      "visitors": 16
     },
     {
       "name": "Windows",
@@ -873,15 +873,15 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 212
+      "visitors": 213
     },
     {
       "name": "Large screen",
-      "visitors": 98
+      "visitors": 100
     },
     {
       "name": "Desktop",
-      "visitors": 71
+      "visitors": 93
     },
     {
       "name": "Tablet",
@@ -929,7 +929,7 @@
         "visits": 1
       }
     ],
-    "no_source": 229,
-    "visits": 237
+    "no_source": 231,
+    "visits": 239
   }
 }
