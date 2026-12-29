@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-28T22:36:35Z",
+  "generated": "2026-12-29T07:18:14Z",
   "totals": {
-    "visitors_all": 745,
-    "visitors_30d": 455,
-    "views_all": 1028,
-    "visits_all": 424,
-    "views_30d": 663,
+    "visitors_all": 746,
+    "visitors_30d": 456,
+    "views_all": 1029,
+    "visits_all": 425,
+    "views_30d": 662,
     "visits_30d": 245
   },
   "daily": [
-    {
-      "day": "2026-09-30",
-      "views": 2,
-      "visits": 1,
-      "visitors": 2
-    },
     {
       "day": "2026-10-01",
       "views": 1,
@@ -545,9 +539,15 @@
     },
     {
       "day": "2026-12-28",
-      "views": 9,
-      "visits": 6,
-      "visitors": 9
+      "views": 10,
+      "visits": 7,
+      "visitors": 10
+    },
+    {
+      "day": "2026-12-29",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 657,
-      "visits": 241,
-      "visitors": 449
+      "views": 658,
+      "visits": 242,
+      "visitors": 450
     }
   ],
   "projects": [
@@ -588,10 +588,10 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 108,
-      "visitors_all": 69,
-      "views_30d": 73,
-      "visitors_30d": 43
+      "views_all": 109,
+      "visitors_all": 70,
+      "views_30d": 74,
+      "visitors_30d": 44
     },
     {
       "id": "artificial-minds-and-the-law",
@@ -630,7 +630,7 @@
       "name": "A Salon of Witnesses",
       "views_all": 56,
       "visitors_all": 44,
-      "views_30d": 33,
+      "views_30d": 32,
       "visitors_30d": 22
     },
     {
@@ -646,7 +646,7 @@
       "name": "Your Order Is on the Truck",
       "views_all": 25,
       "visitors_all": 23,
-      "views_30d": 14,
+      "views_30d": 13,
       "visitors_30d": 12
     },
     {
@@ -691,13 +691,13 @@
       "visitors_all": 27
     },
     {
-      "path": "/stillpoint/collection.html",
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
       "views_all": 47,
-      "visitors_all": 31
+      "visitors_all": 32
     },
     {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 46,
+      "path": "/stillpoint/collection.html",
+      "views_all": 47,
       "visitors_all": 31
     },
     {
@@ -786,11 +786,11 @@
       "visitors": 13
     },
     {
-      "name": "India",
-      "visitors": 4
+      "name": "Ireland",
+      "visitors": 5
     },
     {
-      "name": "Ireland",
+      "name": "India",
       "visitors": 4
     },
     {
@@ -841,7 +841,7 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 264
+      "visitors": 265
     },
     {
       "name": "Chrome",
@@ -859,7 +859,7 @@
     },
     {
       "name": "macOS",
-      "visitors": 187
+      "visitors": 188
     },
     {
       "name": "Linux",
@@ -880,12 +880,12 @@
       "visitors": 216
     },
     {
-      "name": "Large screen",
+      "name": "Desktop",
       "visitors": 100
     },
     {
-      "name": "Desktop",
-      "visitors": 99
+      "name": "Large screen",
+      "visitors": 100
     },
     {
       "name": "Tablet",
