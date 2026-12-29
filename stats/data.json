@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-29T07:18:14Z",
+  "generated": "2026-12-29T20:04:45Z",
   "totals": {
-    "visitors_all": 746,
-    "visitors_30d": 456,
-    "views_all": 1029,
-    "visits_all": 425,
-    "views_30d": 662,
-    "visits_30d": 245
+    "visitors_all": 751,
+    "visitors_30d": 461,
+    "views_all": 1034,
+    "visits_all": 429,
+    "views_30d": 667,
+    "visits_30d": 249
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-29",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 5,
+      "visits": 4,
+      "visitors": 5
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 658,
-      "visits": 242,
-      "visitors": 450
+      "views": 663,
+      "visits": 246,
+      "visitors": 455
     }
   ],
   "projects": [
@@ -628,10 +628,10 @@
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 56,
-      "visitors_all": 44,
-      "views_30d": 32,
-      "visitors_30d": 22
+      "views_all": 58,
+      "visitors_all": 46,
+      "views_30d": 34,
+      "visitors_30d": 24
     },
     {
       "id": "AI-future-canon",
@@ -682,8 +682,8 @@
     },
     {
       "path": "/about/about.html",
-      "views_all": 170,
-      "visitors_all": 150
+      "views_all": 172,
+      "visitors_all": 152
     },
     {
       "path": "/site-map/site-map.html",
@@ -732,8 +732,8 @@
     },
     {
       "path": "/A-Salon-of-Witnesses/how-attention-works-in-a-transformer.html",
-      "views_all": 24,
-      "visitors_all": 19
+      "views_all": 26,
+      "visitors_all": 21
     },
     {
       "path": "/artificial-mind-of-your-own/a-talking-machine-of-your-own.html",
@@ -779,7 +779,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 421
+      "visitors": 426
     },
     {
       "name": "United Kingdom",
@@ -841,11 +841,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 265
+      "visitors": 266
     },
     {
       "name": "Chrome",
-      "visitors": 189
+      "visitors": 193
     },
     {
       "name": "Firefox",
@@ -855,7 +855,7 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 188
+      "visitors": 189
     },
     {
       "name": "macOS",
@@ -863,7 +863,7 @@
     },
     {
       "name": "Linux",
-      "visitors": 39
+      "visitors": 43
     },
     {
       "name": "Android",
@@ -877,11 +877,11 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 216
+      "visitors": 217
     },
     {
       "name": "Desktop",
-      "visitors": 100
+      "visitors": 104
     },
     {
       "name": "Large screen",
@@ -933,7 +933,7 @@
         "visits": 1
       }
     ],
-    "no_source": 237,
-    "visits": 245
+    "no_source": 241,
+    "visits": 249
   }
 }
