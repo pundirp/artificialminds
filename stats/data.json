@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-30T06:42:39Z",
+  "generated": "2026-12-30T19:39:55Z",
   "totals": {
-    "visitors_all": 751,
-    "visitors_30d": 457,
-    "views_all": 1034,
-    "visits_all": 429,
-    "views_30d": 663,
-    "visits_30d": 246
+    "visitors_all": 773,
+    "visitors_30d": 479,
+    "views_all": 1073,
+    "visits_all": 433,
+    "views_30d": 702,
+    "visits_30d": 250
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2026-12-30",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 39,
+      "visits": 4,
+      "visitors": 22
     }
   ],
   "monthly": [
@@ -571,9 +571,9 @@
     },
     {
       "month": "2026-12",
-      "views": 663,
-      "visits": 246,
-      "visitors": 455
+      "views": 702,
+      "visits": 250,
+      "visitors": 477
     }
   ],
   "projects": [
@@ -588,18 +588,18 @@
     {
       "id": "can-artificial-minds-feel",
       "name": "Can Artificial Minds Feel? Search Me.",
-      "views_all": 109,
-      "visitors_all": 70,
-      "views_30d": 74,
-      "visitors_30d": 44
+      "views_all": 142,
+      "visitors_all": 86,
+      "views_30d": 107,
+      "visitors_30d": 60
     },
     {
       "id": "artificial-minds-and-the-law",
       "name": "Artificial Minds and the Law",
-      "views_all": 44,
-      "visitors_all": 23,
-      "views_30d": 44,
-      "visitors_30d": 23
+      "views_all": 45,
+      "visitors_all": 24,
+      "views_30d": 45,
+      "visitors_30d": 24
     },
     {
       "id": "why-so-much-data",
@@ -628,26 +628,26 @@
     {
       "id": "A-Salon-of-Witnesses",
       "name": "A Salon of Witnesses",
-      "views_all": 58,
-      "visitors_all": 46,
-      "views_30d": 34,
-      "visitors_30d": 23
+      "views_all": 59,
+      "visitors_all": 47,
+      "views_30d": 35,
+      "visitors_30d": 24
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
-      "views_all": 38,
-      "visitors_all": 28,
-      "views_30d": 15,
-      "visitors_30d": 9
+      "views_all": 39,
+      "visitors_all": 29,
+      "views_30d": 16,
+      "visitors_30d": 10
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
       "name": "Your Order Is on the Truck",
-      "views_all": 25,
-      "visitors_all": 23,
-      "views_30d": 13,
-      "visitors_30d": 11
+      "views_all": 26,
+      "visitors_all": 24,
+      "views_30d": 14,
+      "visitors_30d": 12
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -660,25 +660,25 @@
     {
       "id": "lora-fine-tuning",
       "name": "Same Camera, New Lens",
-      "views_all": 17,
-      "visitors_all": 12,
-      "views_30d": 16,
-      "visitors_30d": 12
+      "views_all": 18,
+      "visitors_all": 13,
+      "views_30d": 17,
+      "visitors_30d": 13
     },
     {
       "id": "home",
       "name": "Home",
-      "views_all": 293,
-      "visitors_all": 199,
-      "views_30d": 130,
-      "visitors_30d": 74
+      "views_all": 294,
+      "visitors_all": 200,
+      "views_30d": 131,
+      "visitors_30d": 75
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 293,
-      "visitors_all": 199
+      "views_all": 294,
+      "visitors_all": 200
     },
     {
       "path": "/about/about.html",
@@ -686,14 +686,14 @@
       "visitors_all": 152
     },
     {
+      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
+      "views_all": 50,
+      "visitors_all": 33
+    },
+    {
       "path": "/site-map/site-map.html",
       "views_all": 48,
       "visitors_all": 27
-    },
-    {
-      "path": "/can-artificial-minds-feel/can-artificial-minds-feel.html",
-      "views_all": 47,
-      "visitors_all": 32
     },
     {
       "path": "/stillpoint/collection.html",
@@ -701,19 +701,19 @@
       "visitors_all": 31
     },
     {
+      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
+      "views_all": 45,
+      "visitors_all": 24
+    },
+    {
       "path": "/stillpoint/stillpoint.html",
       "views_all": 45,
       "visitors_all": 34
     },
     {
-      "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
-      "views_all": 44,
-      "visitors_all": 23
-    },
-    {
       "path": "/AI-future-canon/ai-future-canon.html",
-      "views_all": 38,
-      "visitors_all": 28
+      "views_all": 39,
+      "visitors_all": 29
     },
     {
       "path": "/did-ai-write-this/a-likely-story.html",
@@ -722,8 +722,8 @@
     },
     {
       "path": "/A-Salon-of-Witnesses/who-killed-aldous-finch.html",
-      "views_all": 32,
-      "visitors_all": 25
+      "views_all": 33,
+      "visitors_all": 26
     },
     {
       "path": "/folding-a-protein-folding-a-shirt/folding-a-protein-folding-a-shirt.html",
@@ -742,8 +742,18 @@
     },
     {
       "path": "/feeding-an-ai-agent-the-facts/your-order-is-on-the-truck.html",
-      "views_all": 21,
-      "visitors_all": 19
+      "views_all": 22,
+      "visitors_all": 20
+    },
+    {
+      "path": "/can-artificial-minds-feel/c03-two-reports.html",
+      "views_all": 20,
+      "visitors_all": 11
+    },
+    {
+      "path": "/can-artificial-minds-feel/c08-where-light-begins.html",
+      "views_all": 20,
+      "visitors_all": 10
     },
     {
       "path": "/why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html",
@@ -751,35 +761,25 @@
       "visitors_all": 15
     },
     {
+      "path": "/can-artificial-minds-feel/c01-mirror-search.html",
+      "views_all": 18,
+      "visitors_all": 10
+    },
+    {
       "path": "/lora-fine-tuning/same-camera-new-lens.html",
-      "views_all": 17,
-      "visitors_all": 12
-    },
-    {
-      "path": "/can-artificial-minds-feel/c03-two-reports.html",
-      "views_all": 14,
-      "visitors_all": 8
-    },
-    {
-      "path": "/can-artificial-minds-feel/c08-where-light-begins.html",
-      "views_all": 14,
-      "visitors_all": 7
-    },
-    {
-      "path": "/did-ai-write-this/did-ai-write-this.html",
-      "views_all": 13,
-      "visitors_all": 9
+      "views_all": 18,
+      "visitors_all": 13
     },
     {
       "path": "/can-artificial-minds-feel/c05-grammar-trap.html",
-      "views_all": 12,
-      "visitors_all": 9
+      "views_all": 17,
+      "visitors_all": 12
     }
   ],
   "countries": [
     {
       "name": "United States",
-      "visitors": 426
+      "visitors": 448
     },
     {
       "name": "United Kingdom",
@@ -841,11 +841,11 @@
   "browsers": [
     {
       "name": "Safari",
-      "visitors": 266
+      "visitors": 276
     },
     {
       "name": "Chrome",
-      "visitors": 193
+      "visitors": 205
     },
     {
       "name": "Firefox",
@@ -855,15 +855,15 @@
   "systems": [
     {
       "name": "iOS",
-      "visitors": 189
+      "visitors": 199
     },
     {
       "name": "macOS",
-      "visitors": 188
+      "visitors": 199
     },
     {
       "name": "Linux",
-      "visitors": 43
+      "visitors": 44
     },
     {
       "name": "Android",
@@ -877,19 +877,19 @@
   "sizes": [
     {
       "name": "Phone",
-      "visitors": 217
-    },
-    {
-      "name": "Desktop",
-      "visitors": 104
+      "visitors": 222
     },
     {
       "name": "Large screen",
-      "visitors": 100
+      "visitors": 111
+    },
+    {
+      "name": "Desktop",
+      "visitors": 105
     },
     {
       "name": "Tablet",
-      "visitors": 40
+      "visitors": 45
     },
     {
       "name": "Unknown",
@@ -933,7 +933,7 @@
         "visits": 1
       }
     ],
-    "no_source": 238,
-    "visits": 246
+    "no_source": 242,
+    "visits": 250
   }
 }
