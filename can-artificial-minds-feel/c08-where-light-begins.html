@@ -357,6 +357,8 @@ svg .r-bold{font-weight:var(--w-bold)}
 :root{--big:1.5rem;--text:1rem;--small:.82rem;--name:2.12rem;--frame-w:60rem;--edge:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--line:1px solid var(--c-hairline);--box:1px solid var(--c-frame);--pink:#fdf5f3;--pinkline:#d9d0cc}
 @media (max-width:480px){:root{--big:1.36rem;--name:1.9rem}}
 [hidden]:not([hidden="until-found"]){display:none!important}
+/* 30 December 2026, the whole page: two quick taps never zoom it, wherever the second one lands. Two fingers still do. */
+html,:where(body,main,main *,#after,#after *){touch-action:manipulation}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .big{font-family:var(--serif);font-size:var(--big);font-weight:400;line-height:1.28;color:var(--ink);margin:0;text-wrap:balance}
 .text{font-family:var(--serif);font-size:var(--text);line-height:1.55;color:var(--c-ink-soft);margin:0}
@@ -375,6 +377,9 @@ main>.topnav{grid-row:1}
 main>.mid{grid-row:3;min-width:0}
 html.measure main.frame{grid-template-rows:auto 0 auto 0;align-content:start}
 body.done main.frame{display:block;flex:none}
+/* While an experiment runs, the page has room at its foot as high as Safari's own bar, so a scroll frees a button that the bar lies on. In other
+   browsers and in the app that is nothing. (30 December 2026) */
+@supports (height:100lvh){body.running{min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}}
 
 /* 2. The arrow of every "back", and the X of "Leave the experiment". The head of the arrow reaches left and the far end stays where
    it is. The two strokes of the X fold shut and open again. */
@@ -391,7 +396,9 @@ body.done main.frame{display:block;flex:none}
 @keyframes foldr{46%{transform:rotate(-45deg)}}
 
 /* 3. Buttons are the site's own, am-soft. Their words are as large as the text around them. The face is 41px high and has 3px of air above it
-   and 4px below. .plain is an action or a link in plain text that leads away. */
+   and 4px below. .plain is an action in plain text. It looks like a link in the text
+   of the site: ink, with the grey line under it. The words are in a span.am-press, so they give under a press as the site's links do.
+   (30 December 2026: "Put them back", "Take the experiment again" and "Change". They were grey words with no line.) */
 .am-soft{font-size:var(--text);margin-block:3px 4px}
 .am-soft.am-text>.am-label{padding-inline:0}
 .am-soft.am-text{padding-inline:9px}
@@ -399,8 +406,11 @@ body.done main.frame{display:block;flex:none}
 .am-soft[aria-disabled=true]:is(.am-over,.am-held):not(.am-text)::before{background:#fff;border-color:#555;box-shadow:none}
 /* where two things under the box have no room side by side, the button goes to a line of its own, and there its words may take two lines */
 .ways .am-soft{flex:0 1 auto;max-width:100%}
-.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:#555;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){.plain:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
+.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.plain>.am-press{text-decoration:underline;text-decoration-color:var(--c-ink-ghost);text-underline-offset:.15em}
+.plain:is(:focus-visible,.am-held)>.am-press{text-decoration-color:currentColor}
+@media (hover:hover){.plain:hover>.am-press{text-decoration-color:currentColor}}
+.plain[aria-disabled=true]{opacity:.5;cursor:default}.plain[aria-disabled=true]>.am-press{text-decoration-color:var(--c-ink-ghost)}
 /* the red oval round a chosen answer, as in A Likely Story. The box of the button gives way to it. */
 .oval{position:absolute;top:-3px;display:none;overflow:visible;pointer-events:none;fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-linecap:round}
 .am-soft.picked{color:var(--ink)}.picked>.oval{display:block}
@@ -490,28 +500,28 @@ body:not(.running,.done) main>.mid{justify-self:center;max-width:100%}
 .qbox .face{position:absolute;left:1rem;top:1rem;width:5.4rem;height:auto}
 @media (max-width:480px){.qbox{padding:.9rem 1rem .9rem 2.4rem}.qbox::before{left:.75rem}.qbox.withface{min-height:6rem;padding:.9rem 1rem .9rem 6.4rem}.qbox.withface::before{left:4.9rem;top:.75rem}.qbox .face{left:.75rem;width:3.8rem}}
 
-/* 10. The result, and the end: the ways on, then the row of five. On a phone the row slides sideways, and a part of the next card always shows. */
+/* 10. The result, and the end: the ways on, then the row of five. Its rules hold inside #after alone, because the site menu may have a .five of its own. On a phone the row slides sideways, and a part of the next card always shows. */
 .result>*+*{margin-top:1.6rem}
 .rule{border:0;border-top:var(--line);margin:0}
 .end{margin:2rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
-.five{margin:2.2rem 0 0}
-.five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
-.five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
-.five li{display:flex}
-.five a,.five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
-.five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
-.five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
-.five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
-.five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
-.five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
-.five .here{border-color:#8f8380}
+:where(#after) .five{margin:2.2rem 0 0}
+:where(#after) .five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
+:where(#after) .five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
+:where(#after) .five li{display:flex}
+:where(#after) .five a,:where(#after) .five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
+:where(#after) .five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
+:where(#after) .five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
+:where(#after) .five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
+:where(#after) .five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
+:where(#after) .five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
+:where(#after) .five .here{border-color:#8f8380}
 @media (max-width:640px){
-  .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
-  .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
+  :where(#after) .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
+  :where(#after) .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
   .end .am-soft{flex:1 1 100%}.end .plain{flex:1 1 100%;justify-content:center}
 }
-@media (max-width:480px){.five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
-@media (max-width:349px){.five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
+@media (max-width:480px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
+@media (max-width:349px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
 .foot{margin:1.2rem 0 3rem}
 p.foot.endlink.endlink.endlink{color:var(--c-grey)}
 p.foot.endlink.endlink.endlink a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:var(--small);line-height:1.5;font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);text-decoration:none}
@@ -622,7 +632,8 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 }
 .say.wait,.slot .wait{color:var(--c-grey)}
 .ways .takes{line-height:1.3}.ways .takes:empty{display:none}
-@media (max-width:640px){.ways>.takes{font-size:var(--small);min-width:5.4rem}}
+@media (max-width:640px){.ways{column-gap:.5rem;align-content:flex-end}.ways>.am-soft{align-self:flex-end}.ways>.takes{font-size:var(--small);line-height:1.25;min-width:5.4rem}}
+@media (max-width:350px){.ways>.tell{flex-basis:100%}}      /* on the narrowest phones the sentence has a line of its own over the button */
 .board-head .where{text-wrap:balance}
 
 /* 2. The last screen: the same list with the visitor's two lines. Each story stands beside the animal it is about. There is no box and no
@@ -670,6 +681,9 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
   .res{display:grid;grid-template-columns:17rem minmax(0,1fr);column-gap:2.6rem}
   .mine{grid-area:1/1}.apx{grid-area:2/1/3/3}.fig{grid-area:1/2;margin-top:.2rem}
 }
+/* The frame of the open row of the appendix reached over the left edge of the window from 700 to 1200 wide, because the appendix stands at the left
+   of this page. There it keeps 9px around the row, as on a phone. (30 December 2026) */
+@media (min-width:700px) and (max-width:1240px){body>.apx2-box{margin-left:21px;width:calc(34rem + 18px)!important}}
 /* High contrast: a line is a background, and that mode takes backgrounds away */
 @media (forced-colors:active){.ln .bar,.out .l i{forced-color-adjust:none;background:CanvasText}}
 /* article.css end */
@@ -2255,7 +2269,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
         <li>Dogs: <a href="https://merckvetmanual.com/multimedia/table/selected-analgesics-for-use-in-dogs" target="_blank" rel="noopener">Merck Veterinary Manual</a> and <a href="https://www.inthemedievalmiddle.com/2011/12/roger-du-plessis-gives-antoine-arnaud.html" target="_blank" rel="noopener">Memoirs of Nicolas Fontaine</a></li>
         <li>Crows: <a href="https://www.livescience.com/14819-crows-learn-dangerous-faces.html" target="_blank" rel="noopener">Live Science, 2011</a></li>
         <li>Fish: <a href="https://cob.silverchair.com/jeb/article-pdf/218/7/967/2075988/jeb088823.pdf" target="_blank" rel="noopener">Sneddon, 2015</a></li>
-        <li>Law: <a href="https://www.legislation.gov.uk/ukpga/2022/22/section/5" target="_blank" rel="noopener">Animal Welfare (Sentience) Act, 2022</a></li>
+        <li>Law: <a href="https://www.legislation.gov.uk/ukpga/2022/22/section/5" target="_blank" rel="noopener">Animal Welfare (Sentience) Act, 2022</a> and <a href="https://www.gov.uk/government/news/lobsters-octopus-and-crabs-recognised-as-sentient-beings" target="_blank" rel="noopener">GOV.UK, 2021</a></li>
         <li>Bees: <a href="https://www.qmul.ac.uk/news/latest-news/2022/se/first-ever-study-shows-bumble-bees-play.html" target="_blank" rel="noopener">Queen Mary University of London, 2022</a></li>
         <li>Worm: <a href="https://news.harvard.edu/gazette/story/2011/03/bacteria-for-supper-again/" target="_blank" rel="noopener">Harvard Gazette, 2011</a></li>
         <li>Bacterium: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC387059" target="_blank" rel="noopener">Segall, Block and Berg, 1986</a></li>
@@ -2267,7 +2281,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   </section>
   <noscript><style>#exp{display:none!important}#after{display:block!important}#over{display:none}.text{margin:.6rem 0}</style>
     <p class="big">This experiment needs JavaScript.</p>
-    <p class="text">Until the 1980s, many doctors were taught that babies could not feel pain. In the 1600s, some followers of Descartes said an animal&#8217;s cry was the noise of clockwork. Until the early 2000s, many scientists said that fish feel no pain. In 2022, a United Kingdom law counted crabs among the animals that can feel. It still leaves out bees.</p>
+    <p class="text">Until the 1980s, many doctors were taught that babies could not feel pain. In the 1600s, some followers of Descartes said an animal&#8217;s cry was the noise of clockwork. Until the early 2000s, many scientists said that fish feel no pain. In 2022, after a review by experts, a United Kingdom law counted crabs among the animals that can feel. It still leaves out bees.</p>
     <p class="text">Nobody has a test yet that shows whether artificial minds can feel.</p></noscript>
   </div>
 </main>
@@ -2275,7 +2289,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <div class="frame" id="after" hidden>
   <div class="end endlink">
     <a class="am-soft am-primary am-black" href="can-artificial-minds-feel.html#s4-5"><span class="am-label"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</span></a>
-    <button class="plain" type="button" id="over">Take the experiment again</button>
+    <button class="plain" type="button" id="over"><span class="am-press">Take the experiment again</span></button>
   </div>
   <nav class="five" aria-label="The five experiments">
     <p class="t">The five experiments</p>
@@ -2290,6 +2304,26 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <p class="foot endlink"><a href="can-artificial-minds-feel.html#s4-5"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</a></p>
 </div>
 <script>
+/* The height of the window that Safari's own bar never covers, also while that bar is small or gone. All five pages use it to bring a button
+   into view. It is the small viewport, and never more than the window itself. (30 December 2026) */
+var LOW=(function(){
+  var e=document.createElement("i");e.id="lowest";e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.appendChild(e);
+  function low(){return Math.min(innerHeight,e.offsetHeight||innerHeight)}
+  low.el=e;return low;
+})();
+/* The second tap of a double tap, on the same place within 0.4 seconds, is taken away: Safari zoomed the page when the button under the first tap
+   was gone by the second one, although the page asks for no zoom by touch-action (30 December 2026). Two fingers zoom as ever, and links, the
+   text box and the site's own bar and panels are left alone. */
+(function(){
+  var from=null,last=null;
+  addEventListener("touchstart",function(e){var t=e.touches[0];from=e.touches.length===1?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true,capture:true});
+  addEventListener("touchend",function(e){
+    var c=e.changedTouches[0],a=from,o=last,el=e.target;from=last=null;
+    if(!a||!c||e.touches.length||Math.hypot(c.clientX-a.x,c.clientY-a.y)>10)return;      /* two fingers, or a finger that moved */
+    last={x:c.clientX,y:c.clientY,t:e.timeStamp};      /* the time of the finger, also when the page was busy */
+    if(o&&a.t-o.t<400&&Math.hypot(c.clientX-o.x,c.clientY-o.y)<40&&e.cancelable&&!(el.closest&&el.closest("a,textarea,input,.am-band,#am-mini,.sp,[popover]")))e.preventDefault();
+  },{passive:false,capture:true});
+})();
 (function(){
 "use strict";
 var D=document,R=D.documentElement,$=function(i){return D.getElementById(i)};
@@ -2309,17 +2343,19 @@ var FACT=["You can check this one yourself. Pinch your arm.",
 /* What the place of the red line means beside the black one, and a fact that speaks a little against it */
 var MIND={above:"You think artificial minds can feel. They learned to talk from people, so they could write about pain even if they felt none.",
 below:"You think artificial minds can\u2019t feel. They have no brain and no nerves, but nobody knows whether feeling needs either one."};
-function SAME(){return k.b===0?"You put artificial minds at the top too.":k.b===N?"You put artificial minds at the bottom too.":"You put artificial minds right where feeling begins."}
+function SAME(){return k.b===0?"You put artificial minds at the top too.":k.b===N?"You put artificial minds at the bottom too.":"You put artificial minds right where feeling ends."}
 var HINT={b:"Put this line right below the last one you think can feel.",r:"Can ChatGPT or Claude feel? Put this line where you think they belong.",
 one:"Put the black line right below the last one you think can feel. Put the red line where you think ChatGPT or Claude belongs."};
-/* What stands at the left of the button after a line has moved */
-var NEXT={b:"Now move the red line.",r:"Now move the black line."};
+/* What stands at the left of the button after a line has moved. On a narrow window the one text under the list gives way to a fact at the first
+   move, so there the sentence of HINT.one about the other line stands here (Pundir, 30 December 2026). */
+var NEXT={b:"Now move the red line.",r:"Now move the black line."},LATER={b:HINT.one.split(". ")[1],r:HINT.one.split(". ")[0]+"."};
+function turn(){return(G.wide?NEXT:LATER)[moved.b?"b":"r"]}
 /* Who else had the black line at the same place */
 var WHO={1:"Until the 1980s, many doctors drew the line for feeling in the same place as you.",2:"In the 1600s, some followers of Descartes drew the line for feeling in the same place as you.",4:"Until the early 2000s, many scientists drew the line for feeling in the same place as you.",5:"In a United Kingdom law from 2022, the line for feeling is in almost the same place as yours."};
 var OTHERS={1:"<b>Until the 1980s</b>, many doctors were taught that babies could not feel pain.",
 2:"<b>In the 1600s</b>, some followers of Descartes said an animal\u2019s cry was the noise of clockwork.",
 4:"<b>Until the early 2000s</b>, many scientists said that fish feel no pain.",
-5:"<b>In 2022</b>, a United Kingdom law counted crabs among the animals that can feel. It still leaves out bees."};
+5:"<b>In 2022</b>, after a review by experts, a United Kingdom law counted crabs among the animals that can feel. It still leaves out bees."};
 var TAKES=$("left").innerHTML;
 var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
@@ -2338,6 +2374,9 @@ var k,y,moved,top,last,done=false,G={T:0,h:0,H:0,wide:false,lab:0};
 /* ---------- where everything sits ---------- */
 function fit(){
   if(done)return;
+  /* the row under the board is as high from the start as its longest text will make it, so nothing moves when that comes */
+  var W=$("ways"),L=$("left"),was=L.innerHTML,m=0;G.wide=getComputedStyle(SAY.b).display!=="none";W.style.minHeight="";
+  if(!G.wide){[TAKES,LATER.b,LATER.r].forEach(function(t,i){L.innerHTML=t;L.classList.toggle("tell",i>0);m=Math.max(m,W.offsetHeight)});L.innerHTML=was;L.classList.toggle("tell",moved.b||moved.r);W.style.minHeight=m+"px"}
   R.classList.add("measure");
   var f=parseFloat(getComputedStyle(R).fontSize),box=stage.getBoundingClientRect(),rest=$("ways").getBoundingClientRect().bottom+scrollY-box.height;R.classList.remove("measure");
   var s=getComputedStyle(stage),pad=parseFloat(s.paddingTop)+parseFloat(s.paddingBottom);
@@ -2381,7 +2420,8 @@ function words(){
   EL.b.classList.toggle("wait",!moved.b);EL.r.classList.toggle("wait",!moved.r);stage.classList.toggle("on",moved.b);
   go.classList.toggle("am-black",moved.b&&moved.r);
   if(moved.b&&moved.r)go.removeAttribute("aria-disabled");else go.setAttribute("aria-disabled","true");
-  if(moved.b||moved.r)$("left").textContent=moved.b&&moved.r?"":moved.b?NEXT.b:NEXT.r;else $("left").innerHTML=TAKES;
+  if(moved.b||moved.r)$("left").textContent=moved.b&&moved.r?"":turn();else $("left").innerHTML=TAKES;
+  $("left").classList.toggle("tell",moved.b||moved.r);
 }
 function buzz(){if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)try{navigator.vibrate(6)}catch(e){}}
 function put(n,v){
@@ -2417,9 +2457,17 @@ stage.addEventListener("pointermove",function(e){each(e,function(n,q){
 function up(e){each(e,function(n,q){
   if(q.go&&e.type==="pointerup")follow(n,q,e);
   delete g[n];held[n]=false;EL[n].classList.remove("held");if(!g.b&&!g.r)stage.classList.remove("dragging");
-  /* The red line may belong right where it starts. A press on it without a move leaves it there and counts. */
-  if(q.go||n==="r"&&!moved.r&&e.type==="pointerup")put(n,k[n]);wake();
+  /* A line may belong right where it starts. A press on it without a move leaves it there and counts, for both lines (30 December 2026). */
+  if(q.go||!moved[n]&&e.type==="pointerup")put(n,k[n]);wake();reach();
 })}
+/* In a low window the words under the list and the button can stand under the edge or under Safari's bar. When a line has moved for the first time,
+   the page moves up by that much, if both handles stay in the window. (30 December 2026) */
+var reached=0;
+function reach(){
+  var n=moved.b+moved.r;if(n<=reached||g.b||g.r)return;reached=n;
+  var d=$("ways").getBoundingClientRect().bottom+6-LOW(),t=stage.getBoundingClientRect().top+Math.min(rest("b"),rest("r"))-24;
+  if(d>0&&t-d>0)scrollBy({top:d,behavior:calm?"auto":"smooth"});
+}
 ["pointerup","pointercancel","lostpointercapture"].forEach(function(t){stage.addEventListener(t,up)});
 stage.addEventListener("touchmove",function(e){if((g.b||g.r)&&e.cancelable)e.preventDefault()},{passive:false});
 
@@ -2429,7 +2477,7 @@ D.addEventListener("keydown",function(e){
   D.body.classList.add("kb");if(done||e.altKey||e.ctrlKey||e.metaKey)return;
   var n=D.activeElement===EL.b?"b":D.activeElement===EL.r?"r":null;if(!n)return;
   var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1,PageDown:3,PageUp:-3,Home:-99,End:99}[e.key];
-  if(!d)return;e.preventDefault();put(n,clamp(k[n]+d,0,N));
+  if(!d)return;e.preventDefault();put(n,clamp(k[n]+d,0,N));reach();
 });
 
 /* ---------- the last screen ---------- */
@@ -2464,7 +2512,7 @@ function show(v,quiet){
 var since=0;
 function press(id,f){$(id).addEventListener("click",function(e){if(e.detail>1||Date.now()-since<350)return;since=Date.now();f()})}
 D.addEventListener("mousedown",function(e){if(e.detail>1&&Date.now()-since<600)e.preventDefault()});
-press("go",function(){if(moved.b&&moved.r)show(true);else if(moved.b||moved.r)$("left").textContent=moved.b?NEXT.b:NEXT.r});
+press("go",function(){if(moved.b&&moved.r)show(true);else if(moved.b||moved.r)$("left").textContent=turn()});
 press("over",function(){closeRow();begin();RUN=Date.now();show(false)});
 /* The Back button of the browser goes from the last screen to the lines, and both keep their places. */
 var RUN=Date.now();
@@ -2479,9 +2527,9 @@ addEventListener("popstate",function(e){var s=e.state;show(!!(s&&s.r===RUN&&s.d)
 function closeRow(){(window.APX2M?APX2M.parts:[]).forEach(function(p){if(p.open&&p.btn)p.btn.click()})}
 
 /* ---------- start, and every change of the window or the text size ---------- */
-function place(){if(done)return;fit();side={b:null,r:null};["b","r"].forEach(function(n){if(!held[n])y[n]=rest(n)});draw()}
+function place(){if(done)return;fit();if(moved.b||moved.r)words();side={b:null,r:null};["b","r"].forEach(function(n){if(!held[n])y[n]=rest(n)});draw()}
 function begin(){
-  k={b:0,r:N};y={b:0,r:0};moved={b:false,r:false};top="b";last=null;shown={};held={};g={};
+  k={b:0,r:N};y={b:0,r:0};moved={b:false,r:false};top="b";last=null;reached=0;shown={};held={};g={};
   clearTimeout(tm.b);clearTimeout(tm.r);clearTimeout(tm.one);
   words();["b","r","one"].forEach(function(n){clearTimeout(tm[n]);SAY[n].textContent=shown[n];SAY[n].classList.remove("off");SAY[n].classList.add("wait")});
   if(!done)place();
@@ -2496,7 +2544,7 @@ addEventListener("load",later);
 </script>
 <script>
 /* On a phone the row of five slides sideways. It opens with this page's own card in the middle. */
-(function(){var o=document.querySelector(".five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
+(function(){var o=document.querySelector("#after .five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
 new ResizeObserver(function(){o.scrollLeft=h.parentNode.offsetLeft-o.offsetLeft-(o.clientWidth-h.offsetWidth)/2}).observe(o)})();
 </script>
 <!-- article-end js begin -->

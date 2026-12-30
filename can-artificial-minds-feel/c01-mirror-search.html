@@ -338,6 +338,8 @@ svg .r-bold{font-weight:var(--w-bold)}
 :root{--big:1.5rem;--text:1rem;--small:.82rem;--name:2.12rem;--frame-w:60rem;--edge:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--line:1px solid var(--c-hairline);--box:1px solid var(--c-frame);--pink:#fdf5f3;--pinkline:#d9d0cc}
 @media (max-width:480px){:root{--big:1.36rem;--name:1.9rem}}
 [hidden]:not([hidden="until-found"]){display:none!important}
+/* 30 December 2026, the whole page: two quick taps never zoom it, wherever the second one lands. Two fingers still do. */
+html,:where(body,main,main *,#after,#after *){touch-action:manipulation}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .big{font-family:var(--serif);font-size:var(--big);font-weight:400;line-height:1.28;color:var(--ink);margin:0;text-wrap:balance}
 .text{font-family:var(--serif);font-size:var(--text);line-height:1.55;color:var(--c-ink-soft);margin:0}
@@ -356,6 +358,9 @@ main>.topnav{grid-row:1}
 main>.mid{grid-row:3;min-width:0}
 html.measure main.frame{grid-template-rows:auto 0 auto 0;align-content:start}
 body.done main.frame{display:block;flex:none}
+/* While an experiment runs, the page has room at its foot as high as Safari's own bar, so a scroll frees a button that the bar lies on. In other
+   browsers and in the app that is nothing. (30 December 2026) */
+@supports (height:100lvh){body.running{min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}}
 
 /* 2. The arrow of every "back", and the X of "Leave the experiment". The head of the arrow reaches left and the far end stays where
    it is. The two strokes of the X fold shut and open again. */
@@ -372,7 +377,9 @@ body.done main.frame{display:block;flex:none}
 @keyframes foldr{46%{transform:rotate(-45deg)}}
 
 /* 3. Buttons are the site's own, am-soft. Their words are as large as the text around them. The face is 41px high and has 3px of air above it
-   and 4px below. .plain is an action or a link in plain text that leads away. */
+   and 4px below. .plain is an action in plain text. It looks like a link in the text
+   of the site: ink, with the grey line under it. The words are in a span.am-press, so they give under a press as the site's links do.
+   (30 December 2026: "Put them back", "Take the experiment again" and "Change". They were grey words with no line.) */
 .am-soft{font-size:var(--text);margin-block:3px 4px}
 .am-soft.am-text>.am-label{padding-inline:0}
 .am-soft.am-text{padding-inline:9px}
@@ -380,8 +387,11 @@ body.done main.frame{display:block;flex:none}
 .am-soft[aria-disabled=true]:is(.am-over,.am-held):not(.am-text)::before{background:#fff;border-color:#555;box-shadow:none}
 /* where two things under the box have no room side by side, the button goes to a line of its own, and there its words may take two lines */
 .ways .am-soft{flex:0 1 auto;max-width:100%}
-.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:#555;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){.plain:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
+.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.plain>.am-press{text-decoration:underline;text-decoration-color:var(--c-ink-ghost);text-underline-offset:.15em}
+.plain:is(:focus-visible,.am-held)>.am-press{text-decoration-color:currentColor}
+@media (hover:hover){.plain:hover>.am-press{text-decoration-color:currentColor}}
+.plain[aria-disabled=true]{opacity:.5;cursor:default}.plain[aria-disabled=true]>.am-press{text-decoration-color:var(--c-ink-ghost)}
 /* the red oval round a chosen answer, as in A Likely Story. The box of the button gives way to it. */
 .oval{position:absolute;top:-3px;display:none;overflow:visible;pointer-events:none;fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-linecap:round}
 .am-soft.picked{color:var(--ink)}.picked>.oval{display:block}
@@ -471,28 +481,28 @@ body:not(.running,.done) main>.mid{justify-self:center;max-width:100%}
 .qbox .face{position:absolute;left:1rem;top:1rem;width:5.4rem;height:auto}
 @media (max-width:480px){.qbox{padding:.9rem 1rem .9rem 2.4rem}.qbox::before{left:.75rem}.qbox.withface{min-height:6rem;padding:.9rem 1rem .9rem 6.4rem}.qbox.withface::before{left:4.9rem;top:.75rem}.qbox .face{left:.75rem;width:3.8rem}}
 
-/* 10. The result, and the end: the ways on, then the row of five. On a phone the row slides sideways, and a part of the next card always shows. */
+/* 10. The result, and the end: the ways on, then the row of five. Its rules hold inside #after alone, because the site menu may have a .five of its own. On a phone the row slides sideways, and a part of the next card always shows. */
 .result>*+*{margin-top:1.6rem}
 .rule{border:0;border-top:var(--line);margin:0}
 .end{margin:2rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
-.five{margin:2.2rem 0 0}
-.five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
-.five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
-.five li{display:flex}
-.five a,.five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
-.five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
-.five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
-.five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
-.five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
-.five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
-.five .here{border-color:#8f8380}
+:where(#after) .five{margin:2.2rem 0 0}
+:where(#after) .five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
+:where(#after) .five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
+:where(#after) .five li{display:flex}
+:where(#after) .five a,:where(#after) .five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
+:where(#after) .five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
+:where(#after) .five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
+:where(#after) .five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
+:where(#after) .five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
+:where(#after) .five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
+:where(#after) .five .here{border-color:#8f8380}
 @media (max-width:640px){
-  .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
-  .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
+  :where(#after) .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
+  :where(#after) .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
   .end .am-soft{flex:1 1 100%}.end .plain{flex:1 1 100%;justify-content:center}
 }
-@media (max-width:480px){.five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
-@media (max-width:349px){.five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
+@media (max-width:480px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
+@media (max-width:349px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
 .foot{margin:1.2rem 0 3rem}
 p.foot.endlink.endlink.endlink{color:var(--c-grey)}
 p.foot.endlink.endlink.endlink a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:var(--small);line-height:1.5;font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);text-decoration:none}
@@ -524,6 +534,10 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 .apx .src a{color:var(--c-ink-soft);text-underline-offset:.18em;text-decoration-color:var(--c-ink-ghost)}
 @media (hover:hover){.apx .src a:hover{color:var(--ink);text-decoration-color:currentColor}}
 .apx:has(.apx2-open.apx2-last){margin-bottom:3.6rem}      /* the frame of the open row reaches below its text */
+/* One bounce: the numeral that changes, and the canvas over it (count.js, 30 December 2026) */
+.am-count{display:inline-block;position:relative;text-align:center;line-height:1;vertical-align:baseline}
+.am-count canvas{position:absolute;left:50%;width:2em;height:2.5em;transform:translateX(-50%);pointer-events:none;max-width:none}
+@media print{.am-count{color:inherit!important}.am-count canvas{display:none}}
 
 /* This page's own part */
 [tabindex="-1"]:focus{outline:none}
@@ -568,6 +582,8 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 .under{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;position:relative}
 .under .small{position:absolute;right:0;top:1.2rem}
 
+/* the unseen copy of the box that the script measures */
+.line.copy{position:absolute;visibility:hidden;pointer-events:none;height:0;min-height:0;margin:0;left:0;top:0}.step:last-child{position:relative}
 /* With the keyboard up, the board is as low as step 7 itself. */
 .typing .step:not(.on){display:none}
 /* A phone on its side: the white button stands beside the box, so that both buttons stay in view above the keyboard. */
@@ -580,8 +596,18 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
   .step:last-child.on{visibility:visible}.step:last-child>.big,.step:last-child>.text{grid-column:1/-1}
   .line{max-width:none;margin-top:.8rem}
   .step:last-child>.under{margin-top:.86rem}.step:last-child>.under::before{display:none}
+  .under .small{top:100%;margin-top:.1rem}      /* the count stands under the white button; it lay on its word (30 December 2026) */
 }
 
+/* File the answer (30 December 2026): .film lies on the question and holds the two moving copies, .ticket is the answer on its way */
+.board{position:relative}
+.film{position:absolute;isolation:isolate;overflow:hidden;pointer-events:none;z-index:4;left:0;right:0;bottom:0;background:#fff;border-radius:0 0 12px 12px}
+.film .copysheet{position:absolute;inset:0;background:#fff;will-change:transform}
+.film .step{visibility:visible;animation:none!important;min-height:0}.film *{transition:none!important}
+.ticket{position:fixed;z-index:99;pointer-events:none;display:grid;place-items:center;color:var(--ink);font-family:var(--serif);font-size:var(--text);white-space:nowrap;background:#fff;border-radius:50%}
+.ticket svg{position:absolute;inset:0;overflow:visible;fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-linecap:round}
+.side .n{position:relative}.wasnumber{position:absolute;inset:0;color:var(--ink)}
+@media print{.film,.ticket,.wasnumber{display:none!important}}
 /* A low phone: the row of numbers shows the step, so the head of the box goes */
 @media (max-height:700px) and (max-width:640px){.board-head{display:none}}
 /* The tick of the step that was just answered is drawn in the side box. */
@@ -2229,7 +2255,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <div class="end endlink">
     <a class="am-soft am-primary am-black" href="c03-two-reports.html"><span class="am-label">Next experiment: Human or Machine?</span></a>
     <a class="am-soft" href="can-artificial-minds-feel.html#experiments"><span class="am-label"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</span></a>
-    <button class="plain" type="button" id="over">Take the experiment again</button>
+    <button class="plain" type="button" id="over"><span class="am-press">Take the experiment again</span></button>
   </div>
   <nav class="five" aria-label="The five experiments">
     <p class="t">The five experiments</p>
@@ -2244,6 +2270,135 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <p class="foot endlink"><a href="can-artificial-minds-feel.html#experiments"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</a></p>
 </div>
 <script>
+/* The height of the window that Safari's own bar never covers, also while that bar is small or gone. All five pages use it to bring a button
+   into view. It is the small viewport, and never more than the window itself. (30 December 2026) */
+var LOW=(function(){
+  var e=document.createElement("i");e.id="lowest";e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.appendChild(e);
+  function low(){return Math.min(innerHeight,e.offsetHeight||innerHeight)}
+  low.el=e;return low;
+})();
+/* The second tap of a double tap, on the same place within 0.4 seconds, is taken away: Safari zoomed the page when the button under the first tap
+   was gone by the second one, although the page asks for no zoom by touch-action (30 December 2026). Two fingers zoom as ever, and links, the
+   text box and the site's own bar and panels are left alone. */
+(function(){
+  var from=null,last=null;
+  addEventListener("touchstart",function(e){var t=e.touches[0];from=e.touches.length===1?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true,capture:true});
+  addEventListener("touchend",function(e){
+    var c=e.changedTouches[0],a=from,o=last,el=e.target;from=last=null;
+    if(!a||!c||e.touches.length||Math.hypot(c.clientX-a.x,c.clientY-a.y)>10)return;      /* two fingers, or a finger that moved */
+    last={x:c.clientX,y:c.clientY,t:e.timeStamp};      /* the time of the finger, also when the page was busy */
+    if(o&&a.t-o.t<400&&Math.hypot(c.clientX-o.x,c.clientY-o.y)<40&&e.cancelable&&!(el.closest&&el.closest("a,textarea,input,.am-band,#am-mini,.sp,[popover]")))e.preventDefault();
+  },{passive:false,capture:true});
+})();
+/* One bounce, by Astra (30 December 2026): the numeral of "Step 4 of 7", "Card 2 of 8", "Picture 2 of 3" and "Part 2 of 2" draws into a black
+   ball, bounces once and opens as the next numeral. Three pages use it, and this file is its one source. The page itself decides which
+   change counts. amCount.set(node, "Step ", 4, " of 7", true, 590) writes the words at once and lets the numeral bounce. Without the last two,
+   with less motion, or without canvas, the words simply change. */
+const amCount=(()=>{
+const bound=x=>Math.max(0,Math.min(1,x)),ease=x=>bound(x)**2*(3-2*bound(x)),pulse=x=>Math.sin(Math.PI*bound(x))**2;
+const cache=new Map();
+function cloud(n,font,count){
+ const id=n+font+count;if(cache.has(id))return cache.get(id);
+ const c=document.createElement('canvas');c.width=144;c.height=160;
+ const g=c.getContext('2d',{willReadFrequently:true});g.font='112px '+font;g.textAlign='center';g.fillText(n,72,120);
+ const a=g.getImageData(0,0,144,160).data,points=[];
+ for(let j=0;j<a.length;j+=4)if(a[j+3]>118)points.push([(j/4%144-72)/112,(Math.floor(j/576)-120)/112]);
+ if(!points.length)throw Error('Missing numeral');
+ const result=[];
+ function split(arr,k,axis){
+  if(k===1||arr.length<2){const mean=arr.reduce((v,p)=>[v[0]+p[0]/arr.length,v[1]+p[1]/arr.length],[0,0]);while(k--)result.push(mean);return}
+  arr.sort((a,b)=>a[axis]-b[axis]);let m=arr.length>>1;
+  split(arr.slice(0,m),k/2,1-axis);split(arr.slice(m),k/2,1-axis)
+ }
+ split(points,count,1);cache.set(id,result);return result
+}
+function numeral(node,from,to,dispose){
+ node.textContent=to;
+ const ink=getComputedStyle(node).color,font=getComputedStyle(node).fontFamily,canvas=document.createElement('canvas');
+ canvas.width=320;canvas.height=400;canvas.setAttribute('aria-hidden','true');
+ const tone=Number(ink.match(/\d+/)?.[0]||17);const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.scale(160,160);ctx.translate(1,1.8);ctx.font='1px '+font;ctx.textAlign='center';
+ const glyph=(n,x,y,w,h,angle=0)=>{ctx.save();ctx.translate(x,y-.32);ctx.rotate(angle);ctx.scale(w/160,h/160);ctx.font='160px '+font;ctx.fillText(n,0,51.2);ctx.restore()};
+ let A,B;
+ A=cloud(from,font,512);B=cloud(to,font,512);
+ /* the line on which the numeral stands is measured, so the drawing begins and ends exactly on the text, in every font and at every size */
+ const mark=document.createElement('i');mark.style.cssText='display:inline-block;width:0;height:0';node.append(mark);
+ const em=parseFloat(getComputedStyle(node).fontSize),line=mark.getBoundingClientRect().bottom-node.getBoundingClientRect().top;mark.remove();
+ canvas.style.top=line/em-1.8+'em';
+ node.style.color='transparent';node.append(canvas);
+ dispose.push(()=>{node.style.color='';canvas.remove()});
+ return t=>{
+  ctx.clearRect(-1,-1.8,2,2.5);ctx.fillStyle=ink;
+  const u=bound((t-.13)/.60),jump=4*u*(1-u),squash=pulse(t/.2)+.85*pulse((t-.68)/.18),hop=pulse((t-.81)/.19);
+  const w=1+.17*squash-.06*jump,h=1-.21*squash+.08*hop,base=.32*(1-h)-.065*hop;
+  if(t<.13||t>.73){glyph(t<.13?from:to,0,base,w,h);return}
+  const round=ease(u/.37)-ease((u-.61)/.39);
+  if(round>.995){
+   const hit=pulse((u-.39)/.22);
+   ctx.beginPath();ctx.ellipse(0,-.19+.06*hit-.39*Math.abs(Math.sin(2*Math.PI*u)),.2*(1+.29*hit),.2*(1-.32*hit),0,0,Math.PI*2);ctx.fill();return
+  }
+  ctx.beginPath();
+  for(let i=0;i<A.length;i++){
+   const [x,y]=A[i],[X,Y]=B[i],z=ease((u-.15+.27*(.32+y))/.7);
+   let dx=x+(X-x)*z,dy=y+(Y-y)*z,r=.016;
+    const rad=Math.sqrt(i/512)*.19,ang=i*2.4,hit=pulse((u-.39)/.22);
+    dx=dx*(1-round)+round*Math.cos(ang)*rad*(1+.29*hit);
+    dy=dy*(1-round)+round*(-.19+.06*hit+Math.sin(ang)*rad*(1-.32*hit))-.39*Math.abs(Math.sin(2*Math.PI*u));
+   dx*=w;dy*=h;ctx.moveTo(dx+r,dy);ctx.arc(dx,dy,r,0,Math.PI*2)
+  }
+  ctx.fill();
+  if(round<.99){
+   const frame=ctx.getImageData(70,32,180,290),data=frame.data;
+   const temp=new Uint16Array(180*290);
+   for(let y=0;y<290;y++){
+    let sum=0;
+    for(let x=0;x<180;x++){const i=y*180+x;
+     if(x<176)sum+=data[4*(i+4)+3];if(x>=5)sum-=data[4*(i-5)+3];temp[i]=sum}
+   }
+   for(let x=0;x<180;x++){
+    let sum=0;
+    for(let y=0;y<290;y++){const i=y*180+x;
+     if(y<286)sum+=temp[i+720];if(y>=5)sum-=temp[i-900];
+     data[4*i]=data[4*i+1]=data[4*i+2]=tone;data[4*i+3]=(sum/81-110)*6+128}
+   }
+   ctx.putImageData(frame,70,32)
+  }
+ }
+}
+
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const active=new Map();
+ function stop(node){active.get(node)?.()}
+ function reset(){[...active.values()].forEach(f=>f())}
+ addEventListener('pagehide',reset);addEventListener('beforeprint',reset);reduced.addEventListener?.('change',reset);
+ /* sampling a numeral takes a few milliseconds, so this one and the next are sampled while the page is quiet */
+ function warm(node,n){setTimeout(()=>{(window.requestIdleCallback||(f=>f()))(()=>{try{if(reduced.matches||!node.getClientRects().length)return;const f=getComputedStyle(node).fontFamily;[n,n+1].forEach(k=>{if(k<10)cloud(k,f,512)})}catch{}})},900)}
+ function set(node,prefix,value,suffix,play=false,ms=590){
+  const text=prefix+value+suffix;
+  if(node.textContent===text&&play)return;
+  stop(node);
+  const prior=node.textContent,from=Number(prior.slice(prefix.length, prefix.length+1));
+  node.textContent=text;warm(node,value);
+  if(!play||prior!==prefix+from+suffix||Math.abs(value-from)!==1||value>9||reduced.matches||!node.getClientRects().length)return;
+  const slot=document.createElement('span'),dispose=[];
+  node.replaceChildren(prefix,slot,suffix);slot.className='am-count';
+  let id;
+  function done(){
+   cancelAnimationFrame(id);dispose.forEach(f=>f());active.delete(node);
+   if(slot.parentNode===node)node.textContent=text
+  }
+  active.set(node,done);
+  try{
+   const paint=numeral(slot,from,value,dispose);let start=null;      /* the time runs from the first picture, so a slow start skips nothing */
+   function frame(now){
+    if(start===null)start=now;
+    if(now-start>=ms||!slot.isConnected){done();return}
+    try{paint(bound((now-start)/ms));id=requestAnimationFrame(frame)}catch{done()}
+   }
+   paint(0);id=requestAnimationFrame(frame)
+  }catch{done()}
+ }
+ return {set,stop,reset}
+})();
 /* The red oval round a chosen answer, as in A Likely Story. It marks what the visitor
    chose and says nothing about right or wrong. The class "picked" takes the box of the button away and shows the oval.
    oval(button) puts it there. oval(button, true) also draws the line once, in 310ms, at the moment of the choice.
@@ -2313,19 +2468,23 @@ const mark=c=>'<svg class="'+c+'" viewBox="0 0 16 16" aria-hidden="true"><path d
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),body=document.body.classList;
 
 /* view: 'start', 0 to 6, or 'end'. ans and mine hold the answers and the visitor's own line. at() is the first step with no answer yet.
-   Going back never erases an answer. from is the row a visitor pressed on the last screen, so the page can return to it. */
-let view='start',ans=[],mine='',from=-1,busy=false,ready=0,before=0,depth=0;
+   Going back never erases an answer. draft is what stands in the box, so an unfinished line is there again after Back or another step (30 December
+   2026). from is the row a visitor pressed on the last screen, so the page can return to it. */
+let view='start',ans=[],mine='',draft='',from=-1,busy=false,ready=0,before=0,depth=0;
 const at=()=>{let i=0;while(i<N&&ans[i])i++;return i};
-/* Nothing is remembered. The answers are in the two variables above and nowhere else: this page never saves or reads anything in the
+/* Nothing is remembered. The answers are in the variables above and nowhere else: this page never saves or reads anything in the
    browser. fresh() empties them each time the first screen shows, so Start always begins a new test. RUN marks the entries that this visit
    makes in the browser's history. An entry from an older visit or an older version of the page is not followed. */
 let RUN=0;
 function fresh(){
-  RUN=Date.now()+'-'+Math.random();ans=[];mine='';from=-1;before=0;
-  $('line').value='';$('yours').textContent='';$('yoursby').textContent='';$('rows').textContent='';$('list').textContent='';$('where').textContent='';
+  RUN=Date.now()+'-'+Math.random();ans=[];mine=draft='';from=-1;before=0;
+  wipe();$('yours').textContent='';$('yoursby').textContent='';$('rows').textContent='';$('list').textContent='';$('where').textContent='';
   steps.forEach(s=>s.querySelectorAll('[data-a]').forEach(b=>{b.setAttribute('aria-pressed',false);b.classList.remove('picked')}));
   closeRows();
 }
+/* both boxes with the reader's words are emptied: the one on the page and the unseen copy of it. The copy is found in the page, because
+   the first start comes before the copy is made. */
+function wipe(){document.querySelectorAll('.line').forEach(b=>{b.value=''})}
 const pick=i=>Q[i].a.find(x=>x[0]===ans[i]);
 
 const btn=(data,label)=>'<button class="am-soft" type="button" '+data+'><span class="am-label">'+label+'</span></button>';
@@ -2349,20 +2508,21 @@ function tick(n,drawn){
     b.setAttribute('aria-pressed',me);if(me)oval(b,drawn);else b.classList.remove('picked');
   });
 }
-/* The side box. A done step is a button. The current one and the later ones are plain text. */
+/* The side box. A done step is a button with its name. The current one and the later ones show their number alone, and the name comes when the
+   answer lands beside it (Astra, 30 December 2026). A screen reader hears the name of the current one. */
 function drawList(n){
   const a=at();
   $('list').innerHTML=Q.map((q,i)=>{
     const name='<span class="w">'+q.name+'</span>';
-    if(i===n)return '<li class="now" aria-current="step"><span class="row"><span class="n">'+(i+1)+'</span>'+name+'</span></li>';
+    if(i===n)return '<li class="now" aria-current="step"><span class="row"><span class="n">'+(i+1)+'</span><span class="vh">'+q.name+'</span></span></li>';
     if(ans[i])return '<li class="done'+(a>before&&i===a-1?' just':'')+'"><button class="row" type="button" data-to="'+i+'"><span class="n">'+mark('')+'</span>'+name+'<span class="vh">, done, change this answer</span></button></li>';
     return '<li><span class="row"><span class="n">'+(i+1)+'</span><span class="vh">Not done yet</span></span></li>';
   }).join('');
   before=a;
 }
-function drawStep(n){
+function drawStep(n,moves){
   const a=at(),last=n===N-1;
-  $('where').textContent='Step '+(n+1)+' of '+N;
+  amCount.set($('where'),'Step ',n+1,' of '+N,moves);
   drawList(n);tick(n);
   steps.forEach((s,i)=>{s.classList.toggle('on',i===n);s.querySelectorAll('.am-over').forEach(b=>b.classList.remove('am-over'))});
   /* Back is on the left. Someone who came from the last screen has one way on, back to that screen.
@@ -2370,7 +2530,7 @@ function drawStep(n){
   $('back').hidden=a===N;
   $('on').hidden=!last&&!ans[n];
   $('on').firstElementChild.textContent=last?'See both lines':a<N?'Go on to step '+(a+1):'Back to what you found';
-  if(last){$('linenote').textContent=Q[n].p;$('line').value=mine;grow()}
+  if(last){$('linenote').textContent=Q[n].p;$('line').value=draft;grow()}
   (last&&matchMedia('(hover:hover)').matches?$('line'):$('q'+n)).focus({preventScroll:true});
 }
 /* The last screen. With no line of their own, the visitor's box has their answer to step 5. */
@@ -2381,16 +2541,18 @@ function drawEnd(){
   $('srcbrain').hidden=!['me','unsure'].includes(ans[5]);      /* a source is listed when a comment on the page uses it */
   $('rows').innerHTML=Q.map((q,i)=>{
     const p=pick(i);
-    return '<tr><th scope="row">'+q.name+'</th><td class="said">'+p[1]+'</td><td class="note">'+p[2]+'</td><td class="ch"><button class="plain" type="button" data-to="'+i+'">Change<span class="vh"> your answer: '+q.name+'</span></button></td></tr>';
+    return '<tr><th scope="row">'+q.name+'</th><td class="said">'+p[1]+'</td><td class="note">'+p[2]+'</td><td class="ch"><button class="plain" type="button" data-to="'+i+'"><span class="am-press">Change</span><span class="vh"> your answer: '+q.name+'</span></button></td></tr>';
   }).join('');
 }
-function show(v,push=true){
+/* files: this change comes from a first answer, so the numeral bounces and the answer flies to its number */
+function show(v,push=true,files=false){
+  const old=view,moves=files&&typeof old==='number'&&v===old+1&&v<N;endFlight();amCount.reset();
   const row=v==='end'?from:-1,run=typeof v==='number',done=v==='end';
   from=run&&at()===N?v:-1;
   view=v;busy=false;
   body.toggle('running',run);body.toggle('done',done);
   $('first').hidden=run||done;$('run').hidden=!run;$('found').hidden=!done;$('after').hidden=!done;
-  if(run)drawStep(v);else if(done)drawEnd();else fresh();
+  if(run)drawStep(v,moves);else if(done)drawEnd();else fresh();
   scrollTo(0,run&&innerHeight<=600?$('run').getBoundingClientRect().top+scrollY-6:0);keys();   /* a phone on its side: the question comes first */
   /* The second press of a slow double press does not answer the next question. */
   ready=performance.now()+300;still=spot;
@@ -2401,20 +2563,72 @@ function show(v,push=true){
     (b||$('foundh')).focus({preventScroll:true});
     if(b)b.closest('tr').scrollIntoView({block:'center'});
   }
+  if(moves)try{flight(old,v)}catch(e){endFlight()}
   if(push)try{history.pushState({v,d:depth+1,run:RUN},'');depth++}catch(e){}
 }
 const onward=()=>show(at()<N?at():'end');
 /* A press draws the oval in a third of a second, and the next question comes a moment later. */
 function answer(k){
   if(busy)return;busy=true;
-  const v=view,fresh=ans[v]!==k;ans[v]=k;tick(v,fresh);
-  setTimeout(()=>{if(busy&&view===v)onward()},fresh&&!calm.matches?480:200);
+  if(k==='kept'){mine=draft='';wipe()}      /* Keep it to myself: the words are gone */
+  const v=view,run=RUN,first=!ans[v],fresh=ans[v]!==k;ans[v]=k;tick(v,fresh);
+  setTimeout(()=>{if(busy&&view===v&&run===RUN)show(at()<N?at():'end',true,first)},fresh&&!calm.matches?480:200);
 }
+/* File the answer, by Astra (30 December 2026). After a first answer to steps 1 to 6 the chosen answer flies in its red oval to its number in the
+   list, the tick takes the number's place, and the name of the step comes beside it. The next question rises meanwhile. The real question is
+   on the page from the first moment. What moves are copies that nobody can press and no screen reader meets. A press, a letter, a scroll or a
+   change of the window ends the movement at once. The numbers are hers: 590 ms, together with the numeral. */
+const crate=$('steps').closest('.board');
+let scraps=[],flying=0;
+function endFlight(){cancelAnimationFrame(flying);flying=0;scraps.splice(0).reverse().forEach(f=>f())}
+function flight(old,n){
+  endFlight();if(calm.matches)return;
+  const region=$('steps'),film=document.createElement('div'),y0=scrollY,top=region.getBoundingClientRect().top-crate.getBoundingClientRect().top-crate.clientTop;
+  film.className='film';film.inert=true;film.setAttribute('aria-hidden','true');film.style.top=top+'px';if(top<2)film.style.borderRadius='12px';
+  const moved=()=>{if(Math.abs(scrollY-y0)>1)endFlight()};
+  addEventListener('scroll',moved,{passive:true});scraps.push(()=>removeEventListener('scroll',moved));
+  crate.append(film);scraps.push(()=>film.remove());
+  function sheet(i){
+    const el=document.createElement('div'),s=steps[i].cloneNode(true),box=s.querySelector('.line');
+    el.className='copysheet board-body';s.classList.add('on');if(box)box.value=$('line').value;
+    s.querySelectorAll('[id],[for],[data-a]').forEach(e=>['id','for','data-a'].forEach(k=>e.removeAttribute(k)));
+    s.querySelectorAll('.am-over,.am-held').forEach(e=>e.classList.remove('am-over','am-held'));s.querySelectorAll('.am-label,button').forEach(e=>e.removeAttribute('style'));
+    el.append(s);if(i<N-1){const rest=document.createElement('i');rest.hidden=true;el.append(rest)}      /* step 7 alone is laid out as the last one */
+    film.append(el);return el;
+  }
+  const a=sheet(old),b=sheet(n),chosen=a.querySelector('.picked'),spotN=$('list').children[old].querySelector('.n'),check=spotN.querySelector('svg'),name=spotN.parentNode.querySelector('.w');
+  const bound=x=>Math.max(0,Math.min(1,x)),smooth=x=>bound(x)**2*(3-2*bound(x)),bump=x=>Math.sin(Math.PI*bound(x))**2;
+  const place=(el,x,y,k=1,deg=0)=>el.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+deg+'deg) scale('+k+')';
+  let fly=null,number,from,goal;
+  if(chosen&&check){
+    const ring=chosen.querySelector('.oval'),label=chosen.querySelector('.am-label');
+    from=(ring||label).getBoundingClientRect();goal=spotN.getBoundingClientRect();
+    fly=document.createElement('div');fly.className='ticket';fly.setAttribute('aria-hidden','true');fly.textContent=label.textContent;
+    Object.assign(fly.style,{left:from.x+'px',top:from.y+'px',width:from.width+'px',height:from.height+'px'});
+    if(ring){const r=ring.cloneNode(true);r.removeAttribute('style');r.removeAttribute('class');fly.append(r)}
+    document.body.append(fly);chosen.style.opacity=0;
+    number=document.createElement('span');number.className='wasnumber';number.setAttribute('aria-hidden','true');number.textContent=old+1;spotN.append(number);
+    scraps.push(()=>{fly.remove();number.remove();name.removeAttribute('style');check.removeAttribute('style');spotN.removeAttribute('style')});
+  }
+  function draw(t){
+    const out=smooth(t/.43),p=smooth((t-.25)/.64);
+    a.style.opacity=1-out;place(a,0,-45*out,1-.045*out);b.style.opacity=p;place(b,0,65*(1-p)-7*bump((t-.65)/.34));
+    if(!fly)return;
+    const u=smooth(t/.78),r=1-(1-bound((t-.74)/.26))**3;
+    place(fly,(goal.x+goal.width/2-from.x-from.width/2)*u,(goal.y+goal.height/2-from.y-from.height/2)*u-48*bump(t/.78),1-.92*u,-7*bump(t/.78));fly.style.opacity=1-smooth((t-.64)/.15);
+    number.style.opacity=1-smooth((t-.58)/.14);check.style.opacity=smooth((t-.68)/.12);name.style.opacity=r;place(name,-6*(1-r),0);spotN.style.transform='scale('+(1+.35*bump((t-.65)/.35))+')';
+  }
+  let t0=null;
+  function next(now){if(t0===null)t0=now;const t=bound((now-t0)/590);if(t>=1){endFlight();return}draw(t);flying=requestAnimationFrame(next)}
+  draw(0);flying=requestAnimationFrame(next);
+}
+['resize','pagehide','beforeprint'].forEach(k=>addEventListener(k,endFlight));calm.addEventListener?.('change',endFlight);
+document.addEventListener('keydown',e=>{if(!e.repeat&&performance.now()>=ready)endFlight()},true);
 function line(){
   const v=$('line').value.replace(/\s+/g,' ').trim();
   if(!v&&ans[6]==='kept'){onward();return}
   if(!v){$('linenote').textContent='Your line is empty. Write a few words, or press Keep it to myself.';$('linenote').style.color='var(--ink)';$('line').focus();return}
-  if(busy)return;mine=v;ans[6]='line';onward();
+  if(busy)return;mine=draft=v;ans[6]='line';onward();
 }
 
 /* The pointer still rests on the board after a press, over a button of the next question. Until the pointer moves,
@@ -2428,33 +2642,48 @@ addEventListener('pointermove',e=>{
   const b=e.target.closest?.('.step .am-soft');if(b&&e.pointerType==='mouse')b.classList.add('am-over');
 },{capture:true,passive:true});
 
-/* The box grows with the line. Near the end, a count shows how many letters are left. */
+/* The box grows with the line. Near the end, a count shows how many letters are left. An unseen copy of the box is measured, so the box itself
+   never gets small for a moment: that made the page shorter, and Safari moved it (30 December 2026). */
+const copy=$('line').cloneNode();copy.removeAttribute('id');copy.removeAttribute('aria-describedby');copy.tabIndex=-1;copy.setAttribute('aria-hidden','true');copy.className='line copy';$('line').after(copy);
 function grow(){
   const l=$('line'),n=MAX-l.value.length;
-  l.style.maxHeight='';l.style.overflow='';l.style.height='auto';l.style.height=l.scrollHeight+2+'px';
+  copy.style.width=l.offsetWidth+'px';copy.value=l.value;
+  const h=Math.max(50,copy.scrollHeight+2)+'px',was=l.style.height;
+  if(h!==was)l.style.height=h;
   $('count').textContent=n<=25?n+' left':'';
-  keys();
+  return h!==was;
 }
 /* With the keyboard of a phone or a tablet up, the page scrolls so that the box, the white button and the black button
-   stand right above it. The page gets the height of the keyboard at its foot, so that there is room to scroll. */
+   stand right above it. The page gets the height of the keyboard at its foot, so that there is room to scroll. That room stays the same until the
+   visitor leaves the box: innerHeight can change to the height above the keyboard while one types, and with it the room came and went and
+   the page jumped. The page scrolls when the keyboard comes and when the box gets a new line, and only if a part of them is out of
+   sight. It never scrolls at a letter. (30 December 2026) */
 const vv=window.visualViewport,main=document.querySelector('main');
+/* tall: the height of the window with no keyboard. In the app the whole web view gets lower, and then the page needs no room at its foot. */
+let under=0,tall=0,broad=0;
 function keys(){
-  const l=$('line'),h=vv?vv.height*vv.scale:innerHeight,kb=innerHeight-h;
-  const up=view===N-1&&document.activeElement===l&&(kb>150||innerHeight<520&&matchMedia('(any-pointer:coarse)').matches);
+  const l=$('line'),h=vv?vv.height*vv.scale:innerHeight,full=Math.max(innerHeight,document.documentElement.clientHeight,LOW.el.offsetHeight),kb=full-h;
+  if(broad!==innerWidth){broad=innerWidth;tall=0}tall=Math.max(tall,full);
+  const up=view===N-1&&document.activeElement===l&&(tall-h>150||under>0||full<520&&matchMedia('(any-pointer:coarse)').matches);
   body.toggle('typing',up);
-  main.style.paddingBottom=up&&kb>150?kb+'px':'';
-  if(!up)return;
-  const y=e=>e.getBoundingClientRect(),end=y($('foot')).bottom,room=h-(end-y(l).bottom)-14;
-  if(y(l).height>room){l.style.maxHeight=Math.max(50,room)+'px';l.style.overflow='auto'}
-  scrollTo(0,scrollY+Math.min(y(l).top-6,y($('foot')).bottom+8-h)-(vv?vv.offsetTop:0));
+  under=up?Math.max(under,kb>150?kb:0):0;
+  main.style.paddingBottom=under?under+'px':'';
+  if(!up){l.style.maxHeight=l.style.overflow='';return}
+  const y=e=>e.getBoundingClientRect(),rest=y($('foot')).bottom-y(l).bottom,room=Math.max(50,Math.floor(h-rest-14)),need=parseFloat(l.style.height)>room;
+  l.style.maxHeight=need?room+'px':'';l.style.overflow=need?'auto':'';
+  /* All places are counted from the top of the page. In Safari scrollY and offsetTop do not go together once the keyboard is up, so a sum with both of
+     them put the page too high from the second line of text on (Duet, 30 December 2026). */
+  const down=e=>{let v=0;for(;e;e=e.offsetParent)v+=e.offsetTop;return v};
+  const top=down(l),end=down($('foot'))+$('foot').offsetHeight,now=vv?vv.pageTop:scrollY;
+  if(top-now<6||end+8-now>h)scrollTo(0,Math.max(0,Math.min(top-6,end+8-h)));
 }
-if(vv)vv.addEventListener('resize',()=>grow());
-addEventListener('resize',()=>grow());
+if(vv)vv.addEventListener('resize',()=>{grow();keys()});
+addEventListener('resize',()=>{grow();keys()});
 $('line').addEventListener('focus',()=>keys());
 /* A press on a button takes the focus from the box first. The page waits a moment, so that the button does not move away under the finger. */
 $('line').addEventListener('blur',()=>setTimeout(keys,300));
 /* The box is measured again when the text gets larger. */
-new ResizeObserver(()=>grow()).observe($('q6'));
+new ResizeObserver(()=>{if(grow())keys()}).observe($('q6'));
 
 fresh();
 try{history.replaceState({v:'start',d:0},'')}catch(e){}
@@ -2462,7 +2691,7 @@ try{history.replaceState({v:'start',d:0},'')}catch(e){}
    more when it returns. A browser that puts old words back into the box finds it emptied. */
 const again=()=>{depth=history.state&&history.state.d||0;show('start',false)};
 addEventListener('pagehide',()=>{if(view!=='start')again()});
-addEventListener('pageshow',e=>{if(e.persisted||view!=='start')again();$('line').value=''});
+addEventListener('pageshow',e=>{if(e.persisted||view!=='start')again();draft='';wipe()});
 /* The browser's own Back shows the last screen again, and Start over goes back to the first entry. A screen that is out of reach after Start over becomes the nearest one. */
 addEventListener('popstate',e=>{
   let v=e.state?e.state.v:'start';depth=e.state?e.state.d:0;
@@ -2474,7 +2703,7 @@ addEventListener('popstate',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('main button,#after button');if(!b||b.closest('[data-apx2-ui]'))return;const d=b.dataset;
   /* A double tap counts once. */
-  const now=performance.now();if(now<ready)return;ready=now+320;
+  const now=performance.now();if(now<ready)return;ready=now+320;endFlight();
   if('start' in d)show(0);
   else if('a' in d)answer(d.a);
   else if('to' in d)show(+d.to);
@@ -2483,11 +2712,11 @@ document.addEventListener('click',e=>{
   else if(b.id==='over'){fresh();if(depth)history.go(-depth);else show('start',false)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='line'){e.preventDefault();line()}});
-$('line').addEventListener('input',()=>{$('linenote').textContent=Q[N-1].p;$('linenote').style.color='';grow()});
+$('line').addEventListener('input',()=>{endFlight();$('linenote').textContent=Q[N-1].p;$('linenote').style.color='';draft=$('line').value;if(grow())keys()});
 </script>
 <script>
 /* On a phone the row of five slides sideways. It opens with this page's own card in the middle. */
-(function(){var o=document.querySelector(".five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
+(function(){var o=document.querySelector("#after .five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
 new ResizeObserver(function(){o.scrollLeft=h.parentNode.offsetLeft-o.offsetLeft-(o.clientWidth-h.offsetWidth)/2}).observe(o)})();
 </script>
 <!-- article-end js begin -->

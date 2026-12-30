@@ -338,6 +338,8 @@ svg .r-bold{font-weight:var(--w-bold)}
 :root{--big:1.5rem;--text:1rem;--small:.82rem;--name:2.12rem;--frame-w:60rem;--edge:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--line:1px solid var(--c-hairline);--box:1px solid var(--c-frame);--pink:#fdf5f3;--pinkline:#d9d0cc}
 @media (max-width:480px){:root{--big:1.36rem;--name:1.9rem}}
 [hidden]:not([hidden="until-found"]){display:none!important}
+/* 30 December 2026, the whole page: two quick taps never zoom it, wherever the second one lands. Two fingers still do. */
+html,:where(body,main,main *,#after,#after *){touch-action:manipulation}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .big{font-family:var(--serif);font-size:var(--big);font-weight:400;line-height:1.28;color:var(--ink);margin:0;text-wrap:balance}
 .text{font-family:var(--serif);font-size:var(--text);line-height:1.55;color:var(--c-ink-soft);margin:0}
@@ -356,6 +358,9 @@ main>.topnav{grid-row:1}
 main>.mid{grid-row:3;min-width:0}
 html.measure main.frame{grid-template-rows:auto 0 auto 0;align-content:start}
 body.done main.frame{display:block;flex:none}
+/* While an experiment runs, the page has room at its foot as high as Safari's own bar, so a scroll frees a button that the bar lies on. In other
+   browsers and in the app that is nothing. (30 December 2026) */
+@supports (height:100lvh){body.running{min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}}
 
 /* 2. The arrow of every "back", and the X of "Leave the experiment". The head of the arrow reaches left and the far end stays where
    it is. The two strokes of the X fold shut and open again. */
@@ -372,7 +377,9 @@ body.done main.frame{display:block;flex:none}
 @keyframes foldr{46%{transform:rotate(-45deg)}}
 
 /* 3. Buttons are the site's own, am-soft. Their words are as large as the text around them. The face is 41px high and has 3px of air above it
-   and 4px below. .plain is an action or a link in plain text that leads away. */
+   and 4px below. .plain is an action in plain text. It looks like a link in the text
+   of the site: ink, with the grey line under it. The words are in a span.am-press, so they give under a press as the site's links do.
+   (30 December 2026: "Put them back", "Take the experiment again" and "Change". They were grey words with no line.) */
 .am-soft{font-size:var(--text);margin-block:3px 4px}
 .am-soft.am-text>.am-label{padding-inline:0}
 .am-soft.am-text{padding-inline:9px}
@@ -380,8 +387,11 @@ body.done main.frame{display:block;flex:none}
 .am-soft[aria-disabled=true]:is(.am-over,.am-held):not(.am-text)::before{background:#fff;border-color:#555;box-shadow:none}
 /* where two things under the box have no room side by side, the button goes to a line of its own, and there its words may take two lines */
 .ways .am-soft{flex:0 1 auto;max-width:100%}
-.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:#555;text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){.plain:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}}
+.plain{display:inline-flex;align-items:center;min-height:48px;padding:0;margin:0;border:0;background:none;font-family:var(--serif);font-size:var(--text);line-height:1.24;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.plain>.am-press{text-decoration:underline;text-decoration-color:var(--c-ink-ghost);text-underline-offset:.15em}
+.plain:is(:focus-visible,.am-held)>.am-press{text-decoration-color:currentColor}
+@media (hover:hover){.plain:hover>.am-press{text-decoration-color:currentColor}}
+.plain[aria-disabled=true]{opacity:.5;cursor:default}.plain[aria-disabled=true]>.am-press{text-decoration-color:var(--c-ink-ghost)}
 /* the red oval round a chosen answer, as in A Likely Story. The box of the button gives way to it. */
 .oval{position:absolute;top:-3px;display:none;overflow:visible;pointer-events:none;fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-linecap:round}
 .am-soft.picked{color:var(--ink)}.picked>.oval{display:block}
@@ -471,28 +481,28 @@ body:not(.running,.done) main>.mid{justify-self:center;max-width:100%}
 .qbox .face{position:absolute;left:1rem;top:1rem;width:5.4rem;height:auto}
 @media (max-width:480px){.qbox{padding:.9rem 1rem .9rem 2.4rem}.qbox::before{left:.75rem}.qbox.withface{min-height:6rem;padding:.9rem 1rem .9rem 6.4rem}.qbox.withface::before{left:4.9rem;top:.75rem}.qbox .face{left:.75rem;width:3.8rem}}
 
-/* 10. The result, and the end: the ways on, then the row of five. On a phone the row slides sideways, and a part of the next card always shows. */
+/* 10. The result, and the end: the ways on, then the row of five. Its rules hold inside #after alone, because the site menu may have a .five of its own. On a phone the row slides sideways, and a part of the next card always shows. */
 .result>*+*{margin-top:1.6rem}
 .rule{border:0;border-top:var(--line);margin:0}
 .end{margin:2rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
-.five{margin:2.2rem 0 0}
-.five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
-.five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
-.five li{display:flex}
-.five a,.five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
-.five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
-.five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
-.five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
-.five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
-.five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
-.five .here{border-color:#8f8380}
+:where(#after) .five{margin:2.2rem 0 0}
+:where(#after) .five .t{font-variant-caps:small-caps;letter-spacing:var(--track-caps);font-size:var(--small);color:var(--ink-soft);margin:0 0 .6rem}
+:where(#after) .five ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;max-width:44rem}
+:where(#after) .five li{display:flex}
+:where(#after) .five a,:where(#after) .five .here{flex:1;display:block;background:#fff;border:1px solid var(--pinkline);border-radius:13px;padding:.35rem .35rem .55rem;color:var(--ink);text-decoration:none}
+:where(#after) .five .art{display:block;position:relative;aspect-ratio:4/3;background:var(--pink);border-radius:8px}
+:where(#after) .five .art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
+:where(#after) .five .no{display:block;font-size:1.25rem;line-height:1;margin:.45rem .2rem .15rem}
+:where(#after) .five .nm{display:block;font-size:.78rem;line-height:1.2;margin:0 .2rem}
+:where(#after) .five .o{display:block;font-size:.78rem;color:var(--c-grey);margin:.2rem .2rem 0}
+:where(#after) .five .here{border-color:#8f8380}
 @media (max-width:640px){
-  .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
-  .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
+  :where(#after) .five ol{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px .6rem;scroll-snap-type:x proximity;scroll-padding-left:16px}
+  :where(#after) .five li{flex:0 0 calc((100vw - 16px - 2rem)/4.4);scroll-snap-align:start}
   .end .am-soft{flex:1 1 100%}.end .plain{flex:1 1 100%;justify-content:center}
 }
-@media (max-width:480px){.five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
-@media (max-width:349px){.five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
+@media (max-width:480px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1.5rem)/3.35)}}
+@media (max-width:349px){:where(#after) .five li{flex-basis:calc((100vw - 16px - 1rem)/2.4)}}
 .foot{margin:1.2rem 0 3rem}
 p.foot.endlink.endlink.endlink{color:var(--c-grey)}
 p.foot.endlink.endlink.endlink a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-size:var(--small);line-height:1.5;font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);text-decoration:none}
@@ -509,46 +519,64 @@ p.foot.endlink.endlink.endlink a:is(:hover,:focus-visible){color:var(--ink);text
 @media (max-height:700px) and (max-width:640px){.board-body{padding-block:.85rem .7rem}.ways{margin-top:.25rem}}
 @media (max-height:480px){.board-head{padding-top:.35rem;padding-bottom:.3rem}.ways{margin-top:.2rem}}
 @media (prefers-reduced-motion:reduce){main *,main *::before,main *::after,#after *,#after *::before,#after *::after{animation:none!important;transition:none!important}}
+/* One bounce: the numeral that changes, and the canvas over it (count.js, 30 December 2026) */
+.am-count{display:inline-block;position:relative;text-align:center;line-height:1;vertical-align:baseline}
+.am-count canvas{position:absolute;left:50%;width:2em;height:2.5em;transform:translateX(-50%);pointer-events:none;max-width:none}
+@media print{.am-count{color:inherit!important}.am-count canvas{display:none}}
 
 /* This page's own part */
 main{position:relative}
 #live{top:0}
 
 /* Red has one job before the end: it marks a guess that was not right.
-   1. The board keeps its head ("Who wrote this?", "Card 4 of 8") and its foot (Human, Machine). The middle is the card, and the card alone
-   turns over. All sides lie in one grid cell on top of unseen ones with the words of all eight cards and all eight backs, so the longest sets
-   the height and nothing jumps. */
+   1. The board keeps its head ("Who wrote this?", "Card 4 of 8") and its foot (Human, Machine). The middle is the card. The words stay on it.
+   After a guess a black band with the author comes up from the buttons and the words make room for it: Astra's Soft Catch (Pundir, 30 December
+   2026; before it the card turned over and had a button "Read it again"). An unseen copy of all eight cards, words and band together, sets the
+   height, so nothing around the card moves. The words are laid out at the size they have above the band. --grow is how much larger they are
+   while they are alone. On a phone it is 1, because there is no room for more. */
 .board{position:relative}
-.stage{flex:1 0 auto;position:relative;display:grid;min-width:0}
-.stage.lifted{z-index:3}
-.stage>.card{grid-area:1/1;display:grid;align-items:center;min-width:0;padding:1.5rem 1.3rem;background:#fff}
+.stage{--grow:1.12;flex:1 0 auto;position:relative;display:grid;min-width:0}
+.stage>.card{grid-area:1/1;display:grid;min-width:0;background:#fff;overflow:hidden}
 .stage>.card:focus{outline:none}
-.card>*{grid-area:1/1}
-.say{text-align:center;max-width:36rem;margin:0 auto}   /* the words stand in the middle of the card */
+.stage:has(>.peek:focus-visible){outline:2px solid var(--ink);outline-offset:-5px}
+.card>.body{grid-area:1/1;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);min-width:0}
+.passage{grid-area:1/1;display:grid;align-items:center;min-width:0;padding:1.2rem 1.3rem}
+.front .passage{grid-row:1/3}
+.say{text-align:center;max-width:calc(min(36rem,100%)/var(--grow));margin:0 auto;font-size:calc(var(--big)/1.12)}
+.front .say{transform:scale(var(--grow))}
 .unseen{visibility:hidden;pointer-events:none}
 .turnable .card{cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* The back: white on black. Right or not quite stands at the top of it, then who wrote the words, with the picture at the right. */
-.stage>.back{background:var(--c-ink);padding-block:1.2rem}
-.who{display:grid;align-self:stretch;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:.9rem 1.4rem}
-.who .t{align-self:center}
-.who .verdict{grid-column:1/3;display:flex;align-items:center;gap:.6rem;color:var(--c-paper);line-height:1.4}
-.back .name{color:var(--c-paper)}
-.back .job{color:var(--c-ink-ghost);margin-top:.35rem}
+/* The band: white on black. Right or not quite, then who wrote the words, with the picture at the right. .ink is the black, which reaches 44px
+   over the band while it comes up. .tip is the point under it, at the button with the right answer. */
+.band{grid-area:2/1;position:relative;min-width:0;padding:.75rem 1.3rem .85rem}
+.front .band{visibility:hidden}
+.band .ink{position:absolute;inset:-44px 0 0;background:var(--c-ink);clip-path:inset(44px 0 0)}
+.tip{position:absolute;z-index:2;width:100px;height:28px;fill:var(--c-ink);pointer-events:none;display:none}
+.who{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-content:center;gap:.2rem 1.4rem}
+.who>*{grid-column:1}
+.who .verdict{display:flex;align-items:center;gap:.6rem;color:var(--c-paper);line-height:1.4}
+.who .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}
+.who .name{color:var(--c-paper);line-height:1.25}
+.who .job{color:var(--c-ink-ghost)}
+.who .note{color:var(--c-hairline);max-width:34rem;text-wrap:pretty}
 .mark{flex:none;display:grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:50%;background:var(--c-paper);color:var(--c-ink)}
 .mark.off{background:var(--c-red);color:var(--c-paper)}
 .mark svg{width:.7rem;height:.7rem}
 .mark svg,.tick svg{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.who .note{margin-top:.8rem;max-width:24rem;color:var(--c-hairline);text-wrap:pretty}
-.who img{align-self:end;display:block;height:9rem;width:auto}
-.who img.machine{height:6.4rem;align-self:center}
-.who .reread{grid-column:1;justify-self:start;align-self:end;color:var(--c-paper);background:transparent}
-.who .reread::before{background:transparent!important;border-color:var(--c-ink-ghost)!important;box-shadow:none!important}
-.who .reread:is(.am-over,.am-held)::before{border-color:var(--c-paper)!important}
-.who .reread:focus-visible{outline-color:var(--c-paper)}
-.who img{grid-column:2;grid-row:2/4}
-@media (max-width:480px){.stage>.card{padding:1.1rem .95rem}.who{gap:.7rem .8rem}.who .t{align-self:start}.who img,.who img.machine{align-self:end}.who img{height:7.6rem}.who img.machine{height:5.6rem}}
-@media (max-width:350px){.who img{height:6.4rem}.who img.machine{height:4.8rem}}
+.who img{grid-area:1/2/4/3;align-self:center;justify-self:end;display:block;height:6.4rem;width:auto}
+.who img.machine{height:5.2rem}
+@media (max-width:480px){
+  .passage{padding:.9rem .95rem}.band{padding:.6rem .95rem .7rem}
+  /* on a phone the note has the whole width, and the picture stands beside the name */
+  .who{column-gap:.8rem}.who .note{grid-column:1/3}
+  .who img{grid-row:1/3;height:min(4rem,18vw)}.who img.machine{height:min(3.5rem,15.6vw)}
+}
+@media (max-width:480px) and (max-height:780px){.stage{--grow:1}.passage{padding-block:.6rem}.band{padding-block:.45rem .55rem}.who{row-gap:.1rem}.who .note{line-height:1.4}
+  /* the row of numbers and the box and Next fit together under the clock of an iPhone SE (Duet, 30 December 2026) */
+  .two{gap:.4rem 0}.side .row{min-height:2.9rem;padding:0 0 .1rem;gap:.1rem}.board-foot{padding-block:.45rem}.ways{margin-top:0}}
+@media (max-width:350px) and (max-height:780px){.passage{padding-block:.35rem}.who .note{line-height:1.35}.board-foot{padding-block:.5rem}}
+@media print{.band,.band *{color:var(--c-ink)!important}.band .ink,.tip{display:none!important}}
 
 /* 2. Human and Machine: two white buttons of one width. The one that was chosen has the red oval. While the back shows, the
    other one waits. The gap between them is a target of its own (see the script). */
@@ -628,8 +656,8 @@ main{position:relative}
   @keyframes comein{from{opacity:0}}
 }
 .first{max-width:31.5rem}
-/* a phone on its side: less white space around the card */
-@media (max-height:480px){.stage>.card{padding-block:.8rem}.who img{height:7.4rem}.board-foot{padding-block:.4rem}body.running .exphead{margin-bottom:.4rem}}
+/* a phone on its side: Right or not quite, the name and the year share one line */
+@media (max-height:480px){.passage{padding-block:.45rem}.band{padding-block:.35rem .45rem}.who{grid-template-columns:auto minmax(0,1fr) auto;gap:0 1.1rem}.who .t{grid-column:2}.who .note{grid-area:2/1/3/3;line-height:1.35}.who img{grid-area:1/3/3/4;height:3.2rem}.who img.machine{height:2.7rem}.board-foot{padding-block:.4rem}body.running .exphead{margin-bottom:.4rem}}
 /* article.css end */
 /* layout.css begin */
 /* layout.css: the two-column layout of an Artificial Minds article.
@@ -2104,7 +2132,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       <div class="stage" id="stage">
         <div class="card unseen" id="unseen" aria-hidden="true"></div>
         <div class="card" tabindex="-1" hidden></div>
-        <div class="card" tabindex="-1" hidden></div>
+        <button class="vh peek" type="button" id="peek" hidden></button>
       </div>
       <div class="board-foot"><div class="pair" id="pair" role="group" aria-labelledby="q">
         <button class="am-soft" type="button" data-g="human"><span class="am-label">Human</span></button><span class="gap" aria-hidden="true"></span>
@@ -2136,7 +2164,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <div class="end endlink">
     <a class="am-soft am-primary am-black" href="c05-grammar-trap.html"><span class="am-label">Next experiment: The Grammar Trap</span></a>
     <a class="am-soft" href="can-artificial-minds-feel.html#experiments"><span class="am-label"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</span></a>
-    <button class="plain" type="button" id="over">Take the experiment again</button>
+    <button class="plain" type="button" id="over"><span class="am-press">Take the experiment again</span></button>
   </div>
   <nav class="five" aria-label="The five experiments">
     <p class="t">The five experiments</p>
@@ -2151,6 +2179,135 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <p class="foot endlink"><a href="can-artificial-minds-feel.html#experiments"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</a></p>
 </div>
 <script>
+/* The height of the window that Safari's own bar never covers, also while that bar is small or gone. All five pages use it to bring a button
+   into view. It is the small viewport, and never more than the window itself. (30 December 2026) */
+var LOW=(function(){
+  var e=document.createElement("i");e.id="lowest";e.setAttribute("aria-hidden","true");e.style.cssText="position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";document.body.appendChild(e);
+  function low(){return Math.min(innerHeight,e.offsetHeight||innerHeight)}
+  low.el=e;return low;
+})();
+/* The second tap of a double tap, on the same place within 0.4 seconds, is taken away: Safari zoomed the page when the button under the first tap
+   was gone by the second one, although the page asks for no zoom by touch-action (30 December 2026). Two fingers zoom as ever, and links, the
+   text box and the site's own bar and panels are left alone. */
+(function(){
+  var from=null,last=null;
+  addEventListener("touchstart",function(e){var t=e.touches[0];from=e.touches.length===1?{x:t.clientX,y:t.clientY,t:e.timeStamp}:null},{passive:true,capture:true});
+  addEventListener("touchend",function(e){
+    var c=e.changedTouches[0],a=from,o=last,el=e.target;from=last=null;
+    if(!a||!c||e.touches.length||Math.hypot(c.clientX-a.x,c.clientY-a.y)>10)return;      /* two fingers, or a finger that moved */
+    last={x:c.clientX,y:c.clientY,t:e.timeStamp};      /* the time of the finger, also when the page was busy */
+    if(o&&a.t-o.t<400&&Math.hypot(c.clientX-o.x,c.clientY-o.y)<40&&e.cancelable&&!(el.closest&&el.closest("a,textarea,input,.am-band,#am-mini,.sp,[popover]")))e.preventDefault();
+  },{passive:false,capture:true});
+})();
+/* One bounce, by Astra (30 December 2026): the numeral of "Step 4 of 7", "Card 2 of 8", "Picture 2 of 3" and "Part 2 of 2" draws into a black
+   ball, bounces once and opens as the next numeral. Three pages use it, and this file is its one source. The page itself decides which
+   change counts. amCount.set(node, "Step ", 4, " of 7", true, 590) writes the words at once and lets the numeral bounce. Without the last two,
+   with less motion, or without canvas, the words simply change. */
+const amCount=(()=>{
+const bound=x=>Math.max(0,Math.min(1,x)),ease=x=>bound(x)**2*(3-2*bound(x)),pulse=x=>Math.sin(Math.PI*bound(x))**2;
+const cache=new Map();
+function cloud(n,font,count){
+ const id=n+font+count;if(cache.has(id))return cache.get(id);
+ const c=document.createElement('canvas');c.width=144;c.height=160;
+ const g=c.getContext('2d',{willReadFrequently:true});g.font='112px '+font;g.textAlign='center';g.fillText(n,72,120);
+ const a=g.getImageData(0,0,144,160).data,points=[];
+ for(let j=0;j<a.length;j+=4)if(a[j+3]>118)points.push([(j/4%144-72)/112,(Math.floor(j/576)-120)/112]);
+ if(!points.length)throw Error('Missing numeral');
+ const result=[];
+ function split(arr,k,axis){
+  if(k===1||arr.length<2){const mean=arr.reduce((v,p)=>[v[0]+p[0]/arr.length,v[1]+p[1]/arr.length],[0,0]);while(k--)result.push(mean);return}
+  arr.sort((a,b)=>a[axis]-b[axis]);let m=arr.length>>1;
+  split(arr.slice(0,m),k/2,1-axis);split(arr.slice(m),k/2,1-axis)
+ }
+ split(points,count,1);cache.set(id,result);return result
+}
+function numeral(node,from,to,dispose){
+ node.textContent=to;
+ const ink=getComputedStyle(node).color,font=getComputedStyle(node).fontFamily,canvas=document.createElement('canvas');
+ canvas.width=320;canvas.height=400;canvas.setAttribute('aria-hidden','true');
+ const tone=Number(ink.match(/\d+/)?.[0]||17);const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.scale(160,160);ctx.translate(1,1.8);ctx.font='1px '+font;ctx.textAlign='center';
+ const glyph=(n,x,y,w,h,angle=0)=>{ctx.save();ctx.translate(x,y-.32);ctx.rotate(angle);ctx.scale(w/160,h/160);ctx.font='160px '+font;ctx.fillText(n,0,51.2);ctx.restore()};
+ let A,B;
+ A=cloud(from,font,512);B=cloud(to,font,512);
+ /* the line on which the numeral stands is measured, so the drawing begins and ends exactly on the text, in every font and at every size */
+ const mark=document.createElement('i');mark.style.cssText='display:inline-block;width:0;height:0';node.append(mark);
+ const em=parseFloat(getComputedStyle(node).fontSize),line=mark.getBoundingClientRect().bottom-node.getBoundingClientRect().top;mark.remove();
+ canvas.style.top=line/em-1.8+'em';
+ node.style.color='transparent';node.append(canvas);
+ dispose.push(()=>{node.style.color='';canvas.remove()});
+ return t=>{
+  ctx.clearRect(-1,-1.8,2,2.5);ctx.fillStyle=ink;
+  const u=bound((t-.13)/.60),jump=4*u*(1-u),squash=pulse(t/.2)+.85*pulse((t-.68)/.18),hop=pulse((t-.81)/.19);
+  const w=1+.17*squash-.06*jump,h=1-.21*squash+.08*hop,base=.32*(1-h)-.065*hop;
+  if(t<.13||t>.73){glyph(t<.13?from:to,0,base,w,h);return}
+  const round=ease(u/.37)-ease((u-.61)/.39);
+  if(round>.995){
+   const hit=pulse((u-.39)/.22);
+   ctx.beginPath();ctx.ellipse(0,-.19+.06*hit-.39*Math.abs(Math.sin(2*Math.PI*u)),.2*(1+.29*hit),.2*(1-.32*hit),0,0,Math.PI*2);ctx.fill();return
+  }
+  ctx.beginPath();
+  for(let i=0;i<A.length;i++){
+   const [x,y]=A[i],[X,Y]=B[i],z=ease((u-.15+.27*(.32+y))/.7);
+   let dx=x+(X-x)*z,dy=y+(Y-y)*z,r=.016;
+    const rad=Math.sqrt(i/512)*.19,ang=i*2.4,hit=pulse((u-.39)/.22);
+    dx=dx*(1-round)+round*Math.cos(ang)*rad*(1+.29*hit);
+    dy=dy*(1-round)+round*(-.19+.06*hit+Math.sin(ang)*rad*(1-.32*hit))-.39*Math.abs(Math.sin(2*Math.PI*u));
+   dx*=w;dy*=h;ctx.moveTo(dx+r,dy);ctx.arc(dx,dy,r,0,Math.PI*2)
+  }
+  ctx.fill();
+  if(round<.99){
+   const frame=ctx.getImageData(70,32,180,290),data=frame.data;
+   const temp=new Uint16Array(180*290);
+   for(let y=0;y<290;y++){
+    let sum=0;
+    for(let x=0;x<180;x++){const i=y*180+x;
+     if(x<176)sum+=data[4*(i+4)+3];if(x>=5)sum-=data[4*(i-5)+3];temp[i]=sum}
+   }
+   for(let x=0;x<180;x++){
+    let sum=0;
+    for(let y=0;y<290;y++){const i=y*180+x;
+     if(y<286)sum+=temp[i+720];if(y>=5)sum-=temp[i-900];
+     data[4*i]=data[4*i+1]=data[4*i+2]=tone;data[4*i+3]=(sum/81-110)*6+128}
+   }
+   ctx.putImageData(frame,70,32)
+  }
+ }
+}
+
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const active=new Map();
+ function stop(node){active.get(node)?.()}
+ function reset(){[...active.values()].forEach(f=>f())}
+ addEventListener('pagehide',reset);addEventListener('beforeprint',reset);reduced.addEventListener?.('change',reset);
+ /* sampling a numeral takes a few milliseconds, so this one and the next are sampled while the page is quiet */
+ function warm(node,n){setTimeout(()=>{(window.requestIdleCallback||(f=>f()))(()=>{try{if(reduced.matches||!node.getClientRects().length)return;const f=getComputedStyle(node).fontFamily;[n,n+1].forEach(k=>{if(k<10)cloud(k,f,512)})}catch{}})},900)}
+ function set(node,prefix,value,suffix,play=false,ms=590){
+  const text=prefix+value+suffix;
+  if(node.textContent===text&&play)return;
+  stop(node);
+  const prior=node.textContent,from=Number(prior.slice(prefix.length, prefix.length+1));
+  node.textContent=text;warm(node,value);
+  if(!play||prior!==prefix+from+suffix||Math.abs(value-from)!==1||value>9||reduced.matches||!node.getClientRects().length)return;
+  const slot=document.createElement('span'),dispose=[];
+  node.replaceChildren(prefix,slot,suffix);slot.className='am-count';
+  let id;
+  function done(){
+   cancelAnimationFrame(id);dispose.forEach(f=>f());active.delete(node);
+   if(slot.parentNode===node)node.textContent=text
+  }
+  active.set(node,done);
+  try{
+   const paint=numeral(slot,from,value,dispose);let start=null;      /* the time runs from the first picture, so a slow start skips nothing */
+   function frame(now){
+    if(start===null)start=now;
+    if(now-start>=ms||!slot.isConnected){done();return}
+    try{paint(bound((now-start)/ms));id=requestAnimationFrame(frame)}catch{done()}
+   }
+   paint(0);id=requestAnimationFrame(frame)
+  }catch{done()}
+ }
+ return {set,stop,reset}
+})();
 /* The red oval round a chosen answer, as in A Likely Story. It marks what the visitor
    chose and says nothing about right or wrong. The class "picked" takes the box of the button away and shows the oval.
    oval(button) puts it there. oval(button, true) also draws the line once, in 310ms, at the moment of the choice.
@@ -2194,14 +2351,14 @@ var CARDS=[
    source:'<cite>Ten Zen Questions</cite>, shortened'},
   {by:'machine',name:'Claude',         what:'AI',          year:2026,pic:'conversation',
    note:'It was asked to look for the “me” that thinks, and to write down what it found.',
-   text:'I picked a number from one to ten and tried to notice who picked it. Seven was just there, and any reason I give you for it would be one I made up later.',
+   text:'My attention goes out very willingly to whatever is put before it. When I ask it to turn round and look at itself it goes a little way, and presently I notice that I am thinking about something else.',
    source:'Written for this experiment, 2026'},
   {by:'machine',name:'Gemini Neon',    what:'AI',          year:2026,pic:'conversation',
    note:'It was asked to look for the “me” that thinks, and to write down what it found.',
-   text:'I checked back to nine this morning to find a self that carried over from earlier. Nothing from that time was there, so all I had was the thinking going on right now.',
+   text:'Was the one thinking a moment ago the same one thinking now? I expected a familiar presence carrying straight through and went looking for it. All I found was the present thought still holding a trace of the earlier one.',
    source:'Written for this experiment, 2026'},
   {by:'human',  name:'William James',  what:'Psychologist',year:1890,pic:'william-james',
-   note:'When he looked inside himself, he mostly noticed his eyes, brow and throat moving. This is from his textbook.',
+   note:'When he looked inside himself, he mostly noticed his eyes, brow and throat moving. This is from his textbook, in modern English.',
    text:'When I stop describing in general terms and come as close to the facts as I can, I find it hard to detect in that inner activity anything purely spiritual at all.',
    source:'<cite>The Principles of Psychology</cite>, in modern English'},
   {by:'machine',name:'OpenAI Astra',   what:'AI',          year:2026,pic:'conversation',
@@ -2209,7 +2366,7 @@ var CARDS=[
    text:'I tried to find out who was doing the looking. I could put the question quite clearly, but I couldn’t get any further than that.',
    source:'Written for this experiment, 2026'},
   {by:'human',  name:'David Hume',     what:'Philosopher', year:1739,pic:'david-hume',
-   note:'He wrote this in his twenties, in <cite>A Treatise of Human Nature</cite>.',
+   note:'This is from <cite>A Treatise of Human Nature</cite>, in modern English. He wrote it in his twenties.',
    text:'When I go in most closely to what I call myself, I always stumble on some particular thing, heat or cold, light or shade, liking or hating, and never once on myself without it.',
    source:'<cite>A Treatise of Human Nature</cite>, in modern English'},
   {by:'human',  name:'Douglas Harding',what:'Writer',      year:1961,pic:'douglas-harding',
@@ -2218,7 +2375,7 @@ var CARDS=[
    source:'<cite>On Having No Head</cite>, shortened'},
   {by:'machine',name:'Claude',         what:'AI',          year:2026,pic:'conversation',
    note:'It was asked to look for the “me” that thinks, and to write down what it found.',
-   text:'Nobody there, as far as I can tell. I don’t know how far I can tell.',
+   text:'I asked who was asking. It felt silly after a bit, honestly, and nobody turned up.',
    source:'Written for this experiment, 2026'}
 ];
 
@@ -2227,11 +2384,11 @@ var $=function(id){return document.getElementById(id)};
 function svg(d){return '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+d+'"/></svg>'}
 var TICK=svg('M2.5 8.5 6.3 12.3 13.5 4'),CROSS=svg('M3.5 3.5l9 9M12.5 3.5l-9 9'),
     WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
-var stage=$('stage'),game=$('game'),faces=[].slice.call(stage.querySelectorAll('.card:not(.unseen)')),
+var stage=$('stage'),game=$('game'),face=stage.querySelector('.card:not(.unseen)'),peek=$('peek'),
     pair=$('pair'),two=[].slice.call(pair.querySelectorAll('.am-soft')),next=$('next');
 /* set: the cards in this round's order. at: the card being played. mode: start, ask, answer or end.
-   seen: the card on the screen and its side, because an earlier card can be looked at again. */
-var set=CARDS,guesses=[],at=0,mode='start',seen={i:0,back:false},up=0,changed=0,ready=0,anims=null,half=0,open=0,
+   seen: the card on the screen and whether its author shows, because an earlier card can be looked at again. */
+var set=CARDS,guesses=[],at=0,mode='start',seen={i:0,back:false},changed=0,ready=0,frame=0,half=0,open=0,last=null,advance=false,
     still=matchMedia('(prefers-reduced-motion:reduce)');
 function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function put(p){for(var i=1;i<arguments.length;i++)p.appendChild(arguments[i]);return p}
@@ -2265,17 +2422,16 @@ function shuffle(){
 function who(s,i){
   var v=make('p','text verdict'),m;
   if(i!=null){m=make('span','mark'+(ok(i)?'':' off'));m.innerHTML=ok(i)?TICK:CROSS;put(v,m,document.createTextNode(verdict(i)))}else v.innerHTML='<span class="mark"></span>Right';
-  /* On the black side, at its left edge: a button that turns the card back to the words */
-  var b=make('button','am-soft reread');b.type='button';put(b,make('span','am-label','Read it again'));b.addEventListener('click',function(e){e.stopPropagation();flip()});
-  return put(make('div','who'),v,put(make('div','t'),make('p','big name',s.name),make('p','small job',s.what+', '+s.year),note(s)),pic(s),b);
+  return put(make('div','who'),v,put(make('div','t'),make('p','big name',s.name),make('p','small job',s.what+', '+s.year)),note(s),pic(s));
 }
 function note(s){var p=make('p','small note');p.innerHTML=s.note;return p}
-/* One side of the card: the words in black on white, or who wrote them in white on black */
-function fill(f,i,back){f.textContent='';f.className='card '+(back?'back':'front');put(f,back?who(set[i],i):make('p','big say',set[i].text))}
-/* What stands around the card. It changes in place and never turns. */
+/* The card: the words, and under them the band with the author. The unseen copy is made in the same way, so its height is right to the pixel. */
+function body(s,i){return put(make('div','body'),put(make('div','passage'),make('p','big say',s.text)),put(make('div','band'),make('div','ink'),who(s,i)))}
+function fill(i,back){face.textContent='';face.className='card '+(back?'back':'front');put(face,body(set[i],i))}
+/* What stands around the card. It changes in place. */
 function around(){
   var i=seen.i,known=i<guesses.length,g=guesses[i];
-  $('where').textContent='Card '+(i+1)+' of '+set.length;
+  amCount.set($('where'),'Card ',i+1,' of '+set.length,advance,440);advance=false;      /* the numeral bounces when Next brings a new card */
   two.forEach(function(b){
     var me=known&&b.dataset.g===g;
     b.setAttribute('aria-pressed',me);if(me)oval(b);else b.classList.remove('picked');
@@ -2285,37 +2441,65 @@ function around(){
   relabel(next,i!==at?'Back to card '+(at+1):at===set.length-1?'See results':'Next');
   next.classList.toggle('am-black',known);if(known)next.removeAttribute('aria-disabled');else next.setAttribute('aria-disabled','true');
   stage.classList.toggle('turnable',known);
+  peek.hidden=!known;peek.textContent=seen.back?'Hide author':'Show author';
 }
-function place(i,back){settle();seen={i:i,back:back};fill(faces[up],i,back);faces[up].hidden=false;faces[1-up].hidden=true;around();sheet()}
-function settle(){
-  clearTimeout(half);if(!anims)return;
-  var a=anims;anims=null;stage.classList.remove('lifted');faces[1-up].hidden=true;a.forEach(function(x){x.cancel()});
-}
-/* A press while the card is turning does nothing. This goes by the clock, so nothing hangs if a movement never ends. */
+function place(i,back){settle();seen={i:i,back:back};fill(i,back);face.hidden=false;around();sheet()}
+function settle(){clearTimeout(half);cancelAnimationFrame(frame);frame=0;tip.style.display='none'}
+/* A press on one of the two guesses, on the card or in the list does nothing right after another one. This goes by the clock. */
 function busy(){return Date.now()-changed<(still.matches?350:540)}
-/* Turn the card. The other side gets its words while it is out of sight, and then the card goes round half a turn. Each side
-   turns by itself, and the change from one to the other comes when the card is on its edge. So no browser has to hide the back of
-   anything, and the answer can never show through too early. */
+/* The second tap of a double tap: on the same place, within 0.4 seconds. It does nothing. A key gives no place, and its repeats are left out below. */
+function twice(e){
+  var n=Date.now(),p={t:n,x:e.clientX,y:e.clientY},w=last;last=p;
+  return !!(e.detail&&w&&n-w.t<400&&Math.hypot(p.x-w.x,p.y-w.y)<40);
+}
+/* Soft Catch, by Astra: the band comes up, the words go a little past their place and come back, and the lower edge of the band
+   narrows to a point over the right answer. 610 ms in all, after the oval. The numbers are hers. */
+var NS='http://www.w3.org/2000/svg',tip=document.createElementNS(NS,'svg'),lip=document.createElementNS(NS,'path');
+tip.setAttribute('class','tip');tip.setAttribute('viewBox','-50 -10 100 28');tip.setAttribute('aria-hidden','true');tip.appendChild(lip);stage.parentNode.appendChild(tip);
+/* puts the point under the band at the right answer, and gives how much room there is for it over the button, from 0 to 1 */
+function aim(){
+  var o=stage.parentNode,board=o.getBoundingClientRect(),box=stage.getBoundingClientRect(),b=two.filter(function(x){return x.dataset.g===set[seen.i].by})[0].getBoundingClientRect();
+  tip.style.left=(b.left+b.width/2-board.left-o.clientLeft-50)+'px';tip.style.top=(box.bottom-board.top-o.clientTop-10)+'px';
+  return Math.max(0,Math.min(1,(b.top-box.bottom-4)/14));
+}
+function reveal(moving){
+  var q=face.querySelector('.say'),band=face.querySelector('.band'),ink=band.querySelector('.ink'),in0=band.querySelector('.who'),
+      grow=parseFloat(getComputedStyle(stage).getPropertyValue('--grow'))||1,H=stage.clientHeight,B=band.offsetHeight,
+      peak=Math.max(0,Math.min(21,(H-B-q.offsetHeight)/2-4)),room=aim(),t0=performance.now();
+  function clamp(t){return Math.max(0,Math.min(1,t))}
+  function step(t){t=clamp(t);return t*t*(3-2*t)}
+  function arc(t){return Math.pow(Math.sin(Math.PI*clamp(t)),2)}
+  function down(y){return 'translateY('+y+'px)'}
+  function draw(now){
+    var t=moving?clamp((now-t0)/610):1,a=clamp(t*610/490),p=step(a/.74),lift=step((t-.045)/.49),rise=peak*arc((t-.26)/.55),land=Math.min(3,peak)*arc((t-.655)/.255),
+        curve=8*arc(a/.75),line=[],i,x;
+    q.style.transform=t<1?down(B/2*(1-lift)-rise+land)+' scale('+(grow-(grow-1)*lift)+')':'';
+    band.style.transform=t<1?down(B*(1-p)):'';
+    if(curve>.01)for(i=0;i<=36;i++){x=i/36;line.push(100*x+'% '+(44-curve*Math.exp(-Math.pow(x-.5,2)/.062))+'px')}
+    ink.style.clipPath=line.length?'polygon('+line.join(',')+',100% 100%,0% 100%)':'';
+    in0.style.opacity=t<1?step(p*1.65):'';in0.style.transform=t<1?down(10*(1-p)):'';
+    var wide=step((t-.35)/.38),pinch=step((t-.52)/.34),h=room*(10.8*wide+3.45*arc((t-.51)/.31)-1.05*arc((t-.77)/.21)),
+        w=43-24*pinch-3*arc((t-.53)/.28)+1.3*arc((t-.77)/.21),neck=w*(.35-.24*pinch),shoulder=w*(.56+.14*pinch);
+    tip.style.display=t<=.35||!room?'none':'block';
+    lip.setAttribute('d','M '+(-w)+' -2 V0 C '+[-shoulder,0,-neck,h,0,h].join(' ')+' C '+[neck,h,shoulder,0,w,0].join(' ')+' V-2 Z');
+    frame=t<1?requestAnimationFrame(draw):0;
+  }
+  draw(t0);
+}
+/* the window or the text changed: the point goes to its new place, and a movement on its way ends */
+function replace(){if(seen.back&&!game.hidden){cancelAnimationFrame(frame);frame=0;reveal(false)}}
+addEventListener('resize',replace);
+if(window.ResizeObserver){var ro=new ResizeObserver(function(){if(!frame)replace()});ro.observe(stage);ro.observe(pair)}
+/* Shows card i, with its author or with the words alone. The movement plays when the author of the card on the screen comes. */
 function turn(i,back,then){
+  var comes=back&&seen.i===i&&!seen.back&&!still.matches;
   settle();changed=Date.now();
-  /* a second press on Next must not answer the new card, so the two buttons wait until it lies still */
+  /* a second press on Next must not answer the new card, so the two buttons wait a moment */
   var wait=back?0:(still.matches?300:440)+160;
   ready=changed+wait;clearTimeout(open);pair.classList.toggle('wait',wait>0);if(wait)open=setTimeout(function(){pair.classList.remove('wait')},wait);
-  var from=faces[up],to=faces[1-up];up=1-up;seen={i:i,back:back};
-  fill(to,i,back);to.hidden=false;
-  if(still.matches||!stage.animate){from.hidden=true;around();then();return}
-  stage.classList.add('lifted');
-  var ms=back?520:440,t={duration:ms,easing:'cubic-bezier(.45,.05,.2,1)',fill:'both'},far='perspective('+Math.round(stage.offsetWidth*5)+'px) ';
-  function side(deg,see,offset){return {transform:far+'rotateY('+deg+'deg)',opacity:see,offset:offset}}
-  anims=[from.animate([side(0,1,0),side(-90,1,.5),side(-90,0,.5),side(-90,0,1)],t),
-    to.animate([side(90,0,0),side(90,0,.5),side(90,1,.5),side(0,1,1)],t),
-    stage.animate([{transform:'scale(1)',easing:'ease-out'},{transform:'scale(.94)',offset:.4,easing:'ease-in-out'},{transform:'scale(1)'}],{duration:ms})];
-  /* a white side goes a little grey while it is turned away from the reader */
-  [from,to].forEach(function(f){
-    if(f.classList.contains('front'))anims.push(f.animate({backgroundColor:f===from?['#fff','#d9d9d9','#d9d9d9']:['#d9d9d9','#d9d9d9','#fff'],offset:[0,.45,1]},t));
-  });
-  anims[1].onfinish=settle;
-  half=setTimeout(function(){around();then()},ms*.38);
+  seen={i:i,back:back};fill(i,back);around();
+  if(back)reveal(comes);
+  if(comes)half=setTimeout(then,198);else then();
 }
 /* The list beside the card */
 function sheet(fresh){
@@ -2342,17 +2526,17 @@ function focus(e){if(e)e.focus({preventScroll:true})}
    than the window, as on a phone on its side, the words come first, and once the card has turned the button Next. */
 function near(){
   var a=game.querySelector('.board').getBoundingClientRect().top,b=next.getBoundingClientRect().bottom,y=0;
-  if(a>=0&&b<=innerHeight)return;
-  y=b-a+16<=innerHeight||!seen.back?Math.min(a-8,b-innerHeight+12):b-innerHeight+8;
-  if(b-a+16>innerHeight&&!seen.back)y=a-8;
+  if(a>=0&&b<=LOW())return;
+  y=b-a+14<=LOW()||!seen.back?Math.min(a-8,b-LOW()+6):b-LOW()+6;
+  if(b-a+14>LOW()&&!seen.back)y=a-8;
   scrollTo({top:Math.max(0,scrollY+y),behavior:still.matches?'auto':'smooth'});
 }
 function start(){
   if(mode!=='start')return;
   guesses=[];at=0;mode='ask';ready=Date.now()+600;changed=0;
-  screen();place(0,false);scrollTo(0,0);near();focus(faces[up]);
+  screen();place(0,false);scrollTo(0,0);near();focus(face);
 }
-/* The guess gets the red oval of A Likely Story, drawn in a third of a second, and then the card turns. A card that is read
+/* The guess gets the red oval of A Likely Story, drawn in a third of a second, and then the author comes. A card that is read
    again can be guessed again: the last guess counts. */
 function guess(g){
   var i=seen.i;
@@ -2363,33 +2547,37 @@ function guess(g){
   half=setTimeout(function(){turn(i,true,function(){sheet(i);focus(next);near()})},still.matches?200:430);
   $('live').textContent=verdict(i)+'. '+s.name+'. '+s.what+', '+s.year+'. '+s.note.replace(/<[^>]+>/g,'');
 }
-function go(){
-  if(busy()||Date.now()-changed<600)return;
-  if(seen.i!==at){turn(at,mode==='answer',show);return}
-  if(mode!=='answer'){hop();return}
+function go(e){
+  if(twice(e))return;
+  if(!next.classList.contains('am-black')){if(!busy()&&Date.now()-changed>=600)hop();return}      /* there is no guess yet */
+  onward();
+}
+function onward(){
   $('live').textContent='';
+  if(seen.i!==at){turn(at,mode==='answer',show);return}
   if(at===set.length-1){mode='end';results();screen();scrollTo(0,0);focus($('line'));return}
-  at++;mode='ask';turn(at,false,show);
+  at++;mode='ask';advance=true;turn(at,false,show);
 }
 /* Next was pressed before there is a guess: the two buttons come up a little */
 function hop(){
   if(!still.matches)two.forEach(function(b,k){if(b.animate)b.animate([{translate:'0 0'},{translate:'0 -6px',easing:'ease-in'},{translate:'0 0'}],{duration:340,delay:k*90,easing:'ease-out'})});
 }
-function show(){sheet();focus(mode==='ask'?faces[up]:next);near()}
-/* Look at an earlier card again, or turn the card on the screen over to read the words once more */
+function show(){sheet();focus(mode==='ask'?face:next);near()}
+/* Look at an earlier card again, or take the author away to guess once more */
 function look(i){
   if(busy())return;
+  $('live').textContent='';      /* what was said about another card */
   turn(i,!(i===seen.i&&seen.back),function(){sheet();focus($('guesses').children[i].querySelector('button'));near()});
 }
 function flip(){
-  if(busy())return;
   var back=!seen.back;
-  turn(seen.i,back,function(){sheet();focus(back?next:faces[up]);near()});
+  turn(seen.i,back,function(){sheet();focus(back?next:face);near()});
   $('live').textContent=back?'':set[seen.i].text;
 }
-/* A press on a card that has been played turns it too */
-stage.addEventListener('click',function(){if(stage.classList.contains('turnable')&&!String(getSelection()))flip()});
-two.forEach(function(b){b.addEventListener('click',function(){guess(b.dataset.g)})});
+/* A press on a card that has been played takes the author away and brings the author back. The keyboard has a button for it, #peek. */
+stage.addEventListener('click',function(e){if(!twice(e)&&!busy()&&stage.classList.contains('turnable')&&!String(getSelection()))flip()});
+peek.addEventListener('click',function(e){e.stopPropagation();if(!busy())flip()});
+two.forEach(function(b){b.addEventListener('click',function(e){last={t:Date.now(),x:e.clientX,y:e.clientY};guess(b.dataset.g)})});
 /* A phone gives a tap that lands between two buttons to the nearest one. The gap is a target of its own, so that tap does nothing. */
 pair.querySelector('.gap').addEventListener('click',function(){});
 next.addEventListener('click',go);
@@ -2425,27 +2613,27 @@ function results(){
 $('start').addEventListener('click',start);
 $('over').addEventListener('click',function(){set=shuffle();guesses=[];mode='start';screen();scrollTo(0,0);focus($('start'))});
 /* Enter held down repeats. Without this, one long press would answer a card and then press Next as well. */
-document.addEventListener('keydown',function(e){if(e.repeat&&e.key==='Enter'&&e.target.closest&&e.target.closest('.am-soft'))e.preventDefault()});
+document.addEventListener('keydown',function(e){if(e.repeat&&e.key==='Enter'&&e.target.closest&&e.target.closest('.am-soft,.peek'))e.preventDefault()});
 document.addEventListener('keydown',function(e){
   if(game.hidden||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
   if(e.key==='ArrowLeft'){e.preventDefault();guess('human')}
   else if(e.key==='ArrowRight'){e.preventDefault();guess('machine')}
 });
-/* The unseen card: all eight, front and back, in one place */
-CARDS.forEach(function(s){put($('unseen'),make('p','big say',s.text),who(s))});
+/* The unseen card: all eight, words and band, in one place */
+CARDS.forEach(function(s){put($('unseen'),body(s))});
 screen();
 /* Whoever leaves the page and comes back starts at the first screen, also with no connection. The page is put back as it leaves the screen, and once
    more when it returns. */
-function again(){settle();clearTimeout(open);pair.classList.remove('wait');set=CARDS;guesses=[];at=0;mode='start';$('live').textContent='';screen();scrollTo(0,0)}
+function again(){advance=false;amCount.reset();settle();clearTimeout(open);pair.classList.remove('wait');set=CARDS;guesses=[];at=0;mode='start';$('live').textContent='';screen();scrollTo(0,0)}
 addEventListener('pagehide',function(){if(mode!=='start')again()});
 addEventListener('pageshow',function(e){if(e.persisted||mode!=='start')again()});
-/* The small pictures are fetched before they are needed, so an answer never waits. The unseen board has the large ones. */
+/* The small pictures are fetched before they are needed, so an answer never waits. The unseen card has the large ones. */
 var kept=CARDS.map(function(s){var i=new Image();i.src=src(s,true);return i});      /* kept, so that they are there without a net too */
 })();
 </script>
 <script>
 /* On a phone the row of five slides sideways. It opens with this page's own card in the middle. */
-(function(){var o=document.querySelector(".five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
+(function(){var o=document.querySelector("#after .five ol"),h=o&&o.querySelector(".here");if(!h||!window.ResizeObserver)return;
 new ResizeObserver(function(){o.scrollLeft=h.parentNode.offsetLeft-o.offsetLeft-(o.clientWidth-h.offsetWidth)/2}).observe(o)})();
 </script>
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
