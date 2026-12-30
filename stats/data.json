@@ -1,20 +1,14 @@
 {
-  "generated": "2026-12-29T20:04:45Z",
+  "generated": "2026-12-30T06:42:39Z",
   "totals": {
     "visitors_all": 751,
-    "visitors_30d": 461,
+    "visitors_30d": 457,
     "views_all": 1034,
     "visits_all": 429,
-    "views_30d": 667,
-    "visits_30d": 249
+    "views_30d": 663,
+    "visits_30d": 246
   },
   "daily": [
-    {
-      "day": "2026-10-01",
-      "views": 1,
-      "visits": 1,
-      "visitors": 1
-    },
     {
       "day": "2026-10-02",
       "views": 1,
@@ -548,6 +542,12 @@
       "views": 5,
       "visits": 4,
       "visitors": 5
+    },
+    {
+      "day": "2026-12-30",
+      "views": 0,
+      "visits": 0,
+      "visitors": 0
     }
   ],
   "monthly": [
@@ -631,15 +631,15 @@
       "views_all": 58,
       "visitors_all": 46,
       "views_30d": 34,
-      "visitors_30d": 24
+      "visitors_30d": 23
     },
     {
       "id": "AI-future-canon",
       "name": "AI Future Canon",
       "views_all": 38,
       "visitors_all": 28,
-      "views_30d": 16,
-      "visitors_30d": 10
+      "views_30d": 15,
+      "visitors_30d": 9
     },
     {
       "id": "feeding-an-ai-agent-the-facts",
@@ -647,7 +647,7 @@
       "views_all": 25,
       "visitors_all": 23,
       "views_30d": 13,
-      "visitors_30d": 12
+      "visitors_30d": 11
     },
     {
       "id": "folding-a-protein-folding-a-shirt",
@@ -662,7 +662,7 @@
       "name": "Same Camera, New Lens",
       "views_all": 17,
       "visitors_all": 12,
-      "views_30d": 17,
+      "views_30d": 16,
       "visitors_30d": 12
     },
     {
@@ -670,8 +670,8 @@
       "name": "Home",
       "views_all": 293,
       "visitors_all": 199,
-      "views_30d": 132,
-      "visitors_30d": 75
+      "views_30d": 130,
+      "visitors_30d": 74
     }
   ],
   "pages": [
@@ -933,7 +933,7 @@
         "visits": 1
       }
     ],
-    "no_source": 241,
-    "visits": 249
+    "no_source": 238,
+    "visits": 246
   }
 }
