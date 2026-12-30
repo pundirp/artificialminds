@@ -2482,7 +2482,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     release();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
-    if (!el || el.matches(NOT)) return;
+    if (!el || el.matches(NOT) || el.matches('.am-soft') || el.querySelector(':scope > .am-press')) return;   /* the site's button and a link whose words are .am-press have a press of their own (design-guide, 29 December 2026) */
     var named = el.matches(PRESS);
     if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
     /* a second press on a button still on its way back starts afresh */
@@ -6307,7 +6307,8 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    on(home,'contextmenu',taken);
    on(home,'dragstart',taken);
    on(home,'keydown',e=>{
-    if((e.key==='Enter'||(e.key===' '&&home.tagName==='BUTTON'))&&!e.repeat&&id===null){key=true;begin()}
+    /* not with Command held: a Mac never reports the end of such a key, and the logo would stay down (29 December 2026) */
+    if((e.key==='Enter'||(e.key===' '&&home.tagName==='BUTTON'))&&!e.repeat&&!e.metaKey&&id===null){key=true;begin()}
    });
    on(home,'keyup',e=>{if(key&&(e.key==='Enter'||e.key===' ')){key=false;release()}});
    on(home,'blur',()=>{if(key)reset()});

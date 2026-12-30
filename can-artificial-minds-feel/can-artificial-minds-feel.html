@@ -56,6 +56,183 @@
 -->
 <link rel="stylesheet" href="../design/fonts/fonts.css">
 <script>document.documentElement.className += ' js';</script>
+<!-- soft-press begin -->
+<style>
+:root{--am-px:calc(1rem/19)}
+@media (max-width:760px){:root{--am-px:calc(1rem/17.5)}}
+@media (max-width:430px){:root{--am-px:calc(1rem/17)}}
+/* The site's button: Astra's Soft Press. Every number comes from "button" in design-guide/tokens.json. The box of the button is its
+   face, and it never moves. Only the painted face and the words inside it move. --am-h is the height of the face, and the page sets
+   it. Corner, padding, letters and dip follow it, between the limits in tokens.json. --am-px is one of Astra's pixels in rem: the menu
+   tool writes it above for the root of this page, so everything here grows with a reader's larger text. */
+.am-soft {
+  --am-_px:var(--am-px,1px); --am-_h:var(--am-h,calc(41*var(--am-_px))); --am-_dip:clamp(1.2*var(--am-_px),var(--am-_h)*2.35/41,3.5*var(--am-_px));
+  box-sizing:border-box; display:inline-grid; place-items:center;
+  position:relative; isolation:isolate; vertical-align:middle;
+  min-height:var(--am-_h);
+  padding:0; border:0; border-radius:clamp(6*var(--am-_px),var(--am-_h)*8/41,10*var(--am-_px)); appearance:none;
+  background:transparent; box-shadow:none; color:#222; text-decoration:none;
+  font:400 max(13*var(--am-_px),var(--am-_h)*17/41)/1.24 var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
+  letter-spacing:normal; text-align:center; white-space:normal; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+.am-soft[hidden]{display:none}
+/* a button that is a link: what a page says about its links does not reach it */
+a.am-soft.am-soft:any-link{color:#222; text-decoration:none; border:0}
+a.am-soft.am-text:any-link{color:#555}
+a.am-soft.am-black:not(.am-text):any-link{color:#fff}
+.am-soft > .am-label {
+  display:block; box-sizing:border-box; max-width:100%;
+  padding:calc(clamp(4*var(--am-_px),var(--am-_h)*8.5/41,12*var(--am-_px)) + clamp(0*var(--am-_px),var(--am-_h)*.5/41,1*var(--am-_px))) clamp(10*var(--am-_px),var(--am-_h)*17/41,24*var(--am-_px)) calc(clamp(4*var(--am-_px),var(--am-_h)*8.5/41,12*var(--am-_px)) - clamp(0*var(--am-_px),var(--am-_h)*.5/41,1*var(--am-_px))); overflow-wrap:break-word; pointer-events:none;
+  transform:var(--am-label-motion,none);
+}
+.am-soft:not(.am-text)::before {
+  content:""; position:absolute; inset:0; border-radius:clamp(6*var(--am-_px),var(--am-_h)*8/41,10*var(--am-_px));
+  pointer-events:none; z-index:-1; background:#fff; border:1px solid #bcbcbc;
+  transform-origin:50% 85%; transform:var(--am-face-motion,none);
+}
+/* what a finger can hit: 44.5px high and wide at least. It is not painted and moves nothing. --am-gap is the space between buttons that stand
+   closer together than that; then each takes half of it. */
+.am-soft::after {
+  content:""; position:absolute; z-index:-1;
+  inset:calc(-1*clamp(0px,(44.5px - 100%)/2,var(--am-gap,44.5px)/2)) calc(-1*clamp(0px,(44.5px - 100%)/2,var(--am-gap,44.5px)/2));
+}
+.am-soft.am-primary::before{border-color:#555}
+/* no stronger than a page's own .am-soft.on::before, so a chosen answer keeps its look under a pointer */
+.am-soft:where(.am-over,.am-held):not(.am-text)::before {
+  background:#fdf5f3; border-color:#111; box-shadow:inset 0 0 0 .45px #111;
+}
+.am-soft.am-black:not(.am-text){color:#fff}
+.am-soft.am-black:not(.am-text)::before{background:#151515;border-color:#151515}
+.am-soft.am-black:is(.am-over,.am-held):not(.am-text)::before{background:#000;border-color:#000;box-shadow:none}
+/* under a mouse the white letters of a black button take a little more ink. No browser eases the width of a stroke, so a registered
+   length is eased and the stroke reads it. */
+@property --am-ink{syntax:"<length>";inherits:false;initial-value:0px}
+.am-soft.am-black:not(.am-text) > .am-label{-webkit-text-stroke:var(--am-ink) #fff;transition:--am-ink 150ms ease}
+.am-soft.am-black.am-over:not(.am-text) > .am-label{--am-ink:.48px}
+.am-soft.am-text{color:#555;background:transparent;box-shadow:none}
+.am-soft.am-text > .am-label{padding-inline:clamp(6*var(--am-_px),var(--am-_h)*9/41,12*var(--am-_px))}
+.am-soft.am-text:is(:hover,:focus-visible,.am-held) > .am-label {
+  color:#111;text-decoration:underline;text-underline-offset:4px;
+}
+.am-soft:focus-visible{outline:2px solid #111;outline-offset:2px}
+.am-soft:is(:disabled,[aria-disabled=true]){opacity:.5;cursor:default}
+@media(prefers-reduced-motion:reduce){
+  .am-soft.am-held{opacity:.68}
+  .am-soft > .am-label,.am-soft:not(.am-text)::before{transform:none}
+}
+@media(forced-colors:active){.am-soft:not(.am-text){outline:1px solid ButtonText}.am-soft:focus-visible{outline:3px solid Highlight}}
+/* a link or row that keeps its own look: put class am-press on the span around its words, and they give a little under a press */
+.am-press{display:inline-block;vertical-align:top;text-decoration:inherit;transform-origin:0 50%;transition:transform 280ms ease-out,opacity 280ms ease-out}
+.am-held .am-press{transform:scale(.9);transition-duration:30ms}
+@media(prefers-reduced-motion:reduce){.am-held .am-press{transform:none;opacity:.5}}
+</style>
+<script>
+/* How the site's button moves: Astra's Soft Press. Every number with a name comes from "button" in design-guide/tokens.json.
+   Visual feedback only. Clicks, focus, scrolling and navigation stay with the page. */
+(() => {
+  const installed=Symbol.for('artificial-minds.soft-press');
+  if(document[installed])return;
+  document[installed]=true;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const active=new Map(), pointers=new Map(), keys=new Map();
+  const soft=e=>e.target.closest?.('.am-soft:not(:disabled):not([aria-disabled=true])');
+  /* a link or a closed row whose words are in a span.am-press is held in the same way, and the CSS does the rest */
+  const row=e=>{const b=e.target.closest?.('a,button,summary');return b?.querySelector('.am-press')&&!b.matches('[aria-expanded=true],details[open]>summary')?b:null};
+  const find=e=>soft(e)||row(e);
+  const listen=(event,fn)=>window.addEventListener(event,fn,{passive:true,capture:true});
+  const mix=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t);
+  function spring(t,k){
+    if(t<=0)return 1;
+    if(t>=1)return 0;
+    if(t<.51)return mix(1,-k,smooth(t/.51));
+    if(t<.79)return mix(-k,k*.16,smooth((t-.51)/.28));
+    return mix(k*.16,0,smooth((t-.79)/.21));
+  }
+  function clear(b){
+    const s=active.get(b);
+    if(s)cancelAnimationFrame(s.frame);
+    active.delete(b);
+    b.classList.remove('am-held');
+    b.style.removeProperty('--am-face-motion');
+    b.style.removeProperty('--am-label-motion');
+    for(const m of [keys,pointers])for(const [k,v] of m)if(v===b)m.delete(k);
+  }
+  function tick(s,now){
+    const b=s.b;
+    if(!b.isConnected||b.matches(':disabled,[aria-disabled=true],[hidden]'))return clear(b);
+    const t=Math.max(0,now-s.start)/s.rate;
+    if(t<85){
+      s.p=mix(s.a,1,1-(1-t/85)**3);
+      s.q=mix(s.c,1,1-(1-t/85)**2);
+    }else if(s.held){s.p=s.q=1}
+    else{
+      const elapsed=(now-s.release)/s.rate;
+      if(elapsed>=271)return clear(b);
+      s.p=spring(elapsed/202,.19);
+      s.q=spring((elapsed-16)/255,.43);
+    }
+    b.classList.toggle('am-held',s.held||s.p>.32);
+    b.style.setProperty('--am-face-motion','scale('+(1-.012*s.p)+','+(1-.104*s.p)+')');
+    b.style.setProperty('--am-label-motion','translateY(calc(var(--am-_dip)*'+s.q+')) scale('+(1-.082*s.q)+','+(1-.099*s.q)+')');
+    s.frame=t<85||!s.held?requestAnimationFrame(n=>tick(s,n)):0;
+  }
+  function down(b){
+    const old=active.get(b);
+    if(old?.held)return;
+    if(old)cancelAnimationFrame(old.frame);
+    const s={b,held:true,start:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
+      a:Math.max(.18,old?.p||0),c:Math.max(.14,old?.q||0)};
+    active.set(b,s);b.classList.add('am-held');
+    if(!reduce.matches)tick(s,s.start);
+  }
+  function up(b,cancel=false){
+    const s=active.get(b);
+    if(!s?.held)return;
+    if(cancel||reduce.matches&&b.matches('.am-soft'))return clear(b);
+    if(reduce.matches){s.held=false;s.frame=0;setTimeout(()=>active.get(b)===s&&clear(b),85);return}
+    s.held=false;s.release=Math.max(s.start+85*s.rate,performance.now());
+    if(!s.frame)s.frame=requestAnimationFrame(n=>tick(s,n));
+  }
+  listen('pointerover',e=>{
+    const b=soft(e);if(b&&e.pointerType==='mouse')b.classList.add('am-over');
+  });
+  listen('pointerout',e=>{
+    const b=e.target.closest?.('.am-soft')||pointers.get(e.pointerId);
+    if(!b||b.contains(e.relatedTarget))return;
+    b.classList.remove('am-over');
+    if(pointers.get(e.pointerId)===b)up(b,true);
+  });
+  listen('pointerdown',e=>{
+    const b=find(e);if(!b||!e.isPrimary||e.button!==0)return;
+    pointers.set(e.pointerId,b);down(b);
+  });
+  for(const type of ['pointerup','pointercancel'])listen(type,e=>{
+    const b=pointers.get(e.pointerId);pointers.delete(e.pointerId);
+    if(b)up(b,type==='pointercancel');
+  });
+  /* the menu of a Control click or a long press, and the drag of a link: no end of the press may come after these */
+  for(const type of ['contextmenu','dragstart'])listen(type,()=>{for(const b of [...pointers.values()])up(b,true)});
+  listen('keydown',e=>{
+    /* a Mac never reports the end of a key that goes up while Command is down, so such a press ends here */
+    if(e.metaKey){for(const b of [...keys.values()])up(b,true);return}
+    const b=find(e);if(!b||e.repeat||!(e.key==='Enter'||(e.key===' '&&b.matches('button,summary'))))return;
+    keys.set(e.key,b);down(b);
+  });
+  listen('keyup',e=>{const b=keys.get(e.key);keys.delete(e.key);if(b)up(b)});
+  /* Enter has acted by then, so its press runs to the end, as on Share this article, where the panel takes the focus */
+  listen('focusout',e=>{for(const [k,b] of [...keys])if(b===e.target)up(b,k!=='Enter')});
+  function reset(){
+    for(const b of active.keys())clear(b);
+    document.querySelectorAll('.am-soft.am-over').forEach(b=>b.classList.remove('am-over'));
+    pointers.clear();keys.clear();
+  }
+  window.addEventListener('blur',reset);
+  listen('pagehide',reset);document.addEventListener('visibilitychange',reset);
+  reduce.addEventListener('change',reset);
+})();
+</script>
+<!-- soft-press end -->
 <style>
 :root{
   --serif: var(--family-house-text, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
@@ -1940,7 +2117,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     release();
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var el = target && target.closest && target.closest('a[href],label,input,select,textarea,' + PRESS);
-    if (!el || el.matches(NOT)) return;
+    if (!el || el.matches(NOT) || el.matches('.am-soft') || el.querySelector(':scope > .am-press')) return;   /* the site's button and a link whose words are .am-press have a press of their own (design-guide, 29 December 2026) */
     var named = el.matches(PRESS);
     if (!named && (el.tagName !== 'A' || !el.textContent.trim())) return;
     /* a second press on a button still on its way back starts afresh */
@@ -2600,7 +2777,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <!-- continue-reading end -->
   <footer class="leaf">
     <div class="col">
-      <p class="r-footer endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-t" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-a" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><svg class="sh-red" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><use href="#am-sh-tray"/><g class="sh-a"><use href="#am-sh-arrow"/></g></svg></span>Share this article</button><a class="sp-endmail" href="mailto:?subject=Can%20Artificial%20Minds%20Feel%3F%20Search%20Me.&amp;body=Is%20there%20anyone%20in%20there%3F%20The%20strange%20machinery%20of%20artificial%20minds%2C%20five%20experiments%20a%20reader%20can%20run%20on%20themselves%2C%20and%20why%20the%20question%20turns%20out%20to%20say%20more%20about%20humans%20than%20about%20machines.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fcan-artificial-minds-feel.html">Email this article</a></span><!-- site-menu end --></p>
+      <p class="r-footer endlink"><a href="../index.html" class="am-logo am-u am-tap" aria-label="Artificial Minds, the main site"><span class="am-ar" aria-hidden="true"><span class="am-ar-b"><img src="../img/icons/24/am-back-short.png" srcset="../img/icons/24/am-back-short.png 24w, ../img/icons/32/am-back-short.png 32w, ../img/icons/48/am-back-short.png 48w, ../img/icons/64/am-back-short.png 64w" sizes="16px" width="16" height="16" alt=""></span></span>&nbsp; Artificial Minds</a><!-- site-menu begin --><span class="sp-end"><button type="button" class="sp-endbtn" popovertarget="share-panel"><span class="sp-ic sp-ic-ft"><img class="am-ic" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-t" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><img class="am-ic sh-a" src="../img/icons/24/am-share.png" srcset="../img/icons/24/am-share.png 24w, ../img/icons/32/am-share.png 32w, ../img/icons/48/am-share.png 48w, ../img/icons/64/am-share.png 64w, ../img/icons/128/am-share.png 128w" sizes="17px" width="17" height="17" alt=""><svg class="sh-red" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><use href="#am-sh-tray"/><g class="sh-a"><use href="#am-sh-arrow"/></g></svg></span><span class="am-press">Share this article</span></button><a class="sp-endmail" href="mailto:?subject=Can%20Artificial%20Minds%20Feel%3F%20Search%20Me.&amp;body=Is%20there%20anyone%20in%20there%3F%20The%20strange%20machinery%20of%20artificial%20minds%2C%20five%20experiments%20a%20reader%20can%20run%20on%20themselves%2C%20and%20why%20the%20question%20turns%20out%20to%20say%20more%20about%20humans%20than%20about%20machines.%0D%0Ahttps%3A%2F%2Fartificial-minds.org%2Fcan-artificial-minds-feel%2Fcan-artificial-minds-feel.html">Email this article</a></span><!-- site-menu end --></p>
     </div>
   </footer>
 
@@ -2763,7 +2940,7 @@ M.parts.forEach(function(p,i){
   var hd=el('div'); hd.setAttribute('role','heading'); hd.setAttribute('aria-level','3');
   var b=el('button','apx2-rowbtn'); b.type='button';
   if(p.letter)b.appendChild(el('span','apx2-let',p.letter));
-  var tt=el('span','apx2-tt'); tt.appendChild(el('span','apx2-title',p.title)); if(p.desc)tt.appendChild(el('span','apx2-desc',p.desc));
+  var tt=el('span','apx2-tt'); tt.appendChild(el('span','apx2-title am-press',p.title)); if(p.desc)tt.appendChild(el('span','apx2-desc',p.desc));
   b.appendChild(tt); b.appendChild(el('span','apx2-x')); hd.appendChild(b); row.appendChild(hd);
   var bk=el('button','apx2-back apx2-caps','Back to the essay'); bk.type='button'; row.appendChild(bk); bk.addEventListener('click',function(){back(p)});
   M.place(row,p.H); p.H.parentNode.insertBefore(row,p.H); p.row=row; p.btn=b;
@@ -3242,7 +3419,8 @@ M.start();
    on(home,'contextmenu',taken);
    on(home,'dragstart',taken);
    on(home,'keydown',e=>{
-    if((e.key==='Enter'||(e.key===' '&&home.tagName==='BUTTON'))&&!e.repeat&&id===null){key=true;begin()}
+    /* not with Command held: a Mac never reports the end of such a key, and the logo would stay down (29 December 2026) */
+    if((e.key==='Enter'||(e.key===' '&&home.tagName==='BUTTON'))&&!e.repeat&&!e.metaKey&&id===null){key=true;begin()}
    });
    on(home,'keyup',e=>{if(key&&(e.key==='Enter'||e.key===' ')){key=false;release()}});
    on(home,'blur',()=>{if(key)reset()});
