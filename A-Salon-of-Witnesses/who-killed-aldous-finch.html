@@ -71,6 +71,7 @@
   font:400 max(13*var(--am-_px),var(--am-_h)*17/41)/1.24 var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
   letter-spacing:normal; text-align:center; white-space:normal; cursor:pointer;
   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;      /* a button that is held on a phone does not select its word (30 December 2026) */
 }
 .am-soft[hidden]{display:none}
 /* a button that is a link: what a page says about its links does not reach it */
@@ -154,16 +155,20 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     b.style.removeProperty('--am-label-motion');
     for(const m of [keys,pointers])for(const [k,v] of m)if(v===b)m.delete(k);
   }
+  const late=(s,now)=>Math.min(50,Math.max(0,now-s.last));
   function tick(s,now){
     const b=s.b;
     if(!b.isConnected||b.matches(':disabled,[aria-disabled=true],[hidden]'))return clear(b);
-    const t=Math.max(0,now-s.start)/s.rate;
+    /* The press goes by the pictures that are drawn, not by the time since the tap: while a page stands still, as when a long part
+       opens, one picture counts for 50 ms at most. Else the press was over before the first picture of it. */
+    s.clock+=late(s,now);s.last=Math.max(s.last,now);
+    const t=s.clock/s.rate;
     if(t<85){
       s.p=mix(s.a,1,1-(1-t/85)**3);
       s.q=mix(s.c,1,1-(1-t/85)**2);
     }else if(s.held){s.p=s.q=1}
     else{
-      const elapsed=(now-s.release)/s.rate;
+      const elapsed=(s.clock-s.release)/s.rate;
       if(elapsed>=271)return clear(b);
       s.p=spring(elapsed/202,.19);
       s.q=spring((elapsed-16)/255,.43);
@@ -177,17 +182,18 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     const old=active.get(b);
     if(old?.held)return;
     if(old)cancelAnimationFrame(old.frame);
-    const s={b,held:true,start:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
+    const s={b,held:true,clock:0,last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
       a:Math.max(.18,old?.p||0),c:Math.max(.14,old?.q||0)};
     active.set(b,s);b.classList.add('am-held');
-    if(!reduce.matches)tick(s,s.start);
+    if(!reduce.matches)tick(s,s.last);
   }
   function up(b,cancel=false){
     const s=active.get(b);
     if(!s?.held)return;
     if(cancel||reduce.matches&&b.matches('.am-soft'))return clear(b);
-    if(reduce.matches){s.held=false;s.frame=0;setTimeout(()=>active.get(b)===s&&clear(b),85);return}
-    s.held=false;s.release=Math.max(s.start+85*s.rate,performance.now());
+    if(reduce.matches){s.held=false;s.frame=requestAnimationFrame(()=>setTimeout(()=>active.get(b)===s&&clear(b),85));return}
+    const now=performance.now();if(!s.frame)s.last=now;
+    s.held=false;s.release=Math.max(85*s.rate,s.clock+late(s,now));
     if(!s.frame)s.frame=requestAnimationFrame(n=>tick(s,n));
   }
   listen('pointerover',e=>{

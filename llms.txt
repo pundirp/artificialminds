@@ -32,10 +32,10 @@ Every page is static HTML with its own styles and pictures. Where a question is 
 
 ## Experiments in Can Artificial Minds Feel? Search Me.
 
-- [The mirror search](https://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html): nine timed lines that ask a reader to look for the one doing the reading, in about ninety seconds.
-- [Human or Machine?](https://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html): ten sentences about looking inside for a self, five by people and five by an AI model, to sort one from the other.
+- [The mirror search](https://artificial-minds.org/can-artificial-minds-feel/c01-mirror-search.html): seven steps that ask a reader to look for the one doing the looking, in about two minutes.
+- [Human or Machine?](https://artificial-minds.org/can-artificial-minds-feel/c03-two-reports.html): eight short texts about looking inside for a self, four by people and four by three AI models, to sort one from the other.
 - [The Grammar Trap](https://artificial-minds.org/can-artificial-minds-feel/c05-grammar-trap.html): take the subject out of four English sentences and see whether anything described gets smaller.
-- [Where the light begins](https://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html): a column of ten things from an adult human to a stone, where the reader draws the line at which experience begins and then places artificial minds.
+- [Where the light begins](https://artificial-minds.org/can-artificial-minds-feel/c08-where-light-begins.html): a column of ten things from an adult human to a stone, where the reader draws the line where feeling ends and then places artificial minds.
 - [The Stitched Movie](https://artificial-minds.org/can-artificial-minds-feel/c09-stitched-movie.html): demonstrations of change blindness and the gaps in human vision, testing the claim that humans run without breaks and machines do not.
 
 ## Data and methods

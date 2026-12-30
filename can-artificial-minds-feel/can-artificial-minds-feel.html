@@ -75,6 +75,7 @@
   font:400 max(13*var(--am-_px),var(--am-_h)*17/41)/1.24 var(--serif,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif);
   letter-spacing:normal; text-align:center; white-space:normal; cursor:pointer;
   touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none;      /* a button that is held on a phone does not select its word (30 December 2026) */
 }
 .am-soft[hidden]{display:none}
 /* a button that is a link: what a page says about its links does not reach it */
@@ -158,16 +159,20 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     b.style.removeProperty('--am-label-motion');
     for(const m of [keys,pointers])for(const [k,v] of m)if(v===b)m.delete(k);
   }
+  const late=(s,now)=>Math.min(50,Math.max(0,now-s.last));
   function tick(s,now){
     const b=s.b;
     if(!b.isConnected||b.matches(':disabled,[aria-disabled=true],[hidden]'))return clear(b);
-    const t=Math.max(0,now-s.start)/s.rate;
+    /* The press goes by the pictures that are drawn, not by the time since the tap: while a page stands still, as when a long part
+       opens, one picture counts for 50 ms at most. Else the press was over before the first picture of it. */
+    s.clock+=late(s,now);s.last=Math.max(s.last,now);
+    const t=s.clock/s.rate;
     if(t<85){
       s.p=mix(s.a,1,1-(1-t/85)**3);
       s.q=mix(s.c,1,1-(1-t/85)**2);
     }else if(s.held){s.p=s.q=1}
     else{
-      const elapsed=(now-s.release)/s.rate;
+      const elapsed=(s.clock-s.release)/s.rate;
       if(elapsed>=271)return clear(b);
       s.p=spring(elapsed/202,.19);
       s.q=spring((elapsed-16)/255,.43);
@@ -181,17 +186,18 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     const old=active.get(b);
     if(old?.held)return;
     if(old)cancelAnimationFrame(old.frame);
-    const s={b,held:true,start:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
+    const s={b,held:true,clock:0,last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
       a:Math.max(.18,old?.p||0),c:Math.max(.14,old?.q||0)};
     active.set(b,s);b.classList.add('am-held');
-    if(!reduce.matches)tick(s,s.start);
+    if(!reduce.matches)tick(s,s.last);
   }
   function up(b,cancel=false){
     const s=active.get(b);
     if(!s?.held)return;
     if(cancel||reduce.matches&&b.matches('.am-soft'))return clear(b);
-    if(reduce.matches){s.held=false;s.frame=0;setTimeout(()=>active.get(b)===s&&clear(b),85);return}
-    s.held=false;s.release=Math.max(s.start+85*s.rate,performance.now());
+    if(reduce.matches){s.held=false;s.frame=requestAnimationFrame(()=>setTimeout(()=>active.get(b)===s&&clear(b),85));return}
+    const now=performance.now();if(!s.frame)s.last=now;
+    s.held=false;s.release=Math.max(85*s.rate,s.clock+late(s,now));
     if(!s.frame)s.frame=requestAnimationFrame(n=>tick(s,n));
   }
   listen('pointerover',e=>{
@@ -2506,7 +2512,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       <h4 class="r-apx-title exp-title">Four experiments a reader can run on themselves</h4>
       <p class="r-body">Each experiment takes a few minutes and runs in the browser. Together they test the argument of chapters one and two. The first searches for the watcher. The second sorts human reports from machine ones. The third takes the word I out of a sentence to see what is left. The fourth checks whether experience really runs unbroken. The rest of the essay assumes at least the first has been tried.</p>
       <div class="cards">
-        <a class="card" href="c01-mirror-search.html"><span class="c-art"><img src="sketch-01-mirror-search.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">1</span></span> <span class="t r-contents-entry">The Mirror Search</span> <span class="o r-fig-text">Try to catch the one doing the reading.</span></a>
+        <a class="card" href="c01-mirror-search.html"><span class="c-art"><img src="sketch-01-mirror-search.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">1</span></span> <span class="t r-contents-entry">The Mirror Search</span> <span class="o r-fig-text">Try to find the one doing the looking.</span></a>
         <a class="card" href="c03-two-reports.html"><span class="c-art"><img src="sketch-02-human-or-machine.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">2</span></span> <span class="t r-contents-entry">Human or Machine?</span> <span class="o r-fig-text">Guess who wrote each one.</span></a>
         <a class="card" href="c05-grammar-trap.html"><span class="c-art"><img src="sketch-03-grammar-trap.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">3</span></span> <span class="t r-contents-entry">The Grammar Trap</span> <span class="o r-fig-text">Take the word I out. See what is left.</span></a>
         <a class="card" href="c09-stitched-movie.html"><span class="c-art"><img src="sketch-04-stitched-movie-r10.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">4</span></span> <span class="t r-contents-entry">The Stitched Movie</span> <span class="o r-fig-text">Check whether experience really runs unbroken.</span></a>
@@ -2654,7 +2660,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       </div>
       <p class="r-body">This is the version that decides how anything gets treated. Not intelligence, which artificial minds clearly have some of, and not skill with words, which they have plenty of, but whether they can be harmed. The fifth experiment hands the reader exactly this decision, next to a record of the confident lines humans have drawn before. Experts later moved all four of those lines.</p>
       <div class="cards solo">
-        <a class="card" href="c08-where-light-begins.html"><span class="c-art"><img src="sketch-05-where-light-begins.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">5</span></span> <span class="t r-contents-entry">Where the Light Begins</span> <span class="o r-fig-text">Draw the line where feeling starts. Then place the artificial mind.</span></a>
+        <a class="card" href="c08-where-light-begins.html"><span class="c-art"><img src="sketch-05-where-light-begins.webp" alt="" loading="lazy" decoding="async"></span> <span class="no"><span class="no-word r-box-label">Experiment</span> <span class="no-n r-heading">5</span></span> <span class="t r-contents-entry">Where the Light Begins</span> <span class="o r-fig-text">Draw the line where feeling ends. Then draw one for artificial minds.</span></a>
       </div>
     </div>
   </section>
