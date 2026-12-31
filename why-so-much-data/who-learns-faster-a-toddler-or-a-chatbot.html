@@ -106,12 +106,12 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
 }
 .am-soft.am-black:not(.am-text){color:#fff}
 .am-soft.am-black:not(.am-text)::before{background:#151515;border-color:#151515}
-.am-soft.am-black:is(.am-over,.am-held):not(.am-text)::before{background:#000;border-color:#000;box-shadow:none}
+.am-soft.am-black:is(.am-over,.am-held):not(.am-text)::before{background:#3a3a3a;border-color:#3a3a3a;box-shadow:none}
 /* under a mouse the white letters of a black button take a little more ink. No browser eases the width of a stroke, so a registered
    length is eased and the stroke reads it. */
 @property --am-ink{syntax:"<length>";inherits:false;initial-value:0px}
 .am-soft.am-black:not(.am-text) > .am-label{-webkit-text-stroke:var(--am-ink) #fff;transition:--am-ink 150ms ease}
-.am-soft.am-black.am-over:not(.am-text) > .am-label{--am-ink:.48px}
+.am-soft.am-black.am-over:not(.am-text) > .am-label{--am-ink:.7px}
 .am-soft.am-text{color:#555;background:transparent;box-shadow:none}
 .am-soft.am-text > .am-label{padding-inline:clamp(6*var(--am-_px),var(--am-_h)*9/41,12*var(--am-_px))}
 .am-soft.am-text:is(:hover,:focus-visible,.am-held) > .am-label {
@@ -142,6 +142,8 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   /* a link or a closed row whose words are in a span.am-press is held in the same way, and the CSS does the rest */
   const row=e=>{const b=e.target.closest?.('a,button,summary');return b?.querySelector('.am-press')&&!b.matches('[aria-expanded=true],details[open]>summary')?b:null};
   const find=e=>soft(e)||row(e);
+  /* what is gone or changed right after its press: a button, and a link that asks for it with data-am-wait */
+  const acts=e=>e.target.closest?.('.am-soft,[data-am-wait]');
   const listen=(event,fn)=>window.addEventListener(event,fn,{passive:true,capture:true});
   const mix=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t);
   function spring(t,k){
@@ -187,7 +189,7 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     const old=active.get(b);
     if(old?.held)return;
     if(old)cancelAnimationFrame(old.frame);
-    const s={b,held:true,clock:0,last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
+    const s={b,held:true,clock:0,at:performance.now(),last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
       a:Math.max(.18,old?.p||0),c:Math.max(.14,old?.q||0)};
     active.set(b,s);b.classList.add('am-held');
     if(!reduce.matches)tick(s,s.last);
@@ -201,9 +203,16 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     s.held=false;s.release=Math.max(85*s.rate,s.clock+late(s,now));
     if(!s.frame)s.frame=requestAnimationFrame(n=>tick(s,n));
   }
-  listen('pointerover',e=>{
-    const b=soft(e);if(b&&e.pointerType==='mouse')b.classList.add('am-over');
-  });
+  /* also while the mouse moves on inside the button. A mouse that was there before the button could be used, or while another window was in front, got no
+     hover at all until it had left the button and come back (30 December 2026). */
+  /* One button at most is under the mouse. A button that goes away under a resting mouse sometimes gets no pointerout in Chrome's engine, and it kept its
+     hover when Back brought it on again. So the next move of the mouse, or the next key, takes the hover from a button that has lost it. */
+  let hot=null;
+  function point(b){
+    if(hot&&hot!==b)hot.classList.remove('am-over');
+    hot=b;if(b&&!b.classList.contains('am-over'))b.classList.add('am-over');
+  }
+  for(const type of ['pointerover','pointermove'])listen(type,e=>point(e.pointerType==='mouse'&&soft(e)||null));
   listen('pointerout',e=>{
     const b=e.target.closest?.('.am-soft')||pointers.get(e.pointerId);
     if(!b||b.contains(e.relatedTarget))return;
@@ -221,6 +230,7 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   /* the menu of a Control click or a long press, and the drag of a link: no end of the press may come after these */
   for(const type of ['contextmenu','dragstart'])listen(type,()=>{for(const b of [...pointers.values()])up(b,true)});
   listen('keydown',e=>{
+    if(hot&&!hot.matches(':hover'))point(null);
     /* a Mac never reports the end of a key that goes up while Command is down, so such a press ends here */
     if(e.metaKey){for(const b of [...keys.values()])up(b,true);return}
     const b=find(e);if(!b||e.repeat||!(e.key==='Enter'||(e.key===' '&&b.matches('button,summary'))))return;
@@ -229,6 +239,30 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   listen('keyup',e=>{const b=keys.get(e.key);keys.delete(e.key);if(b)up(b)});
   /* Enter has acted by then, so its press runs to the end, as on Share this article, where the panel takes the focus */
   listen('focusout',e=>{for(const [k,b] of [...keys])if(b===e.target)up(b,k!=='Enter')});
+  /* A press is always seen (the owner, 30 December 2026: "You don't know if you press the button or not"). Most buttons change the screen, and on a
+     quick click they were gone before the face was down. So a click waits until the way down has been drawn, 110 ms after the finger or the key
+     came down and 150 at most, and then it goes on as it was, with its place and its count. A longer press waits for nothing. Another press in
+     that time does nothing. With reduced motion, for a click that a script or a screen reader makes, and with Command, Control, Shift or Option
+     nothing waits. */
+  let waiting=null;
+  const again=new WeakSet();
+  window.addEventListener('click',e=>{
+    if(again.has(e)||!e.isTrusted)return;
+    const b=acts(e),s=b&&active.get(b);
+    if(!b)return;
+    if(waiting){e.preventDefault();e.stopImmediatePropagation();return}
+    if(!s||reduce.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||b.matches(':disabled,[aria-disabled=true]')||s.clock>=110||performance.now()-s.at>=150)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const at=e.target,copy=new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:e.detail,screenX:e.screenX,screenY:e.screenY,clientX:e.clientX,clientY:e.clientY});
+    const me=waiting={};
+    function go(){
+      if(waiting!==me)return;
+      waiting=null;again.add(copy);
+      if(at.isConnected&&!b.matches(':disabled,[aria-disabled=true]'))at.dispatchEvent(copy);
+    }
+    (function look(){if(waiting===me)s.clock>=110?go():requestAnimationFrame(look)})();
+    setTimeout(go,Math.max(0,s.at+150-performance.now()));
+  },{capture:true});
   function reset(){
     for(const b of active.keys())clear(b);
     document.querySelectorAll('.am-soft.am-over').forEach(b=>b.classList.remove('am-over'));

@@ -383,8 +383,10 @@
     box-shadow:0 2px 6px rgba(17,17,17,.22);transition:none}
   #measure.ongrip{cursor:grab}
   #measure.held{cursor:grabbing}
-  /* the band a finger can land on is 44px high, with the line in its middle. Nothing drawn moves. */
-  #measure::after{content:"";position:absolute;left:0;right:0;top:-6px;height:44px}
+  /* the band a finger can land on is 44px high, with the line in its middle. Nothing drawn moves. That is 11px over and under the grip,
+     and since 30 December 2026 it goes 11px past both ends as well, so the grip on the first or the last picture is caught as easily
+     from its outer side. */
+  #measure::after{content:"";position:absolute;left:-11px;right:-11px;top:-6px;height:44px}
   /* the picture under the finger, small, over the line. It is the gallery's own thumbnail, asked for when a finger gets
      there. Until it comes the card holds a tile in the picture's color. A file that fails leaves the number and the name under the
      line. The card is 68px wide and the line stops
@@ -2856,7 +2858,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     function ghostAt(clientX){
       /* a hand on the measure is a hand that no longer needs telling */
       taught();
-      var over = !scrubbing && onGrip(clientX, INSET), n = over ? cur + 1 : numberAt(clientX), w = G[n-1] || {}, x = placeOf(clientX);
+      var over = !scrubbing && takes(clientX, INSET), n = over ? cur + 1 : numberAt(clientX), w = G[n-1] || {}, x = placeOf(clientX);
       if(scrubbing){ meas.style.setProperty('--hold', x + 'px'); gripEnds(x); }
       meas.style.setProperty('--gat', scrubbing ? x + 'px' : pos(n));
       meas.classList.toggle('ongrip', over);
@@ -2869,44 +2871,63 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
     function ghostOff(){ meas.classList.remove('scrub', 'ongrip'); peekOff(); }
     /* is this point within so many px of the middle of the grip at rest? */
     function onGrip(clientX, reach){ return Math.abs(clientX - gripX()) <= reach; }
+    /* does a hand here take the grip as it stands? Past an end of the line there is nothing else to press, so the 11px there belong to it */
+    function takes(clientX, reach){
+      var r = meas.getBoundingClientRect();
+      return onGrip(clientX, clientX < r.left || clientX > r.right ? INSET + 11 : reach);
+    }
     function gripX(){ var r = meas.getBoundingClientRect(); return r.left + INSET + (r.width - 2 * INSET) * cur / Math.max(1, TOTAL - 1); }
-    /* the hand is off the grip. Without a release it goes back to the picture on show. */
+    /* the hand is off the grip. Where nothing was let go it goes back to the picture on show. */
     function letGo(){
       if(!scrubbing) return;
       scrubbing = false; grabbed = null; meas.classList.remove('held', 'finger'); gripEnds();
     }
     function goTo(n){ if(n - 1 === cur) return; cur = n - 1; paint(true); }
 
-    /* grabbed is the pointer that holds the grip, with its distance from the grip's middle */
+    /* grabbed is the pointer that holds the grip, with its distance from the grip's middle and the last place it was seen.
+       30 December 2026 (Pundir: "If I leave it there, it should stay there"): a drag ends when the button or the finger comes up, and
+       at nothing else. It used to end as well when the window lost the focus for a moment or the browser took the pointer from the
+       line. With the button still down the grip then stood where it had been, the line of a hovering pointer ran on without it, and a
+       release past an end of the line was a click on the ground, which closed the view. So the moves and the release are heard on the
+       window, wherever the pointer is. A mouse or a pen that comes back with no button down was let go outside the window, and one the browser
+       took away has no release at all: the grip stays at the last place it was seen. A finger that is taken away changes nothing. */
     var scrubbing = false, grabbed = null;
 
     meas.addEventListener('pointerdown', function(e){
-      if(scrubbing || e.button > 0) return;
+      if(e.button > 0 || (scrubbing && !e.isPrimary)) return;
       scrubbing = true;
-      grabbed = { id: e.pointerId, off: onGrip(e.clientX, e.pointerType === 'mouse' ? INSET : 22) ? gripX() - e.clientX : 0 };
+      grabbed = { id: e.pointerId, x: e.clientX, off: takes(e.clientX, e.pointerType === 'mouse' ? INSET : 22) ? gripX() - e.clientX : 0 };
       try { meas.setPointerCapture(e.pointerId); } catch(err){}
       meas.classList.add('held'); meas.classList.toggle('finger', e.pointerType === 'touch');
       taught(); ghostAt(e.clientX + grabbed.off); e.preventDefault();
     });
+    window.addEventListener('pointermove', function(e){
+      if(!scrubbing || e.pointerId !== grabbed.id) return;
+      if(e.pointerType !== 'touch' && !e.buttons){ putDown(); if(!meas.contains(e.target)) ghostOff(); return; }
+      grabbed.x = e.clientX; ghostAt(e.clientX + grabbed.off);
+    }, true);
     meas.addEventListener('pointermove', function(e){
-      if(scrubbing){ if(e.pointerId === grabbed.id) ghostAt(e.clientX + grabbed.off); return; }
-      if(e.pointerType === 'touch') return;
+      if(scrubbing || e.buttons || e.pointerType === 'touch') return; /* a button that is down is not hovering */
       ghostAt(e.clientX);
     });
-    meas.addEventListener('pointerup', function(e){
-      if(!scrubbing || e.pointerId !== grabbed.id) return;
-      var n = numberAt(e.clientX + grabbed.off);
+    function putDown(){
+      var n = numberAt(grabbed.x + grabbed.off), id = grabbed.id;
       /* the grip and its number are put in their new place first, since the picture follows a moment later */
       meas.style.setProperty('--at', pos(n)); tickN.textContent = String(n);
       goTo(n);
       letGo(); peekOff();
-      try { meas.releasePointerCapture(e.pointerId); } catch(err){}
-      if(e.pointerType === 'touch') ghostOff();
-    });
-    function measCancel(e){ if(scrubbing && e.pointerId === grabbed.id){ letGo(); ghostOff(); } }
-    meas.addEventListener('pointercancel', measCancel);
-    meas.addEventListener('lostpointercapture', measCancel);
-    window.addEventListener('blur', function(){ if(scrubbing){ letGo(); ghostOff(); } });
+      try { meas.releasePointerCapture(id); } catch(err){}
+    }
+    window.addEventListener('pointerup', function(e){
+      if(!scrubbing || e.pointerId !== grabbed.id) return;
+      grabbed.x = e.clientX; putDown();
+      if(e.pointerType === 'touch' || !meas.contains(e.target)) ghostOff();
+    }, true);
+    window.addEventListener('pointercancel', function(e){
+      if(!scrubbing || e.pointerId !== grabbed.id) return;
+      if(e.pointerType === 'touch') letGo(); else putDown();
+      ghostOff();
+    }, true);
     meas.addEventListener('pointerleave',  function(){ if(!scrubbing) ghostOff(); });
     meas.addEventListener('keydown', function(e){
       if(e.key === 'Home'){ e.preventDefault(); taught(); goTo(1); }
@@ -3264,12 +3285,22 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 
     /* a click on the bare ground closes. the picture, the controls and
        the foot are all inside the view, so a click on any of them is
-       never a close, and a click that ends a swipe is never a close. */
+       never a close, and a click that ends a swipe is never a close.
+       30 December 2026: only a press that begins and ends at one place on the ground closes. A press that began on the line at the
+       foot, or a mouse that moved more than 8px, is a drag, and one within 12px of that line was meant for it. */
+    var gdown = null;
+    window.addEventListener('pointerdown', function(e){ gdown = { x: e.clientX, y: e.clientY, finger: e.pointerType === 'touch', line: meas.contains(e.target) }; }, true);
+    function strayed(e){
+      var d = gdown, r = meas.getBoundingClientRect(); gdown = null;
+      return !!d && (d.line || (!d.finger && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) ||
+        (d.x > r.left - 12 && d.x < r.right + 12 && d.y > r.top - 12 && d.y < r.bottom + 12));
+    }
     box.addEventListener('click', function(e){
+      var off = strayed(e);
       if(Date.now() - swiped < 400) return;
       if(e.target.closest('#po')) return;
       if(noteOff()) return;
-      if(e.target.closest('button, #bclip, #app')) return;
+      if(off || e.target.closest('button, #bclip, #app')) return;
       closeBox();
     });
 

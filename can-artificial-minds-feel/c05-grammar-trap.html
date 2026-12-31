@@ -98,12 +98,12 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
 }
 .am-soft.am-black:not(.am-text){color:#fff}
 .am-soft.am-black:not(.am-text)::before{background:#151515;border-color:#151515}
-.am-soft.am-black:is(.am-over,.am-held):not(.am-text)::before{background:#000;border-color:#000;box-shadow:none}
+.am-soft.am-black:is(.am-over,.am-held):not(.am-text)::before{background:#3a3a3a;border-color:#3a3a3a;box-shadow:none}
 /* under a mouse the white letters of a black button take a little more ink. No browser eases the width of a stroke, so a registered
    length is eased and the stroke reads it. */
 @property --am-ink{syntax:"<length>";inherits:false;initial-value:0px}
 .am-soft.am-black:not(.am-text) > .am-label{-webkit-text-stroke:var(--am-ink) #fff;transition:--am-ink 150ms ease}
-.am-soft.am-black.am-over:not(.am-text) > .am-label{--am-ink:.48px}
+.am-soft.am-black.am-over:not(.am-text) > .am-label{--am-ink:.7px}
 .am-soft.am-text{color:#555;background:transparent;box-shadow:none}
 .am-soft.am-text > .am-label{padding-inline:clamp(6*var(--am-_px),var(--am-_h)*9/41,12*var(--am-_px))}
 .am-soft.am-text:is(:hover,:focus-visible,.am-held) > .am-label {
@@ -134,6 +134,8 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   /* a link or a closed row whose words are in a span.am-press is held in the same way, and the CSS does the rest */
   const row=e=>{const b=e.target.closest?.('a,button,summary');return b?.querySelector('.am-press')&&!b.matches('[aria-expanded=true],details[open]>summary')?b:null};
   const find=e=>soft(e)||row(e);
+  /* what is gone or changed right after its press: a button, and a link that asks for it with data-am-wait */
+  const acts=e=>e.target.closest?.('.am-soft,[data-am-wait]');
   const listen=(event,fn)=>window.addEventListener(event,fn,{passive:true,capture:true});
   const mix=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t);
   function spring(t,k){
@@ -179,7 +181,7 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     const old=active.get(b);
     if(old?.held)return;
     if(old)cancelAnimationFrame(old.frame);
-    const s={b,held:true,clock:0,last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
+    const s={b,held:true,clock:0,at:performance.now(),last:performance.now(),rate:b.hasAttribute('data-am-slow')?4:1,
       a:Math.max(.18,old?.p||0),c:Math.max(.14,old?.q||0)};
     active.set(b,s);b.classList.add('am-held');
     if(!reduce.matches)tick(s,s.last);
@@ -193,9 +195,16 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
     s.held=false;s.release=Math.max(85*s.rate,s.clock+late(s,now));
     if(!s.frame)s.frame=requestAnimationFrame(n=>tick(s,n));
   }
-  listen('pointerover',e=>{
-    const b=soft(e);if(b&&e.pointerType==='mouse')b.classList.add('am-over');
-  });
+  /* also while the mouse moves on inside the button. A mouse that was there before the button could be used, or while another window was in front, got no
+     hover at all until it had left the button and come back (30 December 2026). */
+  /* One button at most is under the mouse. A button that goes away under a resting mouse sometimes gets no pointerout in Chrome's engine, and it kept its
+     hover when Back brought it on again. So the next move of the mouse, or the next key, takes the hover from a button that has lost it. */
+  let hot=null;
+  function point(b){
+    if(hot&&hot!==b)hot.classList.remove('am-over');
+    hot=b;if(b&&!b.classList.contains('am-over'))b.classList.add('am-over');
+  }
+  for(const type of ['pointerover','pointermove'])listen(type,e=>point(e.pointerType==='mouse'&&soft(e)||null));
   listen('pointerout',e=>{
     const b=e.target.closest?.('.am-soft')||pointers.get(e.pointerId);
     if(!b||b.contains(e.relatedTarget))return;
@@ -213,6 +222,7 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   /* the menu of a Control click or a long press, and the drag of a link: no end of the press may come after these */
   for(const type of ['contextmenu','dragstart'])listen(type,()=>{for(const b of [...pointers.values()])up(b,true)});
   listen('keydown',e=>{
+    if(hot&&!hot.matches(':hover'))point(null);
     /* a Mac never reports the end of a key that goes up while Command is down, so such a press ends here */
     if(e.metaKey){for(const b of [...keys.values()])up(b,true);return}
     const b=find(e);if(!b||e.repeat||!(e.key==='Enter'||(e.key===' '&&b.matches('button,summary'))))return;
@@ -221,6 +231,30 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   listen('keyup',e=>{const b=keys.get(e.key);keys.delete(e.key);if(b)up(b)});
   /* Enter has acted by then, so its press runs to the end, as on Share this article, where the panel takes the focus */
   listen('focusout',e=>{for(const [k,b] of [...keys])if(b===e.target)up(b,k!=='Enter')});
+  /* A press is always seen (the owner, 30 December 2026: "You don't know if you press the button or not"). Most buttons change the screen, and on a
+     quick click they were gone before the face was down. So a click waits until the way down has been drawn, 110 ms after the finger or the key
+     came down and 150 at most, and then it goes on as it was, with its place and its count. A longer press waits for nothing. Another press in
+     that time does nothing. With reduced motion, for a click that a script or a screen reader makes, and with Command, Control, Shift or Option
+     nothing waits. */
+  let waiting=null;
+  const again=new WeakSet();
+  window.addEventListener('click',e=>{
+    if(again.has(e)||!e.isTrusted)return;
+    const b=acts(e),s=b&&active.get(b);
+    if(!b)return;
+    if(waiting){e.preventDefault();e.stopImmediatePropagation();return}
+    if(!s||reduce.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||b.matches(':disabled,[aria-disabled=true]')||s.clock>=110||performance.now()-s.at>=150)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const at=e.target,copy=new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,detail:e.detail,screenX:e.screenX,screenY:e.screenY,clientX:e.clientX,clientY:e.clientY});
+    const me=waiting={};
+    function go(){
+      if(waiting!==me)return;
+      waiting=null;again.add(copy);
+      if(at.isConnected&&!b.matches(':disabled,[aria-disabled=true]'))at.dispatchEvent(copy);
+    }
+    (function look(){if(waiting===me)s.clock>=110?go():requestAnimationFrame(look)})();
+    setTimeout(go,Math.max(0,s.at+150-performance.now()));
+  },{capture:true});
   function reset(){
     for(const b of active.keys())clear(b);
     document.querySelectorAll('.am-soft.am-over').forEach(b=>b.classList.remove('am-over'));
@@ -399,7 +433,10 @@ body.done main.frame{display:block;flex:none}
 .plain>.am-press{text-decoration:underline;text-decoration-color:var(--c-ink-ghost);text-underline-offset:.15em}
 .plain:is(:focus-visible,.am-held)>.am-press{text-decoration-color:currentColor}
 @media (hover:hover){.plain:hover>.am-press{text-decoration-color:currentColor}}
-.plain[aria-disabled=true]{opacity:.5;cursor:default}.plain[aria-disabled=true]>.am-press{text-decoration-color:var(--c-ink-ghost)}
+/* No greyed-out buttons (Pundir, 30 December 2026: "Don't show them. Keep it clean and minimal."). A way on that cannot be used yet is not there, for
+   nobody: visibility takes it from the finger, the keyboard and the screen reader too. Its place stays free, so nothing moves when it comes. */
+.ways>*{transition:opacity .16s ease-out}
+.ways>[aria-disabled=true],.acts>.spent{visibility:hidden;opacity:0;transition:none}
 /* the red oval round a chosen answer, as in A Likely Story. The box of the button gives way to it. */
 .oval{position:absolute;top:-3px;display:none;overflow:visible;pointer-events:none;fill:none;stroke:var(--c-red);stroke-width:1.8;stroke-linecap:round}
 .am-soft.picked{color:var(--ink)}.picked>.oval{display:block}
@@ -553,7 +590,6 @@ main p{text-wrap:pretty}
 @media (max-width:799px){main.frame{grid-template-rows:auto 0 auto 1fr}}      /* the box grows downward, so a word that was tapped stays where it is */
 @media (prefers-reduced-motion:reduce){.part0,.part0>div{transition:none!important}}
 /* The black button was pressed too early: the words that are still in their sentences come up a little */
-.sent .tile.hop{background:var(--pink)}
 @media (max-width:799px){
   main.frame{grid-template-rows:auto 0 auto 1fr}      /* the box grows downward, so a word that was tapped stays where it is */
   .head>.sum{display:none}.all .head>#intro{opacity:1;visibility:visible}
@@ -2216,7 +2252,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   <div class="end endlink">
     <a class="am-soft am-primary am-black" href="c09-stitched-movie.html"><span class="am-label">Next experiment: The Stitched Movie</span></a>
     <a class="am-soft" href="can-artificial-minds-feel.html#experiments"><span class="am-label"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path class="sh" d="M13.2 8H3.4"/><path class="hd" d="M7.4 3.7 3.1 8l4.3 4.3"/></svg>Back to the essay</span></a>
-    <button class="plain" type="button" id="over"><span class="am-press">Take the experiment again</span></button>
+    <button class="plain" type="button" id="over" data-am-wait><span class="am-press">Take the experiment again</span></button>
   </div>
   <nav class="five" aria-label="The five experiments">
     <p class="t">The five experiments</p>
@@ -2355,7 +2391,7 @@ var LOW=(function(){
     if(full)putback=false;
     if(n){$("time").hidden=true;back.hidden=false}
     if(n)back.removeAttribute("aria-disabled");
-    else offT=setTimeout(function(){back.setAttribute("aria-disabled","true")},still()?0:300);   // the button first comes up from its press
+    else offT=setTimeout(function(){var had=document.activeElement===back;back.setAttribute("aria-disabled","true");if(had)LINES[0].tile.focus({preventScroll:true})},still()?0:300);   // the button first comes up from its press, and then it is gone
   }
   function move(L,out){
     var from=L.tile.getBoundingClientRect(),had=document.activeElement===L.tile;stop(L.tile);
@@ -2364,7 +2400,7 @@ var LOW=(function(){
     after();
   }
   function lift(L){
-    move(L,true);say.textContent=text(L.after)+" "+L.why+(count()===LINES.length?" "+$("sum").textContent:"");      // with the fourth word come the closing words
+    move(L,true);say.textContent=text(L.after)+" "+L.why+(count()===LINES.length?" "+$("sum").textContent+" "+on.textContent:"");      // with the fourth word come the closing words and the button
     // In a low window the line that opens may fall under the edge: the page moves up by that much
     // With all four out, the closing words and the button come into view too
     var last=count()===LINES.length;
@@ -2399,12 +2435,6 @@ var LOW=(function(){
   addEventListener("popstate",function(e){show(!!(e.state&&e.state.read)&&count()===LINES.length,true)});
   on.addEventListener("click",function(){
     if(count()===LINES.length){show(true);return}
-    var left=LINES.filter(function(L){return !L.out}),y=left[0].row.getBoundingClientRect().top;
-    if(y<0)scrollBy({top:y-12,behavior:still()?"auto":"smooth"});
-    left.forEach(function(L,i){
-      L.tile.classList.add("hop");setTimeout(function(){L.tile.classList.remove("hop")},900+i*90);
-      if(!still())L.tile.animate([{translate:"0 0"},{translate:"0 -7px",easing:"ease-in"},{translate:"0 0"}],{duration:340,delay:i*90,easing:"ease-out"});
-    });
   });
   board.addEventListener("mousedown",function(e){if(e.detail>1)e.preventDefault()});   // a double press selects no words
   // A key held down is one press, also when the tile has moved to its slot meanwhile
