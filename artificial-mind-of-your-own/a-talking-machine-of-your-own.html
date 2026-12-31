@@ -2553,13 +2553,18 @@ html:has(#am-mini:popover-open),html:has(#share-panel:popover-open){overflow:hid
 @media (forced-colors:active){#am-mini .amv-list a[aria-current="page"] .amv-pic::after{forced-color-adjust:none;background:linear-gradient(45deg,var(--c-red) 50%,Canvas 50%)}}
 #am-mini .amv-list a:focus-visible{outline:2px solid var(--c-ink);outline-offset:3px;border-radius:13px}
 /* three columns from 561px to 900px (four rows), four up to 1199px (three rows), six from 1200px (two rows; Pundir, 22 December 2026: "they should all fit in two rows") */
-#am-mini .amv-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
-@media (min-width:561px) and (max-width:900px){#am-mini .amv-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}}
+/* --c is the number of columns, --cg the gap between two cards and --cw the width of a card. --card-max is the widest a card gets: the width that
+   it has in an article's menu, six in a row on a band of 1440px (Pundir, 30 December 2026). band.py reads that number here and writes the
+   steps from 1200px on (card_steps): as many columns as it takes to keep the cards that narrow, in one row, and Load more has the rest. */
+.am-mini-in{container:am-menu / inline-size;font-size:1rem}
+#am-mini .am-mini-sec{--c:4;--cg:.9rem;--card-max:calc((1440px - 5*.7rem)/6);--cw:calc((100% - (var(--c) - 1)*var(--cg))/var(--c))}
+#am-mini .amv-list{display:grid;gap:var(--cg);grid-template-columns:repeat(auto-fill,minmax(max(calc(var(--cw) - .05px),min(100%,7rem)),1fr))}
+@media (min-width:561px) and (max-width:900px){#am-mini .am-mini-sec{--c:3;--cg:.7rem}}
 @media (min-width:561px) and (max-width:700px){#am-mini .amv-sub{display:inline}}
-@media (min-width:1200px){#am-mini .amv-list{grid-template-columns:repeat(6,minmax(0,1fr));gap:.8rem}}
+@media (min-width:1200px){#am-mini .am-mini-sec{--c:6;--cg:.7rem}}
 /* the panel's content keeps the band's span at every width: the cards' left edge under the lettering, their right edge under the X
    (Pundir, 22 December 2026) */
-@media (min-width:1200px){#am-mini .amv-list{gap:.7rem}#am-mini .amv-list li a{grid-template-columns:1.1rem minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}}
+@media (min-width:1200px){#am-mini .amv-list li a{grid-template-columns:1.1rem minmax(0,1fr);column-gap:.3rem;padding-left:.3rem;padding-right:.3rem}}
 /* every card the height of its row; the text block sits at the top under the picture; a fixed number column, so every title
    starts at the same x, and number and title share the baseline of the title's first line */
 #am-mini .amv-list li{display:flex}
@@ -2589,7 +2594,7 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
    three rows of four fit in about 720px at 1024 by 768; the type keeps its size */
 @media (min-width:561px) and (max-width:1199px) and (max-height:850px){
  #am-mini .am-mini-h{padding:.6rem 0 .4rem}
- #am-mini .amv-list{gap:.6rem}
+ #am-mini .am-mini-sec{--cg:.6rem}
  #am-mini .amv-list a{padding:.3rem .3rem .4rem}
  #am-mini .amv-pic{aspect-ratio:2 / 1;margin-bottom:.4rem}
  #am-mini .amv-pic img{inset:.35rem .35rem .3rem;width:calc(100% - .7rem);height:calc(100% - .65rem)}
@@ -2629,6 +2634,71 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 .am-string{position:absolute;display:block;height:40px;margin:0;overflow:hidden;opacity:0;pointer-events:none;contain:strict;will-change:transform}
 .am-string path{fill:none;stroke-width:1px}
 @media print{.am-string,.am-quotes{display:none}}
+
+/* The five experiments, a grid of cards (Pundir, 30 December 2026). It stands at the end of each experiment, under the Contents of the
+   feel essay and in the menu. Five in a row, and up to 640px three with two below. Nothing slides sideways, also at the end of an experiment, whose own rules come before these. Where a reader's larger text
+   leaves no room for the longest word of a name, fewer stand in a row. The space inside a card does not grow with the text. */
+.five ol{--n:5;--g:min(.5rem,9.5px);list-style:none;margin:0;padding:0;display:grid;overflow:visible;gap:var(--g);max-width:44rem;
+ grid-template-columns:repeat(auto-fill,minmax(max(calc((100% - (var(--n) - 1)*var(--g))/var(--n) - .05px),min(100%,3.4rem + 22px)),1fr))}
+.five li{display:flex;margin:0;padding:0}
+.five a,.five .here{flex:1;display:block;box-sizing:border-box;min-width:0;background:#fff;border:1px solid #d9d0cc;border-radius:13px;padding:.35rem min(.35rem,6.65px) .55rem;font-family:var(--serif);color:var(--ink,#111);text-decoration:none}
+.five a:hover{color:var(--ink,#111);text-decoration:none}
+.five .art{display:block;position:relative;aspect-ratio:4/3;background:#fdf5f3;border-radius:8px}
+.five .art img{position:absolute;inset:16%;width:68%;height:68%;max-width:none;object-fit:contain}
+.five .no{display:block;line-height:1;margin:.45rem min(.2rem,3.8px) .15rem}
+.five .nm{display:block;line-height:1.2;margin:0 min(.2rem,3.8px)}
+.five .o{display:block;color:#666;margin:.2rem min(.2rem,3.8px) 0}
+.five .here{border-color:#8f8380}
+@media (max-width:640px){.five ol{--n:3}}
+/* In the menu: the type of the article cards. An experiment's card is smaller than an article's (Pundir, 30 December 2026: "the images are simple and
+   they're not as important as the articles"). On a phone and a tablet the five and the three in a row see to that. From 901px on it has two
+   thirds of the article card's width (--cw, band.css), and up to .73 of it where that sets The Grammar Trap on two lines. */
+#am-mini .five{margin:0}
+#am-mini .five ol{max-width:none}
+#am-mini .five .no{font-size:1rem;font-variant-numeric:lining-nums tabular-nums}
+#am-mini .five :is(.nm,.o){font-size:.82rem;line-height:1.2}
+@media (min-width:901px){#am-mini .five ol{grid-template-columns:repeat(auto-fill,max(min(100%,3.4rem + 22px),calc(var(--cw)*2/3),min(calc(var(--cw)*.73),6.45rem)))}}
+@media (min-width:641px) and (max-width:900px) and (max-height:720px){#am-mini .five .art{aspect-ratio:2/1}}
+/* The closed line, on every page but the home page, the feel essay and the five experiments: a press opens the cards under it and closes them
+   again. The mark is the appendix's thin plus that turns into the red X. Without the script the cards stand open under the word. */
+#am-mini .am-exp .am-mini-h{padding:.9rem 0 .55rem}
+#am-mini .am-exp-line{all:unset;box-sizing:border-box;display:block;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+#am-mini .am-x{display:none}
+.am-js #am-mini .am-exp .am-mini-h{padding:.9rem 0 0}
+.am-js #am-mini .am-exp-line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:solid var(--c-hairline);border-width:1px 0;cursor:pointer}
+.am-js #am-mini .am-exp-on .am-exp-line{border-bottom-color:transparent}
+.am-js #am-mini .am-exp:not(.am-exp-on) .five{display:none}
+.am-js #am-mini .am-exp-line:is(:hover,:focus-visible) .am-exp-w{color:var(--c-ink)}
+.am-js #am-mini .am-exp-line:focus-visible{outline:2px solid var(--c-ink);outline-offset:-2px;border-radius:4px}
+.am-js #am-mini .am-x{display:block;flex:none;position:relative;width:20px;height:20px;margin:0 2px;color:#000;opacity:.6}
+#am-mini .am-x::before,#am-mini .am-x::after{content:"";position:absolute;left:2px;top:9.25px;width:16px;height:1.5px;border-radius:1px;background:currentColor}
+#am-mini .am-x::after{rotate:90deg}
+.am-js #am-mini .am-exp-line:is(:hover,:focus-visible) .am-x{opacity:1}
+.am-js #am-mini .am-exp-on .am-x{color:var(--c-red);opacity:1}
+#am-mini .am-exp-on .am-x::before{left:0;width:20px;rotate:-135deg}
+#am-mini .am-exp-on .am-x::after{left:0;width:20px;rotate:-45deg}
+#am-mini .am-x[style*="--x-fold"]::after{transform:scaleX(calc(1 - var(--x-fold)))}
+#am-mini .am-exp-on .am-x[style*="--x-fold"]::before{transform:rotate(calc(var(--x-fold)*-45deg)) scaleX(calc(1 - .23*var(--x-fold)))}
+#am-mini .am-exp-on .am-x[style*="--x-fold"]::after{transform:rotate(calc(var(--x-fold)*45deg)) scaleX(calc(1 - .23*var(--x-fold)))}
+@media (prefers-reduced-motion:no-preference){
+ #am-mini .am-x{transition:color .2s ease,opacity .2s ease}
+ #am-mini .am-x::before,#am-mini .am-x::after{transition:rotate .3s cubic-bezier(.215,.61,.355,1),width .2s ease-out,left .2s ease-out}
+ #am-mini .am-exp-on .five{animation:am-later-in .3s ease both}
+}
+@media (forced-colors:active){#am-mini .am-x{color:ButtonText;opacity:1}#am-mini .am-x::before,#am-mini .am-x::after{forced-color-adjust:none;background:ButtonText}}
+@media (min-width:1200px){
+@container am-menu not (min-width:45.52em){#am-mini .am-mini-sec{--c:5}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(6){display:none}}
+@container am-menu not (min-width:37.82em){#am-mini .am-mini-sec{--c:4}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(5){display:none}}
+@container am-menu not (min-width:30.12em){#am-mini .am-mini-sec{--c:3}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(4){display:none}}
+@container am-menu not (min-width:22.42em){#am-mini .am-mini-sec{--c:2}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(3){display:none}}
+@container am-menu (min-width:1440.1px) and (min-width:53.22em){#am-mini .am-mini-sec{--c:7}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(7){display:flex}}
+@container am-menu (min-width:1682.3px) and (min-width:60.92em){#am-mini .am-mini-sec{--c:8}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(8){display:flex}}
+@container am-menu (min-width:1924.5px) and (min-width:68.62em){#am-mini .am-mini-sec{--c:9}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(9){display:flex}}
+@container am-menu (min-width:2166.8px) and (min-width:76.32em){#am-mini .am-mini-sec{--c:10}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(10){display:flex}}
+@container am-menu (min-width:2409.0px) and (min-width:84.02em){#am-mini .am-mini-sec{--c:11}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(11){display:flex}}
+@container am-menu (min-width:2651.2px) and (min-width:91.72em){#am-mini .am-mini-sec{--c:12}.am-js #am-mini:not(.am-all) .amv-list li:nth-child(12){display:flex}.am-js #am-mini .am-more{display:none}}
+@container am-menu (min-width:2893.4px) and (min-width:99.42em){#am-mini .am-mini-sec{--cw:var(--card-max)}#am-mini .amv-list{grid-template-columns:repeat(auto-fill,max(var(--cw),7rem))}}
+}
 :root{--band-w:var(--measure)}
 @media (min-width:1001px){:root{--band-w:max(var(--sheet), min(75vw, 1440px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
@@ -2654,11 +2724,11 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 }
 :is(#am-mini.am-mini a,a).pm-card.pm-row {border-color:var(--cline,var(--card-line,#d9d0cc))}
 /* Site: on a running card alone. At rest the picture keeps its own pink field. */
-:is(#am-mini.am-mini a,a).pm-card.pm-running > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art) {
+:is(#am-mini.am-mini a,a).pm-card.pm-running > :is(.cr-pic,.amv-pic,.g-art,.c-art,.art) {
   background:transparent; overflow:visible;
   clip-path:var(--pm-cut,none);
 }
-:is(#am-mini.am-mini a,a).pm-card :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:relative;z-index:3}
+:is(#am-mini.am-mini a,a).pm-card :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.five .no,.nm) {position:relative;z-index:3}
 :is(#am-mini.am-mini a,a).pm-card .pm-layer {pointer-events:none;display:block;position:absolute}
 :is(#am-mini.am-mini a,a).pm-card.pm-row :is(.pm-ambient,.pm-foot) {display:none}
 :is(#am-mini.am-mini a,a).pm-card .pm-inside, :is(#am-mini.am-mini a,a).pm-card .pm-shadowBox, :is(#am-mini.am-mini a,a).pm-card .pm-insert, :is(#am-mini.am-mini a,a).pm-card .pm-lip, :is(#am-mini.am-mini a,a).pm-card .pm-foot, :is(#am-mini.am-mini a,a).pm-card .pm-sheet {
@@ -2764,13 +2834,13 @@ a.pm-card:not(#am-mini a) {scroll-margin:14px 0 10px}
 /* Site: at rest the paper layers are out of the page and nothing has a level of its own, so a card that is not under the pointer is drawn
    exactly as the page draws it without this file, and never stands above another part of the page */
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-layer:not(.pm-insert) {display:none}
-:is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.xc-no,.xc-t) {position:static}
+:is(#am-mini.am-mini a,a).pm-card:not(.pm-running), :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) :is(.amv-t,.amv-n,.cr-pic + span,.g-txt,.no > *,.t,.o,.five .no,.nm) {position:static}
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) {isolation:auto}
 :is(#am-mini.am-mini a,a).pm-card:not(.pm-running) .pm-insert {display:contents}
 
 @media print, (prefers-reduced-motion:reduce), (forced-colors:active) {
   :is(#am-mini.am-mini a,a).pm-card {--pm-wall:0!important;--pm-p:0!important;--pm-up:0px!important}
-  :is(#am-mini.am-mini a,a).pm-card > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art) {clip-path:none}
+  :is(#am-mini.am-mini a,a).pm-card > :is(.cr-pic,.amv-pic,.g-art,.c-art,.art) {clip-path:none}
 }
 ::target-text{background-color:#fbe3de;color:inherit}
 /* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
@@ -2794,7 +2864,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   'use strict';
   if (!window.matchMedia || !window.Map || !window.PointerEvent) return;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more,#modalClose';
+  var CONTROLS = '#share-panel .sp-row,#po .po-share,#po .po-copy,#ibtn,.sig .in,.ams-open,.am-mini-acts a,.apx2-rowbtn,.apx2-xb,.cr-load,.am-more,.am-exp-line,#modalClose';
   var live = new Map();
 
   /* Astra's curves: a half cosine, and a beat that goes out by b and is back by c */
@@ -2993,12 +3063,12 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
   function play(el) {
     if (calm.matches || live.has(el) || el.matches('[aria-current],:disabled')) return;
     var m, x, chain;
-    if ((x = el.querySelector('.apx2-x'))) {
+    if ((x = el.querySelector('.apx2-x,.am-x'))) {
       /* the mark is still turning from the plus to the X, or back */
       if (!x.getAnimations || x.getAnimations({ subtree: true }).some(function (a) { return a.effect && a.effect.pseudoElement; })) return;
       /* the X: its two strokes fold shut into one line and open again. The plus: the upright folds into the level stroke. appendix.css
          draws both from --x-fold, 0 at rest and 1 when folded. */
-      var X = el.closest('.apx2-open,.apx2-xb');
+      var X = el.closest('.apx2-open,.apx2-xb,.am-exp-on');
       m = new Move(el, X ? 310 : 325);
       m.run(x, function (t) { return { '--x-fold': X ? beat(t, 0, .46, 1) : beat(t, 0, .36, .96) }; });
     } else if (el.matches('.cr-load,.am-more')) {
@@ -3056,7 +3126,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
    painted, so the reader sees one move with no jump. */
 (function () {
   'use strict';
-  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open,.am-ink-end', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
+  var PRESS = 'button,summary,[role=button],input:is([type=button],[type=submit],[type=reset]),a:is(.am-band-btn,.sp-row,.sig .in),#am-mini :is(.amv-list,.am-mini-acts) a,.five a', NOT = ':disabled,[aria-disabled=true],[role=slider],.imgwrap,#bf,.c-open,.am-ink-end', EASE = 'cubic-bezier(.25,.46,.45,.94)', DOWN = 90, BACK = 160;
   if (!window.ResizeObserver || !Element.prototype.animate || !window.matchMedia) return;
   var held = null, last = null, live = [], at = { x: 0, y: 0 };
 
@@ -3233,6 +3303,14 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <li class="am-not-3 am-not-4 am-not-6"><a href="../lora-fine-tuning/same-camera-new-lens.html" data-id="12"><span class="amv-n">12</span><span class="amv-pic"><img src="../img/carved/27-lora-camera-700-carved.webp" width="472" height="263" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Same Camera, New Lens<span class="amv-sub"> LoRA Fine‑Tuning</span></span></a></li>
 </ol>
 <button type="button" class="am-more"><span class="cr-when m-sc">Load more<svg class="cr-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9 12 15.5 18.5 9"/></svg></span></button></section>
+<section class="am-mini-sec am-exp" aria-labelledby="am-mini-x"><p id="am-mini-x" class="am-mini-h"><button type="button" class="am-exp-line" aria-expanded="false" aria-controls="am-exp"><span class="m-sc am-exp-w">Experiments</span><span class="am-x" aria-hidden="true"></span></button></p>
+<div class="five" id="am-exp"><ol>
+<li><a href="../can-artificial-minds-feel/c01-mirror-search.html"><span class="art"><img src="../can-artificial-minds-feel/sketch-01-mirror-search-card.webp" width="203" height="336" alt="" loading="lazy" decoding="async"></span><span class="no">1</span><span class="nm">The Mirror Search</span></a></li>
+<li><a href="../can-artificial-minds-feel/c03-two-reports.html"><span class="art"><img src="../can-artificial-minds-feel/sketch-02-human-or-machine-card.webp" width="270" height="174" alt="" loading="lazy" decoding="async"></span><span class="no">2</span><span class="nm">Human or Machine?</span></a></li>
+<li><a href="../can-artificial-minds-feel/c05-grammar-trap.html"><span class="art"><img src="../can-artificial-minds-feel/sketch-03-grammar-trap-card.webp" width="270" height="213" alt="" loading="lazy" decoding="async"></span><span class="no">3</span><span class="nm">The Grammar Trap</span></a></li>
+<li><a href="../can-artificial-minds-feel/c09-stitched-movie.html"><span class="art"><img src="../can-artificial-minds-feel/sketch-04-stitched-movie-r10-card.webp" width="270" height="103" alt="" loading="lazy" decoding="async"></span><span class="no">4</span><span class="nm">The Stitched Movie</span></a></li>
+<li><a href="../can-artificial-minds-feel/c08-where-light-begins.html"><span class="art"><img src="../can-artificial-minds-feel/sketch-05-where-light-begins-card.webp" width="270" height="79" alt="" loading="lazy" decoding="async"></span><span class="no">5</span><span class="nm">Where the Light Begins</span></a></li>
+</ol></div></section>
 </div></nav>
 <!-- site-menu end -->
 <!-- site-menu begin -->
@@ -5440,7 +5518,8 @@ M.start();
   function load() {
     if (loaded) return;
     loaded = true;
-    Array.prototype.forEach.call(mini.querySelectorAll('img[loading="lazy"]'), function (i) { i.loading = 'eager'; });
+    /* the drawings of the five experiments stay lazy: they load when the menu opens */
+    Array.prototype.forEach.call(mini.querySelectorAll('.amv-list img[loading="lazy"]'), function (i) { i.loading = 'eager'; });
   }
   burger.addEventListener('pointerenter', load);
   burger.addEventListener('focus', load);
@@ -5473,9 +5552,28 @@ M.start();
     mini.classList.toggle('am-down', window.scrollY > window.innerHeight);
     mini.classList.remove('am-all');
     mini.style.paddingRight = '';
+    experiments(false);
     cards.forEach(function (li) { li.classList.remove('am-new'); });
   });
   window.addEventListener('resize', function () { mini.style.paddingRight = ''; });
+  /* The line Experiments (Pundir, 30 December 2026), on the pages where the cards start closed: a press opens them under it, and closes
+     them again. Every opening of the menu starts with them closed, as Load more does. The panel then scrolls as far as the cards need
+     to be seen, and never so far that the line itself leaves. A scrollbar that comes takes its room from the padding, as above. */
+  var part = mini.querySelector('.am-exp'), line = part && part.querySelector('.am-exp-line');
+  function experiments(on) {
+    if (!part || part.classList.contains('am-exp-on') === on) return;
+    part.classList.toggle('am-exp-on', on);
+    line.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (line) line.addEventListener('click', function () {
+    var on = !part.classList.contains('am-exp-on'), wide = mini.clientWidth;
+    experiments(on);
+    var bar = wide - mini.clientWidth;
+    if (bar) mini.style.paddingRight = Math.max(0, parseFloat(getComputedStyle(mini).paddingRight) - bar) + 'px';
+    if (!on) return;
+    var m = mini.getBoundingClientRect(), r = part.getBoundingClientRect(), by = Math.min(r.bottom + 14 - m.bottom, r.top - m.top);
+    if (by > 0) mini.scrollBy({ top: by, behavior: still() ? 'instant' : 'smooth' });
+  });
   var byKey = false, keyAt = 0;
   burger.addEventListener('click', function (e) { byKey = e.detail === 0; load(); });
   mini.addEventListener('toggle', function (e) {
@@ -5943,8 +6041,8 @@ M.start();
 if(window.amPaperMotion){window.amPaperMotion.refresh();return}
 if(!window.CSS || !CSS.supports('clip-path','path("M0 0H1V1Z")') || !window.PointerEvent)return;
 // Site, part two: the last three are the contents of the folding essay, experiments 1 to 4 of the feel essay, and the foot of the experiment pages.
-const selector='.cr .cr-list a[href], #am-mini .amv-list a[href], .netgrid a.gcard[href], .cards:not(.solo) > a.card[href], .expnav.xv a.xc[href]';
-const picture=':scope > :is(.cr-pic,.amv-pic,.g-art,.c-art,.xc-art)';
+const selector='.cr .cr-list a[href], #am-mini .amv-list a[href], .netgrid a.gcard[href], .cards:not(.solo) > a.card[href], .five a[href]';
+const picture=':scope > :is(.cr-pic,.amv-pic,.g-art,.c-art,.art)';
 const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
 const mounted=new WeakMap(), moving=new Set(), open=new Set(), contacts=new Map(), cards=[];
 let frame=0, previous=0, keyed=null;   // keyed: the card that has the keyboard focus
