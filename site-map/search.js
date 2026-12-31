@@ -839,6 +839,7 @@
     '.ams-open img{flex:none;align-self:center;display:block;width:.9em;height:.9em;max-width:none;margin:0;padding:0;border:0;background:none;opacity:.6}',
     /* the tap area: 44 px tall and 8 px wider each side, drawn by an invisible layer that takes no room; only while the
        item can be used */
+    '.ams-open,.ams-x,.ams-clear{-webkit-user-select:none;user-select:none}',      /* a finger that rests on a button does not mark its words (31 December 2026) */
     '.ams-open{position:relative}',
     '.ams-open:enabled::before{content:"";position:absolute;left:-8px;right:-8px;top:calc(50% - 22px);height:44px}',
     '@media (hover:hover){.ams-open:enabled:hover span{color:var(--ink,var(--c-ink,#111111));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}}',

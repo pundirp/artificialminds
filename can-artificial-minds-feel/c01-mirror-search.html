@@ -571,6 +571,8 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 .apx .src a{color:var(--c-ink-soft);text-underline-offset:.18em;text-decoration-color:var(--c-ink-ghost)}
 @media (hover:hover){.apx .src a:hover{color:var(--ink);text-decoration-color:currentColor}}
 .apx:has(.apx2-open.apx2-last){margin-bottom:3.6rem}      /* the frame of the open row reaches below its text */
+/* a finger that rests on a heading, or on Back to the essay, does not mark its words (31 December 2026) */
+.apx2-rowbtn,.apx2-back,.apx2-bback{-webkit-user-select:none;user-select:none}
 /* One bounce: the numeral that changes, and the canvas over it (count.js, 30 December 2026) */
 .am-count{display:inline-block;position:relative;text-align:center;line-height:1;vertical-align:baseline}
 .am-count canvas{position:absolute;left:50%;width:2em;height:2.5em;transform:translateX(-50%);pointer-events:none;max-width:none}
@@ -986,6 +988,9 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   .apx2-row.apx2-next{margin-top:4.2em}
   .apx2-row.apx2-open.apx2-last{margin-bottom:.9em}
   .apx2-rowbtn{display:flex!important;align-items:baseline;width:100%;padding:.62em 0 .68em!important;-webkit-tap-highlight-color:transparent}
+  /* a finger that rests on a heading, or on Back to the essay, does not mark its words, as on every button of the site. The text of the open part can be
+     marked as before (31 December 2026) */
+  .apx2-rowbtn,.apx2-back,.apx2-bback{-webkit-user-select:none;user-select:none}
   /* the keyboard's ring of a row (23 December 2026): inside the row, so it never crosses the open part's border or the line above */
   [data-apx2-ui] .apx2-rowbtn{position:relative}
   [data-apx2-ui] .apx2-rowbtn:focus-visible{outline:none}
@@ -1097,6 +1102,8 @@ html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hi
 #share-panel .sp-list li{position:relative;border-top:1px solid var(--m-rule)}
 #share-panel .sp-row{display:flex;align-items:center;gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;background:none;font-family:var(--serif);font-size:.92rem;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #share-panel .sp-row .sp-l{position:relative;top:.06em;text-decoration-line:none;text-decoration-thickness:1px;text-decoration-color:var(--m-ink);text-underline-offset:.18em}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#share-panel :is(.sp-close,.sp-row),.sp-end .sp-endbtn{-webkit-user-select:none;user-select:none}
 #share-panel .sp-row:hover{background:none;color:var(--m-ink)}
 #share-panel .sp-row:hover .sp-l{text-decoration-line:underline}
 #share-panel .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;color:var(--m-soft);white-space:nowrap;pointer-events:none}
@@ -1476,6 +1483,8 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 /* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
    article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
 #am-mini .am-more{display:none;appearance:none;-webkit-appearance:none;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:none;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--c-grey);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-more{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-more{display:flex}
 .am-js #am-mini.am-all .am-more{display:none}
 /* the first view is full rows alone (Pundir, 23 December 2026): one row of three, four or six cards, two rows of two on a phone. The
@@ -1654,6 +1663,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 #am-mini .am-exp .am-mini-h{padding:.9rem 0 .55rem}
 #am-mini .am-exp-line{all:unset;box-sizing:border-box;display:block;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #am-mini .am-x{display:none}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-exp-line{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-exp .am-mini-h{padding:.9rem 0 0}
 .am-js #am-mini .am-exp-line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:solid var(--c-hairline);border-width:1px 0;cursor:pointer}
 .am-js #am-mini .am-exp-on .am-exp-line{border-bottom-color:transparent}
@@ -2585,7 +2596,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)'),body=document.body.clas
 /* view: 'start', 0 to 6, or 'end'. ans and mine hold the answers and the visitor's own line. at() is the first step with no answer yet.
    Going back never erases an answer. draft is what stands in the box, so an unfinished line is there again after Back or another step (30 December
    2026). from is the row a visitor pressed on the last screen, so the page can return to it. */
-let view='start',ans=[],mine='',draft='',from=-1,busy=false,ready=0,before=0,depth=0;
+let view='start',ans=[],mine='',draft='',from=-1,busy=false,ready=0,before=0,depth=0,told=false;       /* told: the message about an empty line is there */
 const at=()=>{let i=0;while(i<N&&ans[i])i++;return i};
 /* Nothing is remembered. The answers are in the variables above and nowhere else: this page never saves or reads anything in the
    browser. fresh() empties them each time the first screen shows, so Start always begins a new test. RUN marks the entries that this visit
@@ -2645,7 +2656,7 @@ function drawStep(n,moves){
   $('back').hidden=a===N;
   $('on').hidden=!last&&!ans[n];
   $('on').firstElementChild.textContent=last?'See both lines':a<N?'Go on to step '+(a+1):'Back to what you found';
-  if(last){$('linenote').textContent=Q[n].p;$('line').value=draft;grow()}
+  if(last){told=false;$('linenote').textContent=Q[n].p;$('line').value=draft;grow()}
   (last&&matchMedia('(hover:hover)').matches?$('line'):$('q'+n)).focus({preventScroll:true});
 }
 /* The last screen. With no line of their own, the visitor's box has their answer to step 5. */
@@ -2670,7 +2681,7 @@ function show(v,push=true,files=false){
   if(run)drawStep(v,moves);else if(done)drawEnd();else fresh();
   scrollTo(0,run&&innerHeight<=600?$('run').getBoundingClientRect().top+scrollY-6:0);keys();   /* a phone on its side: the question comes first */
   /* The second press of a slow double press does not answer the next question. */
-  ready=performance.now()+300;still=spot;
+  ready=performance.now()+300;still=spot;if(run)hush();
   if(done){
     /* Someone who went back from a row returns to that row. */
     if(row>-1)openTable();
@@ -2742,16 +2753,27 @@ document.addEventListener('keydown',e=>{if(!e.repeat&&performance.now()>=ready)e
 function line(){
   const v=$('line').value.replace(/\s+/g,' ').trim();
   if(!v&&ans[6]==='kept'){onward();return}
-  if(!v){$('linenote').textContent='Your line is empty. Write a few words, or press Keep it to myself.';$('linenote').style.color='var(--ink)';$('line').focus();return}
+  if(!v){$('linenote').textContent='Your line is empty. Write a few words, or press Keep it to myself.';$('linenote').style.color='var(--ink)';told=true;$('line').focus();keys();return}
   if(busy)return;mine=draft=v;ans[6]='line';onward();
 }
 
 /* The pointer still rests on the board after a press, over a button of the next question. Until the pointer moves,
    that button shows no hover, because it would look picked. The site's own button script has run before this one, so its hover is taken off again. */
-let spot=null,still=null;
+let spot=null,still=null,tap=null;
+/* An answer of the next question comes up under the finger that has just pressed, and a second tap there answered a question that nobody had read. So
+   the buttons under that finger take no press until the question has come to rest, 590 ms with File the answer. With reduced motion the question
+   comes sooner, so they wait longer there. They look as they always do (31 December 2026). */
+function hush(){
+  if(!tap||performance.now()-tap.t>1200)return;
+  document.querySelectorAll('.step.on .am-soft').forEach(b=>{
+    const r=b.getBoundingClientRect();
+    if(tap.x<r.left-22||tap.x>r.right+22||tap.y<r.top-22||tap.y>r.bottom+22)return;
+    b.inert=true;setTimeout(()=>{b.inert=false},calm.matches?880:600);
+  });
+}
 const here=e=>({x:e.clientX,y:e.clientY}),same=e=>still&&e.pointerType==='mouse'&&e.clientX===still.x&&e.clientY===still.y;
 addEventListener('pointerover',e=>{if(same(e))e.target.closest?.('.step .am-soft')?.classList.remove('am-over')},true);
-addEventListener('pointerdown',e=>{spot=here(e)},true);
+addEventListener('pointerdown',e=>{spot=here(e);tap={...spot,t:performance.now()}},true);
 addEventListener('pointermove',e=>{
   spot=here(e);if(!still||same(e))return;still=null;
   const b=e.target.closest?.('.step .am-soft');if(b&&e.pointerType==='mouse')b.classList.add('am-over');
@@ -2789,8 +2811,10 @@ function keys(){
   /* All places are counted from the top of the page. In Safari scrollY and offsetTop do not go together once the keyboard is up, so a sum with both of
      them put the page too high from the second line of text on (Duet, 30 December 2026). */
   const down=e=>{let v=0;for(;e;e=e.offsetParent)v+=e.offsetTop;return v};
-  const top=down(l),end=down($('foot'))+$('foot').offsetHeight,now=vv?vv.pageTop:scrollY;
-  if(top-now<6||end+8-now>h)scrollTo(0,Math.max(0,Math.min(top-6,end+8-h)));
+  /* The message about an empty line belongs in sight too, when it fits above the keyboard with the box and both buttons. Where the room is just enough,
+     the spaces above and below give way to it (Duet, 31 December 2026). */
+  const end=down($('foot'))+$('foot').offsetHeight,note=down($('linenote')),fits=told&&end-note<=h+6,top=fits?note:down(l),air=fits?Math.min(6,h-end+top):6,now=vv?vv.pageTop:scrollY;
+  if(top-now<air||end+8-now>h)scrollTo(0,Math.max(0,Math.min(top-air,end+8-h)));
 }
 if(vv)vv.addEventListener('resize',()=>{grow();keys()});
 addEventListener('resize',()=>{grow();keys()});
@@ -2827,7 +2851,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='over'){fresh();if(depth)history.go(-depth);else show('start',false)}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='line'){e.preventDefault();line()}});
-$('line').addEventListener('input',()=>{endFlight();$('linenote').textContent=Q[N-1].p;$('linenote').style.color='';draft=$('line').value;if(grow())keys()});
+$('line').addEventListener('input',()=>{endFlight();const was=told;told=false;$('linenote').textContent=Q[N-1].p;$('linenote').style.color='';draft=$('line').value;if(grow()||was)keys()});
 </script>
 <script>
 /* On a phone the row of five slides sideways. It opens with this page's own card in the middle. */
@@ -3708,7 +3732,7 @@ M.start();
      the button away. The focus goes to the first new card that is a link, as under Continue reading. How many cards the first view holds is a matter of
      the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
   var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
-  if (more) more.addEventListener('click', function () {
+  if (more) more.addEventListener('click', function (e) {
     var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
     fresh.forEach(function (li) { li.classList.add('am-new'); });
     /* where scrollbars take room, the longer panel may get one. It then stands in the panel's right padding, so the cards keep their
@@ -3717,6 +3741,13 @@ M.start();
     mini.classList.add('am-all');
     var bar = wide - mini.clientWidth;
     if (bar > 0) mini.style.paddingRight = Math.max(0, parseFloat(getComputedStyle(mini).paddingRight) - bar) + 'px';
+    /* A second tap opened the article that had just come up under the finger. A card under that finger takes no press for a second, and it looks as it
+       always does (Duet, 31 December 2026). */
+    if (e.detail) fresh.forEach(function (li) {
+      var r = li.getBoundingClientRect();
+      if (e.clientX < r.left - 22 || e.clientX > r.right + 22 || e.clientY < r.top - 22 || e.clientY > r.bottom + 22) return;
+      li.style.pointerEvents = 'none'; setTimeout(function () { li.style.pointerEvents = ''; }, 1000);
+    });
     /* the first new card may be the open article's, which is no link and cannot take the focus: then the next one gets it */
     var a = null;
     fresh.some(function (li) { a = li.querySelector('a[href]'); return a; });

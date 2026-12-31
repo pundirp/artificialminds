@@ -119,6 +119,7 @@
     border: 1px solid var(--line); border-radius: 4px;
     padding: .45rem .5rem; cursor: pointer;
   }
+  #palette button { -webkit-user-select: none; user-select: none; }  /* a finger that rests on a button does not mark its words (31 December 2026) */
   #palette button:hover { color: var(--ink); }
   #palette button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 

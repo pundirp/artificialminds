@@ -590,6 +590,8 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 .apx .src a{color:var(--c-ink-soft);text-underline-offset:.18em;text-decoration-color:var(--c-ink-ghost)}
 @media (hover:hover){.apx .src a:hover{color:var(--ink);text-decoration-color:currentColor}}
 .apx:has(.apx2-open.apx2-last){margin-bottom:3.6rem}      /* the frame of the open row reaches below its text */
+/* a finger that rests on a heading, or on Back to the essay, does not mark its words (31 December 2026) */
+.apx2-rowbtn,.apx2-back,.apx2-bback{-webkit-user-select:none;user-select:none}
 
 /* This page's own part */
 /* Where the Light Begins. The black line is where the visitor thinks feeling ends, read from the top of the list. The red line is for artificial minds. */
@@ -1031,6 +1033,9 @@ p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{colo
   .apx2-row.apx2-next{margin-top:4.2em}
   .apx2-row.apx2-open.apx2-last{margin-bottom:.9em}
   .apx2-rowbtn{display:flex!important;align-items:baseline;width:100%;padding:.62em 0 .68em!important;-webkit-tap-highlight-color:transparent}
+  /* a finger that rests on a heading, or on Back to the essay, does not mark its words, as on every button of the site. The text of the open part can be
+     marked as before (31 December 2026) */
+  .apx2-rowbtn,.apx2-back,.apx2-bback{-webkit-user-select:none;user-select:none}
   /* the keyboard's ring of a row (23 December 2026): inside the row, so it never crosses the open part's border or the line above */
   [data-apx2-ui] .apx2-rowbtn{position:relative}
   [data-apx2-ui] .apx2-rowbtn:focus-visible{outline:none}
@@ -1142,6 +1147,8 @@ html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hi
 #share-panel .sp-list li{position:relative;border-top:1px solid var(--m-rule)}
 #share-panel .sp-row{display:flex;align-items:center;gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;background:none;font-family:var(--serif);font-size:.92rem;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #share-panel .sp-row .sp-l{position:relative;top:.06em;text-decoration-line:none;text-decoration-thickness:1px;text-decoration-color:var(--m-ink);text-underline-offset:.18em}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#share-panel :is(.sp-close,.sp-row),.sp-end .sp-endbtn{-webkit-user-select:none;user-select:none}
 #share-panel .sp-row:hover{background:none;color:var(--m-ink)}
 #share-panel .sp-row:hover .sp-l{text-decoration-line:underline}
 #share-panel .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;color:var(--m-soft);white-space:nowrap;pointer-events:none}
@@ -1521,6 +1528,8 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 /* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
    article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
 #am-mini .am-more{display:none;appearance:none;-webkit-appearance:none;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:none;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--c-grey);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-more{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-more{display:flex}
 .am-js #am-mini.am-all .am-more{display:none}
 /* the first view is full rows alone (Pundir, 23 December 2026): one row of three, four or six cards, two rows of two on a phone. The
@@ -1699,6 +1708,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 #am-mini .am-exp .am-mini-h{padding:.9rem 0 .55rem}
 #am-mini .am-exp-line{all:unset;box-sizing:border-box;display:block;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #am-mini .am-x{display:none}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-exp-line{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-exp .am-mini-h{padding:.9rem 0 0}
 .am-js #am-mini .am-exp-line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:solid var(--c-hairline);border-width:1px 0;cursor:pointer}
 .am-js #am-mini .am-exp-on .am-exp-line{border-bottom-color:transparent}
@@ -2620,7 +2631,10 @@ function result(){
     if(j<N)h+='<li class="it'+(moved.b&&j>=k.b?" pl":"")+'" style="--r:'+(j+1)+'"><img src="c08-'+IT[j][1]+'.webp" alt=""><span>'+IT[j][0]+"</span></li>";
     if(o){d++;h+='<li class="fact" style="--r:'+(j+1)+";--d:"+(.2+d*.12).toFixed(2)+'s"><p class="small">'+o+"</p></li>"}      /* the story is about the animal right under the old line */
   }
-  $("out").innerHTML=h;$("out").classList.add("first");clearTimeout(tm.out);tm.out=setTimeout(function(){$("out").classList.remove("first")},1300);
+  $("out").innerHTML=h;$("out").classList.add("first");clearTimeout(tm.out);
+  /* WebKit breaks a story into other lines when its first motion is over, with larger text. The appendix below then moves by a line, and the frame of an
+     open row has to follow, which it does on a resize (31 December 2026). */
+  tm.out=setTimeout(function(){var h=$("out").offsetHeight;$("out").classList.remove("first");if($("out").offsetHeight!==h)dispatchEvent(new Event("resize"))},1300);
 }
 function show(v,quiet){
   if(v===done)return;done=v;
@@ -3543,7 +3557,7 @@ M.start();
      the button away. The focus goes to the first new card that is a link, as under Continue reading. How many cards the first view holds is a matter of
      the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
   var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
-  if (more) more.addEventListener('click', function () {
+  if (more) more.addEventListener('click', function (e) {
     var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
     fresh.forEach(function (li) { li.classList.add('am-new'); });
     /* where scrollbars take room, the longer panel may get one. It then stands in the panel's right padding, so the cards keep their
@@ -3552,6 +3566,13 @@ M.start();
     mini.classList.add('am-all');
     var bar = wide - mini.clientWidth;
     if (bar > 0) mini.style.paddingRight = Math.max(0, parseFloat(getComputedStyle(mini).paddingRight) - bar) + 'px';
+    /* A second tap opened the article that had just come up under the finger. A card under that finger takes no press for a second, and it looks as it
+       always does (Duet, 31 December 2026). */
+    if (e.detail) fresh.forEach(function (li) {
+      var r = li.getBoundingClientRect();
+      if (e.clientX < r.left - 22 || e.clientX > r.right + 22 || e.clientY < r.top - 22 || e.clientY > r.bottom + 22) return;
+      li.style.pointerEvents = 'none'; setTimeout(function () { li.style.pointerEvents = ''; }, 1000);
+    });
     /* the first new card may be the open article's, which is no link and cannot take the focus: then the next one gets it */
     var a = null;
     fresh.some(function (li) { a = li.querySelector('a[href]'); return a; });

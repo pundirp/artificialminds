@@ -733,8 +733,8 @@ svg .halo,svg .red{fill:none;stroke-linejoin:round;vector-effect:non-scaling-str
 @media (forced-colors:active){.pic .blank,.pic .clear{forced-color-adjust:none}}
 .three .tm{font-size:min(var(--text),8vw)}      /* large text on the narrowest phone */
 @media print{.seat img{margin-top:.6rem}}
-/* "Another hint" comes up as the ways on do, .4 seconds after the first hint (30 December 2026) */
-.acts>.hint:not(.spent){transition:opacity .16s ease-out}
+/* a button that was away for a moment comes up as the ways on do (30 and 31 December 2026) */
+.acts>*:not(.spent){transition:opacity .16s ease-out}
 /* article.css end */
 /* layout.css begin */
 /* layout.css: the two-column layout of an Artificial Minds article.
@@ -1059,6 +1059,8 @@ html:has(#share-panel:popover-open) :is(#site-menu,#site-menu-all){visibility:hi
 #share-panel .sp-list li{position:relative;border-top:1px solid var(--m-rule)}
 #share-panel .sp-row{display:flex;align-items:center;gap:var(--sp-gap);box-sizing:border-box;width:100%;min-height:var(--sp-rowh);margin:0;padding:0;background:none;font-family:var(--serif);font-size:.92rem;line-height:1.3;color:var(--m-ink);text-align:left;text-decoration:none}
 #share-panel .sp-row .sp-l{position:relative;top:.06em;text-decoration-line:none;text-decoration-thickness:1px;text-decoration-color:var(--m-ink);text-underline-offset:.18em}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#share-panel :is(.sp-close,.sp-row),.sp-end .sp-endbtn{-webkit-user-select:none;user-select:none}
 #share-panel .sp-row:hover{background:none;color:var(--m-ink)}
 #share-panel .sp-row:hover .sp-l{text-decoration-line:underline}
 #share-panel .sp-status{position:absolute;right:0;top:50%;transform:translateY(-50%);font:inherit;letter-spacing:inherit;font-family:var(--serif);font-size:.82rem;color:var(--m-soft);white-space:nowrap;pointer-events:none}
@@ -1438,6 +1440,8 @@ html[data-ptr] :is(.am-band,#am-mini) :focus-visible{outline:none}
 /* Load more (Pundir, 23 December 2026: "do the Load more thing we do at the bottom of the articles"): the measures of .cr-load in
    article-end/continue.css, 44px high against the cards. The cards it brings stay out of sight only where the script runs. */
 #am-mini .am-more{display:none;appearance:none;-webkit-appearance:none;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:none;min-width:44px;height:44px;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--c-grey);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-more{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-more{display:flex}
 .am-js #am-mini.am-all .am-more{display:none}
 /* the first view is full rows alone (Pundir, 23 December 2026): one row of three, four or six cards, two rows of two on a phone. The
@@ -1616,6 +1620,8 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 #am-mini .am-exp .am-mini-h{padding:.9rem 0 .55rem}
 #am-mini .am-exp-line{all:unset;box-sizing:border-box;display:block;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 #am-mini .am-x{display:none}
+/* a finger that rests on a button does not mark its words (31 December 2026) */
+#am-mini .am-exp-line{-webkit-user-select:none;user-select:none}
 .am-js #am-mini .am-exp .am-mini-h{padding:.9rem 0 0}
 .am-js #am-mini .am-exp-line{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;border:solid var(--c-hairline);border-width:1px 0;cursor:pointer}
 .am-js #am-mini .am-exp-on .am-exp-line{border-bottom-color:transparent}
@@ -2573,10 +2579,10 @@ function d(q){
 }
 
 /* ---------- the foot of the board: Back at the left, the button that moves on at the right ---------- */
-var onNext=null,onBack=null;
+var onNext=null,onBack=null,turn=0;       /* turn: counts how often the button came or went */
 function foot(words,go,yes,ret){onNext=go;onBack=ret;relabel(next,words);ripe(yes);}
 /* The button is there, and black, when there is something to go on to. Until then its place is free, as in the other experiments. */
-function ripe(yes){sleep(next,!yes);next.classList.toggle("am-black",yes);}
+function ripe(yes){turn++;sleep(next,!yes);next.classList.toggle("am-black",yes);}
 next.addEventListener("click",function(){
   if(tooSoon())return;
   onNext();
@@ -2634,7 +2640,7 @@ function left(){root.classList.add("measure");var y=LOW()-(short()?0:topOf(lab))
 function settle(){if(short())window.scrollTo(0,topOf(lab)-6);}
 /* In a low window the button that moves on can stand under the edge. Once it is black the page moves up by that much, as in The Grammar Trap
    (30 December 2026). */
-function reach(){var d=ways.getBoundingClientRect().bottom+8-LOW();if(d>0)window.scrollBy({top:d,behavior:less.matches?"auto":"smooth"});}
+function reach(){var d=ways.getBoundingClientRect().bottom+8-LOW();if(d>0)window.scrollBy({top:d,behavior:less.matches?"auto":"smooth"});return Math.max(0,d);}
 function short(){return window.matchMedia("(max-height:520px) and (min-width:560px)").matches;}
 /* The size of the picture. It is as wide as the board, and as high as the window allows once everything else on the board
    has its place: at most 60% of the window. The room for the longest answer is counted from the start, so the picture
@@ -2743,7 +2749,7 @@ function look(){
   pic.setAttribute("tabindex","0");pic.setAttribute("role","application");
   pic.setAttribute("aria-label",P.alt+" "+KEYS);
   live.textContent=$("what").textContent+". "+$("where").textContent+". "+ask.textContent;
-  fit();settle();focus(pic);if(keys)circle();
+  fit();settle();aside(acts.children,0);focus(pic);if(keys)circle();
   if(at&&pic.animate&&!less.matches&&!hand)pic.animate([{opacity:0},{opacity:1}],{duration:300,easing:"ease-out"});
   var t=token=key+performance.now();
   ready().then(function(){setTimeout(function(){
@@ -2755,6 +2761,25 @@ var hintB=null;
 function calm(fn){return function(){if(performance.now()-movedAt>=300)fn();};}     /* not on the second half of a double tap */
 function holdButton(){
   hold.classList.toggle("away",hand);hold.firstChild.innerHTML=paused?PLAY:PAUSE;hold.setAttribute("aria-label",paused?"Go on":"Pause the blinking");
+}
+/* On a small phone "Show me" comes up where "Next picture" was, and a second tap there gave the answer away. The other way round it left the answer
+   unread. A button that comes up under the finger that has just pressed is away for a second, and its place stays free (31 December 2026).
+   by: how far the page is moving up meanwhile. take: the button gets the focus when it comes. */
+var tapX=0,tapY=0,tapAt=-1e6;
+["pointerdown","pointerup"].forEach(function(k){addEventListener(k,function(e){tapX=e.clientX;tapY=e.clientY;tapAt=performance.now();},true);});
+function aside(list,by,take){
+  var any=false,now=turn;
+  if(performance.now()-tapAt<1000)[].forEach.call(list,function(b){
+    var r=b.getBoundingClientRect(),way=b===next;
+    if(tapX<r.left-22||tapX>r.right+22||tapY<r.top-by-22||tapY>r.bottom+22)return;
+    any=true;sleep(b,true);if(!way)b.classList.add("spent");
+    setTimeout(function(){
+      if(way&&now!==turn)return;      /* the visitor went back meanwhile */
+      sleep(b,false);b.classList.remove("spent");
+      if(take&&/^(BODY|HTML)$/.test(document.activeElement.tagName))focus(b);
+    },1000);
+  });
+  return any;
 }
 function lookButtons(){
   holdButton();
@@ -2864,7 +2889,7 @@ function showAnswer(){
     btn(name(),"",function(){if(tooSoon())return;res.calm=!res.calm;paused=false;holdButton();play(res.calm?"flip":"blink");relabel(this,name());plain(res.calm);});
   put(acts,[b]);if(!hand)steady(b,["Take the blinks out","Put the blinks back"]);
   plain(false);play(hand?"hand":"blink");
-  footOne(true);fit();window.scrollTo(0,y);settle();focus(next);reach();
+  footOne(true);fit();window.scrollTo(0,y);settle();if(!aside([next],reach(),true))focus(next);
 }
 
 /* ---------- part 2: the strips ---------- */
@@ -2898,7 +2923,7 @@ function stripState(){
   strip3.forEach(function(d,i){Array.prototype.forEach.call(d.querySelectorAll(".track span"),function(s){s.style.left=(shut[i]?s.dataset.shut:s.dataset.open)+"%";});});
   stripWords(shut);relabel($("gaps"),allShut()?"Open all the gaps":"Close all the gaps");
   var comes=allShut()&&!closed;
-  if(comes){closed=true;ripe(true);reach();}
+  if(comes){closed=true;ripe(true);aside([next],reach());}
   return comes?" "+next.textContent:"";      /* for the status: the button has come */
 }
 strip3.forEach(function(d,i){d.querySelector(".track").addEventListener("click",function(){
@@ -3606,7 +3631,7 @@ new ResizeObserver(function(){o.scrollLeft=h.parentNode.offsetLeft-o.offsetLeft-
      the button away. The focus goes to the first new card that is a link, as under Continue reading. How many cards the first view holds is a matter of
      the window's width (band.css), so the new cards are those out of sight at the press. Without this script every card shows. */
   var more = mini.querySelector('.am-more'), cards = Array.prototype.slice.call(mini.querySelectorAll('.amv-list li'));
-  if (more) more.addEventListener('click', function () {
+  if (more) more.addEventListener('click', function (e) {
     var fresh = cards.filter(function (li) { return !li.getClientRects().length; });
     fresh.forEach(function (li) { li.classList.add('am-new'); });
     /* where scrollbars take room, the longer panel may get one. It then stands in the panel's right padding, so the cards keep their
@@ -3615,6 +3640,13 @@ new ResizeObserver(function(){o.scrollLeft=h.parentNode.offsetLeft-o.offsetLeft-
     mini.classList.add('am-all');
     var bar = wide - mini.clientWidth;
     if (bar > 0) mini.style.paddingRight = Math.max(0, parseFloat(getComputedStyle(mini).paddingRight) - bar) + 'px';
+    /* A second tap opened the article that had just come up under the finger. A card under that finger takes no press for a second, and it looks as it
+       always does (Duet, 31 December 2026). */
+    if (e.detail) fresh.forEach(function (li) {
+      var r = li.getBoundingClientRect();
+      if (e.clientX < r.left - 22 || e.clientX > r.right + 22 || e.clientY < r.top - 22 || e.clientY > r.bottom + 22) return;
+      li.style.pointerEvents = 'none'; setTimeout(function () { li.style.pointerEvents = ''; }, 1000);
+    });
     /* the first new card may be the open article's, which is no link and cannot take the focus: then the next one gets it */
     var a = null;
     fresh.some(function (li) { a = li.querySelector('a[href]'); return a; });

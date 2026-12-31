@@ -398,16 +398,17 @@ html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
     var W = widthOf(host);
     var narrow = W < 520;
     var H = narrow ? 170 : 235;
-    var pad = { t: 16, r: 4, b: 22, l: narrow ? 28 : 36 };
-    var plotW = Math.max(10, W - pad.l - pad.r);
-    var plotH = Math.max(10, H - pad.t - pad.b);
-    var base = pad.t + plotH;
-
     var top = 0, i;
     for(i = 0; i < rows.length; i++){
       top = Math.max(top, num(rows[i].views), visitsOf(rows[i]));
     }
     var ymax = niceMax(top);
+    /* room for the number at the left: "1,000" was cut at the edge (31 December 2026) */
+    var pad = { t: 16, r: 4, b: 22, l: Math.max(narrow ? 28 : 36, fmt(ymax).length > 3 ? fmt(ymax).length * 6.8 + 8 : 0) };
+    var plotW = Math.max(10, W - pad.l - pad.r);
+    var plotH = Math.max(10, H - pad.t - pad.b);
+    var base = pad.t + plotH;
+
     var stepX = rows.length > 1 ? plotW / (rows.length - 1) : 0;
     function px(i){ return pad.l + i * stepX; }
     function py(v){ return base - (num(v) / ymax) * plotH; }
