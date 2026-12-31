@@ -579,6 +579,20 @@ figcaption.fig-cap{font-size:.82rem;line-height:1.5;color:var(--ink-faint);margi
   margin:1.4rem auto;
   text-align:center;
 }
+/* The pin of a placard is fastened once as the card comes into sight, and a pencil crosses out Ellen's first time (Astra, 31 December 2026). The
+   script near the end of the page adds the drawing and takes it away again. Without it, with less motion and in print the closed pin and the
+   struck words stand there from the start. */
+.placard .struck svg,.thread-pin{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+ .placard.pinned{position:relative;isolation:isolate}
+ .pinned .thread-pin{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+ .pinned .struck s{position:relative;display:inline-block;text-decoration:none}
+ .pinned .struck svg{display:block;position:absolute;top:0;left:-6%;width:112%;height:100%;overflow:visible;pointer-events:none}
+ .pinned.waiting .struck path{stroke-dashoffset:1}
+ .pinned.waiting .hole,.pinned.waiting .fastener{opacity:0}
+ .thread-pin .catch{transform-origin:675px 94px;transform-box:view-box}
+ .thread-pin .fastener{pointer-events:none}
+}
 .placard s{color:var(--ink-faint)}
 .placard .struck{display:block;margin-bottom:.3rem}
 @media (max-width:560px){ .col .placard{padding:3.3rem 1.4rem 1.1rem;font-size:.7rem} }
@@ -2352,7 +2366,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 
     <p class="has-mark"><img class="mark" src="img/cast-05-ellen.webp" alt="" width="480" height="480" loading="lazy" decoding="async">Then Ellen. In the corridor the night before she had said nine o'clock and meant it. Here she read the valet's placard and went slightly pale. The hall clock says nine when it is really twenty past eight, because it runs forty minutes ahead. She wrote nine o'clock, struck it through, and wrote twenty past eight. Her placard read:</p>
 
-    <div class="placard"><span class="struck"><s>nine o'clock</s></span>I heard Mr Finch arguing with a man in the study at twenty past eight.</div>
+    <div class="placard"><span class="struck"><s>nine o'clock<svg aria-hidden="true" viewBox="0 0 150 28" preserveAspectRatio="none"><path d="M1 18 Q58 12 149 10 Q97 14 12 14" pathLength="1" stroke-dasharray="1" stroke="#111" stroke-width="1.65" stroke-linecap="round" fill="none"/></svg></s></span>I heard Mr Finch arguing with a man in the study at twenty past eight.</div>
 
     <p>She sat down beside the valet and did not say another word. Nobody in the room said it out loud, but the clock beside the body had stopped at twenty past eight too.</p>
 
@@ -2559,6 +2573,92 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <script data-goatcounter="https://artificialminds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- discoverability:analytics:end -->
 
+<script>
+/* The nine placards of Who Killed Aldous Finch?: each pin is fastened once, by Astra (31 December 2026). An open pin made of parts of the card's own
+   drawing lies over the closed one, on a piece of blank paper from beside it. At the end it fades away and the closed pin is there. Nothing is saved. */
+(()=>{
+ const cards=[...document.querySelectorAll('.placard')],quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ if(quiet.matches||matchMedia('(forced-colors: active)').matches||!window.IntersectionObserver||!Element.prototype.animate||!cards.length)return;
+ const art=getComputedStyle(cards[0]).backgroundImage.match(/^url\(["']?([^"')]+)["']?\)$/);
+ if(!art)return;
+ const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ defs.setAttribute('width',0);defs.setAttribute('height',0);defs.style.position='absolute';defs.setAttribute('aria-hidden','true');
+ defs.innerHTML=`<defs>
+ <image id="am-paper" width="1200" height="400" preserveAspectRatio="none"/>
+ <clipPath id="am-patch"><rect x="433" y="-2" width="290" height="134"/></clipPath>
+ <clipPath id="am-wire"><path d="M509 60 Q629 95 661 100 C649 77 683 66 691 86 Q700 116 664 111 Q622 105 509 72Z"/></clipPath>
+ <clipPath id="am-clasp"><path d="M459 28 Q466 1 499 8 L536 18 L534 23 Q666 65 684 78 L681 87 Q657 73 530 31 Q526 42 515 43 Q521 50 517 74 L480 64 Q453 56 459 28Z"/></clipPath>
+ <clipPath id="am-hole"><ellipse cx="584" cy="92" rx="19" ry="16"/></clipPath>
+ </defs>`;
+ defs.querySelector('image').setAttribute('href',art[1]);document.body.append(defs);
+ const pending=new Set(),resting=new Set();
+ const play=(el,keys,timing)=>{
+  const anim=el.animate(keys,timing);pending.add(anim);
+  anim.onfinish=anim.oncancel=()=>pending.delete(anim);
+  return anim;
+ };
+ function fasten(c){
+   const pin=c.querySelector('.thread-pin'),stroke=c.querySelector('.struck path');
+   const ease='cubic-bezier(.18,.68,.3,1)';
+   play(pin.querySelector('.fastener'),[
+    {opacity:0,transform:'translate(27px,-12px)'},{opacity:1,offset:.44},{opacity:1,transform:'translate(0,0)'}
+   ],{duration:185,delay:55,fill:'backwards',easing:ease});
+   play(pin.querySelector('.hole'),[{opacity:0},{opacity:1}],{duration:75,delay:150,fill:'backwards'});
+   play(pin.querySelector('.point'),[{transform:'translate(36px,10px)',opacity:0},{opacity:1,offset:.22},{transform:'translate(0,0)',opacity:1}],{duration:140,delay:106,fill:'backwards',easing:ease});
+   play(pin.querySelector('.catch'),[
+    {transform:'rotate(14deg)',easing:'cubic-bezier(.45,0,.72,.32)'},
+    {transform:'rotate(-.95deg)',offset:.64,easing:'ease-out'},
+    {transform:'rotate(.48deg)',offset:.81,easing:'ease-in-out'},
+    {transform:'rotate(0deg)'}
+   ],{duration:270,delay:215,fill:'backwards'});
+   /* the shadow and the edge of the paper under the closed pin come up softly, in 140 ms, before the pencil starts */
+   const gone=()=>{pin.remove();if(!stroke)c.classList.remove('pinned')};
+   play(pin,[{opacity:1},{opacity:0}],{duration:140,delay:485,fill:'forwards'}).finished.then(gone,gone);
+   if(stroke)play(stroke,[{strokeDashoffset:'1'},{strokeDashoffset:'.48',offset:.49},{strokeDashoffset:'.48',offset:.6},{strokeDashoffset:'0'}],{duration:360,delay:655,fill:'backwards'});
+ }
+ function start(c){
+  if(!c.classList.contains('waiting'))return;
+  io.unobserve(c);
+  try{fasten(c)}catch(e){c.querySelector('.thread-pin')?.remove()}finally{c.classList.remove('waiting')}
+ }
+ /* A card starts when half of it is in sight, or when it fills half of a low window. A card that rests with less in sight, but with the place of its pin,
+    starts after .4 seconds, so no card stands without its pin. */
+ const place=r=>r.top>-4&&r.top+r.height*.33<=innerHeight+1;
+ function rest(c,was){
+  if(resting.has(c)||!c.classList.contains('waiting'))return;
+  resting.add(c);
+  setTimeout(()=>{
+   resting.delete(c);const r=c.getBoundingClientRect(),now=place(r);
+   if(was&&now)start(c);else if(r.bottom>0&&r.top<innerHeight)rest(c,now);
+  },400);
+ }
+ const io=new IntersectionObserver(entries=>{
+  for(const {target:c,boundingClientRect:r,intersectionRect:v} of entries){
+   if(v.height&&v.height>=Math.min(r.height,innerHeight)/2)start(c);
+   else if(v.height)rest(c,place(r));
+  }
+ },{threshold:[0,.25,.5,.75,1]});
+ /* A card that the reader has seen already, with its closed pin, stays as it is: a jump into the middle of the page can come before this script */
+ const drawn=performance.getEntriesByType?.('paint').length>0,inSight=cards.map(c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+ for(const [i,c] of cards.entries()){
+   if(drawn&&inSight[i])continue;
+   c.insertAdjacentHTML('beforeend',`<svg class="thread-pin" aria-hidden="true" viewBox="0 0 1200 400" preserveAspectRatio="none">
+   <g clip-path="url(#am-patch)"><rect x="433" y="-2" width="290" height="134" fill="white"/><use href="#am-paper" x="-300"/></g>
+   <g class="hole" clip-path="url(#am-hole)"><use href="#am-paper"/></g>
+   <g class="fastener">
+   <g class="point"><path d="M475 54 L516 62 516 70Z" fill="#222"/><path d="M486 57 L515 64" stroke="white" stroke-width="1.5"/></g>
+   <g clip-path="url(#am-wire)"><use href="#am-paper"/></g>
+   <g class="catch"><g clip-path="url(#am-clasp)"><use href="#am-paper"/></g></g>
+   </g></svg>`);
+   c.classList.add('pinned','waiting');io.observe(c);
+ }
+ function stop(){
+   io.disconnect();pending.forEach(a=>a.cancel());cards.forEach(c=>{c.classList.remove('waiting');c.querySelector('.thread-pin')?.remove()});
+ }
+ quiet.addEventListener?.('change',stop);
+ addEventListener('beforeprint',stop,{once:true});
+})();
+</script>
 <!-- article-end js begin -->
 <script>
 /* Continue reading: "Load more" shows the other articles as cards in the same list. Without this script every card shows. */
