@@ -141,7 +141,12 @@ svg .r-bold{font-weight:var(--w-bold)}
 /* default.css end */
 
 /* article.css begin */
-/* This page's own changes to the defaults go here. It has none. */
+/* The widget's picture: the words of its section run around it (Pundir, 1 January 2027). */
+#widget .col{display:flow-root}
+.widget-pic{float:right;width:41%;margin:.45rem 0 .9rem 1.5rem}
+.widget-pic img{display:block;width:100%;height:auto}
+@media (max-width:560px){.widget-pic{width:44%;margin:.4rem 0 .6rem 1rem}}
+/* This page's own changes to the defaults go here. */
 /* article.css end */
 
 /* layout.css begin */
@@ -1757,6 +1762,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <section class="section leaf ruled" id="widget">
   <h2 class="shoulder r-sub-heading">Today’s picture</h2>
   <div class="col">
+    <div class="widget-pic"><img src="still-point-widget.webp" width="728" height="764" decoding="async" alt="The Still Point widget in its large size: a kingfisher dives past a bent reed, above the title How to Hold a River."></div>
     <p class="r-body">The Still Point widget brings a different picture from the Still Point Gallery to your Home Screen each day. It comes in three sizes on iPhone and four on iPad.</p>
     <p class="r-body">To add it, touch and hold an empty part of your Home Screen, tap “Edit”, then “Add Widget” and search for Artificial Minds. Choose a size and add the widget.</p>
     <p class="r-body">Tap the picture to open it in the app.</p>
