@@ -584,14 +584,16 @@ figcaption.fig-cap{font-size:.82rem;line-height:1.5;color:var(--ink-faint);margi
    struck words stand there from the start. */
 .placard .struck svg,.thread-pin{display:none}
 /* The card grows with its words, and its drawing was pulled long with it, the pin too. Now the strip with the pin and the foot of the paper keep their
-   own shape, 132 and 100 of the drawing's 1200 points of width, and the paper between them grows (31 December 2026). */
-@supports (width:1cqw){
+   own shape, 132 and 100 of the drawing's 1200 points of width, and the paper between them grows. The strip is a plain background, as the drawing of the
+   moving pin is a plain picture, so the two lie on each other. As a part of a border image it stood up to half a point beside it. The strip ends on a
+   whole px, where the paper below begins (31 December 2026). */
+@supports (width:round(down,1cqw,1px)){
  /* cqw leaves the padding out, so --side, the padding at each side, is added */
  .col .placard{--side:2.2rem;background:none;container-type:inline-size;position:relative;isolation:isolate}
- .placard::before{--w:calc(100cqw + 2*var(--side))}
- .placard::before{content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;pointer-events:none;border:solid transparent;border-width:calc(var(--w)*.11) 0 calc(var(--w)*.083333);
-  border-image:url("img/dd20f78c86a4fc6e.webp") 132 0 100 fill stretch}
  @media (max-width:560px){.col .placard{--side:1.4rem}}
+ .placard::before,.placard::after{--w:calc(100cqw + 2*var(--side));--strip:round(down,calc(var(--w)*.11),1px);content:"";position:absolute;left:0;right:0;z-index:-1;box-sizing:border-box;pointer-events:none}
+ .placard::before{top:0;height:var(--strip);background:url("img/dd20f78c86a4fc6e.webp") no-repeat 0 0/100% auto}
+ .placard::after{top:var(--strip);bottom:0;border:solid transparent;border-width:0 0 calc(var(--w)*.083333);border-image:url("img/dd20f78c86a4fc6e.webp") 132 0 100 fill stretch}
 }
 @media screen and (prefers-reduced-motion:no-preference){
  .placard.pinned{position:relative;isolation:isolate}
@@ -2610,7 +2612,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 (()=>{
  const cards=[...document.querySelectorAll('.placard')],quiet=matchMedia('(prefers-reduced-motion: reduce)');
  if(quiet.matches||matchMedia('(forced-colors: active)').matches||!window.IntersectionObserver||!Element.prototype.animate||!cards.length)return;
- const drawing=getComputedStyle(cards[0],'::before').borderImageSource,grows=/^url/.test(drawing);
+ const drawing=getComputedStyle(cards[0],'::before').backgroundImage,grows=/^url/.test(drawing);
  const art=(grows?drawing:getComputedStyle(cards[0]).backgroundImage).match(/^url\(["']?([^"')]+)["']?\)$/);
  if(!art)return;
  const defs=document.createElementNS('http://www.w3.org/2000/svg','svg');

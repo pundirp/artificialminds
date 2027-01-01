@@ -3098,16 +3098,37 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
       function put(){
         if(!kept || Date.now() >= busyTill || box.classList.contains('open')) return;
         var r = kept.getBoundingClientRect(), d = r.top + share * r.height - window.innerHeight / 2;
-        if(Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: 'instant' });
+        if(Math.abs(d) > 1) {
+          // Bound retries if the browser clamps the scroll at a page edge.
+          if (webTurn && !remaining) return;
+          if (webTurn) remaining--;
+          window.scrollBy({ top: d, left: 0, behavior: 'instant' });
+        }
       }
-      window.addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(look, 120); }, { passive: true });
+      // Safari can move the page again well after the turn. Leave the app's timing alone.
+      var webTurn = window.location.protocol !== 'amsite:', queued = false, remaining = 0;
+      window.addEventListener('scroll', function() {
+        clearTimeout(t);
+        if (webTurn && kept && Date.now() < busyTill && remaining) {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(function() {
+              queued = false;
+              put();
+            });
+          }
+          return;
+        }
+        t = setTimeout(look, 120);
+      }, { passive: true });
       window.addEventListener('resize', function(){
         if(window.innerWidth === wide){ if(Date.now() < busyTill) put(); return; }
-        clearTimeout(t); wide = window.innerWidth; busyTill = Date.now() + 700;
+        clearTimeout(t); wide = window.innerWidth; remaining = 8;
+        busyTill = Date.now() + (webTurn && kept ? 2200 : 700);
         put(); requestAnimationFrame(function(){ put(); requestAnimationFrame(put); }); setTimeout(put, 300);
       });
       /* the reader's own hand comes first */
-      ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown'].forEach(function(n){ window.addEventListener(n, function(){ busyTill = 0; }, { capture: true, passive: true }); });
+      ['touchstart', 'touchmove', 'wheel', 'keydown', 'pointerdown', 'hashchange', 'pagehide'].forEach(function(n){ window.addEventListener(n, function(){ busyTill = 0; }, { capture: true, passive: true }); });
       look();
     })();
 
