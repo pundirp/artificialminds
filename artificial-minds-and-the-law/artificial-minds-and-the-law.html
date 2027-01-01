@@ -1568,6 +1568,13 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 #share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
 #share-panel .sp-what .sp-brain img{width:auto;height:auto;max-width:5.4rem;max-height:4.4rem}
 #share-panel .sp-what cite{display:block}
+/* where the words have less than the room of the address, as with a reader's double text on a phone, they stand under the picture (31 December 2026).
+   The same in the panel of a Still Point picture */
+#share-panel .sp-what{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+#share-panel .sp-what .sp-brain{flex:0 1 6.4rem;max-width:100%}
+#share-panel .sp-what .sp-wt{flex:1 1 8.4rem}
+#share-panel .sp-head{gap:.5rem}
+#share-panel.sp{overflow-x:hidden}
 #share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
 /* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
 #share-panel .sp-what .sp-brain:empty{display:none}
@@ -1597,13 +1604,18 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-js .am-band.am-scrolled{border-bottom-color:var(--c-hairline)}
 /* mock A: while the menu is open, band and panel are one sheet of paper, with no line between them */
 :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-band{border-bottom-color:transparent !important}
-.am-band.am-hide{transform:translateY(calc(-100% - 2px - var(--am-top, 0px)))}
-@media (prefers-reduced-motion:no-preference){.am-band{transition:transform .2s ease,border-color .2s ease}}
+/* hidden means not drawn: on an iPhone the page runs on behind the clock, and the bar that had moved up stood half behind it (31 December 2026) */
+.am-band.am-hide{transform:translateY(calc(-100% - 2px - var(--am-top, 0px)));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.am-band{transition:transform .2s ease,border-color .2s ease}.am-band.am-hide{transition:transform .2s ease,border-color .2s ease,opacity 0s .2s}}
 .am-band.am-snap{transition:none}
 .am-band-in{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;width:100%;max-width:var(--band-w);margin:0 auto}
 .am-band-home{display:flex;align-items:center;min-height:44px;color:var(--c-ink);text-decoration:none;flex:none}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
+/* a narrow window, as at 150 percent text on a small phone: the three buttons keep their place, the name gets smaller, and where it could not be read
+   any more it gives way (31 December 2026) */
+@media (max-width:279px){.am-band-in{gap:8px}.am-band-home{flex:0 1 auto;min-width:0}.am-band-mark{max-width:100%}.am-band-tools{flex:none}}
+@media (max-width:229px){.am-band-home{display:none}.am-band-in{justify-content:flex-end}}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}

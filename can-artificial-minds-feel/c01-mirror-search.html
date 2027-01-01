@@ -625,6 +625,15 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
 .line.copy{position:absolute;visibility:hidden;pointer-events:none;height:0;min-height:0;margin:0;left:0;top:0}.step:last-child{position:relative}
 /* With the keyboard up, the board is as low as step 7 itself. */
 .typing .step:not(.on){display:none}
+/* Keep the warning with the field and controls, even when the keyboard leaves barely enough room. */
+.typing.empty-line #run{row-gap:0}
+.typing.empty-line #line{margin-top:3px}
+/* With little height above the keyboard, give the space between controls to the field. */
+.tight-keys #run{row-gap:0}
+.tight-keys #foot{margin-top:0;column-gap:.25rem}
+.tight-keys .board-body{padding-bottom:0}
+.tight-keys .step>.under::before{height:2px}
+.tight-keys #run .am-soft{margin-block:0}
 /* A phone on its side: the white button stands beside the box, so that both buttons stay in view above the keyboard. */
 @media (max-height:500px) and (min-width:561px){
   /* the question on the left and the answers beside it */
@@ -635,6 +644,8 @@ body:not(.done)>:is(.apx2-box,.apx2-bar){display:none}      /* the open row's fr
   .step:last-child.on{visibility:visible}.step:last-child>.big,.step:last-child>.text{grid-column:1/-1}
   .line{max-width:none;margin-top:.8rem}
   .step:last-child>.under{margin-top:.86rem}.step:last-child>.under::before{display:none}
+  .tight-keys .under:has(#count:not(:empty)){display:grid;justify-items:end}
+  .tight-keys .under #count:not(:empty){position:static}
   .under .small{top:100%;margin-top:.1rem}      /* the count stands under the white button; it lay on its word (30 December 2026) */
 }
 
@@ -1280,6 +1291,13 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
 #share-panel .sp-what .sp-brain{display:flex;align-items:center;justify-content:center;width:6.4rem;height:5.2rem;margin:0;border-radius:8px;background:#fdf5f3}
 #share-panel .sp-what .sp-brain img{width:auto;height:auto;max-width:5.4rem;max-height:4.4rem}
 #share-panel .sp-what cite{display:block}
+/* where the words have less than the room of the address, as with a reader's double text on a phone, they stand under the picture (31 December 2026).
+   The same in the panel of a Still Point picture */
+#share-panel .sp-what{display:flex;flex-wrap:wrap;gap:.4rem .9rem}
+#share-panel .sp-what .sp-brain{flex:0 1 6.4rem;max-width:100%}
+#share-panel .sp-what .sp-wt{flex:1 1 8.4rem}
+#share-panel .sp-head{gap:.5rem}
+#share-panel.sp{overflow-x:hidden}
 #share-panel .sp-what .sp-host{display:block;margin-top:.2rem}
 /* A page with no drawing of its own to share keeps a card with its title alone, with no empty pink tile (Pundir, 11 December 2026) */
 #share-panel .sp-what .sp-brain:empty{display:none}
@@ -1309,13 +1327,18 @@ html{scroll-padding-top:calc(var(--band-h) + 16px)}
 .am-js .am-band.am-scrolled{border-bottom-color:var(--c-hairline)}
 /* mock A: while the menu is open, band and panel are one sheet of paper, with no line between them */
 :is(.am-mini-on,html:has(#am-mini:popover-open)) .am-band{border-bottom-color:transparent !important}
-.am-band.am-hide{transform:translateY(calc(-100% - 2px - var(--am-top, 0px)))}
-@media (prefers-reduced-motion:no-preference){.am-band{transition:transform .2s ease,border-color .2s ease}}
+/* hidden means not drawn: on an iPhone the page runs on behind the clock, and the bar that had moved up stood half behind it (31 December 2026) */
+.am-band.am-hide{transform:translateY(calc(-100% - 2px - var(--am-top, 0px)));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.am-band{transition:transform .2s ease,border-color .2s ease}.am-band.am-hide{transition:transform .2s ease,border-color .2s ease,opacity 0s .2s}}
 .am-band.am-snap{transition:none}
 .am-band-in{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;width:100%;max-width:var(--band-w);margin:0 auto}
 .am-band-home{display:flex;align-items:center;min-height:44px;color:var(--c-ink);text-decoration:none;flex:none}
 .am-band-home:hover{color:var(--c-ink)}
 .am-band-mark{display:block;height:var(--band-logo);width:calc(var(--band-logo) * 7.982);fill:currentColor;overflow:visible}
+/* a narrow window, as at 150 percent text on a small phone: the three buttons keep their place, the name gets smaller, and where it could not be read
+   any more it gives way (31 December 2026) */
+@media (max-width:279px){.am-band-in{gap:8px}.am-band-home{flex:0 1 auto;min-width:0}.am-band-mark{max-width:100%}.am-band-tools{flex:none}}
+@media (max-width:229px){.am-band-home{display:none}.am-band-in{justify-content:flex-end}}
 .am-band-home:focus-visible{outline:2px solid var(--c-ink);outline-offset:4px;border-radius:2px}
 .am-band-tools{display:flex;align-items:center;gap:0;margin-right:-10px}
 .am-band-btn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;color:#000;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2808,10 +2831,11 @@ const vv=window.visualViewport,main=document.querySelector('main');
 /* tall: the height of the window with no keyboard. In the app the whole web view gets lower, and then the page needs no room at its foot. */
 let under=0,tall=0,broad=0;
 function keys(){
-  const l=$('line'),h=vv?vv.height*vv.scale:innerHeight,full=Math.max(innerHeight,document.documentElement.clientHeight,LOW.el.offsetHeight),kb=full-h;
+  const l=$('line'),h=vv?vv.height:innerHeight,full=Math.max(innerHeight,document.documentElement.clientHeight,LOW.el.offsetHeight),kb=full-(vv?h*vv.scale:h);
   if(broad!==innerWidth){broad=innerWidth;tall=0}tall=Math.max(tall,full);
-  const up=view===N-1&&document.activeElement===l&&(tall-h>150||under>0||full<520&&matchMedia('(any-pointer:coarse)').matches);
-  body.toggle('typing',up);
+  const up=view===N-1&&document.activeElement===l&&(tall-(vv?h*vv.scale:h)>150||under>0||full<520&&matchMedia('(any-pointer:coarse)').matches);
+  body.toggle('typing',up);body.toggle('empty-line',up&&told);
+  body.toggle('tight-keys',up&&h<300);
   under=up?Math.max(under,kb>150?kb:0):0;
   main.style.paddingBottom=under?under+'px':'';
   if(!up){l.style.maxHeight=l.style.overflow='';return}
@@ -2822,8 +2846,10 @@ function keys(){
   const down=e=>{let v=0;for(;e;e=e.offsetParent)v+=e.offsetTop;return v};
   /* The message about an empty line belongs in sight too, when it fits above the keyboard with the box and both buttons. Where the room is just enough,
      the spaces above and below give way to it (Duet, 31 December 2026). */
-  const end=down($('foot'))+$('foot').offsetHeight,note=down($('linenote')),fits=told&&end-note<=h+6,top=fits?note:down(l),air=fits?Math.min(6,h-end+top):6,now=vv?vv.pageTop:scrollY;
-  if(top-now<air||end+8-now>h)scrollTo(0,Math.max(0,Math.min(top-air,end+8-h)));
+  const end=down($('on'))+$('on').offsetHeight,note=down($('linenote')),fits=told&&end-note+4<=h,top=fits?note:down(l),air=Math.max(0,Math.min(6,h-end+top-4)),now=vv?vv.pageTop:scrollY;
+  /* When only the field fits, keep its first line in reach. */
+  const bottom=Math.min(end+4,top+h);
+  if(top-now<air||bottom-now>h)scrollTo(0,Math.max(0,Math.min(top-air,bottom-h)));
 }
 if(vv)vv.addEventListener('resize',()=>{grow();keys()});
 addEventListener('resize',()=>{grow();keys()});
