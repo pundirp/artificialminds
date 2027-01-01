@@ -1,12 +1,12 @@
 {
-  "generated": "2027-01-01T07:06:49Z",
+  "generated": "2027-01-01T19:57:37Z",
   "totals": {
-    "visitors_all": 968,
-    "visitors_30d": 654,
-    "views_all": 4352,
-    "visits_all": 466,
-    "views_30d": 3949,
-    "visits_30d": 274
+    "visitors_all": 969,
+    "visitors_30d": 655,
+    "views_all": 4353,
+    "visits_all": 467,
+    "views_30d": 3950,
+    "visits_30d": 275
   },
   "daily": [
     {
@@ -545,9 +545,9 @@
     },
     {
       "day": "2027-01-01",
-      "views": 0,
-      "visits": 0,
-      "visitors": 0
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "monthly": [
@@ -574,6 +574,12 @@
       "views": 3981,
       "visits": 283,
       "visitors": 672
+    },
+    {
+      "month": "2027-01",
+      "views": 1,
+      "visits": 1,
+      "visitors": 1
     }
   ],
   "projects": [
@@ -668,17 +674,17 @@
     {
       "id": "home",
       "name": "Home",
-      "views_all": 1068,
-      "visitors_all": 221,
-      "views_30d": 893,
-      "visitors_30d": 89
+      "views_all": 1069,
+      "visitors_all": 222,
+      "views_30d": 894,
+      "visitors_30d": 90
     }
   ],
   "pages": [
     {
       "path": "/",
-      "views_all": 1068,
-      "visitors_all": 221
+      "views_all": 1069,
+      "visitors_all": 222
     },
     {
       "path": "/artificial-minds-and-the-law/artificial-minds-and-the-law.html",
@@ -779,7 +785,7 @@
   "countries": [
     {
       "name": "United States",
-      "visitors": 630
+      "visitors": 631
     },
     {
       "name": "United Kingdom",
@@ -849,7 +855,7 @@
     },
     {
       "name": "Chrome",
-      "visitors": 243
+      "visitors": 244
     },
     {
       "name": "Firefox",
@@ -863,7 +869,7 @@
     },
     {
       "name": "macOS",
-      "visitors": 240
+      "visitors": 241
     },
     {
       "name": "Linux",
@@ -885,7 +891,7 @@
     },
     {
       "name": "Large screen",
-      "visitors": 145
+      "visitors": 146
     },
     {
       "name": "Desktop",
@@ -945,7 +951,7 @@
         "visits": 1
       }
     ],
-    "no_source": 263,
-    "visits": 274
+    "no_source": 264,
+    "visits": 275
   }
 }
