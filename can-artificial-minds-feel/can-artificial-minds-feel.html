@@ -306,6 +306,9 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   --w-regular: 400;
   --w-bold: 600;
   --track-caps: .06em;
+  --t-ref-floor: .69rem;
+  --t-ledger-phone: .76rem;
+  --t-ledger-narrow: .71rem;
   --t-sup: .65em;
   --t-code: .9em;
   --t-drop: 4.3em;
@@ -358,6 +361,11 @@ blockquote{font-style:normal}
 th{font-weight:var(--w-regular)}
 table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
 sup.ref{font-size:var(--t-sup);line-height:0}
+.col sup.ref{font-size:max(var(--t-sup),var(--t-ref-floor))}
+nav.contents .subnum,table .qty,.pager output{font-variant-numeric:lining-nums tabular-nums}
+.pager output b{font-weight:var(--w-regular)}
+@media(max-width:560px){.mfig.ledger .r-table{font-size:var(--t-ledger-phone)}}
+@media(max-width:390px){.mfig.ledger .r-table{font-size:var(--t-ledger-narrow)}}
 .r-code{font-family:var(--mono);font-size:var(--t-code)}
 .r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
 .r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
@@ -684,6 +692,44 @@ footer.leaf .col p + p{margin-top:.35rem}
 p.endlink.endlink.endlink{color:var(--c-ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+
+/* Reading details. Mark quantities explicitly, including their column heads. */
+nav.contents .subnum{text-align:right;padding-right:.8rem;flex-basis:max(2.6rem,5ch);white-space:nowrap}
+table .qty{text-align:right}
+table.groups > tbody:not(:last-child) > tr:last-child > :is(td,th){border-bottom-color:#a8a8a8}
+table.groups > tbody + tbody > tr:first-child > :is(td,th){padding-top:.6rem}
+.figbox .r-table.frame-end > tbody:last-child > tr:last-child > :is(td,th){border-bottom:0;padding-bottom:0}
+.col .unit{white-space:nowrap}
+table.gl-table td:last-child{padding-right:0}
+ol.notes > li.r-notes:not(:last-child){margin-bottom:.65rem}
+ol.notes .url,ol.notes a{overflow-wrap:anywhere}
+.col sup.ref a+a{margin-left:.15em}
+@media(max-width:560px){
+  .mfig.ledger .figbox{padding-inline:.5rem}
+  .mfig.ledger .r-table{min-width:0}
+  .mfig.ledger .r-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+  .mfig.ledger .r-table :is(th,td):not(:last-child){padding-right:.3rem}
+  .mfig.ledger .r-table th{hyphens:auto}
+}
+@media(max-width:390px){.mfig.ledger .figbox{padding-inline:.32rem}}
+@media print{
+  .mfig:not(.ledger),.closer,.lens,tr,ol.notes > li{break-inside:avoid}
+  .mfig.ledger{break-inside:auto}
+  .ledger .scrollbox, .ledger.scroll{overflow:visible}
+  .ledger table{min-width:0}
+  thead{display:table-header-group}
+  h2,h3,.r-fig-title{break-after:avoid}
+}
+
+.scrollbox{max-width:100%;overflow-x:auto}
+.sample-label{color:var(--c-grey)}
+.pager output{display:inline-block;min-width:8em;text-align:center}
+.pager output b{display:inline-block;min-width:var(--counter-width,2ch);text-align:right}
+.lens img{display:block;width:100%;height:auto}
+@media(hover:hover){
+  .lens:hover{transform:none;border-color:var(--c-frame)}
+  .lens:hover span{color:#a01b12}
+}
 /* layout.css end */
 
 /* This page's own layout: the hero, the portraits, the testimony, the pen figures and the experiment cards.
