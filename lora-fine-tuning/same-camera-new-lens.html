@@ -291,6 +291,9 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   --w-regular: 400;
   --w-bold: 600;
   --track-caps: .06em;
+  --t-ref-floor: .69rem;
+  --t-ledger-phone: .76rem;
+  --t-ledger-narrow: .71rem;
   --t-sup: .65em;
   --t-code: .9em;
   --t-drop: 4.3em;
@@ -343,6 +346,11 @@ blockquote{font-style:normal}
 th{font-weight:var(--w-regular)}
 table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
 sup.ref{font-size:var(--t-sup);line-height:0}
+.col sup.ref{font-size:max(var(--t-sup),var(--t-ref-floor))}
+nav.contents .subnum,table .qty,.pager output{font-variant-numeric:lining-nums tabular-nums}
+.pager output b{font-weight:var(--w-regular)}
+@media(max-width:560px){.mfig.ledger .r-table{font-size:var(--t-ledger-phone)}}
+@media(max-width:390px){.mfig.ledger .r-table{font-size:var(--t-ledger-narrow)}}
 .r-code{font-family:var(--mono);font-size:var(--t-code)}
 .r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
 .r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
@@ -638,9 +646,9 @@ nav.contents .part{display:flex;flex:1 0 100%;align-items:baseline;min-width:0}
 nav.contents .subs{flex:1 0 100%;list-style:none;margin:.1rem 0;padding:0 0 0 3rem;border-top:0}
 nav.contents .subs li{padding:.12rem 0;border-bottom:0}
 nav.contents .subnum{flex:0 0 2.6rem;color:var(--c-grey)}
-/* One appendix line under the list, p.apx-line in the body role, with its links inline */
+/* One appendix line under the list, p.apx-line in the word-note role (small, grey), with its links inline in ink */
 nav.contents .apx-line{grid-column:2;margin:.8rem 0 0}
-nav.contents .apx-line a{display:inline}
+nav.contents .apx-line a{display:inline;color:var(--c-ink)}
 @media (max-width:560px){nav.contents .subs{padding-left:1.2rem}}
 
 /* Chapters and sections. A chapter row has a 1px ink line across both columns, 4rem above it.
@@ -806,6 +814,44 @@ footer.leaf .col p + p{margin-top:.35rem}
 p.endlink.endlink.endlink{color:var(--c-ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+
+/* Reading details. Mark quantities explicitly, including their column heads. */
+nav.contents .subnum{text-align:right;padding-right:.8rem;flex-basis:max(2.6rem,5ch);white-space:nowrap}
+table .qty{text-align:right}
+table.groups > tbody:not(:last-child) > tr:last-child > :is(td,th){border-bottom-color:#a8a8a8}
+table.groups > tbody + tbody > tr:first-child > :is(td,th){padding-top:.6rem}
+.figbox .r-table.frame-end > tbody:last-child > tr:last-child > :is(td,th){border-bottom:0;padding-bottom:0}
+.col .unit{white-space:nowrap}
+table.gl-table td:last-child{padding-right:0}
+ol.notes > li.r-notes:not(:last-child){margin-bottom:.65rem}
+ol.notes .url,ol.notes a{overflow-wrap:anywhere}
+.col sup.ref a+a{margin-left:.15em}
+@media(max-width:560px){
+  .mfig.ledger .figbox{padding-inline:.5rem}
+  .mfig.ledger .r-table{min-width:0}
+  .mfig.ledger .r-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+  .mfig.ledger .r-table :is(th,td):not(:last-child){padding-right:.3rem}
+  .mfig.ledger .r-table th{hyphens:auto}
+}
+@media(max-width:390px){.mfig.ledger .figbox{padding-inline:.32rem}}
+@media print{
+  .mfig:not(.ledger),.closer,.lens,tr,ol.notes > li{break-inside:avoid}
+  .mfig.ledger{break-inside:auto}
+  .ledger .scrollbox, .ledger.scroll{overflow:visible}
+  .ledger table{min-width:0}
+  thead{display:table-header-group}
+  h2,h3,.r-fig-title{break-after:avoid}
+}
+
+.scrollbox{max-width:100%;overflow-x:auto}
+.sample-label{color:var(--c-grey)}
+.pager output{display:inline-block;min-width:8em;text-align:center}
+.pager output b{display:inline-block;min-width:var(--counter-width,2ch);text-align:right}
+.lens img{display:block;width:100%;height:auto}
+@media(hover:hover){
+  .lens:hover{transform:none;border-color:var(--c-frame)}
+  .lens:hover span{color:#a01b12}
+}
 /* layout.css end */
 
 /* This page's own layout: the draft note, the sub-section headings, and the lines and fills of this
@@ -1051,6 +1097,7 @@ figure.wide{clear:both}
   .book-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .book-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem;
     border-bottom:1px solid var(--c-hairline);padding:.75rem 0}
+  .book-table td.qty{text-align:left}
   .book-table td{display:block;min-width:0;padding:0;border:0;overflow-wrap:anywhere}
   .book-table td:nth-child(-n+2){grid-column:1 / -1}
   .book-table .book-label{display:block}
@@ -1059,6 +1106,10 @@ figure.wide{clear:both}
 /* A note above the runs table on narrow screens, where the table scrolls sideways (round 58) */
 .scroll-cue{display:none;margin:0 0 .4rem}
 @media (max-width:600px){.scroll-cue{display:block}}
+@media (max-width:760px){
+  .tbl-runs :is(th,td):not(:last-child){padding-right:.3rem}
+  .tbl-runs th{hyphens:auto}
+}
 @media (max-width:560px){.tbl-runs{min-width:30rem}}
 .ans td:first-child{width:16%}
 .ans td{width:39%}
@@ -2824,10 +2875,10 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <h4 class="r-side-heading">The three books</h4>
 <div class="col">
 <p class="r-apx-text">The examples came from three books on Project Gutenberg. Each example pairs the request &ldquo;Define:&rdquo; and a word with the book&rsquo;s own entry for that word. Part of each set was held back to check the adapter during training.</p>
-<div class="scroll book-scroll"><table class="r-apx-table-ink tbl book-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" id="book-col-1" scope="col" class="r-table-head">Book</th><th role="columnheader" id="book-col-2" scope="col" class="r-table-head">Entries used</th><th role="columnheader" id="book-col-3" scope="col" class="r-table-head">Trained on</th><th role="columnheader" id="book-col-4" scope="col" class="r-table-head">Held back</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,000 entries meant to be nouns, picked at random from 46,780, first definition only. A few verbs and adjectives slipped in, among them a verb sense of lap. The Webster adapter was trained on that sense, and Figure&nbsp;E shows the noun from the book</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>1,900</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>100</td></tr>
-<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>810, with verse and signatures removed</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>770</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>40</td></tr>
-<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span>Grose, <i>1811 Dictionary of the Vulgar Tongue</i></td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,472, after a word filter removed 1,424 crude or sensitive entries and cross-references were dropped</td><td role="cell" headers="book-col-3"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>2,349</td><td role="cell" headers="book-col-4"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>123</td></tr>
+<div class="scroll book-scroll"><table class="r-apx-table-ink tbl book-table" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" id="book-col-1" scope="col" class="r-table-head">Book</th><th role="columnheader" id="book-col-2" scope="col" class="r-table-head">Entries used</th><th role="columnheader" id="book-col-3" scope="col" class="qty r-table-head">Trained on</th><th role="columnheader" id="book-col-4" scope="col" class="qty r-table-head">Held back</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>Webster&rsquo;s Unabridged Dictionary</i>, 1913</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,000 entries meant to be nouns, picked at random from 46,780, first definition only. A few verbs and adjectives slipped in, among them a verb sense of lap. The Webster adapter was trained on that sense, and Figure&nbsp;E shows the noun from the book</td><td role="cell" headers="book-col-3" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>1,900</td><td role="cell" headers="book-col-4" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>100</td></tr>
+<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span><i>The Devil&rsquo;s Dictionary</i> (Ambrose Bierce, 1911)</td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>810, with verse and signatures removed</td><td role="cell" headers="book-col-3" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>770</td><td role="cell" headers="book-col-4" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>40</td></tr>
+<tr role="row"><td role="cell" headers="book-col-1"><span class="book-label r-table-head" aria-hidden="true" data-h="Book"></span>Grose, <i>1811 Dictionary of the Vulgar Tongue</i></td><td role="cell" headers="book-col-2"><span class="book-label r-table-head" aria-hidden="true" data-h="Entries used"></span>2,472, after a word filter removed 1,424 crude or sensitive entries and cross-references were dropped</td><td role="cell" headers="book-col-3" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Trained on"></span>2,349</td><td role="cell" headers="book-col-4" class="qty"><span class="book-label r-table-head" aria-hidden="true" data-h="Held back"></span>123</td></tr>
 </tbody></table></div>
 <p class="r-apx-text">The five test words were apple, ladder, umbrella, smartphone and password. They were left out of all three sets, together with any headword that contains one of them. The 25 words in the table at the end of this appendix are not headwords in any of the three sets. No training example defined a test word.</p>
 
@@ -2842,13 +2893,13 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 </div>
 </div>
 <div class="apx-sub leaf">
-<h4 class="r-side-heading">The settings that worked</h4>
+<h4 class="r-side-heading" id="run-settings">The settings that worked</h4>
 <div class="col">
 <p class="r-apx-text">In the second runs the strength was lowered to 2 and the adapters were placed on every layer. The rank stayed at 16. The learning rate was 0.0002, and training ran for up to 400 steps. Every 25 steps, the loss on the held-back entries was measured, and the adapter from the step with the lowest loss was kept. Because the three Qwen models ran short on memory, the software processed four single examples per step and recomputed parts of the model on the fly rather than holding everything in memory at once.</p>
 <p class="r-apx-text">Qwen 3.5 35B-A3B is built from many small parts called experts, and its adapters sit beside every expert. Each of its adapter files is 5.1 GB, about a quarter of the AI model&rsquo;s size. Its lowest loss on the held-back entries was at step 25, so the adapters kept from that step had very little training.</p>
 <p class="r-apx-text">The 25-word test used the Devil adapters from the second runs on Qwen 3.5 27B and Qwen 3.5 9B with no more training. Each adapter was asked to define the 25 new words, and the same AI model with no adapter was asked for each word in the style of the book: &ldquo;Define candle in the style of Ambrose Bierce's The Devil's Dictionary. Give only the entry.&rdquo;</p>
 <p class="scroll-cue r-word-note">Swipe the table sideways to see all its columns.</p>
-<div class="scroll"><table class="r-apx-table-ink tbl tbl-runs"><thead><tr><th scope="col" class="r-table-head">Run</th><th scope="col" class="r-table-head">AI model</th><th scope="col" class="r-table-head">AI model file</th><th scope="col" class="r-table-head">Steps</th><th scope="col" class="r-table-head">Adapter file</th><th scope="col" class="r-table-head">Time per adapter</th><th scope="col" class="r-table-head">Outcome</th></tr></thead><tbody><tr><td>First</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>600</td><td>55 MB</td><td>2 to 4 min</td><td>Layout copied; slang adapter stuck on one phrase</td></tr><tr><td>First</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>200</td><td>55 MB</td><td>1.1 to 1.7 min</td><td>Devil adapter repeated one phrase</td></tr><tr><td>First</td><td>Llama 3.1 8B</td><td>4.5 GB</td><td>200</td><td>84 MB</td><td>1.9 to 3 min</td><td>Webster adapter failed; slang adapter gave stock one-word answers</td></tr><tr><td>First</td><td>Qwen 3.5 9B</td><td>6.0 GB</td><td>200</td><td>87 MB</td><td>6 to 10 min</td><td>Devil adapter repeated itself; slang adapter gave stock one-word answers</td></tr><tr><td>First</td><td>Gemma 4 31B</td><td>18.4 GB</td><td>200</td><td>131 MB</td><td>5 to 7 min</td><td>Training broke</td></tr><tr><td>Second</td><td>Gemma 4 E4B</td><td>5.2 GB</td><td>400</td><td>155 MB</td><td>4 to 5 min</td><td>Short, calm answers in the book&rsquo;s layout</td></tr><tr><td>Second</td><td>Qwen 3.5 9B</td><td>6.0 GB</td><td>400</td><td>173 MB</td><td>5 to 8 min</td><td>Book layout</td></tr><tr><td>Second</td><td>Qwen 3.5 27B</td><td>16.1 GB</td><td>400</td><td>467 MB</td><td>15 to 22 min</td><td>Book layout</td></tr><tr><td>Second</td><td>Qwen 3.5 35B-A3B</td><td>20.4 GB</td><td>400</td><td>5.1 GB</td><td>8 to 13 min</td><td>Best check at step 25, so little training</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-labelledby="run-settings"><table class="r-apx-table-ink tbl tbl-runs groups"><thead><tr><th scope="col" class="r-table-head">Run</th><th scope="col" class="r-table-head">AI model</th><th scope="col" class="qty r-table-head">AI model file</th><th scope="col" class="qty r-table-head">Steps</th><th scope="col" class="qty r-table-head">Adapter file</th><th scope="col" class="qty r-table-head">Time per adapter</th><th scope="col" class="r-table-head">Outcome</th></tr></thead><tbody><tr><td>First</td><td>Gemma 4 E4B</td><td class="qty"><span class="unit">5.2 GB</span></td><td class="qty">600</td><td class="qty"><span class="unit">55 MB</span></td><td class="qty">2 to <span class="unit">4 min</span></td><td>Layout copied; slang adapter stuck on one phrase</td></tr><tr><td>First</td><td>Gemma 4 E4B</td><td class="qty"><span class="unit">5.2 GB</span></td><td class="qty">200</td><td class="qty"><span class="unit">55 MB</span></td><td class="qty">1.1 to <span class="unit">1.7 min</span></td><td>Devil adapter repeated one phrase</td></tr><tr><td>First</td><td>Llama 3.1 8B</td><td class="qty"><span class="unit">4.5 GB</span></td><td class="qty">200</td><td class="qty"><span class="unit">84 MB</span></td><td class="qty">1.9 to <span class="unit">3 min</span></td><td>Webster adapter failed; slang adapter gave stock one-word answers</td></tr><tr><td>First</td><td>Qwen 3.5 9B</td><td class="qty"><span class="unit">6.0 GB</span></td><td class="qty">200</td><td class="qty"><span class="unit">87 MB</span></td><td class="qty">6 to <span class="unit">10 min</span></td><td>Devil adapter repeated itself; slang adapter gave stock one-word answers</td></tr><tr><td>First</td><td>Gemma 4 31B</td><td class="qty"><span class="unit">18.4 GB</span></td><td class="qty">200</td><td class="qty"><span class="unit">131 MB</span></td><td class="qty">5 to <span class="unit">7 min</span></td><td>Training broke</td></tr></tbody><tbody><tr><td>Second</td><td>Gemma 4 E4B</td><td class="qty"><span class="unit">5.2 GB</span></td><td class="qty">400</td><td class="qty"><span class="unit">155 MB</span></td><td class="qty">4 to <span class="unit">5 min</span></td><td>Short, calm answers in the book&rsquo;s layout</td></tr><tr><td>Second</td><td>Qwen 3.5 9B</td><td class="qty"><span class="unit">6.0 GB</span></td><td class="qty">400</td><td class="qty"><span class="unit">173 MB</span></td><td class="qty">5 to <span class="unit">8 min</span></td><td>Book layout</td></tr><tr><td>Second</td><td>Qwen 3.5 27B</td><td class="qty"><span class="unit">16.1 GB</span></td><td class="qty">400</td><td class="qty"><span class="unit">467 MB</span></td><td class="qty">15 to <span class="unit">22 min</span></td><td>Book layout</td></tr><tr><td>Second</td><td>Qwen 3.5 35B-A3B</td><td class="qty"><span class="unit">20.4 GB</span></td><td class="qty">400</td><td class="qty"><span class="unit">5.1 GB</span></td><td class="qty">8 to <span class="unit">13 min</span></td><td>Best check at step 25, so little training</td></tr></tbody></table></div>
 <p class="r-apx-text">Time per adapter is the shortest and longest of the three adapters in each run, with the shortest rounded down and the longest rounded up. In the first run at 200 steps on Gemma 4 E4B, the Devil and slang adapters were trained again and the Webster adapter was kept from the run at 600 steps.</p>
 
 </div>
