@@ -1735,6 +1735,7 @@ html[data-ptr] #am-mini .amv-list a:focus-visible:not(:hover){border-color:var(-
 :root{--band-w:var(--frame-w)}
 @media (min-width:1001px){:root{--band-w:max(var(--frame-w), min(75vw, 1440px))}}
 .am-band,#am-mini,#share-panel{--c-paper:var(--paper);--c-ink:var(--ink);--c-hairline:var(--rule);--c-grey:var(--ink-faint);--c-frame:#cccccc;--c-red:#c3261c}
+@media (min-width:561px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){#am-mini #am-mini-x{padding-bottom:clamp(30px,calc(19px + var(--cw) * .072),43px)}}
 /* The hover of the cards with a drawing on a pink panel: in the menu, under Continue reading, and since part two (25 December 2026) in the
    contents of the folding essay, experiments 1 to 4 of the feel essay and the row at the foot of the experiment pages (Pundir chose version 12, 25 December 2026: "12 is it. Implement
    it everywhere on the website."). Under the pointer the card is a small paper pocket, and the drawing slides up out of it on a pink card.
