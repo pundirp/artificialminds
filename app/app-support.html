@@ -146,6 +146,14 @@ svg .r-bold{font-weight:var(--w-bold)}
 .widget-pic{float:right;width:41%;margin:.45rem 0 .9rem 1.5rem}
 .widget-pic img{display:block;width:100%;height:auto}
 @media (max-width:560px){.widget-pic{width:44%;margin:.4rem 0 .6rem 1rem}}
+/* Astra's pigeon stands at the right of the title and the introduction (Pundir, 1 January 2027). */
+.hero-text:has(> .support-pigeon){display:flow-root}
+@media (min-width:1001px){
+  .hero-text:has(> .support-pigeon){max-width:none}
+  .support-pigeon ~ .r-standfirst-plain{max-width:34rem}
+}
+.support-pigeon{float:right;width:192px;height:auto;margin:.2rem 0 .4rem 1.5rem}
+@media (max-width:560px){.support-pigeon{width:112px;margin:.1rem 0 .3rem .75rem}}
 /* This page's own changes to the defaults go here. */
 /* article.css end */
 
@@ -1725,19 +1733,20 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 
 <main>
 <div class="hero-text">
+  <img class="support-pigeon" src="pigeon-384.webp" srcset="pigeon-192.webp 192w, pigeon-384.webp 384w, pigeon-768.webp 768w" sizes="(max-width:560px) 112px, 192px" width="768" height="512" decoding="async" alt="">
   <h1 class="r-title">App support</h1>
-  <p class="r-standfirst-plain">Artificial Minds for iPhone and iPad brings together every essay and experiment on this site, along with the Still Point Gallery.</p>
+  <p class="r-standfirst-plain">Using Artificial Minds on an iPhone or iPad? This page covers how to get in touch, read offline and save pictures.</p>
 </div>
 <section class="section leaf ruled" id="help">
   <h2 class="shoulder r-sub-heading">Getting help</h2>
   <div class="col">
-    <p class="r-body">Write to Pundir using the form on the <a href="../about/about.html#write-h">About page</a>. In the app, open Settings and tap “Send a message” to open the same form in Safari. Your message reaches Pundir by email. Our <a href="../privacy/privacy.html">privacy policy</a> explains what happens to it next.</p>
+    <p class="r-body"><a href="../about/about.html#write-h">Write to Pundir</a> if you have a question or something isn’t working. If you can, mention which device you’re using and what happened. Your message reaches Pundir by email. Our <a href="../privacy/privacy.html">privacy policy</a> explains what happens to it next.</p>
   </div>
 </section>
 <section class="section leaf ruled" id="settings">
   <h2 class="shoulder r-sub-heading">Finding Settings</h2>
   <div class="col">
-    <p class="r-body">Tap the Menu icon at the top right, then tap “Settings”. Every essay has the same Menu icon.</p>
+    <p class="r-body">In the app, tap the three dots at the top right, then tap “Settings”. Every essay has the same three dots. To write to Pundir from there, tap “Send a message”. The form opens in your browser.</p>
   </div>
 </section>
 <section class="section leaf ruled" id="offline">
@@ -1756,7 +1765,7 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <section class="section leaf ruled" id="save">
   <h2 class="shoulder r-sub-heading">Saving a picture to Photos</h2>
   <div class="col">
-    <p class="r-body">Open a picture in the gallery, tap the Menu icon, then tap “Save to Photos”. The first time, your iPhone or iPad shows a request to let the app add pictures to Photos. The app cannot see the photos already there.</p>
+    <p class="r-body">Open a picture in the gallery, tap the three dots, then tap “Save to Photos”. If the full-size picture isn’t on your device, you’ll need an internet connection. The first time you save a picture, the app asks to add pictures to Photos. The app cannot see the photos already there.</p>
   </div>
 </section>
 <section class="section leaf ruled" id="widget">
@@ -1784,13 +1793,13 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <section class="section leaf ruled" id="privacy">
   <h2 class="shoulder r-sub-heading">Privacy</h2>
   <div class="col">
-    <p class="r-body">The app collects no data. You can read our <a href="../privacy/privacy.html">privacy policy</a> on this site or open Settings in the app and tap “Privacy policy”.</p>
+    <p class="r-body">The app collects no data. Your place in each essay and your settings stay on your device. Our <a href="../privacy/privacy.html">privacy policy</a> also explains what happens when you send a message through the website.</p>
   </div>
 </section>
 <section class="section leaf ruled" id="devices">
   <h2 class="shoulder r-sub-heading">Compatible devices</h2>
   <div class="col">
-    <p class="r-body">The app runs on an iPhone or iPad with software version 26 or later.</p>
+    <p class="r-body">You need iOS 26 or later on iPhone, or iPadOS 26 or later on iPad.</p>
   </div>
 </section>
 </main>
