@@ -1317,7 +1317,11 @@ a:is(:hover,:focus-visible) span.am-ar:not(.am-ar-still)>.am-ar-b>img{opacity:1}
    names; on a page that lacks them stamp_menu.py points them at the page's own. --band-w (the band's span) is set per page. */
 :root{--band-h:48px;--band-logo:16px}
 @media (max-width:560px){:root{--band-h:46px;--band-logo:14px}}
-html{scroll-padding-top:calc(var(--band-h) + 16px)}
+.am-connection:not([hidden]){position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:6px;min-height:18px;background:#c3261c;color:#fff;text-align:center;font:400 12px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.am-connection svg{flex:none}
+@media print{.am-connection:not([hidden]){display:none}}
+html{scroll-padding-top:calc(var(--band-h) + var(--am-top, 0px) + 16px)}
+.apx2-bar{top:calc(var(--am-band, 0px) + var(--am-top, 0px))}
 /* the band's own controls are never "under" the band: focusing one does not scroll the page */
 .am-band :is(a,button){scroll-margin-top:calc(-1 * (var(--band-h) + 16px))}
 /* the band: sticky at the top (under the part of the window an app may cover, --am-top), on the page's paper */
@@ -3421,6 +3425,41 @@ M.start();
 })();
 </script>
 <script>
+/* Browser only. The app supplies its own reading and picture states. */
+(function () {
+  if (location.protocol === 'amsite:') return;
+  var root = document.documentElement;
+  var bar = document.createElement('div');
+  bar.className = 'am-connection';
+  bar.setAttribute('role', 'status');
+  bar.hidden = true;
+  var band = document.querySelector('.am-band');
+  if (band) band.before(bar);
+  else document.body.prepend(bar);
+
+  function measure() {
+    if (!bar.hidden) root.style.setProperty('--am-top', bar.offsetHeight + 'px');
+  }
+  function show() {
+    if (!bar.hidden) return;
+    bar.hidden = false;
+    bar.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.3 8.2q1.4-1.2 2.9-1.9M8.8 4.9Q16 3.4 21.7 8.2M5.3 12a10 10 0 0 1 4-2.2M13.5 9.6a10 10 0 0 1 5.2 2.4M8.5 15.5q3.5-2.9 7 0M3 3l18 18"/><circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/></svg>You appear to be offline.';
+    measure();
+  }
+  function hide() {
+    if (bar.hidden) return;
+    bar.hidden = true;
+    bar.textContent = '';
+    root.style.removeProperty('--am-top');
+  }
+  function sync() { if (navigator.onLine === false) show(); else hide(); }
+  window.addEventListener('offline', show);
+  window.addEventListener('online', hide);
+  window.addEventListener('pageshow', sync);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
+  sync();
+})();
 /* The band at the top of an article page, the Menu button and its panel (round 24, from option D; stamped by stamp_menu.py).
    The band hides while the reader scrolls down and comes back on any scroll up. It stays while a panel is open or the
    keyboard is inside it. Its hairline shows once the page has scrolled. While it shows, the page's sticky parts sit under it:

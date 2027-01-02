@@ -232,6 +232,9 @@
     text-transform:uppercase;
     color:var(--dim);
   }
+.am-connection:not([hidden]){position:sticky;top:0;z-index:70;display:flex;align-items:center;justify-content:center;gap:6px;min-height:18px;background:#c3261c;color:#fff;text-align:center;font:400 12px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.am-connection svg{flex:none}
+@media print{.am-connection:not([hidden]){display:none}}
 </style>
 <!-- focus ring guard begin. One focus style for the whole site (Pundir, 23 December 2026). The ring belongs to a reader on the keyboard. A click or a tap never shows one, also when a key such as Escape or Shift follows it. While the html element has data-ptr, every ring stays hidden. Tab takes data-ptr off, and so does an arrow, Home or End key that the page itself uses to move the focus. A pointer puts it back. The keyboard's ring is a thin line in the page's ink, close to the thing and round at the corners. A page may move or reshape a ring. Its width and color are set here alone. Without JavaScript the browser decides when a ring shows. The same block is on every page. focus_ring.py writes it. -->
 <style>
@@ -246,6 +249,43 @@ html[data-ptr] :is(input,textarea,select):focus{box-shadow:none!important}
 <!-- focus ring guard end -->
 </head>
 <body>
+<script>
+/* Browser only. The app supplies its own reading and picture states. */
+(function () {
+  if (location.protocol === 'amsite:') return;
+  var root = document.documentElement;
+  var bar = document.createElement('div');
+  bar.className = 'am-connection';
+  bar.setAttribute('role', 'status');
+  bar.hidden = true;
+  var band = document.querySelector('.am-band');
+  if (band) band.before(bar);
+  else document.body.prepend(bar);
+
+  function measure() {
+    if (!bar.hidden) root.style.setProperty('--am-top', bar.offsetHeight + 'px');
+  }
+  function show() {
+    if (!bar.hidden) return;
+    bar.hidden = false;
+    bar.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2.3 8.2q1.4-1.2 2.9-1.9M8.8 4.9Q16 3.4 21.7 8.2M5.3 12a10 10 0 0 1 4-2.2M13.5 9.6a10 10 0 0 1 5.2 2.4M8.5 15.5q3.5-2.9 7 0M3 3l18 18"/><circle cx="12" cy="19" r="1.35" fill="currentColor" stroke="none"/></svg>You appear to be offline.';
+    measure();
+  }
+  function hide() {
+    if (bar.hidden) return;
+    bar.hidden = true;
+    bar.textContent = '';
+    root.style.removeProperty('--am-top');
+  }
+  function sync() { if (navigator.onLine === false) show(); else hide(); }
+  window.addEventListener('offline', show);
+  window.addEventListener('online', hide);
+  window.addEventListener('pageshow', sync);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
+  sync();
+})();
+</script>
 <div class="sheet">
 
   <a class="backlink" href="../"><span class="ar">&larr;</span>Back to the site</a>
