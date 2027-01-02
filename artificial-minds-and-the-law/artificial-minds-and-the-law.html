@@ -294,6 +294,9 @@ a.am-soft.am-black:not(.am-text):any-link{color:#fff}
   --w-regular: 400;
   --w-bold: 600;
   --track-caps: .06em;
+  --t-ref-floor: .69rem;
+  --t-ledger-phone: .76rem;
+  --t-ledger-narrow: .71rem;
   --t-sup: .65em;
   --t-code: .9em;
   --t-drop: 4.3em;
@@ -346,6 +349,11 @@ blockquote{font-style:normal}
 th{font-weight:var(--w-regular)}
 table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
 sup.ref{font-size:var(--t-sup);line-height:0}
+.col sup.ref{font-size:max(var(--t-sup),var(--t-ref-floor))}
+nav.contents .subnum,table .qty,.pager output{font-variant-numeric:lining-nums tabular-nums}
+.pager output b{font-weight:var(--w-regular)}
+@media(max-width:560px){.mfig.ledger .r-table{font-size:var(--t-ledger-phone)}}
+@media(max-width:390px){.mfig.ledger .r-table{font-size:var(--t-ledger-narrow)}}
 .r-code{font-family:var(--mono);font-size:var(--t-code)}
 .r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
 .r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
@@ -740,6 +748,44 @@ footer.leaf .col p + p{margin-top:.35rem}
 p.endlink.endlink.endlink{color:var(--c-ink)}
 p.endlink.endlink.endlink a{color:inherit;text-decoration:none;border-bottom:0}
 p.endlink.endlink.endlink a:hover,p.endlink.endlink.endlink a:focus-visible{color:var(--c-ink);text-decoration:underline;text-decoration-color:var(--c-ink);text-decoration-thickness:1px;text-underline-offset:.15em;border-bottom:0}
+
+/* Reading details. Mark quantities explicitly, including their column heads. */
+nav.contents .subnum{text-align:right;padding-right:.8rem;flex-basis:max(2.6rem,5ch);white-space:nowrap}
+table .qty{text-align:right}
+table.groups > tbody:not(:last-child) > tr:last-child > :is(td,th){border-bottom-color:#a8a8a8}
+table.groups > tbody + tbody > tr:first-child > :is(td,th){padding-top:.6rem}
+.figbox .r-table.frame-end > tbody:last-child > tr:last-child > :is(td,th){border-bottom:0;padding-bottom:0}
+.col .unit{white-space:nowrap}
+table.gl-table td:last-child{padding-right:0}
+ol.notes > li.r-notes:not(:last-child){margin-bottom:.65rem}
+ol.notes .url,ol.notes a{overflow-wrap:anywhere}
+.col sup.ref a+a{margin-left:.15em}
+@media(max-width:560px){
+  .mfig.ledger .figbox{padding-inline:.5rem}
+  .mfig.ledger .r-table{min-width:0}
+  .mfig.ledger .r-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+  .mfig.ledger .r-table :is(th,td):not(:last-child){padding-right:.3rem}
+  .mfig.ledger .r-table th{hyphens:auto}
+}
+@media(max-width:390px){.mfig.ledger .figbox{padding-inline:.32rem}}
+@media print{
+  .mfig:not(.ledger),.closer,.lens,tr,ol.notes > li{break-inside:avoid}
+  .mfig.ledger{break-inside:auto}
+  .ledger .scrollbox, .ledger.scroll{overflow:visible}
+  .ledger table{min-width:0}
+  thead{display:table-header-group}
+  h2,h3,.r-fig-title{break-after:avoid}
+}
+
+.scrollbox{max-width:100%;overflow-x:auto}
+.sample-label{color:var(--c-grey)}
+.pager output{display:inline-block;min-width:8em;text-align:center}
+.pager output b{display:inline-block;min-width:var(--counter-width,2ch);text-align:right}
+.lens img{display:block;width:100%;height:auto}
+@media(hover:hover){
+  .lens:hover{transform:none;border-color:var(--c-frame)}
+  .lens:hover span{color:#a01b12}
+}
 /* layout.css end */
 
 /* The animated hero (round 23): the canvas sits over the still img; its opacity is set by the script, so at rest the img shows. */
@@ -2154,6 +2200,38 @@ a.pm-card:not(#am-mini a) {scroll-margin:14px 0 10px}
 ::target-text{background-color:#fbe3de;color:inherit}
 /* the link home at the foot of the page (site_logo.py): set in words, with a tap target of 44px */
 a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 2));padding-bottom:max(0px,calc((44.5px - 1lh) / 2));margin-top:min(0px,calc((1lh - 44.5px) / 2));margin-bottom:min(0px,calc((1lh - 44.5px) / 2))}
+
+#am-mini .five a[data-return]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr;align-content:start}
+#am-mini .five a[data-return] .art{width:100%;grid-row:1;grid-column:1}
+#am-mini .five a[data-return] .no{grid-row:2;grid-column:1}
+#am-mini .five a[data-return] .nm{grid-row:3;grid-column:1}
+#am-mini .five a[data-return] .return-label{grid-row:2/4;grid-column:1;margin-top:.45rem}
+#am-mini .five a[data-return] .panto{width:clamp(41px,41%,48px);--lift:10px;right:8.5%}
+#am-mini .five a[data-return] .art .pm-insert{pointer-events:none}
+#am-mini a[data-return] .catchlight{transform:translate(calc(var(--pm-p,0) * 3px),calc(var(--pm-p,0) * -1px));opacity:1}
+@media(hover:none),(pointer:coarse),(forced-colors:active){
+ #am-mini .five a[data-return] .return-label{grid-row:4;line-height:1.2}
+}
+
+#am-mini a[data-return][aria-current]{position:relative!important;cursor:pointer}
+#am-mini a[data-return][aria-current] .amv-pic::after{content:none!important;animation:none!important}
+#am-mini a[data-return] .panto{display:block;position:absolute;z-index:1;width:clamp(46px,30%,60px);height:auto;max-height:none;right:8.5%;top:0;translate:0 calc(-42% - var(--lift));--lift:11px;transform:rotate(12deg);pointer-events:none;filter:drop-shadow(.45px 1.3px 1px #39190936);overflow:visible}
+#am-mini a[data-return] .return-label{position:relative;grid-column:1/-1;grid-row:2;align-self:center;justify-self:center;z-index:4;opacity:0;font-family:var(--serif);font-size:var(--t-small);font-weight:var(--w-regular,400);line-height:1.3;color:#a42319;text-align:center;text-wrap:balance;pointer-events:none}
+#am-mini a[data-return]:is(:hover,:focus-visible,:active) :is(.amv-n,.amv-t,.no,.nm){opacity:0}
+#am-mini a[data-return]:is(:hover,:focus-visible,:active) .return-label{opacity:1}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ #am-mini [data-return] :is(.amv-t,.amv-n,.no,.nm){transition:opacity .09s ease .07s}
+ #am-mini [data-return] .return-label{transition:opacity .07s ease}
+ #am-mini [data-return]:is(:hover,:focus-visible,:active) :is(.amv-t,.amv-n,.no,.nm){transition-delay:0s}
+ #am-mini [data-return]:is(:hover,:focus-visible,:active) .return-label{transition:opacity .12s ease .09s}
+}
+@media(hover:none),(pointer:coarse),(forced-colors:active){
+ #am-mini a[data-return] .return-label{grid-row:3;opacity:1;margin-top:.32rem;font-size:var(--t-appendix, .72rem)}
+ #am-mini a[data-return]:is(:hover,:focus-visible,:active) :is(.amv-n,.amv-t,.no,.nm){opacity:1}
+}
+@media(max-width:560px){#am-mini a[data-return] .panto{right:8.5%;top:0}}
+#am-mini .amv-list a[data-return][aria-current="page"]{pointer-events:auto}
+#am-mini a[data-return] .amv-t + .return-label{align-self:baseline}
 /* site-menu end */
 </style>
 </head>
@@ -2600,7 +2678,28 @@ a.am-logo.am-tap{display:inline-block;padding-top:max(0px,calc((44.5px - 1lh) / 
 <ol class="amv-list">
 <li><a href="../stillpoint/stillpoint.html" data-id="1"><span class="amv-n">1</span><span class="amv-pic"><img src="../img/carved/01-stillpoint-knot-trimmed-700-carved.webp" width="472" height="466" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Still Point Gallery</span></a></li>
 <li><a href="../can-artificial-minds-feel/can-artificial-minds-feel.html" data-id="2"><span class="amv-n">2</span><span class="amv-pic"><img src="../img/carved/10-feel-search-me-g20-700-carved.webp" width="472" height="315" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Can Artificial Minds Feel? Search Me.</span></a></li>
-<li><a data-id="3" aria-current="page"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Artificial Minds and the Law</span></a></li>
+<li><a data-id="3" aria-current="page" data-return role="button" tabindex="0" aria-label="You are here. Resume Artificial Minds and the Law"><span class="amv-n">3</span><span class="amv-pic"><img src="../img/carved/hero-cutter-white-trimmed-740-carved.webp" width="472" height="325" alt="" loading="lazy" decoding="async"><svg class="panto" viewBox="0 0 100 49" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="redWire" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#cf3926"/><stop offset=".4" stop-color="#b12315"/><stop offset="1" stop-color="#8e1d11"/></linearGradient>
+<radialGradient id="clearGlass" cx=".54" cy=".63" r=".64">
+<stop stop-color="#d9eef1" stop-opacity=".03"/><stop offset=".46" stop-color="#b3d2da" stop-opacity=".10"/><stop offset=".84" stop-color="#60818a" stop-opacity=".5"/><stop offset="1" stop-color="#435f66" stop-opacity=".61"/></radialGradient>
+<radialGradient id="daylight" cx=".27" cy=".27" r=".4"><stop stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<path id="lensShape" d="M5 19C6 9 39 8 42 19C44 32 36 43 24 43C11 43 6 34 5 19Z"/>
+<clipPath id="lensL"><use href="#lensShape"/></clipPath>
+<clipPath id="lensR"><use href="#lensShape" transform="translate(100 0) scale(-1 1)"/></clipPath>
+</defs>
+<g clip-path="url(#lensL)"><g class="optical-plane" visibility="hidden"><rect width="480" height="300" fill="#fdf5f3" stroke="#d6c3bb" stroke-width=".8"/><image preserveAspectRatio="xMidYMid meet"/></g></g>
+<g clip-path="url(#lensR)"><g class="optical-plane" visibility="hidden"><rect width="480" height="300" fill="#fdf5f3" stroke="#d6c3bb" stroke-width=".8"/><image preserveAspectRatio="xMidYMid meet"/></g></g>
+<path d="M5 17L28 4Q33 1 36 5M95 17L72 4Q67 1 64 5" stroke="#952317" stroke-width="2.2"/>
+<path d="M41.5 21Q50 15 58.5 21M2 18H6M94 18H98" stroke="#a52114" stroke-width="3.6"/>
+<g stroke="url(#redWire)" stroke-width="3.1" fill="url(#clearGlass)"><use href="#lensShape"/><use href="#lensShape" transform="translate(100 0) scale(-1 1)"/></g>
+<g fill="url(#daylight)"><use href="#lensShape"/><use href="#lensShape" transform="translate(53 0)"/></g>
+<g class="catchlight" fill="#fff">
+<path d="M10 23C10 19 16 15 23 16Q17 20 16 23C13 28 10 27 10 23Z"/>
+<path d="M63 23C63 19 69 15 76 16Q70 20 69 23C66 28 63 27 63 23Z"/>
+</g>
+<path d="M27 39Q34 37 36 32M80 39Q87 37 89 32" stroke="#fff" stroke-width="1.9" opacity=".86"/>
+</svg></span><span class="amv-t">Artificial Minds and the Law</span><span class="return-label" aria-hidden="true">You are here</span></a></li>
 <li class="am-not-3"><a href="../why-so-much-data/who-learns-faster-a-toddler-or-a-chatbot.html" data-id="4"><span class="amv-n">4</span><span class="amv-pic"><img src="../img/carved/24-toddler-boy-and-robot-700-carved.webp" width="472" height="270" alt="" loading="lazy" decoding="async"></span><span class="amv-t">Who Learns Faster, a Toddler or a Chatbot?</span></a></li>
 <li class="am-not-3 am-not-4"><a href="../did-ai-write-this/a-likely-story.html" data-id="5"><span class="amv-n">5</span><span class="amv-pic"><img src="../img/carved/11-writing-ink-hands-700-carved.webp" width="472" height="266" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Likely Story</span></a></li>
 <li class="am-not-3 am-not-4"><a href="../artificial-mind-of-your-own/a-talking-machine-of-your-own.html" data-id="6"><span class="amv-n">6</span><span class="amv-pic"><img src="../img/carved/14-mind-brain-ink-700-carved.webp" width="472" height="461" alt="" loading="lazy" decoding="async"></span><span class="amv-t">A Talking Machine of Your Own</span></a></li>
@@ -4802,9 +4901,9 @@ M.start();
       if (e.clientX < r.left - 22 || e.clientX > r.right + 22 || e.clientY < r.top - 22 || e.clientY > r.bottom + 22) return;
       li.style.pointerEvents = 'none'; setTimeout(function () { li.style.pointerEvents = ''; }, 1000);
     });
-    /* the first new card may be the open article's, which is no link and cannot take the focus: then the next one gets it */
+    /* The current card can take focus too. */
     var a = null;
-    fresh.some(function (li) { a = li.querySelector('a[href]'); return a; });
+    fresh.some(function (li) { a = li.querySelector('a[href],a[data-return]'); return a; });
     if (a) a.focus({ preventScroll: true });
   });
   mini.addEventListener('beforetoggle', function (e) {
@@ -5295,14 +5394,14 @@ M.start();
 /* The hover of the cards with a drawing on a pink panel (Pundir chose version 12, 25 December 2026). The list of places is in "selector" below. band.py puts this
    script after band-script.js, the last script of the menu, so both lists are in the page. card-motion.css has the drawing.
    A script that adds cards later calls window.amPaperMotion.refresh(). Load more needs no call, because its cards are in the page from
-   the start. The card of the open article has aria-current and is left alone. Astra wrote the script; the source is
+   the start. The current card lifts with its glasses. Astra wrote the script; the source is
    exploration/site-delighters/round-14-push/paperC.js, and what differs from it is marked "Site". */
 (() => {
 'use strict';
 if(window.amPaperMotion){window.amPaperMotion.refresh();return}
 if(!window.CSS || !CSS.supports('clip-path','path("M0 0H1V1Z")') || !window.PointerEvent)return;
 // Site, part two: the last three are the contents of the folding essay, experiments 1 to 4 of the feel essay, and the foot of the experiment pages.
-const selector='.cr .cr-list a[href], #am-mini .amv-list a[href], .netgrid a.gcard[href], .cards:not(.solo) > a.card[href], .five a[href]';
+const selector='.cr .cr-list a[href], #am-mini .amv-list a[href], #am-mini a[data-return], .netgrid a.gcard[href], .cards:not(.solo) > a.card[href], .five a[href]';
 const picture=':scope > :is(.cr-pic,.amv-pic,.g-art,.c-art,.art)';
 const still=matchMedia('print, (prefers-reduced-motion: reduce), (forced-colors: active)');
 const mounted=new WeakMap(), moving=new Set(), open=new Set(), contacts=new Map(), cards=[];
@@ -5397,7 +5496,7 @@ function step(t){
  const dt=Math.max(0,Math.min(.05,(t-previous)/1000));
  previous=t;
  for(const c of moving){
-  if(!c.el.isConnected || c.el.hasAttribute('aria-current')){reset(c);continue}
+  if(!c.el.isConnected || c.el.matches('[aria-current]:not([data-return])')){reset(c);continue}
   integrate(c,dt);paint(c);
   if(c.p===c.goal && c.v===0){
    moving.delete(c);
@@ -5426,7 +5525,7 @@ function update(c){
 }
 function settle(c){
  const target=Number(c.mouse||c.touch||(keyed===c&&!busy(c)));
- if(still.matches||c.el.hasAttribute('aria-current')||c.el.matches('[aria-disabled="true"]')){reset(c);return}
+ if(still.matches||c.el.matches('[aria-current]:not([data-return])')||c.el.matches('[aria-disabled="true"]')){reset(c);return}
  if(target===c.goal)return;
  if(target){
   c.el.classList.add('pm-running');
@@ -5461,7 +5560,7 @@ function part(name){
  return node
 }
 function mount(el){
- if(mounted.has(el)||el.matches('[aria-current],[aria-disabled="true"]'))return;
+ if(mounted.has(el)||el.matches('[aria-current]:not([data-return]),[aria-disabled="true"]'))return;
  const pic=el.querySelector(picture);
  const img=pic?.querySelector(':scope > img');
  if(!img||pic.classList.contains('pk'))return;
@@ -5469,7 +5568,7 @@ function mount(el){
  lip.append(part('sheet'));
  insert.removeAttribute('aria-hidden');
  // Keep the existing image, accessible name and caption. The caption stays last.
- insert.append(img);pic.append(part('inside'),part('shadowBox'),insert);
+ insert.append(img);const frames=pic.querySelector('.panto');if(frames)insert.append(frames);pic.append(part('inside'),part('shadowBox'),insert);
  el.prepend(part('ambient'),part('foot'),lip);
  el.classList.add('pm-card');
  const c={el,pic,lip,menu:pic.classList.contains('amv-pic'),p:0,v:0,goal:0,adjust:0,travel:0,
@@ -5489,7 +5588,7 @@ function mount(el){
 }
 function fit(){
  for(const c of open){
-  if(!c.el.isConnected || !c.el.getClientRects().length || c.el.hasAttribute('aria-current'))reset(c);
+  if(!c.el.isConnected || !c.el.getClientRects().length || c.el.matches('[aria-current]:not([data-return])'))reset(c);
   else measure(c)
  }
 }
@@ -5516,6 +5615,47 @@ document.addEventListener('toggle',e=>{
 still.addEventListener('change',()=>{clear();back()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});
 else refresh();
+})();
+
+;(()=>{
+ const menu=document.getElementById('am-mini'), trigger=document.querySelector('.am-burger');
+ const card=menu.querySelector('[data-return]');
+ function close(e){
+   e.preventDefault();e.stopPropagation();
+   if(menu.matches(':popover-open'))menu.hidePopover();
+   trigger.focus({preventScroll:true});
+ }
+ card.addEventListener('click',close);
+ card.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '))close(e)});
+})();
+(()=>{
+ const card=document.querySelector('#am-mini [data-return]'), pic=card.querySelector('.amv-pic,.art');
+ const frame=pic.querySelector('.panto'), image=pic.querySelector('img');
+ const planes=[...frame.querySelectorAll('.optical-plane')];
+ 
+ function fit(){
+   const W=pic.offsetWidth,H=pic.offsetHeight,style=getComputedStyle(frame),f=parseFloat(style.width);
+   const right=parseFloat(style.right);
+   if(!Number.isFinite(right)||!W||!H||!f||!image.offsetWidth||!window.DOMMatrix)return;
+   const k=f/100, h=49*k;
+   // The frame rotates around its centre. Map actual paper pixels to its local coordinates.
+   const toPaper=new DOMMatrix().translate(W-right-f/2,h*.08-parseFloat(style.getPropertyValue('--lift'))).rotate(12).scale(k).translate(-50,-24.5);
+   planes.forEach((plane,i)=>{
+     const x=i?76.5:23.5, y=27;
+     const zoom=new DOMMatrix().translate(x,y).scale(1.18).translate(-x,-y);
+     const mat=zoom.multiply(toPaper.inverse());
+     plane.setAttribute('transform','matrix('+[mat.a,mat.b,mat.c,mat.d,mat.e,mat.f].join(' ')+')');
+     const art=plane.querySelector('image');
+     if(!art.hasAttribute('href'))art.setAttribute('href',image.getAttribute('src'));
+     for(const [name,v] of Object.entries({x:image.offsetLeft,y:image.offsetTop,width:image.offsetWidth,height:image.offsetHeight}))art.setAttribute(name,v);
+     plane.style.visibility='visible';
+   });
+ }
+ const menu=document.getElementById('am-mini');
+ menu.addEventListener('toggle',()=>requestAnimationFrame(fit));
+ image.addEventListener('load',fit);
+ if(window.ResizeObserver){const observer=new ResizeObserver(fit);observer.observe(pic);observer.observe(frame)}
+ window.addEventListener('resize',fit);fit();
 })();
 </script>
 <!-- site-menu end -->

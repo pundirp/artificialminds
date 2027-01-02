@@ -24,6 +24,9 @@
   --w-regular: 400;
   --w-bold: 600;
   --track-caps: .06em;
+  --t-ref-floor: .69rem;
+  --t-ledger-phone: .76rem;
+  --t-ledger-narrow: .71rem;
   --t-sup: .65em;
   --t-code: .9em;
   --t-drop: 4.3em;
@@ -76,6 +79,11 @@ blockquote{font-style:normal}
 th{font-weight:var(--w-regular)}
 table,th,td{font-size:inherit;line-height:inherit;font-family:inherit;color:inherit}
 sup.ref{font-size:var(--t-sup);line-height:0}
+.col sup.ref{font-size:max(var(--t-sup),var(--t-ref-floor))}
+nav.contents .subnum,table .qty,.pager output{font-variant-numeric:lining-nums tabular-nums}
+.pager output b{font-weight:var(--w-regular)}
+@media(max-width:560px){.mfig.ledger .r-table{font-size:var(--t-ledger-phone)}}
+@media(max-width:390px){.mfig.ledger .r-table{font-size:var(--t-ledger-narrow)}}
 .r-code{font-family:var(--mono);font-size:var(--t-code)}
 .r-table-head{font-variant-caps:small-caps;letter-spacing:var(--track-caps);color:var(--c-grey);font-weight:var(--w-regular)}
 .r-drop-lead{font-variant-caps:small-caps;letter-spacing:var(--track-caps)}
